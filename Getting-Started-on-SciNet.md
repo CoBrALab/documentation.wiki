@@ -10,7 +10,7 @@ The COBRA lab has its own set of software you can use through the same "modules"
    module load nano
    ```
 
-1. Edit the `.bashrc` in your home folder (e.g. `nano ~/.bashrc`) and added the following lines at the bottom:
+1. Edit the `.bashrc` in your home folder (e.g. `nano ~/.bashrc`) and add the following lines at the bottom:
 
     ```
     module use -a /project/m/mchakrav/quarantine/modules
