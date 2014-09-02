@@ -12,5 +12,6 @@ The COBRA lab has its own set of software you can use through the same "modules"
 
 1. Edit the `.bashrc` in your home folder (e.g. `nano ~/.bashrc`) and added the following lines at the bottom:
 
-> module use -a /project/m/mchakrav/quarantine/modules
-
+```
+    module use -a /project/m/mchakrav/quarantine/modules
+```
