@@ -48,3 +48,9 @@ http://www.ncbi.nlm.nih.gov/pubmed/15588607
 http://www.ncbi.nlm.nih.gov/pubmed/19733347
 
 http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2678742/
+
+Image Registration:
+
+http://www.ncbi.nlm.nih.gov/pubmed/23756204
+
+http://www.ncbi.nlm.nih.gov/pubmed/19195496
