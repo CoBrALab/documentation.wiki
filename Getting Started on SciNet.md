@@ -19,7 +19,7 @@ The COBRA lab has its own set of software you can use through the same "modules"
 2. When you log in again (or run `source ~/.bashrc`) you will be able to see quarantined modules with the command: 
 
     ```
-    module list
+    module avail
     ```
 
     You will be able to load a module using `module load <modulename>`, e.g. `module load minc-toolkit/1.0.01`
