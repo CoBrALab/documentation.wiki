@@ -1,4 +1,18 @@
-This is where a "getting up to speed" reading list will go.
+# Writing Clearly
+
+(Strunk and White, The Elements of Style)[http://www.amazon.ca/dp/020530902X]
+
+(The Sense of Style: The Thinking Persons Guide to Writing in the 21st Century, Steven Pinker)[http://www.amazon.ca/dp/0670025852]
+
+# Organization
+
+(Getting Things Done, David Allen)[http://www.amazon.ca/dp/B00KWG9M2E]
+
+# Textbooks
+
+Content needed
+
+# Academic Papers
 
 Seminal papers on CIVET
 
