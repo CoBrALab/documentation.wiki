@@ -1,7 +1,3 @@
-A HOW TO GUIDE: VERTEX WISE ANALYSIS
-
-
-
 This analysis is not only for cortical thickness but also for subcortical shape. VWA can also be used for surface area.  For the subcortical shape type analyses you would just need to use subcortical text files for shape and surface area.
 
 HOW TO RUN IT:
