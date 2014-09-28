@@ -218,6 +218,7 @@ At this point look to see across the brain where there is, if any, differences i
 SUMMARY
 FROM START TO FINISH, IN R, WE DID:
 
+```
 gf <- read.csv('data.csv', sep=",")
 gf$Age
 summary(gf$Age)
@@ -229,4 +230,4 @@ vs <- vertexLm(left_thickness ~ Age + randvalue, gf)
 write.table(file="left_thickness_by_Age.txt", vs, col.names=FALSE, row.names=FALSE)
 vs[is.nan(vs)]<-0
 vertexFDR(vs)
-
+```
