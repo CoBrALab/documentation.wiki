@@ -47,6 +47,8 @@ Some software modules require other modules to function, or as noted above, conf
 > module load SPM/8_r5236
 SPM/8_r5236(7):ERROR:151: Module 'SPM/8_r5236' depends on one of the module(s) 'matlab/R2012a'
 SPM/8_r5236(7):ERROR:102: Tcl command execution failed: prereq matlab
+> module load matlab
+> module load SPM/8_r5236
 ```
 Similarly, if you try and load something that conflicts, it will also tell you:
 ```shell
