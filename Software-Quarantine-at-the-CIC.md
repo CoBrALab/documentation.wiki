@@ -52,8 +52,14 @@ SPM/8_r5236(7):ERROR:102: Tcl command execution failed: prereq matlab
 ```
 Similarly, if you try and load something that conflicts, it will also tell you:
 ```shell
-> module load minc-tools
-> module load minc-toolkit
+> module load minc-tools/2.2.00
+> module load minc-toolkit/1.0.01
 minc-toolkit/1.0.01(6):ERROR:150: Module 'minc-toolkit/1.0.01' conflicts with the currently loaded module(s) 'minc-tools/2.2.00'
 minc-toolkit/1.0.01(6):ERROR:102: Tcl command execution failed: conflict minc-tools
+```
+
+You can resolve a module conflict by unloading the conflicting module
+```shell
+> module unload minc-tools/2.2.00
+> module load minc-toolkit/1.0.01
 ```
