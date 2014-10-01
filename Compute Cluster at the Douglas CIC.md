@@ -41,4 +41,4 @@ Your job nnnn ("mypipelinejobs") has been submitted
 If you have jobs with different stages where the next stage requires the parallel steps to have been completed the scheduler supports specifying dependencies for jobs, see your friendly neighbourhood Research Computing Associate to discuss how to handle this.
 
 ### Monitoring jobs
-Job status can be monitored using the ``qstat` command. It will list jobs in the running `r`, queued `q` state. An empty result from ``qstat`` indicates that you have no jobs running or queued.
+Job status can be monitored using the ``qstat`` command. It will list jobs in the running `r`, queued `q` state. An empty result from ``qstat`` indicates that you have no jobs running or queued.
