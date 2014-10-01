@@ -6,11 +6,16 @@ At the CIC, we run CIVET on our compute server.  To log in, use the ssh command 
 ```shell
 > ssh -Y cicusername@ciccs01 
 ```
-The -Y option allows for graphics usage on the compute node (e.g. viewing a surface)
+The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
 
-### Loading a CIVET version from the quarantine
+### Loading modules from the quarantine
 
-Depending on which version of CIVET you want you use, you will need to run one of the following: 
+CIVET requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute server:
+```shell
+> module list
+Currently Loaded Modulefiles:
+   1) quarantine
+```
 
  - `module load CIVET/1.1.12`
  - `module load gcc/4.1.2 CIVET/1.1.10`
