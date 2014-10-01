@@ -17,7 +17,19 @@ Currently Loaded Modulefiles:
    1) quarantine
 ```
 
- - `module load CIVET/1.1.12`
+This shows that only the quarantine module is loaded, which contains some basic software.  In order to run CIVET, you will need to load some additional modules using the following command:
+```shell
+> module load gcc/4.1.2
+> module load anaconda/2.0.1
+> module load SGE-extras/1.0
+> module load CIVET/1.1.10
+> module load CIVET-extras/1.0
+> module list
+Currently Loaded Modulefiles:
+  1) quarantine         2) gcc/4.1.2          3) anaconda/2.0.1     4) SGE-extras/1.0     5) CIVET/1.1.10       6) CIVET-extras/1.0
+```
+
+ - `module load IVET/1.1.12`
  - `module load gcc/4.1.2 CIVET/1.1.10`
 
 ### CIVET helper scripts
