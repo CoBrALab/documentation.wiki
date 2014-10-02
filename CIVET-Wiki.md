@@ -111,3 +111,116 @@ After you have your output, you can compute the average surfaces of each hemisph
 > average_surfaces lh_average.obj none none 2  /remotescratch/civet-course/complete/output/*/surfaces/ADNI_*_gray_surface_rsl_left_81920.obj
 ```
 
+### Statistical Analysis in RMINC
+We now move to use RMINC to investigate out output.  Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
+```shell
+> module load R/3.1.1
+> module load minc-toolkit/1.0.01
+> module load RMINC 
+```
+
+Start R in this new terminal, and load the appropriate libraries:
+```shell
+> R
+> library (RMINC)
+```
+
+In order to investigate the data, you will need a table listing the IDs and associated variables.  For this test, we have a table `/remotescratch/civet-course/complete/civet_ADNI.csv' listing the age, gender, and diagnosis of each of our subjects.  Read this file into R:
+```shell
+> data <- read.csv('/remotescratch/civet-course/complete/civet_ADNI.csv')
+```
+
+Check to make sure the file was read in correctly:
+```shell
+> names(data)
+[1] "ID"     "DX_bl"  "Age"    "Gender" "QC"
+```
+
+As you can see, the names command lists the header of each column in your data table.  You can see all the data in a single column using the `$` operator.  For example, to view ages:
+```shell
+> data$Age
+[1] 79.3 70.7 84.6 73.4 63.6 75.8 90.9 71.8 83.4 76.0 83.3 59.9 77.0 79.7 71.4
+[16] 76.5 87.8 84.5 69.5 69.5 72.0 73.5 70.8 78.6 57.1 78.3 72.0 71.5 80.8 76.9
+[31] 75.5 76.4 68.5 78.6 85.3 71.3 70.0 84.6 72.9 89.1
+```
+
+Now we make a column that encodes all of the cortical thickness files from the CIVET output.
+Create a new column called data$left_thickness that contains references to all of the files:
+```shell
+> data$left_thickness <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
+```
+Check your table for the existence of data$left_thickness
+```shell
+> names(data)
+[1] "ID"             "DX_bl"          "Age"            "Gender"        
+[5] "QC"             "left_thickness"
+```
+
+Check to see that the files were coded correctly by outputting the contents of data$left_thickness
+``shell
+> data$left_thickness
+ [1] "/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
+ [2] "/remotescratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
+ [3] "/remotescratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_20mm_left.txt"
+ [4] "/remotescratch/civet-course/complete/output/007_S_1222/thickness/ADNI_007_S_1222_native_rms_rsl_tlink_20mm_left.txt"
+...
+...
+```
+
+In another window, use `ls` to ensure the file paths you loaded exist
+```shell
+> ls /remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
+/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
+```
+
+Decide on your statistical model and implement.  In this case we are going run a diagnosis contrast while having age and sex in a linear model.  First make sure that your reference group is the normal control group
+```shell
+> data$DX_bl<-relevel(data$DX_bl, ref="CN")
+> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, data)
+
+This will fail because we have some failed civet outputs.  We can use the subset command to eliminate the failed files
+```shell
+> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$QC==1))
+```
+Now we need to correct for multiple comparison using FDR
+```shell
+> vertexFDR(vs)
+```
+
+This yields the following output table
+```shell
+FDR Thresholds:
+     F-statistic tvalue-(Intercept) tvalue-DX_blCN tvalue-Age tvalue-GenderMale
+0.01    5.405326           2.898945       3.019790         NA                NA
+0.05    3.233917           2.898945       2.151569   3.974527                NA
+0.1     2.433861           2.898945       1.763720   2.631628                NA
+0.15    1.994935           2.898945       1.526561   2.239122                NA
+0.2     1.702017           2.898945       1.347015   1.986398                NA
+```
+
+The first column indicates the level of FDR corection (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
+```shell
+> vs
+Multidimensional Vertstats file
+Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta-GenderMale tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale 
+```
+
+You'll notice that the t-values are stored in column #8.  Output that column.
+```shell
+> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_October_1_2014.txt")
+```
+
+This simply outputs the statics column that we want to see. Our stats for this comparison are done!
+Time to look at the results!  To do this we will need to unload CIVET, and load brain-view2.
+```shell
+> module unload CIVET/1.1.10
+> module load minc-tools/2.2.00
+> module load brain-view2
+```
+
+Use brain-view2, the .obj file you created using the surfaces, and your output statistics table to view your results.
+```shell
+> brain-view2 lh_average.obj civet_ADNI_contrast_October_1_2014.txt 
+```
+
+Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
