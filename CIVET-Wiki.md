@@ -103,3 +103,8 @@ While in your output folder, use the following command to search through the log
 > ls */logs/* | grep fail
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
+
+###Compute the average surfaces for your output
+
+After you have your output, you can compute the average surfaces of each hemisphere using the `average_surface` command
+
