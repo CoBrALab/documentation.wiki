@@ -52,6 +52,12 @@ prefix_ID_t1.mnc, where prefix is a string determined by you.  It is a good idea
 ADNI_002_S_0559_t1.mnc
 ```
 
+### Setting options and creating a jobs list
+
+Now that your files are named correctly, and your input and output folders are created, it is time to run the CIVET pipeline.  This can be done using the civet_make_joblist script (part of the CIVET-extras module).  This script takes in your input directory, prefix, and a set of options and creates a list of "jobs" or commands which must be run in order to complete the CIVET pipeline.
+```shell
+civet_make_joblist [inputdir] [prefix] -- [-options]
+```
 
 ### CIVET helper scripts
 
