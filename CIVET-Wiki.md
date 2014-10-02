@@ -52,5 +52,19 @@ prefix_ID_t1.mnc, where prefix is a string determined by you.  It is a good idea
 ADNI_002_S_0559_t1.mnc
 ```
 
+### Setting Options and Creating a job list
 
-### CIVET 
+Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the civet_make_joblist script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
+```shell
+civet_make_joblist [inputdir] [prefix] -- [options]
+```
+If you do not specify options, CIVET will run using a default set of options.  The default set of options are:
+    - N3-distance 200 
+    - lsq12
+    - resample-surfaces
+    - no-combine-surfaces
+    - thickness tlink 20
+    - no-VBM
+```shell
+> civet_make_joblist input/ ADNI > joblist
+```
