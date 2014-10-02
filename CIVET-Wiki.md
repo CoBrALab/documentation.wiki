@@ -59,12 +59,12 @@ Now that your input images are correctly named and your folder structure is setu
 civet_make_joblist [inputdir] [prefix] -- [options]
 ```
 If you do not specify options, CIVET will run using a default set of options.  The default set of options are:
-    - N3-distance 200 
-    - lsq12
-    - resample-surfaces
-    - no-combine-surfaces
-    - thickness tlink 20
-    - no-VBM
+  - N3-distance 200 
+  - lsq12
+  - resample-surfaces
+  - no-combine-surfaces
+  - thickness tlink 20
+  - no-VBM
 ```shell
 > civet_make_joblist input/ ADNI > joblist
 ```
@@ -84,10 +84,10 @@ Up until this point, we have not yet started the pipeline.  We simply have a fil
 qbatch -N [jobname] [jobsfile] [chunksize] [walltime]
 ```
 qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
-    -jobname: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
-    -jobsfile: A file containing a list of the jobs/commands you want to run, in this case joblist
-    -chunksize: An integer, telling qbatch how many CPUs each of our jobs require
-    -walltime: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
+  -jobname: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
+  -jobsfile: A file containing a list of the jobs/commands you want to run, in this case joblist
+  -chunksize: An integer, telling qbatch how many CPUs each of our jobs require
+  -walltime: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
 ```shell
 > qbatch -N ADNI_civet joblist 1 8:00:00
