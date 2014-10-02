@@ -2,7 +2,7 @@
 
 ### Logging in to the compute node
 
-At the CIC, we run CIVET on our compute server.  To log in, use the ssh command and identify the number of the machine you wish to access.  There are 10 of these, numbered 01-10.  Pick any machine you like!
+At the CIC, we run CIVET on our compute nodes.  To log in, use the ssh command and identify the number of the machine you wish to access.  There are 10 of these, numbered 01-10.  Pick any machine you like!
 ```shell
 > ssh -Y cicusername@ciccs01 
 ```
@@ -10,7 +10,7 @@ The -Y option allows for graphics usage on the compute node (e.g. viewing a surf
 
 ### Loading modules from the quarantine
 
-CIVET requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute server:
+CIVET requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute node:
 ```shell
 > module list
 Currently Loaded Modulefiles:
@@ -68,3 +68,37 @@ If you do not specify options, CIVET will run using a default set of options.  T
 ```shell
 > civet_make_joblist input/ ADNI > joblist
 ```
+
+If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default setting, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  Two options which may commonly change are the N3-distance and the 3Tesla option.  The default settings are for 1.5T images, for 3T images the default N3 distance is 50, and there is a requirement to set the 3Tesla flag.  A sample usage of the civet_make_joblist script for 3T images is as follows:
+```shell
+> civet_make_joblist input/ ADNI -- -N3-distance 50 -lsq12 -resample-surfaces -no-combine-surfaces -thickness tlink 20 -no-VBM -3Tesla > joblist
+```
+
+An overview of all available options can be found under the Basic Usage tab of the CIVET website:
+http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
+
+### Submitting jobs to the compute nodes
+
+Up until this point, we have not yet started the pipeline.  We simply have a file called 'joblist' which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
+```shell
+qbatch -N [jobname] [jobsfile] [chunksize] [walltime]
+```
+qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
+    -jobname: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
+    -jobsfile: A file containing a list of the jobs/commands you want to run, in this case joblist
+    -chunksize: An integer, telling qbatch how many CPUs each of our jobs require
+    -walltime: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
+As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
+```shell
+> qbatch -N ADNI_civet joblist 1 8:00:00
+```
+
+### What now? Monitoring Jobs and QC
+
+After submitting your jobs, you can use the qstat command to monitor their status. When you qstat, if there is no output it means that your jobs have finished. cd into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
+
+While in your output folder, use the following command to search through the log files for any failures:
+```shell
+> ls */logs/* | grep fail
+```
+If this returns nothing, then the pipeline ran to completion for each of your inputs.  In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
