@@ -157,7 +157,7 @@ Check your table for the existence of data$left_thickness
 ```
 
 Check to see that the files were coded correctly by outputting the contents of data$left_thickness
-``shell
+```shell
 > data$left_thickness
  [1] "/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
  [2] "/remotescratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
