@@ -88,6 +88,7 @@ qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs
   - jobsfile: A file containing a list of the jobs/commands you want to run, in this case joblist
   - chunksize: An integer, telling qbatch how many CPUs each of our jobs require
   - walltime: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
+
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
 ```shell
 > qbatch -N ADNI_civet joblist 1 8:00:00
