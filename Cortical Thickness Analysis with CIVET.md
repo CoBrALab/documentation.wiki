@@ -42,7 +42,7 @@ CIVET has a required folder structure and naming convention for your input files
 Your input folder is where you will place all your images.  For now, your output folder is empty.
 
 CIVET requires that your files be names according to the following convention:
-prefix_ID_t1.mnc, where prefix is a string determined by you.  It is a good idea to use a prefix that is at least somewhat meaningful.  ID is an identifier, and should be unique for each input image.  To get the correct naming convention, you may use standard bash commands, or you may use the civet_rename_inputs helper script:
+``prefix_ID_t1.mnc``, where prefix is a string determined by you.  It is a good idea to use a prefix that is at least somewhat meaningful.  ID is an identifier, and should be unique for each input image, and should be the same as the subject ID used elsewhere in your study.  To get the correct naming convention, you may use standard bash commands, or you may use the ``civet_rename_inputs`` helper script:
 ```shell
 > ls input/
 002_S_0559.mnc
@@ -54,17 +54,19 @@ ADNI_002_S_0559_t1.mnc
 
 ### Setting Options and Creating a job list
 
-Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the civet_make_joblist script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
+Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
 ```shell
-civet_make_joblist [inputdir] [prefix] -- [options]
+> civet_make_joblist [inputdir] [prefix] -- [options]
 ```
 If you do not specify options, CIVET will run using a default set of options.  The default set of options are:
+```
   - N3-distance 200 
   - lsq12
   - resample-surfaces
   - no-combine-surfaces
   - thickness tlink 20
   - no-VBM
+```
 ```shell
 > civet_make_joblist input/ ADNI > joblist
 ```
@@ -79,15 +81,15 @@ http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
 
 ### Submitting jobs to the compute nodes
 
-Up until this point, we have not yet started the pipeline.  We simply have a file called 'joblist' which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
+Up until this point, we have not yet started the pipeline.  We simply have a file called ``joblist`` which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
 ```shell
 qbatch -N [jobname] [jobsfile] [chunksize] [walltime]
 ```
 qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
-  - jobname: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
-  - jobsfile: A file containing a list of the jobs/commands you want to run, in this case joblist
-  - chunksize: An integer, telling qbatch how many CPUs each of our jobs require
-  - walltime: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
+  - ``jobname``: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
+  - ``jobsfile``: A file containing a list of the jobs/commands you want to run, in this case joblist
+  - ``chunksize``: An integer, telling qbatch how many CPUs each of our jobs require
+  - ``walltime``: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
 
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
 ```shell
@@ -122,23 +124,23 @@ We now move to use RMINC to investigate out output.  Open up a new terminal in w
 Start R in this new terminal, and load the appropriate libraries:
 ```shell
 > R
-> library (RMINC)
+R> library (RMINC)
 ```
 
 In order to investigate the data, you will need a table listing the IDs and associated variables.  For this test, we have a table `/remotescratch/civet-course/complete/civet_ADNI.csv' listing the age, gender, and diagnosis of each of our subjects.  Read this file into R:
-```shell
-> data <- read.csv('/remotescratch/civet-course/complete/civet_ADNI.csv')
+```R
+R> data <- read.csv('/remotescratch/civet-course/complete/civet_ADNI.csv')
 ```
 
 Check to make sure the file was read in correctly:
-```shell
-> names(data)
+```R
+R> names(data)
 [1] "ID"     "DX_bl"  "Age"    "Gender" "QC"
 ```
 
 As you can see, the names command lists the header of each column in your data table.  You can see all the data in a single column using the `$` operator.  For example, to view ages:
-```shell
-> data$Age
+```R
+R> data$Age
 [1] 79.3 70.7 84.6 73.4 63.6 75.8 90.9 71.8 83.4 76.0 83.3 59.9 77.0 79.7 71.4
 [16] 76.5 87.8 84.5 69.5 69.5 72.0 73.5 70.8 78.6 57.1 78.3 72.0 71.5 80.8 76.9
 [31] 75.5 76.4 68.5 78.6 85.3 71.3 70.0 84.6 72.9 89.1
@@ -146,19 +148,19 @@ As you can see, the names command lists the header of each column in your data t
 
 Now we make a column that encodes all of the cortical thickness files from the CIVET output.
 Create a new column called data$left_thickness that contains references to all of the files:
-```shell
-> data$left_thickness <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
+```R
+R> data$left_thickness <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
 ```
 Check your table for the existence of data$left_thickness
-```shell
-> names(data)
+```R
+R> names(data)
 [1] "ID"             "DX_bl"          "Age"            "Gender"        
 [5] "QC"             "left_thickness"
 ```
 
 Check to see that the files were coded correctly by outputting the contents of data$left_thickness
-```shell
-> data$left_thickness
+```R
+R> data$left_thickness
  [1] "/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
  [2] "/remotescratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
  [3] "/remotescratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_20mm_left.txt"
@@ -174,23 +176,24 @@ In another window, use `ls` to ensure the file paths you loaded exist
 ```
 
 Decide on your statistical model and implement.  In this case we are going run a diagnosis contrast while having age and sex in a linear model.  First make sure that your reference group is the normal control group
-```shell
-> data$DX_bl<-relevel(data$DX_bl, ref="CN")
-> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, data)
+```R
+R> data$DX_bl<-relevel(data$DX_bl, ref="CN")
+R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, data)
+```
 
 This will fail because we have some failed civet outputs.  We can use the subset command to eliminate the failed files
-```shell
-> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$QC==1))
+```R
+R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$QC==1))
 ```
 Now we need to correct for multiple comparison using FDR
-```shell
-> vertexFDR(vs)
+```R
+R> vertexFDR(vs)
 ```
 
 This yields the following output table
-```shell
+```R
 FDR Thresholds:
-     F-statistic tvalue-(Intercept) tvalue-DX_blCN tvalue-Age tvalue-GenderMale
+F-statistic tvalue-(Intercept) tvalue-DX_blCN tvalue-Age tvalue-GenderMale
 0.01    5.405326           2.898945       3.019790         NA                NA
 0.05    3.233917           2.898945       2.151569   3.974527                NA
 0.1     2.433861           2.898945       1.763720   2.631628                NA
@@ -199,15 +202,15 @@ FDR Thresholds:
 ```
 
 The first column indicates the level of FDR corection (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
-```shell
-> vs
+```R
+R> vs
 Multidimensional Vertstats file
 Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta-GenderMale tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale 
 ```
 
 You'll notice that the t-values are stored in column #8.  Output that column.
-```shell
-> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_October_1_2014.txt")
+```R
+R> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_October_1_2014.txt")
 ```
 
 This simply outputs the statics column that we want to see. Our stats for this comparison are done!
