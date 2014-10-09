@@ -10,8 +10,9 @@ Each time you run MAGeT, add the following info for your files
 4. 1.5T/3T/other?
 5. Was the run successful?
 
-6. mincinfo $file
-Eg. output:
+6. mincinfo statistics
+```shell
+> mincinfo $file
 file: test.mnc
 image: signed__ short -32768 to 32767
 image dimensions: zspace yspace xspace
@@ -20,7 +21,7 @@ image dimensions: zspace yspace xspace
     zspace                    120          1.3     -49.9207
     yspace                    256      -0.8594      140.641
     xspace                    256      -0.8594      110.156
-
+```
 Key info we are looking for here is the length and step size of each dimension.  Longer dimensions, as well as shorter step sizes correspond with an increase in file size and in increase in expected resource requirements.  If your file sizes vary throughout your subject set, please try and add info for a representative range of your file sizes (eg. mincinfo small.mnc, mincinfo medium.mnc, mincinfo large.mnc)
 
 
