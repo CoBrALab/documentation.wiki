@@ -66,6 +66,7 @@ Raihaan Patel
 
 Run was successful. Yay.
 
+```
 file: test.mnc
 image: signed__ short -32768 to 32767
 image dimensions: zspace yspace xspace
@@ -84,3 +85,4 @@ mb_voting
 Job Name:       mb_voting_2014-09-21T23:40:37.569962_90
 Limits:         neednodes=1:ppn=8,nodes=1:ppn=8,walltime=08:00:00
 Resources:      cput=31:51:36,mem=10078632kb,vmem=19299204kb,walltime=03:24:01
+```
