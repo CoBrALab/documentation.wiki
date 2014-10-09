@@ -24,8 +24,6 @@ image dimensions: zspace yspace xspace
 ```
 Key info we are looking for here is the length and step size of each dimension.  Longer dimensions, as well as shorter step sizes correspond with an increase in file size and in increase in expected resource requirements.  If your file sizes vary throughout your subject set, please try and add info for a representative range of your file sizes (eg. mincinfo small.mnc, mincinfo medium.mnc, mincinfo large.mnc)
 
-
-
 7. Resources Used - Using the log files, we can get some info on the resources your job consumed.  While in your project folder, `cd` into the `logs/` folder and have a look at what is there.
 ```shell
 > ls
@@ -56,3 +54,9 @@ End PBS Epilogue Mon Sep 22 00:33:28 EDT 2014 1411360408
 ```
 
 From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.
+
+For example:
+-----
+stuff
+
+-----
