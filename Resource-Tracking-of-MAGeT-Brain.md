@@ -9,8 +9,8 @@ Each time you run MAGeT, add the following info for your files
 3. Number of atlases, templates, subjects
 4. 1.5T/3T/other?
 5. Was the run successful?
-
 6. mincinfo statistics
+
 ```shell
 > mincinfo $file
 file: test.mnc
