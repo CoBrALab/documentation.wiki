@@ -53,10 +53,30 @@ Killing leftovers...
 End PBS Epilogue Mon Sep 22 00:33:28 EDT 2014 1411360408
 ```
 
-From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.
+From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.  Adding the job name would also be helpful, that way we can try and have a look at the specific log file if needed.  It would also be helpful if you add the above info for both a mb_templatelib job and a mb_voting job.
 
 For example:
------
-stuff
+October 9th, 2014
+Raihaan Patel
+1 atlas, 21 templates, 100 subjects
+3T
+Run was successful. Yay.
 
------
+file: test.mnc
+image: signed__ short -32768 to 32767
+image dimensions: zspace yspace xspace
+    dimension name         length         step        start
+    --------------         ------         ----        -----
+    zspace                    120          1.3     -49.9207
+    yspace                    256      -0.8594      140.641
+    xspace                    256      -0.8594      110.156
+
+mb_templatelib
+Job Name:       mb_templatelib_2014-09-21T23:40:37.569962_9
+Limits:         neednodes=1:ppn=8,nodes=1:ppn=8,walltime=06:00:00
+Resources:      cput=05:24:20,mem=8708608kb,vmem=14792356kb,walltime=00:52:18
+
+mb_voting
+Job Name:       mb_voting_2014-09-21T23:40:37.569962_90
+Limits:         neednodes=1:ppn=8,nodes=1:ppn=8,walltime=08:00:00
+Resources:      cput=31:51:36,mem=10078632kb,vmem=19299204kb,walltime=03:24:01
