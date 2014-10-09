@@ -1,2 +1,1 @@
-Welcome to the documentation wiki!
-
+This wiki's purpose is to provide documentation about the use of software at the CIC, and to provide reference for Cobra Laboratory.
