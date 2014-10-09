@@ -56,9 +56,9 @@ End PBS Epilogue Mon Sep 22 00:33:28 EDT 2014 1411360408
 From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.  Adding the job name would also be helpful, that way we can try and have a look at the specific log file if needed.  It would also be helpful if you add the above info for both a `mb_templatelib` job and a `mb_voting job`.
 
 For example:
-October 9th, 2014
 
-Raihaan Patel
+
+### 2014-10-09 Raihaan Patel
 
 1 atlas, 21 templates, 100 subjects
 
