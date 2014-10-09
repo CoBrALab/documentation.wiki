@@ -35,7 +35,7 @@ mb_voting_2014-09-29T15:54:44.348703_0.o25189840
 ```
 You should see a number of log files corresponding to the different stages of MAGeT Brain - building the template library and voting.
 
-Using less, more, vi, e.t.c., you can view the text in the log files.  Towards the bottom of the file, you will find a summary of the resources the job used.  It should look something like this:
+Using `less`, `more`, `vi`, e.t.c., you can view the text in the log files.  Towards the bottom of the file, you will find a summary of the resources the job used.  It should look something like this:
 ```shell
 Begin PBS Epilogue Mon Sep 22 00:33:27 EDT 2014 1411360407
 Job ID:         25094700.gpc-sched-ib0
@@ -53,13 +53,17 @@ Killing leftovers...
 End PBS Epilogue Mon Sep 22 00:33:28 EDT 2014 1411360408
 ```
 
-From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.  Adding the job name would also be helpful, that way we can try and have a look at the specific log file if needed.  It would also be helpful if you add the above info for both a mb_templatelib job and a mb_voting job.
+From the above info, we can see that this job used 52 minutes of walltime, and approximately 9gb of memory.  That is the key info we are looking for.  Adding the job name would also be helpful, that way we can try and have a look at the specific log file if needed.  It would also be helpful if you add the above info for both a `mb_templatelib` job and a `mb_voting job`.
 
 For example:
 October 9th, 2014
+
 Raihaan Patel
+
 1 atlas, 21 templates, 100 subjects
+
 3T
+
 Run was successful. Yay.
 
 file: test.mnc
