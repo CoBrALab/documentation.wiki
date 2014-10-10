@@ -218,7 +218,7 @@ Time to look at the results!  To do this we will need to unload CIVET, and load 
 ```shell
 > module unload CIVET/1.1.10
 > module load minc-tools/2.2.00
-> module load brain-view2
+> module load brain-view2/1.0
 ```
 
 Use brain-view2, the .obj file you created using the surfaces, and your output statistics table to view your results.
