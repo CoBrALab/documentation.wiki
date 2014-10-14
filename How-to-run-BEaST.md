@@ -132,6 +132,7 @@ Therefore use:
 
 ### BEaST-pipeline
 To run all the steps mentioned above (script 1-4) please use the mincbeast_pipeline, using the following commands:
+
 1) get a copy of the pipeline
  ```shell
 > git clone https://github.com/gdevenyi/mincbeast_bpipe.git
