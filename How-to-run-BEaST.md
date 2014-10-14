@@ -34,11 +34,45 @@ BEaST unlike CIVET has no a required folder structure and naming convention for 
 
 ### 1. Script:  beast_normalize
 
-The beast_normalize script runs a normalization of the brains first by way of producing transformation files (.xfm files).
+The beast_normalize script runs a normalization of the brains first by way of producing transformation files (.xfm files) in order for you to then get the ROIs of the brain volumes. 
+This script will create the following files for each subject:
+-input.mnc
+-output.mnc
+-output.xfm
+
 
 ```shell
 > beast_normalize input.mnc output.mnc output.xfm -modeldir data/chamal/projects
 ```
-As you migh
+As you migh have several files you want to run BEaSt on, you might want to use this pretty for-loop
 
+```shell
+> for file in *; 
+> do beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /home/robert/bin/templates/;
+> done
+```
+As BEaST takes a lot of time, run it with the qbatch. Therefore run the for-loop from above with the option ```shell >job_list ``` to create a job_list that you can than run using qbatch:
+```shell
+> for file in *; 
+> do beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /home/robert/bin/templates/;
+> done >job_list
+```
+and than run
+```shell 
+> qbatch -N run_beast_normalize job_list 1 6:00:00```
 
+### 2. Script:  mincbeast
+
+The mincbeast-script creates the actuall masks on the normalized brains. To do this sucessfully, you will need a library of images.  These images can be found at the [minc website] (http://www.bic.mni.mcgill.ca/ServicesSoftwareAdvancedImageProcessingTools/BEaST). As a CIC member you can obtain a find the library in ```shell /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library ```.
+
+```shell
+< mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library $file $(basename $file .mnc)_mask.mnc -fill -median -conf /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/default.2mm.conf
+```
+to run it on several files and using qbatch:
+```shell
+< for file in *_beast.mnc; 
+< do mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/ $file $(basename $file .mnc)_mask.mnc -fill -median -conf /home/robert/bin/libraries/matt_ADNI_libary/default.2mm.conf;
+<done >job_list
+
+> qbatch -N run_minc_beast job_list 1 6:00:00
+```
