@@ -30,7 +30,7 @@ Currently Loaded Modulefiles:
 
 ### Setting up your folders and files
 
-BEaST unlike CIVET has no a required folder structure and naming convention for your input files.  Make a project folder in which you will run BEaST and just put all your .mnc data in it.  cd into your project folder. 
+BEaST unlike CIVET has no a required folder structure and naming convention for your input files.  Make a project folder in which you will run BEaST and just put all your t1.mnc data in it.  cd into your project folder. 
 
 ### 1. Script:  beast_normalize
 
@@ -58,12 +58,18 @@ As BEaST takes a lot of time, run it with the qbatch. Therefore run the for-loop
 > done >job_list
 ```
 and than run
+
 ```shell 
-> qbatch -N run_beast_normalize job_list 1 6:00:00```
+> qbatch -N run_beast_normalize job_list 1 6:00:00
+```
 
 ### 2. Script:  mincbeast
 
-The mincbeast-script creates the actuall masks on the normalized brains. To do this sucessfully, you will need a library of images.  These images can be found at the [minc website] (http://www.bic.mni.mcgill.ca/ServicesSoftwareAdvancedImageProcessingTools/BEaST). As a CIC member you can obtain a find the library in ```shell /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library ```.
+The mincbeast-script creates the actuall masks on the normalized brains. To do this sucessfully, you will need a library of images.  These images can be found at the [minc website] (http://www.bic.mni.mcgill.ca/ServicesSoftwareAdvancedImageProcessingTools/BEaST). As a CIC member you can obtain a find the library in 
+
+```shell 
+/data/chamal/projects/raihaan/BEaST_libraries/ADNI_library 
+```
 
 ```shell
 < mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library $file $(basename $file .mnc)_mask.mnc -fill -median -conf /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/default.2mm.conf
@@ -73,6 +79,72 @@ to run it on several files and using qbatch:
 < for file in *_beast.mnc; 
 < do mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/ $file $(basename $file .mnc)_mask.mnc -fill -median -conf /home/robert/bin/libraries/matt_ADNI_libary/default.2mm.conf;
 <done >job_list
+```
+and than 
 
-> qbatch -N run_minc_beast job_list 1 6:00:00
+```shell
+< qbatch -N run_minc_beast job_list 1 6:00:00
+```
+
+### 3. Script:  mincresample
+
+The mincresample-script will need to transform the brain mask back that is created in the second step to its original space. mincresample uses the previously made .xfm file to modify the normalized brain mask to place it in the same space as the original native image.
+
+```shell
+< mincresample -invert_transformation -like head.mnc -transfomation file.xfm brainmaskfrombeast.mnc brainmasknewthatwillbenative.mnc
+```
+to run it on several files and using qbatch:
+
+```shell
+< for file in *t1.mnc; 
+< do mincresample -invert_transformation -like $file -transformation $(basename $file .mnc).xfm $(basename $file .mnc)_beast_mask.mnc $(basename $file .mnc)_mask_native.mnc; 
+< done >job_list
+```
+
+and than 
+
+```shell
+< qbatch -N run_mincresample job_list 1 6:00:00
+```
+### 4. Script: minccalc
+
+The minccalc-script will extract the brain after BEaST is complete. It is taking in the original image and the mask from beast, and outputting only the areas that intersect. Note that the mask should be the native space mask. 
+
+```shell
+< minccalc -expression "A[0]*A[1]" orig_mri.mnc mask.mnc output.mnc
+```
+to run it on several files and using qbatch:
+```shell
+< for file in *t1.mnc;
+< do minccalc -expression "A[0]*A[1]" $file $(basename $file .mnc)_mask_native.mnc $(basename $file .mnc)_extract.mnc;
+;done >joblist
+```
+ ```shell
+< qbatch -N run_minccalc job_list 1 6:00:00
+```
+
+It is also a good idea to view the original image with the mask to see how well the mask was calculated. 
+Therefore use:
+ ```shell
+< Display image.mnc -label mask.mnc 
+```
+
+
+### BEaST-pipeline
+To run all the steps mentioned above (script 1-4) please use the mincbeast_pipeline, using the following commands:
+1) get a copy of the pipeline
+ ```shell
+> git clone https://github.com/gdevenyi/mincbeast_bpipe.git
+```
+2) go to your new created folder
+ ```shell
+> cd mincbeast_bpipe
+```
+3) put your input files in input/
+ ```shell
+> module load bpipe
+```
+4) start the pipeline
+ ```shell
+bpipe run -d output mincbeast.pipe input/*.mnc
 ```
