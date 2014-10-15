@@ -3,3 +3,5 @@ This lab uses Git and GitHub to provide version control for all codes and script
 [http://software-carpentry.org/v5/novice/git/index.html](http://software-carpentry.org/v5/novice/git/index.html)
 
 [https://www.atlassian.com/git/tutorials](https://www.atlassian.com/git/tutorials)
+
+[https://github.com/dlab-berkeley/git-fundamentals](https://github.com/dlab-berkeley/git-fundamentals)
