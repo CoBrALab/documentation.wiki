@@ -42,3 +42,34 @@ If you have jobs with different stages where the next stage requires the paralle
 
 ### Monitoring jobs
 Job status can be monitored using the ``qstat`` command. It will list jobs in the running `r`, queued `q` state. An empty result from ``qstat`` indicates that you have no jobs running or queued.
+
+If you want to see where your jobs are running, you can instead run ``qstat -f``:
+```
+patrai@ciccs01:~$ qstat -f
+queuename                      qtype resv/used/tot. load_avg arch          states
+---------------------------------------------------------------------------------
+comp.q@ciccs01.douglas.rtss.qc BIP   0/0/24         0.27     lx26-amd64    
+---------------------------------------------------------------------------------
+comp.q@ciccs02.douglas.rtss.qc BIP   0/1/24         1.01     lx26-amd64    
+  30928 0.75000 mb_templat patrai       r     10/16/2014 16:33:19     1        
+---------------------------------------------------------------------------------
+comp.q@ciccs03.douglas.rtss.qc BIP   0/1/24         1.21     lx26-amd64    
+  30931 0.25000 mb_templat patrai       r     10/16/2014 16:33:19     1        
+---------------------------------------------------------------------------------
+comp.q@ciccs04.douglas.rtss.qc BIP   0/0/24         0.09     lx26-amd64    
+---------------------------------------------------------------------------------
+comp.q@ciccs05.douglas.rtss.qc BIP   0/1/24         1.53     lx26-amd64    
+  30929 0.75000 mb_templat patrai       r     10/16/2014 16:33:19     1        
+---------------------------------------------------------------------------------
+comp.q@ciccs06.douglas.rtss.qc BIP   0/1/24         1.82     lx26-amd64    
+  30932 0.25000 mb_templat patrai       r     10/16/2014 16:33:19     1        
+---------------------------------------------------------------------------------
+comp.q@ciccs07.douglas.rtss.qc BIP   0/0/24         0.01     lx26-amd64    
+---------------------------------------------------------------------------------
+comp.q@ciccs08.douglas.rtss.qc BIP   0/0/24         0.01     lx26-amd64    
+---------------------------------------------------------------------------------
+comp.q@ciccs09.douglas.rtss.qc BIP   0/1/24         1.12     lx26-amd64    
+  30930 0.25000 mb_templat patrai       r     10/16/2014 16:33:19     1        
+---------------------------------------------------------------------------------
+lcm.q@ciccs10.douglas.rtss.qc. BIP   0/0/24         2.39     lx26-amd64   
+```
