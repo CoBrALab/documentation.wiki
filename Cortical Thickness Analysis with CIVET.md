@@ -118,7 +118,10 @@ We now move to use RMINC to investigate out output.  Open up a new terminal in w
 ```shell
 > module load R/3.1.1
 > module load minc-toolkit/1.0.01
-> module load RMINC 
+> module load anaconda/2.0.1
+> module load pyminc/0.4
+> module load minc-stuffs/0.1.4
+> module load RMINC/1.2.4.5^minc-toolkit-1.0.01^R-3.1.1 
 ```
 
 Start R in this new terminal, and load the appropriate libraries:
