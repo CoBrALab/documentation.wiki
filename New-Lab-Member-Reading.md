@@ -9,7 +9,9 @@
 [Getting Things Done, David Allen](http://www.amazon.ca/dp/B00KWG9M2E)
 
 # Statistical Learning
+
 [Introduction to Statistical Learning](http://www-bcf.usc.edu/~gareth/ISL/)
+
 [Elements of Statistical Learning](http://statweb.stanford.edu/~tibs/ElemStatLearn/)
 
 # Textbooks
