@@ -8,6 +8,10 @@
 
 [Getting Things Done, David Allen](http://www.amazon.ca/dp/B00KWG9M2E)
 
+# Statistical Learning
+http://www-bcf.usc.edu/~gareth/ISL/
+http://statweb.stanford.edu/~tibs/ElemStatLearn/
+
 # Textbooks
 
 Content needed
