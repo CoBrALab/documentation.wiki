@@ -141,9 +141,10 @@ To run all the steps mentioned above (script 1-4) please use the mincbeast_pipel
  ```shell
 > cd mincbeast_bpipe
 ```
-3) put your input files in input/
+3) put your input files in ``input/``
  ```shell
 > module load bpipe
+> module load minc-toolkit/1.0.04
 ```
 4) start the pipeline
  ```shell
