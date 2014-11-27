@@ -135,7 +135,7 @@ To run all the steps mentioned above (script 1-4) please use the mincbeast_pipel
 
 1) get a copy of the pipeline
  ```shell
-> git clone https://github.com/gdevenyi/mincbeast_bpipe.git
+> git clone https://github.com/CobraLab/mincbeast_bpipe.git
 ```
 2) go to your new created folder
  ```shell
