@@ -42,22 +42,22 @@ This script will create the following files for each subject:
 
 
 ```shell
-> beast_normalize input.mnc output.mnc output.xfm -modeldir data/chamal/projects
+> beast_normalize input.mnc output.mnc output.xfm -modeldir /data/chamal/projects/raihaan/templates
 ```
-As you migh have several files you want to run BEaSt on, you might want to use this pretty for-loop
+As you might have several files you want to run BEaSt on, you might want to use this pretty for-loop
 
 ```shell
 > for file in *; 
-> do beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /home/robert/bin/templates/;
+> do beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /data/chamal/projects/raihaan/templates;
 > done
 ```
 As BEaST takes a lot of time, run it with the qbatch. Therefore run the for-loop from above with the option ```shell >job_list ``` to create a job_list that you can than run using qbatch:
 ```shell
 > for file in *; 
-> do beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /home/robert/bin/templates/;
+> do echo beast_normalize $file $(basename $file .mnc)_beast.mnc $(basename $file .mnc).xfm -modeldir /data/chamal/projects/raihaan/templates;
 > done >job_list
 ```
-and than run
+and then run
 
 ```shell 
 > qbatch -N run_beast_normalize job_list 1 6:00:00
@@ -77,10 +77,10 @@ The mincbeast-script creates the actuall masks on the normalized brains. To do t
 to run it on several files and using qbatch:
 ```shell
 < for file in *_beast.mnc; 
-< do mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/ $file $(basename $file .mnc)_mask.mnc -fill -median -conf /home/robert/bin/libraries/matt_ADNI_libary/default.2mm.conf;
+< do echo mincbeast /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/ $file $(basename $file .mnc)_mask.mnc -fill -median -conf /data/chamal/projects/raihaan/BEaST_libraries/ADNI_library/default.2mm.conf;
 <done >job_list
 ```
-and than 
+and then 
 
 ```shell
 < qbatch -N run_minc_beast job_list 1 6:00:00
@@ -97,11 +97,11 @@ to run it on several files and using qbatch:
 
 ```shell
 < for file in *t1.mnc; 
-< do mincresample -invert_transformation -like $file -transformation $(basename $file .mnc).xfm $(basename $file .mnc)_beast_mask.mnc $(basename $file .mnc)_mask_native.mnc; 
+< do echo mincresample -invert_transformation -like $file -transformation $(basename $file .mnc).xfm $(basename $file .mnc)_beast_mask.mnc $(basename $file .mnc)_mask_native.mnc; 
 < done >job_list
 ```
 
-and than 
+and then 
 
 ```shell
 < qbatch -N run_mincresample job_list 1 6:00:00
@@ -116,7 +116,7 @@ The minccalc-script will extract the brain after BEaST is complete. It is taking
 to run it on several files and using qbatch:
 ```shell
 < for file in *t1.mnc;
-< do minccalc -expression "A[0]*A[1]" $file $(basename $file .mnc)_mask_native.mnc $(basename $file .mnc)_extract.mnc;
+< do echo minccalc -expression "A[0]*A[1]" $file $(basename $file .mnc)_mask_native.mnc $(basename $file .mnc)_extract.mnc;
 ;done >joblist
 ```
  ```shell
