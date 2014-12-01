@@ -120,7 +120,7 @@ We now move to use RMINC to investigate out output.  Open up a new terminal in w
 > module load minc-toolkit/1.0.01
 > module load anaconda/2.0.1
 > module load pyminc/0.4
-> minc-stuffs/0.1.4^minc-toolkit-1.0.01
+> module load minc-stuffs/0.1.4^minc-toolkit-1.0.01
 > module load RMINC/1.2.4.5^minc-toolkit-1.0.01^R-3.1.1 
 ```
 
