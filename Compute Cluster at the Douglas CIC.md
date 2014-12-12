@@ -16,6 +16,9 @@ Then SSH into a compute cluster (numbered 01-10):
 ssh -Y username@ciccs01
 ```
 
+### Where to store your stuff
+Your home directory has a 5gb quota, so don't use this location for your large jobs. For temporary storage of large files during jobs, use /remotescratch. 
+
 ### Single Job Submission
 Submitting a single job to the compute cluster is handled via the `qsub` command:
 
