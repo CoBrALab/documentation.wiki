@@ -4,6 +4,18 @@ In order to use these compute servers, users must develop their analysis pipelin
 
 Once you have your pipeline arranged in such a way that it can be run without intervention, you will then need to decide how to submit the analysis job to the compute cluster.
 
+### Accessing the CIC cluster from another location at the Douglas
+
+First, SSH into the CIC:
+```shell
+ssh username@cicus01
+```
+
+Then SSH into a compute cluster:
+```shell
+ssh -Y username@ciccs01-10
+```
+
 ### Single Job Submission
 Submitting a single job to the compute cluster is handled via the `qsub` command:
 
