@@ -11,9 +11,9 @@ First, SSH into the CIC:
 ssh username@cicus01
 ```
 
-Then SSH into a compute cluster:
+Then SSH into a compute cluster (numbered 01-10):
 ```shell
-ssh -Y username@ciccs01-10
+ssh -Y username@ciccs01
 ```
 
 ### Single Job Submission
