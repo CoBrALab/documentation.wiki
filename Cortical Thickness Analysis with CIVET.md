@@ -230,3 +230,29 @@ Use brain-view2, the .obj file you created using the surfaces, and your output s
 ```
 
 Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
+
+# Using CIVET-1.1.12
+
+CIVET-1.1.12 has a known bug where the FWHM of blurring kernels is off by sqrt(2). Thankfully, this can be compensated for by adjusting the command-line parameters so that after the error the values are correct. From a post to minc-users mailing list:
+```
+Hi,
+
+You have to multiply by sqrt(2) to obtain the correct fwhm in
+CIVET-1.1.12 for surface blurring.
+
+-thickness tlink fwhm_desired*sqrt(2)
+-area-fwhm fwhm_desired*sqrt(2)
+-volume-fwhm fwhm_desired*sqrt(2)
+
+For example, if you want fwhm=20mm, you have to specify
+20*sqrt(2)=28.28. However, since fwhm is used in the
+filename for the thickness files, I suggest to round
+fwhm if you don't want filenames with a dot in them.
+
+If you used a value of 30mm before, then this corresponds
+to an effective fwhm of 30/sqrt(2)=21.21mm.
+
+Sorry for the inconvenience.
+
+Claude LePage
+```
