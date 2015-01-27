@@ -60,8 +60,7 @@ You can now travel directly to your `scratch` folder from your home folder.
 > pwd
 /home/m/mchakrav/USERNAME/scratch
 
-## Configuring your bashrc
-
 ## A note on atlases and symbolic links
 
 MAGeTBrain has a known bug which requires atlases to be physically present in the input folder rather than linked to another location. Although it's a nice space-saver to use symbolic links to point to atlases in their original location, you must actually copy the /brains and /labels folders for MAGeT to run correctly. 
+## Configuring your bashrc
