@@ -154,6 +154,12 @@ Create a new column called data$left_thickness that contains references to all o
 ```R
 R> data$left_thickness <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
 ```
+Note that if you are investigating surface area rather than cortical thickness, you will be creating a column called data$left_surfaces that contains reference to surface files, using the following command:
+```R
+R> data$left_surfaces <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/surfaces/ADNI_",data$ID,"_mid_surface_rsl_left_native_area_40mm.txt ", sep="")
+```
+For all subsequent instructions, substitute left_thickness for left_surfaces to perform a surface analysis rather than cortical thickness analysis.
+
 Check your table for the existence of data$left_thickness
 ```R
 R> names(data)
