@@ -243,10 +243,81 @@ CITATION  README.md  bin  doc
 > git checkout -t remotes/origin/mb_morpho_tmp
 Branch mb_morpho_tmp set up to track remote branch mb_morpho_tmp from origin.
 Switched to a new branch 'mb_morpho_tmp'
+```
+You have now checked out the morphology branch, mb_morpho_tmp.  If you run MAGeTbrain with this branch checked out, you are running the morphology pipeline.  If you wish to run the simplified branch, you must check that branch out.  If you were to log out now, you would still have the morphology branch checked out when you log back in, it will not reset.  If you ever need to check what branch you are on, you can use `git status`.  Below is an example of using the git commands to navigate.
+```
+> git status
+# On branch mb_morpho_tmp
+nothing to commit (working directory clean)
+> git branch
+* mb_morpho_tmp
+  simplified
+> git checkout simplified
+Switched to branch 'simplified'
+> git status
+# On branch simplified
+nothing to commit (working directory clean)
+> git checkout mb_morpho_tmp
+Switched to branch 'mb_morpho_tmp'
+> git status
+# On branch mb_morpho_tmp
+nothing to commit (working directory clean)
+```
 
+## Load the appropriate software
+The next step is to load the required software modules, and add the `MAGeTbrain/bin` folder to your path.  You can use the 'module avail' command to see which module are available to you, 'module list' to see which modules you have loaded, and `module load MODULE` to load modules.  Use the `module avail` command, you should expect to see a large number of modules being listed, and the end of the output text should look similar to below:
+```
+> module avail
+...
+...
+------------------------/project/m/mchakrav/quarantine/modules ------------------------------
+CIVET/1.1.10            FSL/5.0.7               minc-tools/mice-chihiro quarantine
+CIVET/1.1.12            minc-toolkit/1.0.01     python/2.7.8
+```
+If the above modules are not available to you, it is likely that your bashrc needs to be edited.  Contact `patelraihaan@gmail.com`.  
 
+MAGeTbrain requires the `minc-tools/mice-chihiro` module.  Load it, and list your modules to confirm it is loaded.
+```
+> module load minc-tools/mice-chihiro
+> module list
+Currently Loaded Modulefiles:
+  1) quarantine                     4) nano/2.2.4                     7) python/2.7.2                  10) gotoblas/1.13-singlethreaded
+  2) gnu-parallel/20140622          5) intel/12.1.3                   8) use.own                       11) openmpi/1.4.4-intel-v12.1
+  3) gcc/4.6.1                      6) extras/64_6.4                  9) gnuplot/4.6.1                 12) minc-tools/mice-chihiro
+```
+You now have access to the `minc-tools`.  Next, add the MAGeTbrain folder to your path so that you can easily use the MAGeTbrain commands.
+```
+> source MAGeTbrain/bin/activate
+```
 
+## Setting up your input folder
+Now it is time to set up your input folder.  Your project folder, along with your data, should live in your `scratch` folder on scinet.  `scratch` has much more space than your home folder.  However, `scratch` is purged every three months by scinet.  Any data that is untouched for three months will be deleted at that point, be sure to save your data elsewhere (note that your home folder on scinet is not the place to save data long term either, you will have to download it to your local machine).
 
+Go into your `scratch` folder and create a folder for your current project.  Name your folder something relevant to your project. 
+```
+> cd
+> ls
+MAGeTbrain  scratch
+> cd scratch
+> mkdir maget_example
+> cd maget_example/
+> ls
+
+``` 
+
+MAGeTbrain has a command to instantly setup your input folder structure, `mb init`.  After using this command, you should have a newly created folder within your project folder called input.  You may explore your input folder to fine the `atlases`, `templates, and `subjects` subdirectories.  Morphology users should also have a `model` subfolder.
+```
+> mb init
+> ls
+input
+> ls input
+atlases model subjects templates
+```
+
+## Populating your input folder
+The next step is to populate each of the subdirectories in your input directory.
+
+### Subjects
 
 
 
