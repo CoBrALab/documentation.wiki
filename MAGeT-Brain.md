@@ -400,7 +400,60 @@ For convenience, pipeline ready model folders have already been set up under `/h
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
+```
 
+## Running MAGeTbrain
+Now that your model, atlases, templates and subjects folders have been populated, you are ready to run MAGeTbrain.  In addition to the `mb init` command you have already used, there are 3 more MAGeT commands to learn - `mb status`, `mb check` and `mb run`.  `mb check` looks through your input folder, and confirms you are set up correctly and your naming conventions are correct.  If `mb check` returns nothing, that means you have no errors in your set up.  `mb status` gives you an update on how many commands are still required to run.
+```
+> ls
+input
+> mb check
+> mb status --surfaces --voronoi
+1 models, 5 atlases, 1 templates, 1 subjects found
+2 preprocessing of images commands left
+5 atlas-to-template registration commands left
+2 template-to-subject registration commands left
+5 transform merging commands left
+5 label propagation commands left
+1 label fusion commands left
+10 model to subj transform merging commands left
+5 subject grid commands left
+1 grid average calculation commands left
+12 model object displacement calculation commands left
+60 model to subject object transformation commands left
+12 median surface calculations commands left
+12 recompute normals for median surface commands left
+12 calculate voronoi commands left
+12 calculate voronoi sa commands left
+12 surface blurring commands left
+```
+Note that the above was run with the morphology branch checked out, with simplified you could expect something like:
+```
+> mb status 
+1 models, 5 atlases, 1 templates, 1 subjects found
+2 preprocessing of images commands left
+5 atlas-to-template registration commands left
+2 template-to-subject registration commands left
+5 transform merging commands left
+5 label propagation commands left
+1 label fusion commands left
+```
+The `--surfaces` and `--voronoi` options apply to the morphology branch only.
 
+To run the MAGeTbrain pipeline, use `mb run` for the simplified branch, or `mb run --surfaces --voronoi` for the morphology branch.  After either of those commands, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
+```
+> mb run --surfaces --voronoi
+1 models, 5 atlases, 1 templates, 1 subjects found
+running 2 commands after stage NONE*
+DBG: MOD mb: LINE 578: exec: qbatch -N mb_imageprep_2015-02-04T18-19-24 --afterok_pattern NONE* - 24 4:00:00
+	subj_prep....
+...
+...
+Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sched-ib0)
+...
+...
+	/home/m/mchakrav/patelmo6/MAGeTbrain-dev/bin/mb run morpho -s subject1 --surfaces --voronoi -q parallel
+Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
+```
 
  
