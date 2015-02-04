@@ -18,7 +18,9 @@ plot(gf$Age, left.vertex.table[n+1,])
 
 # Plotting histograms of t-values with FDR thresholds
 
-A nice way to visualize the t-values and FDR levels for a vertexLm run is to plot them as a histogram, this shows the magnitude of the effects, as well as displaying how many verticies are greater than the FDR thresholds at the same time.
+A nice way to visualize the t-values and FDR levels for a vertexLm run is to plot them as a histogram, this shows the magnitude of the effects, as well as displaying how many vertices are greater than the FDR thresholds at the same time.
+
+The vertical lines are the FDR levels (positive and negative), the legend shows the FDR 5%, Max and Min t-values.
 
 ```R
 vertexHistogram = function(linmodel, fdrmodel, column ){
