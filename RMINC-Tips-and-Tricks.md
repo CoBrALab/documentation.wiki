@@ -23,7 +23,7 @@ A nice way to visualize the t-values and FDR levels for a vertexLm run is to plo
 ```R
 vertexHistogram = function(linmodel, fdrmodel, column ){
   #Generates a nice histogram of vertexLm t-values, with FDR levels labelled
-  legendline = c(c("fdr", attributes(fdrmodel)$thresholds[2,column]), c("max", max(linmodel[,column])), c("min", min(linmodel[,column]) )   )
+  legendline = c(c("FDR 5%", attributes(fdrmodel)$thresholds[2,column]), c("MAX", max(linmodel[,column])), c("MIN", min(linmodel[,column]) )   )
   hist(linmodel[,column],breaks = seq(floor(min(linmodel[,column])),ceiling(max(linmodel[,column])),by=0.25), xlab = paste( deparse(substitute(linmodel)), ",", column), main =  paste( deparse(substitute(linmodel)), ",", column))
   legend("topleft", legend = legendline)
   abline(v=attributes(fdrmodel)$thresholds[2,column],col=2,lty=1)
