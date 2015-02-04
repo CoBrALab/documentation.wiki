@@ -21,11 +21,17 @@ plot(gf$Age, left.vertex.table[n+1,])
 A nice way to visualize the t-values and FDR levels for a vertexLm run is to plot them as a histogram, this shows the magnitude of the effects, as well as displaying how many verticies are greater than the FDR thresholds at the same time.
 
 ```R
+vertexHistogram = function(linmodel, fdrmodel, column ){
+  hist(linmodel[,column],breaks = 40)
+  legend("topleft", legend = attributes(fdrmodel)$thresholds[2,column])
+  abline(v=attributes(fdrmodel)$thresholds[2,column],col=2,lty=1)
+  abline(v=-attributes(fdrmodel)$thresholds[2,column],col=2,lty=1)
+}
+
 #vs.lin.left is the output of a vertexLm run
 #fdr.lin.left is the output of a vertexFDR on vs.lin.left
 #Age is the original name of the model variable
-hist(vs.lin.left[,"tvalue-Age"], breaks = 40)
-legend("topleft", legend = attributes(fdr.lin.left)$thresholds[2,"tvalue-Age"])
-abline(v=attributes(fdr.lin.left)$thresholds[2,"tvalue-Age"],col=2,lty=1)
-abline(v=-attributes(fdr.lin.left)$thresholds[2,"tvalue-Age"],col=2,lty=1)
+
+vertexHistogram(vs.quad.left, fdr.quad.left, "tvalue-Age")
+
 ```
