@@ -210,7 +210,7 @@ MAGeTbrain  scratch
 ## Checking out the right branch
 MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements.  
 
-As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  
+As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
 
 If you are running simplified, you may skip ahead to the next section.  If you are looking for morphology analysis, you will need to use a combination of the following commands which navigate in and out of the git branches.
 ```
@@ -317,11 +317,90 @@ atlases model subjects templates
 ## Populating your input folder
 The next step is to populate each of the subdirectories in your input directory.
 
+### A note on symbolic links
+MAGeTBrain requires atlases to be physically present in the input folder rather than linked to another location. Although it's a nice space-saver to use symbolic links to point to atlases in their original location, you must actually copy the files directly for MAGeT to run correctly.  The same applies for the subjects and templates.
+
 ### Subjects
+In your input folder, you will find a `subjects/brains` folder, which is where your subjects will be stored.  You can upload images using the `rsync` command.  This must be done **from your local machine**.
+```
+rsync -avz $filestoupload username@login.scinet.utoronto.ca:/path/on/scinet/to/upload/to
+```
+For example, on my local machine I could upload to my `subjects/brains` folder using the following command:
+```
+rsync -avz *mnc patelmo6@login.scinet.utoronto.ca:/home/m/mchakrav/patelmo6/scratch/maget_example/input/subjects/brains/
+```
+
+### Templates
+Your templates folder should be populated with 21 images from your subject set.  It is important to note that these 21 images should be found in both your `templates` folder AND your `subjects` folder.  A common error is to remove them from the `subjects` folder, and then wonder why there are no segmentations for them at the end of the pipeline.  You should have copy in both the `templates` and `subjects` folders.
+
+Your 21 templates should be chosen as a demographically representative set of your subject set.  Choose a representative number of patients and controls, and try to achieve a similar gender and age spread as well.
+
+### Atlases 
+The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum (https://github.com/CobraLab/atlases).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself.  
+
+The atlas brains live on scinet, as they are too large to store on github.  It is important to note that the labels for subcortical structures are painted on one brain, while HC, amygdala and cerebellum labels are painted on a different set of 5 atlas brains.  
+For subcortical labels, you require the atlas brain:
+```
+/home/m/mchakrav/patelmo6/models/colin27-subcortical/brains/colin27_t1_tal_lin.mnc
+```
+For hippocampus, amygdala or cerebellum, you require the five atlas brains in:
+```
+/home/m/mchakrav/patelmo6/models/brains/*mnc
+```
+
+Copy the appropriate atlas brains into your `input/atlases/brains/` folder.  For subcortical, this would be done using the following command:
+```
+> cp /home/m/mchakrav/patelmo6/models/colin27-subcortical/brains/colin27_t1_tal_lin.mnc input/atlases/brains
+> ls input/atlases/brains
+colin27_t1_tal_lin.mnc
+```
+For hippocampus, amygdala or cerebellum, you would instead do the following:
+```
+> cp /home/m/mchakrav/patelmo6/models/brains/*mnc input/atlases/brains
+> ls input/atlases/brains
+brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
+```
+
+In similar fashion, copy the required labels into the `input/atlases/labels` folder.  At this point, you can only run one label set at a time.  for example, if I want both hippocampus and amygdala segmentations, MAGeTbrains current configuration will not allow me to place labels from both of those label sets into my input folder.  I would have to do one run with hippocampus labels, and a separate run with amygdala labels.  Further to this point, MAGeTbrain expects a certain naming convention between your atlas brains and labels.  If I have an atlas brain titled `brain1.mnc`, in `input/atlases/brains`, I must have a `brain1_labels.mnc` in `input/atlases/labels`.  
+The following would be incorrect:
+```
+> ls input/atlases/brains
+colin27_t1_tal_lin.mnc
+> ls input/atlases/labels
+colin27_t1_tal_lin_subcortical.mnc
+```
+as would:
+```
+> ls input/atlases/brains
+brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
+> ls input/atlases/labels
+brain1_labels.mnc  brain2_labels.mnc  brain3_labels.mnc  5_labels.mnc
+```
+
+The correct convention for the two examples above would be:
+```
+> ls input/atlases/brains
+colin27_t1_tal_lin.mnc
+> ls input/atlases/labels
+colin27_t1_tal_lin_labels.mnc
+```
+and
+```
+> ls input/atlases/brains
+brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
+> ls input/atlases/labels
+brain1_labels.mnc  brain2_labels.mnc  brain3_labels.mnc  brain4_labels.mnc  brain5_labels.mnc
+```
+
+### Model
+This input only applies to those running the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
+
+For convenience, pipeline ready model folders have already been set up under `/home/m/mchakrav/patelmo6/models/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder.  For example, if I am interested in the hippocampus, I would do the following:
+```
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
 
 
 
-
-## A note on atlases and symbolic links
-
-MAGeTBrain requires atlases to be physically present in the input folder rather than linked to another location. Although it's a nice space-saver to use symbolic links to point to atlases in their original location, you must actually copy the /brains and /labels folders for MAGeT to run correctly. 
+ 
