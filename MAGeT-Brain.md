@@ -1,6 +1,6 @@
------UNDER CONSTRUCTION-----
-
 This page contains instructions for setting up and running the Multiple Automatically Generated Templates (MAGeT) brain segmentation algorithm.  Given a set of labelled MR images (atlases) and unlabelled images (subjects), MAGeT produces a segmentation for each subject using a multi-atlas voting procedure based on a template library made up of images from the subject set.
+
+For any concerns or questions about these instructions, please contact Raihaan at `patelraihaan@gmail.com`.  All questions are welcome.  If something is unclear to you, chances are it is unclear to others as well and must be elaborated on.
 
 MAGeT brain is configured to run on SciNet, a super computing cluster.  To run MAGeT brain you will need a SciNet account.
 
@@ -455,5 +455,7 @@ Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sche
 	/home/m/mchakrav/patelmo6/MAGeTbrain-dev/bin/mb run morpho -s subject1 --surfaces --voronoi -q parallel
 Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
 ```
+
+To come: monitoring jobs, QC, FAQs
 
  
