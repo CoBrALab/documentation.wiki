@@ -63,6 +63,8 @@ You can now travel directly to your `scratch` folder from your home folder.
 
 ## Configuring your bashrc
 
+This information is tailored towards users under our scinet allocation (`mchakrav`).  If you are under a different scinet allocation (ie. under a different supervisor), please contact Raihaan at `patelraihaan@gmail.com` so that we may get you access to the correct software.
+
 In your home folder, there is a 'hidden' file called bashrc.  This file contains configuration information for scinet, and it is run each time you log in.  In your bashrc, you can instruct scinet to load certain software packages automatically each time you log in.  
 
 We need to edit the bashrc so that your account is appropriately configured with the necessary software.  If this is your first time on scinet, it is suggested that you copy paste the text below into your bashrc, deleting what was previously there.  If you have used scinet before, please email Raihaan at `patelraihaan@gmail.com`.  Depending on your previous usage, as well as your comfort level with modules and software, various levels of adjustment may be required and this is better handled on a case by case basis.
