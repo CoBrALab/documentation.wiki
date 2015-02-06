@@ -26,7 +26,7 @@ Comment out the second line, and add a line below defining your desired output d
 ```
 #Setup temp file directory
 #my $tmpdir = &tempdir("$me-XXXXXXXXXXX", TMPDIR => 1, CLEANUP => 1);
-my $tmpdir = ~/lpba40/labels
+my $tmpdir = ~/lpba40/labels;
 ```
 
 Before running the script, you will need to load the following modules:
