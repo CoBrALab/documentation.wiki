@@ -14,19 +14,19 @@ git clone https://github.com/CobraLab/lpba40-local-civet-measures.git
 
 You will also need to download the atlas and the flipped version from the github page and place them inside your new lpba40 folder.
 
-By default, the tool outputs .mnc labels to a pre-defined temp directory. If you want to keep these labels, you will need to edit the .pl script with a text editor such as nano or vi. Find the following section near the top of the file:
+By default, the tool outputs .mnc labels to a pre-defined temp directory. If you want to keep these labels, you will need to edit the .pl script with a text editor such as nano or vi.  Note that this is optional, and leaving these files for a temporary directory will not affect your final output regional CT or SA values.  If you wish to keep all the labels, make a directory where you would like to store them.  Find the following section near the top of the file:
 
 ```
 #Setup temp file directory
 my $tmpdir = &tempdir("$me-XXXXXXXXXXX", TMPDIR => 1, CLEANUP => 1);
 ```
 
-Comment out the second line, and add a line below defining your desired output directory for labels.
+Comment out the second line, and add a line below defining your desired output directory for labels.  You must create this directory yourself before running the script.  Be sure to list the full path.
 
 ```
 #Setup temp file directory
 #my $tmpdir = &tempdir("$me-XXXXXXXXXXX", TMPDIR => 1, CLEANUP => 1);
-my $tmpdir = ~/lpba40/labels;
+my $tmpdir = /data/chamal/projects/raihaan/lpba40/labels;
 ```
 
 Before running the script, you will need to load the following modules:
