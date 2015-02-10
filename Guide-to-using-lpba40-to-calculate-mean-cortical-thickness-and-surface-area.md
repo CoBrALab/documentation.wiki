@@ -28,6 +28,10 @@ Comment out the second line, and add a line below defining your desired output d
 #my $tmpdir = &tempdir("$me-XXXXXXXXXXX", TMPDIR => 1, CLEANUP => 1);
 my $tmpdir = /data/chamal/projects/raihaan/lpba40/labels;
 ```
+You will also need to comment out a line much further down which will delete all the labels as the script progresses:
+```
+unlink glob "${tmpdir}/${subject}*";
+```
 
 Before running the script, you will need to load the following modules:
 
