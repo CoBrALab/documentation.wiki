@@ -20,7 +20,7 @@ To run all the steps mentioned above (script 1-4) please use the minc-bpipe-libr
  ```shell
 > module load bpipe
 > module load minc-toolkit/1.0.04
-> module load ANTs/2.1.0rc3
+> module load ANTs/2.1.0
 ```
 3) go to your new created folder
  ```shell
