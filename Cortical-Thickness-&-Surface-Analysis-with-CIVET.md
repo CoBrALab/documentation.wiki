@@ -100,9 +100,9 @@ As mentioned, you should decide on a name for your set of jobs.  Other than that
 
 After submitting your jobs, you can use the qstat command to monitor their status. When you qstat, if there is no output it means that your jobs have finished. cd into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
 
-While in your output folder, use the following command to search through the log files for any failures:
+Use the following command to search through the log files for any failures:
 ```shell
-> ls */logs/* | grep fail
+> grep fail logs/*
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
