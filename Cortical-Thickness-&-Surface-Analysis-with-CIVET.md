@@ -240,6 +240,13 @@ Threshold brain-view2 in order to see the most significant stats that survive FD
 # Quality Control (QC) with CIVET
 Its important to check the results of the CIVET processing for failures of analysis. Thankfully CIVET provides a QC tool to generate a number of measures for you to check.
 
+First, it's a good idea to identify any empty directories in the output, which is the first sign of failure. 
+```shell
+find output/ -type d -empty
+```
+
+If any empty directories show up, these are likely due to CIVET pre-processing failures. 
+
 The CIVET QC pipeline can be run with the following command:
 ```shell
 > CIVET_QC_Pipeline -sourcedir input/ -targetdir output/ -prefix OASIS $(ls output | grep -v QC | grep -v References)
