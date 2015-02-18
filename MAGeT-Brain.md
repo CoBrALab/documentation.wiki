@@ -291,7 +291,7 @@ Currently Loaded Modulefiles:
 ```
 You now have access to the `minc-tools`.  Next, add the MAGeTbrain folder to your path so that you can easily use the MAGeTbrain commands.
 ```
-> source MAGeTbrain/bin/activate
+> source ~/MAGeTbrain/bin/activate
 ```
 
 ## Setting up your input folder
