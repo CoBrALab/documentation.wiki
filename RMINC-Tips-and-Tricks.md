@@ -20,25 +20,31 @@ plot(gf$Age, left.vertex.table[n+1,])
 
 A nice way to visualize the t-values and FDR levels for a vertexLm run is to plot them as a histogram, this shows the magnitude of the effects, as well as displaying how many vertices are greater than the FDR thresholds at the same time.
 
-The highlighted areas are those above the 5% FDR levels (positive and negative), the legend shows the FDR 5%, Max and Min t-values.
+The highlighted areas 5% (green), 10% (yellow) and 20% (red), the legend shows the FDR 5%, Max and Min t-values.
 
 ```R
 vertexHistogram = function(linmodel, fdrmodel, column ){
   #Generates a nice histogram of vertexLm t-values, with FDR levels labelled
-  legendline = c(c("FDR 5%", attributes(fdrmodel)$thresholds[2,column]), c("MAX", max(linmodel[,column])), c("MIN", min(linmodel[,column]) )   )
+  legendline = c(c("FDR 5%", attributes(fdrmodel)$thresholds["0.05",column]), c("MAX", max(linmodel[,column])), c("MIN", min(linmodel[,column]) )   )
   hist(linmodel[,column],breaks = seq(floor(min(linmodel[,column])),ceiling(max(linmodel[,column])),by=0.25), xlab = paste( deparse(substitute(linmodel)), ",", column), main =  paste( deparse(substitute(linmodel)), ",", column))
   legend("topleft", legend = legendline)
-  #abline(v=attributes(fdrmodel)$thresholds[2,column],col=2,lty=1)
-  #abline(v=-attributes(fdrmodel)$thresholds[2,column],col=2,lty=1)
   lim <- par("usr")
-  rect(lim[1], lim[3], -attributes(fdrmodel)$thresholds[2,column], lim[4], border = '#FF000055', col = '#FF000055')
-  rect(attributes(fdrmodel)$thresholds[2,column], lim[3], lim[2], lim[4], border = '#FF000055', col = '#FF000055')
+  rect(lim[1], lim[3], -attributes(fdrmodel)$thresholds["0.05",column], lim[4], border = '#00FF0055', col = '#00FF0055')
+  rect(attributes(fdrmodel)$thresholds["0.05",column], lim[3], lim[2], lim[4], border = '#00FF0055', col = '#00FF0055')
+  rect(-attributes(fdrmodel)$thresholds["0.05",column], lim[3], -attributes(fdrmodel)$thresholds["0.1",column], lim[4], border = '#FFFF0055', col = '#FFFF0055')
+  rect(attributes(fdrmodel)$thresholds["0.1",column], lim[3], attributes(fdrmodel)$thresholds["0.05",column], lim[4], border = '#FFFF0055', col = '#FFFF0055')
+  rect(-attributes(fdrmodel)$thresholds["0.1",column], lim[3], -attributes(fdrmodel)$thresholds["0.2",column], lim[4], border = '#FF000055', col = '#FF000055')
+  rect(attributes(fdrmodel)$thresholds["0.2",column], lim[3], attributes(fdrmodel)$thresholds["0.1",column], lim[4], border = '#FF000055', col = '#FF000055')
 }
 
 #vs.lin.left is the output of a vertexLm run
 #fdr.lin.left is the output of a vertexFDR on vs.lin.left
 #Age is the original name of the model variable
 
-vertexHistogram(vs.quad.left, fdr.quad.left, "tvalue-Age")
+vs.lin.left = vertexLm(left_thickness ~ M.F + Age, data )
+fdr.lin.left = vertexFDR(vs.lin.left)
+
+
+vertexHistogram(vs.lin.left, fdr.lin.left, "tvalue-Age")
 
 ```
