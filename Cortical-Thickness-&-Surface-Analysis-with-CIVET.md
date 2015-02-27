@@ -53,6 +53,7 @@ ADNI_002_S_0559_t1.mnc
 ```
 
 Some helpful bash commands:
+
 Truncate filename to a certain number of characters (before filename extension). Example:
 PING_P1693_389572_34712.mnc becomes PING_P1693.mnc, where {10} will preserve the first 10 characters. 
 ```
