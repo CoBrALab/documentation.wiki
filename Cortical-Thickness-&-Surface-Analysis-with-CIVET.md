@@ -52,6 +52,17 @@ CIVET requires that your files be names according to the following convention:
 ADNI_002_S_0559_t1.mnc
 ```
 
+Some helpful bash commands:
+Truncate filename to a certain number of characters (before filename extension). Example:
+PING_P1693_389572_34712.mnc becomes PING_P1693.mnc, where {10} will preserve the first 10 characters. 
+```
+rename -n 's/^(.{10}).*(\..*)$/$1$2/' *
+```
+Add characters to the end of the filename before the extension. Example: PING_P1693.mnc becomes PING_P1693_t1.mnc.
+```
+rename 's/\.mnc$/_t1.mnc/' *mnc
+```
+
 ### Setting Options and Creating a job list
 
 Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
