@@ -56,7 +56,7 @@ Some helpful bash commands:
 Truncate filename to a certain number of characters (before filename extension). Example:
 PING_P1693_389572_34712.mnc becomes PING_P1693.mnc, where {10} will preserve the first 10 characters. 
 ```
-rename -n 's/^(.{10}).*(\..*)$/$1$2/' *
+rename 's/^(.{10}).*(\..*)$/$1$2/' *
 ```
 Add characters to the end of the filename before the extension. Example: PING_P1693.mnc becomes PING_P1693_t1.mnc.
 ```
