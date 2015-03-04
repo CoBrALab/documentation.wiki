@@ -128,12 +128,12 @@ After you have your output, you can compute the average surfaces of each hemisph
 ### Statistical Analysis in RMINC
 We now move to use RMINC to investigate out output.  Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
 ```shell
-> module load R/3.1.1
-> module load minc-toolkit/1.0.01
-> module load anaconda/2.0.1
-> module load pyminc/0.4
-> module load minc-stuffs/0.1.4^minc-toolkit-1.0.01
-> module load RMINC/1.2.4.5^minc-toolkit-1.0.01^R-3.1.1 
+module load R/3.1.1
+module load minc-toolkit/1.0.01
+module load anaconda/2.0.1
+module load pyminc/0.4
+module load minc-stuffs/0.1.4^minc-toolkit-1.0.01
+module load RMINC/1.2.4.5^minc-toolkit-1.0.01^R-3.1.1 
 ```
 
 Start R in this new terminal, and load the appropriate libraries:
