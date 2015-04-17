@@ -28,12 +28,12 @@ To run all the steps mentioned above (script 1-4) please use the minc-bpipe-libr
 ```
 4) put your input files in ``input/``
 
-5) edit your bpipe script so that you run the steps required for BEaST.  To do this, open up the `minc-library.bpipe` using `vi`, `nano` or your favourite editor.  Edit the end of the script to instruct the program to run the beast pipeline on all of your files.
+5) edit your bpipe script so that you run the steps required for BEaST.  To do this, open up the `pipeline.bpipe` using `vi`, `nano` or your favourite editor.  Edit the end of the script to instruct the program to run the beast pipeline on all of your files.
 
 Before:
 ```shell
 Bpipe.run {
- "%.mnc" * [preprocess]
+ "%.mnc" * [*stuff here*]
 }
 ```
 After:
@@ -44,7 +44,7 @@ Bpipe.run {
 ```
 6) start the pipeline
  ```shell
-bpipe run -d /path/to/store/outputs /path/to/minc-library.bpipe /path/to/inputs/*mnc
+bpipe run -d /path/to/store/outputs /path/to/pipeline.bpipe /path/to/inputs/*mnc
 ```
 You will see a list of the stages to be run being printed in your terminal window.  The pipeline submits the required stages to the cluster, and submits any dependent stages when appropriate.  Leave your terminal window open until you see a message stating that the pipeline is finished.  Run time will vary based on your subject count, but expect BEaST to take at least one day.  More information about the bpipe preprocessing pipeline can be found at https://github.com/CobraLab/minc-bpipe-library 
 
