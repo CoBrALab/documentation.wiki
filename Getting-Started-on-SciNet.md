@@ -30,6 +30,6 @@ The COBRA lab has its own set of software you can use through the same "modules"
 
 To cancel all of your jobs on Scinet:
 
-    ```
-    for job in $(qstat | cut -f 1 -d " "); do qdel $job; done
-    ```
+```
+for job in $(qstat | cut -f 1 -d " "); do qdel $job; done
+```
