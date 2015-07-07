@@ -25,3 +25,11 @@ The COBRA lab has its own set of software you can use through the same "modules"
     You will be able to load a module using `module load <modulename>`, e.g. `module load minc-toolkit/1.0.01`
 
 3. You can use the command `module initadd <modulename>` to add a module to your `.bashrc` file so that it is always loaded. 
+
+## Managing jobs on Scinet
+
+To cancel all of your jobs on Scinet:
+
+    ```
+    for job in $(qstat | cut -f 1 -d " "); do qdel $job; done
+    ```
