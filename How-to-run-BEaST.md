@@ -50,6 +50,8 @@ You will see a list of the stages to be run being printed in your terminal windo
 
 
 
+#YOU SHOULD NOT BE FOLLOWING THE INSTRUCTIONS BELOW, THIS IS KEPT FOR HISTORICAL REASONS
+
 ### Loading modules from the quarantine
 
 BEaST requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute node:
