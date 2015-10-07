@@ -1,4 +1,3 @@
-When in lab or at home, you can keep in contact with everyone in the lab by using a chat room hosted by “HipChat”. You can add your account and start talking with everyone in the lab by using this link: https://www.hipchat.com/invite/199193/38ae9f262bf967c4eef8a562de1c1d4f
 
 Another way to stay connected with integral lab members that you will be in constant contact with or may need help from time to time is to add them as a contact on gmail chat (gchat). The gchat function is on the left side just under your inbox, starred, important etc. list. If you don’t see it there you might need to click “more” at the bottom of that list. You must send an invite to the person first. This can come in useful if you have an urgent question.
 
