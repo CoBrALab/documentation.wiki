@@ -8,12 +8,12 @@ Once you have your pipeline arranged in such a way that it can be run without in
 
 First, SSH into the CIC:
 ```shell
-ssh username@cicus01
+ssh username@cicus03
 ```
 
-Then SSH into a compute cluster (numbered 01-10):
+Then SSH into a workstation (numbered 01-10):
 ```shell
-ssh -Y username@ciccs01
+ssh -Y username@cicws01
 ```
 
 ### Where to store your stuff
