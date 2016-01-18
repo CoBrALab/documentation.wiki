@@ -5,3 +5,7 @@ This lab uses Git and GitHub to provide version control for all codes and script
 [https://www.atlassian.com/git/tutorials](https://www.atlassian.com/git/tutorials)
 
 [https://github.com/dlab-berkeley/git-fundamentals](https://github.com/dlab-berkeley/git-fundamentals)
+
+Git for total beginners: 
+
+[http://rogerdudler.github.io/git-guide/](http://rogerdudler.github.io/git-guide/)
