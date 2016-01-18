@@ -1,6 +1,6 @@
 This lab uses Git and GitHub to provide version control for all codes and scripts wherever possible. There are a number of excellent introductory materials for Git on the web:
 
-[http://software-carpentry.org/v5/novice/git/index.html](http://software-carpentry.org/v5/novice/git/index.html)
+[http://swcarpentry.github.io/git-novice/](http://swcarpentry.github.io/git-novice/)
 
 [https://www.atlassian.com/git/tutorials](https://www.atlassian.com/git/tutorials)
 
