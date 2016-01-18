@@ -6,6 +6,6 @@ This lab uses Git and GitHub to provide version control for all codes and script
 
 [https://github.com/dlab-berkeley/git-fundamentals](https://github.com/dlab-berkeley/git-fundamentals)
 
-Git for total beginners: 
+Simple guide for Git: 
 
 [http://rogerdudler.github.io/git-guide/](http://rogerdudler.github.io/git-guide/)
