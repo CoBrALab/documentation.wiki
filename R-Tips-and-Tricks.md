@@ -3,6 +3,7 @@
 This code example is useful to analyse the effect of 'group' across a number of MAGeT volumes. 
 
 ```R
+library(RMINC)
 ## Given a standard dataframe with columns 64:128 containing volume measures for subjects (HC and so on)
 data$vols<-data[c(64:128)]
 ## this will write the various structure volumes found in variables 64 to 128 into a matrix called 'vols'
