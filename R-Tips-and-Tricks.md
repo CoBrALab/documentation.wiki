@@ -12,8 +12,7 @@ ana<-anatLm(~group, data, data$vols)
 ## runs a linear model analysis across all those volumes and saves 'F', 'R-squared', 'beta' ,and 't' values.
 
 anatFDR(ana)
-## does multiple comparison correction across the entire analysis and determin
-es thresholds for 
+## does multiple comparison correction across the entire analysis and determines thresholds for 
 ## the t-statistics for every model component.
 
 write.csv(ana, "Analysis_by_group.csv")
