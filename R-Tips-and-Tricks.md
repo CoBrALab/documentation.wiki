@@ -1,3 +1,24 @@
+# Analysing multiple structure volumes per subject at once and doing FDR correction across multiple volumes at once
+
+This code example is useful to analyse the effect of 'group' across a number of MAGeT volumes. 
+
+```R
+## Given a standard dataframe with columns 64:128 containing volume measures for subjects (HC and so on)
+data$vols<-data[c(64:128)]
+## this will write the various structure volumes found in variables 64 to 128 into a matrix called 'vols'
+
+ana<-anatLm(~group, data, data$vols)
+## runs a linear model analysis across all those volumes and saves 'F', 'R-squared', 'beta' ,and 't' values.
+
+anatFDR(ana)
+## does multiple comparison correction across the entire analysis and determin
+es thresholds for 
+## the t-statistics for every model component.
+
+write.csv(ana, "Analysis_by_group.csv")
+## writes text file of analysis for further use (to send to collaborator for example)
+```
+
 # Plotting the value of a given vertex across subjects
 
 This code example is useful for plotting thicknesses and other vertex-based measurements using R/RMINC.
