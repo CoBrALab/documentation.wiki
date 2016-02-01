@@ -47,8 +47,8 @@ Your input folder is where you will place all your images.  Populate your input 
 
 For now, your output folder is empty.
 
-CIVET requires that your files be names according to the following convention:
-``prefix_ID_t1.mnc``, where prefix is a string determined by you.  It is a good idea to use a prefix that is at least somewhat meaningful.  ID is an identifier, and should be unique for each input image, and should be the same as the subject ID used elsewhere in your study.  To get the correct naming convention, you may use standard bash commands, or you may use the ``civet_rename_inputs`` helper script:
+CIVET requires that your files be named according to the following convention:
+``prefix_ID_t1.mnc``, where prefix is a string determined by you.  It is a good idea to use a prefix that is at least somewhat meaningful.  ID is an identifier, and should be unique for each input image, and should be the same as the subject ID used elsewhere in your study.  When performing your statistical analysis, you will find it very useful if the ID of each image is also found identical to the ID column of your demographic spreadsheet.  To get the correct naming convention, you may use standard bash commands, or you may use the ``civet_rename_inputs`` helper script:
 ```shell
 > ls input/
 002_S_0559.mnc
@@ -89,13 +89,13 @@ If you do not specify options, CIVET will run using a default set of options.  T
 > civet_make_joblist input/ ADNI > joblist
 ```
 
-If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default setting, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  Two options which may commonly change are the N3-distance and the 3Tesla option.  The default settings are for 1.5T images, for 3T images the default N3 distance is 50, and there is a requirement to set the 3Tesla flag.  A sample usage of the civet_make_joblist script for 3T images is as follows:
+If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  One option which may commonly change is the N3-distance option.  The default settings are for 1.5T images, for 3T images the default N3 distance is 50.  A sample usage of the civet_make_joblist script for 3T images is as follows:
 ```shell
-> civet_make_joblist input/ ADNI -- -N3-distance 50 -lsq12 -resample-surfaces -no-combine-surfaces -thickness tlink 20 -no-VBM -3Tesla > joblist
+> civet_make_joblist input/ ADNI -- -N3-distance 50 -interp sinc -lsq12 -resample-surfaces -thickness tlink 28.28 -no-combine-surfaces -area-fwhm 56.57 -volume-fwhm 56.57 -mean-curvature > joblist
 ```
 
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
-http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
+http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
 
 ### Submitting jobs to the compute nodes
 
