@@ -1,10 +1,11 @@
 [CIVET](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET) is software for computing cortical surfaces and thickness maps from T1 images. 
 
-### Logging in to the compute node
+### Logging in to a workstation
 
-At the CIC, we run CIVET on our compute nodes.  To log in, use the ssh command and identify the number of the machine you wish to access.  There are 10 of these, numbered 01-10.  Pick any machine you like!
+At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to login to the CIC user server, then ssh into a workstation (01-10).  Pick any machine you like.
 ```shell
 > ssh -Y cicusername@cicus03 
+> ssh -Y cicusername@cicws01
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
 
