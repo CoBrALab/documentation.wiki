@@ -4,7 +4,7 @@
 
 At the CIC, we run CIVET on our compute nodes.  To log in, use the ssh command and identify the number of the machine you wish to access.  There are 10 of these, numbered 01-10.  Pick any machine you like!
 ```shell
-> ssh -Y cicusername@ciccs01 
+> ssh -Y cicusername@cicus03 
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
 
