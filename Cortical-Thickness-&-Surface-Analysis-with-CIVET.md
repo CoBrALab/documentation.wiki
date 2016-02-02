@@ -105,8 +105,8 @@ qbatch -N [jobname] [jobsfile] [chunksize] [walltime]
 ```
 qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
   - ``jobname``: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
-  - ``jobsfile``: A file containing a list of the jobs/commands you want to run, in this case joblist
-  - ``chunksize``: An integer, telling qbatch how many CPUs each of our jobs require
+  - ``jobsfile``: A file containing a list of the commands you want to run, in this case joblist
+  - ``chunksize``: An integer, telling qbatch how many commands per job submission
   - ``walltime``: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
 
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
@@ -218,16 +218,6 @@ R> vertexFDR(vs)
 ```
 
 This yields the following output table
-```R
-FDR Thresholds:
-F-statistic tvalue-(Intercept) tvalue-DX_blCN tvalue-Age tvalue-GenderMale
-0.01    5.405326           2.898945       3.019790         NA                NA
-0.05    3.233917           2.898945       2.151569   3.974527                NA
-0.1     2.433861           2.898945       1.763720   2.631628                NA
-0.15    1.994935           2.898945       1.526561   2.239122                NA
-0.2     1.702017           2.898945       1.347015   1.986398                NA
-```
-
 ```R
 FDR Thresholds:
      F-statistic tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale
