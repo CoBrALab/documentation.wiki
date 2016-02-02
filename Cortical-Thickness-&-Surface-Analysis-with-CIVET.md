@@ -228,6 +228,16 @@ F-statistic tvalue-(Intercept) tvalue-DX_blCN tvalue-Age tvalue-GenderMale
 0.2     1.702017           2.898945       1.347015   1.986398                NA
 ```
 
+```R
+FDR Thresholds:
+     F-statistic tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale
+0.01    4.873942           2.732729       2.827867         NA                NA
+0.05    3.011978           2.033562       2.086898   3.806157                NA
+0.1     2.325597           2.016547       1.727432   3.297308                NA
+0.15    1.935089           2.016547       1.500839   3.028188                NA
+0.2     1.665635           2.016547       1.329860   2.828436                NA
+```
+
 The first column indicates the level of FDR corection (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
 ```R
 R> vs
