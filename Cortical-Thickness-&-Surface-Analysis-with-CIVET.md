@@ -129,7 +129,7 @@ If this returns nothing, then the pipeline ran to completion for each of your in
 
 After you have your output, you can compute the average surfaces of each hemisphere using the `average_surface` command.  
 ```shell
-> average_surfaces lh_average.obj none none 2  /remotescratch/civet-course/complete/output/*/surfaces/ADNI_*_gray_surface_rsl_left_81920.obj
+> average_surfaces lh_average.obj none none 2  /data/scratch/civet-course/complete/output/*/surfaces/ADNI_*_gray_surface_rsl_left_81920.obj
 ```
 
 ### Statistical Analysis in RMINC
