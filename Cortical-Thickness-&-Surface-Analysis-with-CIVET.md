@@ -151,7 +151,7 @@ R> library (RMINC)
 
 In order to investigate the data, you will need a table listing the IDs and associated variables.  For this test, we have a table `/remotescratch/civet-course/complete/civet_ADNI.csv' listing the age, gender, and diagnosis of each of our subjects.  Read this file into R:
 ```R
-R> data <- read.csv('/remotescratch/civet-course/complete/civet_ADNI.csv')
+R> data <- read.csv('/data/scratch/civet-course/complete/civet_ADNI.csv')
 ```
 
 Check to make sure the file was read in correctly:
@@ -171,11 +171,11 @@ R> data$Age
 Now we make a column that encodes all of the cortical thickness files from the CIVET output.
 Create a new column called data$left_thickness that contains references to all of the files:
 ```R
-R> data$left_thickness <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
+R> data$left_thickness <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
 ```
 Note that if you are investigating surface area rather than cortical thickness, you will be creating a column called data$left_surfaces that contains reference to surface files, using the following command:
 ```R
-R> data$left_surfaces <- paste("/remotescratch/civet-course/complete/output/",data$ID, "/surfaces/ADNI_",data$ID,"_mid_surface_rsl_left_native_area_40mm.txt ", sep="")
+R> data$left_surfaces <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/surfaces/ADNI_",data$ID,"_mid_surface_rsl_left_native_area_40mm.txt ", sep="")
 ```
 For all subsequent instructions, substitute left_thickness for left_surfaces to perform a surface analysis rather than cortical thickness analysis.
 
@@ -189,18 +189,18 @@ R> names(data)
 Check to see that the files were coded correctly by outputting the contents of data$left_thickness
 ```R
 R> data$left_thickness
- [1] "/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
- [2] "/remotescratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
- [3] "/remotescratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_20mm_left.txt"
- [4] "/remotescratch/civet-course/complete/output/007_S_1222/thickness/ADNI_007_S_1222_native_rms_rsl_tlink_20mm_left.txt"
+ [1] "/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
+ [2] "/data/scratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
+ [3] "/data/scratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_20mm_left.txt"
+ [4] "/data/scratch/civet-course/complete/output/007_S_1222/thickness/ADNI_007_S_1222_native_rms_rsl_tlink_20mm_left.txt"
 ...
 ...
 ```
 
 In another window, use `ls` to ensure the file paths you loaded exist
 ```shell
-> ls /remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
-/remotescratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
+> ls /data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
+/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
 ```
 
 Decide on your statistical model and implement.  In this case we are going run a diagnosis contrast while having age and sex in a linear model.  First make sure that your reference group is the normal control group
@@ -238,7 +238,7 @@ Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta
 
 You'll notice that the t-values are stored in column #8.  Output that column.
 ```R
-R> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_October_1_2014.txt")
+R> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_Feb_2_2016.txt")
 ```
 
 This simply outputs the statics column that we want to see. Our stats for this comparison are done!
@@ -251,7 +251,7 @@ Time to look at the results!  To do this we will need to unload CIVET, and load 
 
 Use brain-view2, the .obj file you created using the surfaces, and your output statistics table to view your results.
 ```shell
-> brain-view2 lh_average.obj civet_ADNI_contrast_October_1_2014.txt 
+> brain-view2 lh_average.obj civet_ADNI_contrast_Feb_2_2016.txt 
 ```
 
 Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
@@ -276,7 +276,7 @@ When this completes, a directory ``QC`` will exist in the ``output/`` containing
 The webpage generated looks like this:
 FIXME: Image here.
 
-Subject IDs highlighted in red have failed CIVET's standard measures for quality, subjects in yellow are borderline cases.
+Subject IDs highlighted in red have "failed" CIVET's standard measures for quality, subjects in yellow are borderline cases.
 
 If you would like to quickly extract the subject failures from the file, run this snip of code:
 ```
