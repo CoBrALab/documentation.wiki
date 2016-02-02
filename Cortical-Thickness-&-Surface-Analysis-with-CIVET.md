@@ -250,10 +250,10 @@ You'll notice that the t-values are stored in column #8.  Output that column.
 R> write.table(x=vs[,"tvalue-DX_blAD"], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_Feb_2_2016.txt")
 ```
 
-This simply outputs the statics column that we want to see. Our stats for this comparison are done!
-Time to look at the results!  To do this we will need to unload CIVET, and load brain-view2.
+This simply outputs the statics column that we want to see. Our stats for this comparison are done.
+Time to look at the results.  To do this we will need to unload CIVET, and load brain-view2.
 ```shell
-> module unload CIVET/1.1.10
+> module unload CIVET/1.1.12
 > module load minc-toolkit/1.0.01
 > module load brain-view2/1.0^minc-toolkit-1.0.01
 ```
