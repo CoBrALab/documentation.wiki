@@ -2,9 +2,8 @@
 
 ### Logging in to a workstation
 
-At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to login to the CIC user server, then ssh into a workstation (01-10).  Pick any machine you like.
+At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to access a workstation (01-10).  Pick any machine you like.
 ```shell
-> ssh -Y cicusername@cicus03 
 > ssh -Y cicusername@cicws01
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
@@ -157,7 +156,7 @@ R> data <- read.csv('/data/scratch/civet-course/complete/civet_ADNI.csv')
 Check to make sure the file was read in correctly:
 ```R
 R> names(data)
-[1] "ID"     "DX_bl"  "Age"    "Gender" "QC"
+[1] "ID"     "DX_bl"  "Age"    "Gender" "CIVETQC"
 ```
 
 As you can see, the names command lists the header of each column in your data table.  You can see all the data in a single column using the `$` operator.  For example, to view ages:
@@ -171,11 +170,11 @@ R> data$Age
 Now we make a column that encodes all of the cortical thickness files from the CIVET output.
 Create a new column called data$left_thickness that contains references to all of the files:
 ```R
-R> data$left_thickness <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_20mm_left.txt", sep="")
+R> data$left_thickness <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/thickness/ADNI_",data$ID,"_native_rms_rsl_tlink_28.28mm_left.txt", sep="")
 ```
 Note that if you are investigating surface area rather than cortical thickness, you will be creating a column called data$left_surfaces that contains reference to surface files, using the following command:
 ```R
-R> data$left_surfaces <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/surfaces/ADNI_",data$ID,"_mid_surface_rsl_left_native_area_40mm.txt ", sep="")
+R> data$left_surfaces <- paste("/data/scratch/civet-course/complete/output/",data$ID, "/surfaces/ADNI_",data$ID,"_mid_surface_rsl_left_native_area_56.57mm.txt ", sep="")
 ```
 For all subsequent instructions, substitute left_thickness for left_surfaces to perform a surface analysis rather than cortical thickness analysis.
 
@@ -189,18 +188,18 @@ R> names(data)
 Check to see that the files were coded correctly by outputting the contents of data$left_thickness
 ```R
 R> data$left_thickness
- [1] "/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt"
- [2] "/data/scratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_20mm_left.txt"
- [3] "/data/scratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_20mm_left.txt"
- [4] "/data/scratch/civet-course/complete/output/007_S_1222/thickness/ADNI_007_S_1222_native_rms_rsl_tlink_20mm_left.txt"
+ [1] "/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_28.28mm_left.txt"
+ [2] "/data/scratch/civet-course/complete/output/002_S_1018/thickness/ADNI_002_S_1018_native_rms_rsl_tlink_28.28mm_left.txt"
+ [3] "/data/scratch/civet-course/complete/output/005_S_0553/thickness/ADNI_005_S_0553_native_rms_rsl_tlink_28.28mm_left.txt"
+ [4] "/data/scratch/civet-course/complete/output/007_S_1222/thickness/ADNI_007_S_1222_native_rms_rsl_tlink_28.28mm_left.txt"
 ...
 ...
 ```
 
 In another window, use `ls` to ensure the file paths you loaded exist
 ```shell
-> ls /data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
-/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_20mm_left.txt
+> ls /data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_28.28mm_left.txt
+/data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_28.28mm_left.txt
 ```
 
 Decide on your statistical model and implement.  In this case we are going run a diagnosis contrast while having age and sex in a linear model.  First make sure that your reference group is the normal control group
@@ -211,7 +210,7 @@ R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, data)
 
 This will fail because we have some failed civet outputs.  We can use the subset command to eliminate the failed files
 ```R
-R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$QC==1))
+R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$CIVETQC==1))
 ```
 Now we need to correct for multiple comparison using FDR
 ```R
@@ -238,7 +237,7 @@ Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta
 
 You'll notice that the t-values are stored in column #8.  Output that column.
 ```R
-R> write.table(x=vs[,8], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_Feb_2_2016.txt")
+R> write.table(x=vs[,"tvalue-DX_blAD"], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_Feb_2_2016.txt")
 ```
 
 This simply outputs the statics column that we want to see. Our stats for this comparison are done!
