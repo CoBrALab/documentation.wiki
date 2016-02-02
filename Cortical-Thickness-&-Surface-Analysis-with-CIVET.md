@@ -281,6 +281,7 @@ If you would like to quickly extract the subject failures from the file, run thi
 ```
 > grep 'bgcolor="red"' civet_PREFIX.html  | grep -oE '>\w+</a>' | cut --complement -c 1 | sed 's?</a>$??'
 ```
+The most important part of CIVET QC is a visual inspection of the images in the verify subdirectory of each subject output folder.  Here, you can see a display of how well/poor CIVET fitted the grey and white surfaces of your image.
 
 # Using CIVET-1.1.12
 
