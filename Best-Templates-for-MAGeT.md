@@ -86,6 +86,8 @@ brain4: 10 fails -> 25 remaining
 
 brain5: 3 fails -> 22 remaining -> take 21 from here, use as final template library.
 
+Remember to uncheck the lines of code in the `mb` script so you can run MAGeT afterwards.
+
 ### Some TIPS from the CobraLab Crew.
 
 These tips may help you decide which are the best templates. It is not a standardised method yet, but it will make your labelling for MAGeT much better.
