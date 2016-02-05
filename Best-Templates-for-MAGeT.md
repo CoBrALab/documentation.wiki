@@ -9,7 +9,7 @@ A summary of the steps required:
 
 Now here it is step by step:
 
-## STEP 1
+## STEP 1 > Atlas-to-template registrations
 
 Make sure you are in a node `$ gpcdev` and that you have loaded the scinet module `$ module load scinet`. 
 
@@ -17,11 +17,9 @@ Create a new directory wherever you want. Let's call it `best_template`
 
 `mkdir best_template`
 
-## STEP 2
 
 Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph.
 
-## STEP 3
 
 This step involves changing the `mb` script structure, therefore, you need to be careful not to change anything else.
 
@@ -41,6 +39,14 @@ Example (in `simplified`):
 
 Click `ctrl + x` to exit, then you will be asked if you want to save, click `Y` for yes and enter the same name.
 
-## STEP 4
 
-Go back to your `best_template` directory and run `$ mb run`
+Go back to your `best_template` directory and run `$ mb run` as normal. It will take about ~12 hours to run (I haven't checked exactly).
+
+
+In your `best_template` directory, there will be the `logs` and `output` directories.
+
+## STEP 2 > Create the QC images 
+
+Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1_t1) and inside one folder per template (subject1, subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
+
+Create the QC images 
