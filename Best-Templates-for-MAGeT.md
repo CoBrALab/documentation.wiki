@@ -82,10 +82,25 @@ brain3: 15 fails -> 35 remaining
 brain4: 10 fails -> 25 remaining
 brain5: 3 fails -> 22 remaining -> take 21 from here, use as final template library.
 
+### Some TIPS from the CobraLab Crew.
+
+These tips may help you decide which are the best templates. It is not a standardised method yet, but it will make your labelling for MAGeT much better.
+
 Here is a quote from Matt himself: 
 
-` I've found this approach works very well with datasets that don't match/register very well to our atlases & significantly improves overall segmentation accuracy. I don't even check the demographic/DX spread of the resulting template library, but in cases where there is significant degen. (i.e. large ventricles)- I try to choose "intermediate"-anatomy subjects (as in intermediate anatomy/ventricle size between our atlases & heavily degen. subjects) that pass template QC. This approach was especially effective for ADNI1/ADNI2GO- I specifically chose ~200 candidate subjects, that were either MCI or AD within ADNI1/ADNI2GO- only ~25-30 from the initial 200 passed all pairwise atlas-to-template QC (just out of pure chance, really). Chose the final 21 from these, and the final subject labels were freakin excellent, to the point that they almost did not need QC-ing for the hippocampus.`
+"I've found this approach works very well with datasets that don't match/register very well to our atlases & significantly improves overall segmentation accuracy. I don't even check the demographic/DX spread of the resulting template library, but in cases where there is significant degen. (i.e. large ventricles)- I try to choose "intermediate"-anatomy subjects (as in intermediate anatomy/ventricle size between our atlases & heavily degen. subjects) that pass template QC. This approach was especially effective for ADNI1/ADNI2GO- I specifically chose ~200 candidate subjects, that were either MCI or AD within ADNI1/ADNI2GO- only ~25-30 from the initial 200 passed all pairwise atlas-to-template QC (just out of pure chance, really). Chose the final 21 from these, and the final subject labels were freakin excellent, to the point that they almost did not need QC-ing for the hippocampus.
 
+For example, let's say (after template QC) you end up with the following template candidates:
+
+20 subjects with small ventricles: pass
+10 patients with medium-sized ventricles: pass
+3 patients (out of maybe ~20) with large ventricles: pas
+
+Here, I would try to choose subjects from the latter two (10 + 3) and 8 from the small ventricle group- that way, you get optimal "matching" between templates and subjects, pairwise amongst all "subtypes" of anatomy present in the dataset. It's difficult to do in small samples (limited N), but I find that even proceeding with simply controls (small ventricles) that pass QC still works reasonably well, as you're still minimizing error at the template stage & templates generally register quite well to subjects since they're usually from the same acquisition."
+
+Here is a quote from Raihaan:
+
+"One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likley be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have."
 
 
 
