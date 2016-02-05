@@ -18,7 +18,7 @@ Create a new directory wherever you want. Let's call it `best_template`
 `mkdir best_template`
 
 
-Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph.
+Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph. This means, include the files `subjects/brains`, `atlas/labels`, `atlas/brains` and for `template/brains` include all the brains in `subjects/brains` and not the standard "21".
 
 
 This step involves changing the `mb` script structure, therefore, you need to be careful not to change anything else.
