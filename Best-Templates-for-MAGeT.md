@@ -77,9 +77,13 @@ You are using the Hippocampus atlas brains and labels (5).
 Check each label file (registration) starting with brain1, then eliminating "bad" templates sequentially:
 
 brain1: 30 fails -> 70 remaining
+
 brain2: 20 fails -> 50 remaining
+
 brain3: 15 fails -> 35 remaining
+
 brain4: 10 fails -> 25 remaining
+
 brain5: 3 fails -> 22 remaining -> take 21 from here, use as final template library.
 
 ### Some TIPS from the CobraLab Crew.
