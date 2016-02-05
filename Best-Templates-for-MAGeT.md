@@ -1,4 +1,4 @@
-Until there is a simpler solution, this is a good way of finding the best template brains for your sample.
+Until there is a simpler solution, this is a good way of finding the best template brains for your sample. This tutorial was made from pieces of emails and chats with Matt Park, Raihaan Patel and Gabriel Devenyi. 
 
 A summary of the steps required:
 
@@ -49,4 +49,46 @@ In your `best_template` directory, there will be the `logs` and `output` directo
 
 Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1_t1) and inside one folder per template (subject1, subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
 
-Create the QC images 
+To create the QC images, copy either one script inside the `best_template` folder:
+
+If used simplified:
+`cp -v /scratch/m/mchakrav/patelmo6/generate-template-label-jobs-simple.sh .`
+
+if morph:
+`cp -v /scratch/m/mchakrav/patelmo6/generate-template-label-jobs-morph.sh .`
+
+Run the script `./generate-template-label-jobs-simple.sh`. (make sure you run it inside the `best_template` folder).
+
+This will create a file `2a_template_labels_jobs`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
+
+Run the jobs `qbatch 2a_template_labels_jobs 100 2:00:00`
+
+## STEP 3 > Check the QC of the images
+
+You will find the QC images in `/output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. 
+
+## STEP 4 > Choose the best templates
+
+Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible.
+
+Example: 
+
+You are using the Hippocampus atlas brains and labels (5). 
+Check each label file (registration) starting with brain1, then eliminating "bad" templates sequentially:
+
+brain1: 30 fails -> 70 remaining
+brain2: 20 fails -> 50 remaining
+brain3: 15 fails -> 35 remaining
+brain4: 10 fails -> 25 remaining
+brain5: 3 fails -> 22 remaining -> take 21 from here, use as final template library.
+
+Here is a quote from Matt himself: 
+
+` I've found this approach works very well with datasets that don't match/register very well to our atlases & significantly improves overall segmentation accuracy. I don't even check the demographic/DX spread of the resulting template library, but in cases where there is significant degen. (i.e. large ventricles)- I try to choose "intermediate"-anatomy subjects (as in intermediate anatomy/ventricle size between our atlases & heavily degen. subjects) that pass template QC. This approach was especially effective for ADNI1/ADNI2GO- I specifically chose ~200 candidate subjects, that were either MCI or AD within ADNI1/ADNI2GO- only ~25-30 from the initial 200 passed all pairwise atlas-to-template QC (just out of pure chance, really). Chose the final 21 from these, and the final subject labels were freakin excellent, to the point that they almost did not need QC-ing for the hippocampus.`
+
+
+
+
+
+
+
