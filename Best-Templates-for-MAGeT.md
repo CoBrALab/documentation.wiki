@@ -1,4 +1,4 @@
-Until there is a simpler solution, this is a good way of finding the best template brains for your sample. This tutorial was made from pieces of emails and chats with Matt Park, Raihaan Patel and Gabriel Devenyi. 
+Until there is a simpler solution, this is a good way of finding the best template brains for your sample. This tutorial was made from pieces of emails and chats with Matt Park, Raihaan Patel and Gabriel Devenyi. -- Eduardo Garza-Villarreal
 
 A summary of the steps required:
 
