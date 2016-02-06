@@ -114,6 +114,10 @@ Here is a quote from Raihaan:
 
 ### Example of a bad registration.
 
+![QC](http://i63.tinypic.com/2nghczm.png)
+
+### This is still not great but is better than the other one.
+
 ![QC](http://i68.tinypic.com/2exwt2p.png)
 
 
