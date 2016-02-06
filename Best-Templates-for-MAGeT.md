@@ -67,6 +67,10 @@ Run the jobs `qbatch 2a_template_labels_jobs 100 2:00:00`
 
 You will find the QC images in `/output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. 
 
+Example:
+
+`Display -gray atlases/brains/brain1_t1.mnc -label output/labels/brain1_t1/template1/template1.mnc`
+
 ## STEP 4 > Choose the best templates
 
 Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible.
@@ -108,6 +112,9 @@ Here is a quote from Raihaan:
 
 "One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likley be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have."
 
+### Example of a bad registration.
+
+![QC](http://i68.tinypic.com/2exwt2p.png)
 
 
 
