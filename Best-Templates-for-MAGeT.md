@@ -73,7 +73,7 @@ Example:
 
 ## STEP 4 > Choose the best templates
 
-Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible.
+Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible. The registrations are done only once so the quality will not be the final one. A good tip is to do a type of quality distribution of your data and use the best, even if they are not exactly registered. See the examples below.
 
 Example: 
 
@@ -90,7 +90,7 @@ brain4: 10 fails -> 25 remaining
 
 brain5: 3 fails -> 22 remaining -> take 21 from here, use as final template library.
 
-Remember to uncheck the lines of code in the `mb` script so you can run MAGeT afterwards.
+Remember to uncheck (remove the `#`) the lines of code in the `mb` script so you can run MAGeT afterwards.
 
 ### Some TIPS from the CobraLab Crew.
 
@@ -112,11 +112,11 @@ Here is a quote from Raihaan:
 
 "One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likley be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have."
 
-### Example of a bad registration.
+### Example of a bad registration:
 
 ![QC](http://i63.tinypic.com/2nghczm.png)
 
-### This is still not great but is better than the other one.
+### This one is still not great but is better than the earlier one:
 
 ![QC](http://i68.tinypic.com/2exwt2p.png)
 
