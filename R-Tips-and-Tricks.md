@@ -1,39 +1,6 @@
-# Plotting two-level timepoints by faceting, means and error bars. Also: excluding data by sub-setting and NA's
+# Example of plotting two-level timepoints by faceting.
 ![](http://s23.postimg.org/v1aipgxmj/exampleplot.png)
 ```R
-library(MASS)
-library(plyr)
-library(ggplot2)
-#Load necessary libraries containing commands not found in basic R.
-
-squeak = read.csv(file="acuBbh.csv",head=TRUE,sep=",")
-#Make a data set called squeak that contains the data from a csv named acuBbh.csv.
-#Assume the first row of the csv is header titles for each column.
-#The file is comma separated.
-#Be sure to have told R what your working directory is (under session tab) so it can find that csv!
-
-squeak$timepoint = as.factor(squeak$timepoint)
-#Treat the stuff in the timepoint column as a catagorical factor, not a numberish value.
-#This is necessary for some R functions like faceting (below) to work properly.
-
-squeak_temp = subset(squeak, timepoint!=14)
-#Make a sub-data set out of squeak called squeak_temp that ignores data from timepoint 14.
-#Subsetting is useful for cutting out data you don't want to plot.
-
-squeakmean = ddply(squeak_temp, c("trial", "timepoint", "treat_group"), summarise,
-               N    = length(latency),
-               mean = mean(latency, na.rm = TRUE),
-               sd   = sd(latency, na.rm = TRUE),
-               se   = sd / sqrt(N))
-#Make a sub-sub-data set called squeakmean using squeak_temp.
-#ddply takes a data set and groups by trial, timepoint and treat_group in this case.
-#The new data set will be a summary of group numbers (N), their means, standard deviations and standard error of the mean.
-#Latency is the measure we are interested in summarizing.
-#na.rm = TRUE means that when a NA is found in the csv, the function will skip it, not freak out, break and ruin that data point.
-
-squeakmean
-#Actually makes the new sub-sub dataset.
-
 ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) + 
   geom_errorbar(aes(ymin=mean-se, ymax=mean+se), width=.1) +
   geom_line() +
@@ -42,9 +9,8 @@ ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) +
   labs(x="Trial#", y="Mean Latency") +
   theme(legend.title=element_blank())
 #Plot using squeakmean's data (which has the actual means, sd's, se's, etc,), with x axis as trial number, y axis as the mean of the latencies.
-#We want to plot error bars that are mean -/+ the standard error, with a certain width.
-#It will display a line graph with points at the actual mean values.
-#Facet (or breakdown) the data by timepoint. This creates a new chart for every timepoint. We want two rows of graphs.
+#Plot error bars that are mean -/+ the standard error, with a certain width.
+#Facet (or breakdown) the data by timepoint. This creates a new chart for every timepoint (timepoint must be a categorical variable). We want two rows of graphs.
 #X axis label is Trial#. Y axis label is Mean Latency.
 #Get rid of legend title.
 ```
