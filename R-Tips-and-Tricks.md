@@ -8,7 +8,7 @@ ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) +
   facet_wrap(~timepoint, nrow=2) +
   labs(x="Trial#", y="Mean Latency") +
   theme(legend.title=element_blank())
-#Plot using squeakmean's data (which has the actual means, sd's, se's, etc,), with x axis as trial number, y axis as the mean of the latencies.
+#Plot using squeakmean's data (which has the computed means, sd's, se's, etc,), with x axis as trial number, y axis as the mean of the latencies.
 #Plot error bars that are mean -/+ the standard error, with a certain width.
 #Facet (or breakdown) the data by timepoint. This creates a new chart for every timepoint (timepoint must be a categorical variable). We want two rows of graphs.
 #X axis label is Trial#. Y axis label is Mean Latency.
