@@ -23,7 +23,7 @@ Create the MAGeT structure inside the folder `input` as if you were performing [
 
 This step involves changing the `mb` script structure, therefore, you need to be careful not to change anything else.
 
-Go to your MAGeTbrain directory and inside the folder `bin` you will find the script `mb`. Make sure you decide on either the `simplified` or the `morpho` branch, because the paths are slightly different. I suggest using the `simplified` branch. 
+Go to your MAGeTbrain directory and inside the folder `bin` you will find the script `mb`. Make sure you decide on either the `simplified` or the `morpho` branch. I suggest using the `simplified` branch, but as of now it's the same method.
 
 There are many ways to edit the `mb` script, I use `nano`. Write `nano mb` and click `Enter`. Once you are editing the file, click `ctrl + w` to find a text line (2 text lines if you are using the `morpho` branch), and comment them out (add # at the beginning): 
 
@@ -49,19 +49,13 @@ In your `best_template` directory, there will be the `logs` and `output` directo
 
 Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1_t1) and inside one folder per template (subject1, subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
 
-To create the QC images, copy either one script inside the `best_template` folder:
+To create the QC images, copy the script inside the `best_template` folder and be sure to run this from the project directory, (ie in the parent directory of input and output).
 
-If used simplified:
-`cp -v /scratch/m/mchakrav/patelmo6/generate-template-label-jobs-simple.sh .`
+`$ ./generate-template-label-jobs.sh > joblist`
 
-if morph:
-`cp -v /scratch/m/mchakrav/patelmo6/generate-template-label-jobs-morph.sh .`
+This will create a file `joblist`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
 
-Run the script `./generate-template-label-jobs-simple.sh`. (make sure you run it inside the `best_template` folder).
-
-This will create a file `2a_template_labels_jobs`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
-
-Run the jobs `qbatch 2a_template_labels_jobs 100 2:00:00`
+Run the jobs `qbatch joblist 100 2:00:00`
 
 ## STEP 3 > Check the QC of the images
 
@@ -119,7 +113,6 @@ Here is a quote from Raihaan:
 ### This one is still not great but is better than the earlier one:
 
 ![QC](http://i68.tinypic.com/2exwt2p.png)
-
 
 
 
