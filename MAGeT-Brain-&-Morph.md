@@ -1,14 +1,12 @@
----UNDER CONSTRUCTION---
+# Multiple Automatically Generated Templates (MAGeT) brain segmentation algorithm
 
----INSTRUCTIONS ONLY VALID FOR SIMPLIFIED BRANCH----
+MAGeT analysis changes very fast due to everyday improvements, we will try to have this tutorial up-to-date. Here is the link to the toolbox: [https://github.com/CobraLab/MAGeTbrain](https://github.com/CobraLab/MAGeTbrain)
 
----MORPHOLOGY UNAVAILABLE AT THIS TIME---
+Given a set of labelled MR images (atlases) and unlabelled images (subjects), MAGeT produces a segmentation for each subject using a multi-atlas voting procedure based on a template library made up of images from the subject set.
 
-This page contains instructions for setting up and running the Multiple Automatically Generated Templates (MAGeT) brain segmentation algorithm.  Given a set of labelled MR images (atlases) and unlabelled images (subjects), MAGeT produces a segmentation for each subject using a multi-atlas voting procedure based on a template library made up of images from the subject set.
+It is recommended to read over this entire document before going through any of the steps so that you have a high level understanding of the steps involved.
 
-For any concerns or questions about these instructions, please contact Raihaan at `patelraihaan@gmail.com`.  All questions are welcome.  If something is unclear to you, chances are it is unclear to others as well and must be elaborated on.  It is recommended to read over this entire document before going through any of the steps so that you have a high level understanding of the steps involved.
-
-MAGeT brain is configured to run on SciNet, a super computing cluster.  To run MAGeT brain you will need a SciNet account.
+MAGeT brain is configured to run on SciNet, a super computing cluster.  To run MAGeT brain you will need a SciNet account.  
 
 ## Logging in and Setting up your SciNet Account
 
@@ -67,138 +65,11 @@ You can now travel directly to your `scratch` folder from your home folder.
 /home/m/mchakrav/USERNAME/scratch
 ```
 
-## Configuring your bashrc
+Make sure you have a copy of the .bashrc in your home. `cp -v /project/m/mchakrav/bashrc-template ~/.bashrc`
 
-This information is tailored towards users under our scinet allocation (`mchakrav`).  If you are under a different scinet allocation (ie. under a different supervisor), please contact Raihaan at `patelraihaan@gmail.com` so that we may get you access to the correct software.
+## MAGeT Brain (simplified branch)
 
-In your home folder, there is a 'hidden' file called bashrc.  This file contains configuration information for scinet, and it is run each time you log in.  In your bashrc, you can instruct scinet to load certain software packages automatically each time you log in.  
-
-We need to edit the bashrc so that your account is appropriately configured with the necessary software.  If this is your first time on scinet, it is suggested that you copy paste the text below into your bashrc, deleting what was previously there.  If you have used scinet before, please email Raihaan at `patelraihaan@gmail.com`.  Depending on your previous usage, as well as your comfort level with modules and software, various levels of adjustment may be required and this is better handled on a case by case basis.
-
-```
-if [ -f /etc/bashrc ]; then
-       . /etc/bashrc
-fi
-
-# commands which work for both GPC and TCS can go here
-
-module load /project/m/mchakrav/quarantine/modules/quarantine
-module load gnu-parallel
-module load gcc
-module load nano
-module load intel
-module load extras
-module load python
-
-export PATH=$PATH:/scinet/gpc/bin/
-
-HOST=$(uname)
-
-if [ "${HOST}" == "AIX" ]; then
-        # do things for the TCS machine
-        # user environment for all shells goes here
-        # replace colon with your own commands
-        :
-else
-        # do things for the GPC machine
-
-        #module load intel openmpi
-
-        # user environment for all shells goes here
-        # replace colon with your own commands
-        :
-fi
-
-MCHAKRAV_HOME=/home/t/tpaus/mchakrav
-PIPITONE_HOME=/home/m/mchakrav/pipitone
-MCHAKRAV_SCRATCH=/scratch/t/tpaus/mchakrav
-PIPITONE_SCRATCH=/scratch/m/mchakrav/pipitone
-
-module load /project/m/mchakrav/quarantine/modules/minc-tools/mice-chihiro
-module load use.own
-
-alias ls="ls --color"
-```
-
-To edit your bashrc, you can use `vi` or another editor of your choice.  Make sure you are in your home folder, where the bashrc is located. `vi` is a screen-oriented text editor originally created for the Unix operating system.  To start `vi` simply type:
-```
-> cd
-> vi .bashrc
-```
-This will open up your bashrc using vi.  To exit type:
-```
-> :q
-```
-This will close vi and lead you back to the terminal.
-
-Now open up your bashrc with vi and edit it such that all the pathways and modules are correct.  To do this type:
-
-`vi` has two modes "command mode" and "insert mode".  Naturally when opening a document with `vi` you will be in "command mode".  This does not allow for typing/editing in the file.  To make changes you must switch to "insert mode".  Type "i".  Now you are in "insert mode" and can now write/make changes to your file.  After adding everything that you wanted press the "Esc" key to get out of "insert" mode and into "command mode".  Now type ":w" to save changes to your file.  Finally, as before, type ":q" to exit `vi`. `cat` your .bashrc file to quickly check if the changes you made are there.
-
-```
-> vi .bashrc
-#Enter insert mode, make changes, go back to command mode, save and quit
-> cat .bashrc
-
-if [ -f /etc/bashrc ]; then
-       . /etc/bashrc
-fi
-
-# commands which work for both GPC and TCS can go here
-
-module load /project/m/mchakrav/quarantine/modules/quarantine
-module load gnu-parallel
-module load gcc
-module load nano
-module load intel
-module load extras
-module load python
-
-export PATH=$PATH:/scinet/gpc/bin/
-
-HOST=$(uname)
-
-if [ "${HOST}" == "AIX" ]; then
-        # do things for the TCS machine
-        # user environment for all shells goes here
-        # replace colon with your own commands
-        :
-else
-        # do things for the GPC machine
-
-        #module load intel openmpi
-
-        # user environment for all shells goes here
-        # replace colon with your own commands
-        :
-fi
-
-MCHAKRAV_HOME=/home/t/tpaus/mchakrav
-PIPITONE_HOME=/home/m/mchakrav/pipitone
-MCHAKRAV_SCRATCH=/scratch/t/tpaus/mchakrav
-PIPITONE_SCRATCH=/scratch/m/mchakrav/pipitone
-
-module load /project/m/mchakrav/quarantine/modules/minc-tools/mice-chihiro
-module load use.own
-
-alias ls="ls --color"
-```
-
-In order for these changes to take effect you must log out of the node and log back onto it.  Log out of the gpc node, and you will find yourself on the login node.  Log back into the gpc, if there is a problem with your bashrc you will receive an error message.  If not, you made your changes correctly.
-
-```
-> logout
-Connection to gpc02 closed.
-> gpcdev
-ssh  gpc01
-Last login: Tue Jan 27 17:27:20 2015 from scinet01
-```
-
-# How to Run MAGeTbrain
-
-Now that your bashrc is setup, you may begin setting up your run of MAGeTbrain.  This will include cloning the MAGeTbrain repository, setting up and populating your input folder, choosing the appropriate branch of MAGeTbrain and running the pipeline.
-
-## Cloning (downloading) MAGeTbrain
+### Cloning (downloading) MAGeTbrain
 
 MAGeTbrain is housed in a repository on github.  To get a copy of MAGeTbrain, you must clone it from the repository, using the `git clone` command as well as the link on the right hand side of the MAGeTbrain home page (https://github.com/CobraLab/MAGeTbrain).  You may clone the repository anywhere you like, although doing so in your home folder is a logical choice.  After cloning, you will see some messages printed to the screen.  Use `ls` to see your newly created MAGeTbrain folder
 
@@ -218,59 +89,6 @@ MAGeTbrain  scratch
 ## Checking out the right branch
 MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements.  
 
-As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
-
-If you are running simplified, you may skip ahead to the next section.  If you are looking for morphology analysis, you will need to use a combination of the following commands which navigate in and out of the git branches.
-```
-> git status #shows which branch you are currently on
-> git branch #shows which branches are available to you
-> git checkout #allows you to switch from branch to branch
-```
-Go into you MAGeTbrain folder.  Use `git branch -a` to view a complete list of existing branches.  Those branches prefixed with 'remotes' are those that exist, but you are not currently tracking.  You should see a `remotes/origin/mb_morpho_tmp`, which is the branch you want to get your hands on.  Checkout a copy of it using `git checkout -t`.
-```
-> cd MAGeTbrain/
-> ls
-CITATION  README.md  bin  doc
-> git branch
-* simplified
-> git branch -a
-* simplified
-  remotes/origin/32gnode
-  remotes/origin/64gnode
-  remotes/origin/HEAD -> origin/simplified
-  remotes/origin/bash
-  remotes/origin/breakup
-  remotes/origin/devel
-  remotes/origin/fix-scriptname
-  remotes/origin/master
-  remotes/origin/mb_morpho_origin
-  remotes/origin/mb_morpho_tmp
-  remotes/origin/morpho
-  remotes/origin/simplified
-  remotes/origin/workdir-control
-> git checkout -t remotes/origin/mb_morpho_tmp
-Branch mb_morpho_tmp set up to track remote branch mb_morpho_tmp from origin.
-Switched to a new branch 'mb_morpho_tmp'
-```
-You have now checked out the morphology branch, mb_morpho_tmp.  If you run MAGeTbrain with this branch checked out, you are running the morphology pipeline.  If you wish to run the simplified branch, you must check that branch out.  If you were to log out now, you would still have the morphology branch checked out when you log back in, it will not reset.  If you ever need to check what branch you are on, you can use `git status`.  Below is an example of using the git commands to navigate.
-```
-> git status
-# On branch mb_morpho_tmp
-nothing to commit (working directory clean)
-> git branch
-* mb_morpho_tmp
-  simplified
-> git checkout simplified
-Switched to branch 'simplified'
-> git status
-# On branch simplified
-nothing to commit (working directory clean)
-> git checkout mb_morpho_tmp
-Switched to branch 'mb_morpho_tmp'
-> git status
-# On branch mb_morpho_tmp
-nothing to commit (working directory clean)
-```
 
 ## Load the appropriate software
 The next step is to load the required software modules, and add the `MAGeTbrain/bin` folder to your path.  You can use the 'module avail' command to see which module are available to you, 'module list' to see which modules you have loaded, and `module load MODULE` to load modules.  Use the `module avail` command, you should expect to see a large number of modules being listed, and the end of the output text should look similar to below:
@@ -464,6 +282,61 @@ Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sche
 Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
 ```
 
-To come: monitoring jobs, QC, FAQs
+## MAGeT Morph
+
+As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
+
+If you are running simplified, you may skip ahead to the next section.  If you are looking for morphology analysis, you will need to use a combination of the following commands which navigate in and out of the git branches.
+```
+> git status #shows which branch you are currently on
+> git branch #shows which branches are available to you
+> git checkout #allows you to switch from branch to branch
+```
+Go into you MAGeTbrain folder.  Use `git branch -a` to view a complete list of existing branches.  Those branches prefixed with 'remotes' are those that exist, but you are not currently tracking.  You should see a `remotes/origin/mb_morpho_tmp`, which is the branch you want to get your hands on.  Checkout a copy of it using `git checkout -t`.
+```
+> cd MAGeTbrain/
+> ls
+CITATION  README.md  bin  doc
+> git branch
+* simplified
+> git branch -a
+* simplified
+  remotes/origin/32gnode
+  remotes/origin/64gnode
+  remotes/origin/HEAD -> origin/simplified
+  remotes/origin/bash
+  remotes/origin/breakup
+  remotes/origin/devel
+  remotes/origin/fix-scriptname
+  remotes/origin/master
+  remotes/origin/mb_morpho_origin
+  remotes/origin/mb_morpho_tmp
+  remotes/origin/morpho
+  remotes/origin/simplified
+  remotes/origin/workdir-control
+> git checkout -t remotes/origin/mb_morpho_tmp
+Branch mb_morpho_tmp set up to track remote branch mb_morpho_tmp from origin.
+Switched to a new branch 'mb_morpho_tmp'
+```
+You have now checked out the morphology branch, mb_morpho_tmp.  If you run MAGeTbrain with this branch checked out, you are running the morphology pipeline.  If you wish to run the simplified branch, you must check that branch out.  If you were to log out now, you would still have the morphology branch checked out when you log back in, it will not reset.  If you ever need to check what branch you are on, you can use `git status`.  Below is an example of using the git commands to navigate.
+```
+> git status
+# On branch mb_morpho_tmp
+nothing to commit (working directory clean)
+> git branch
+* mb_morpho_tmp
+  simplified
+> git checkout simplified
+Switched to branch 'simplified'
+> git status
+# On branch simplified
+nothing to commit (working directory clean)
+> git checkout mb_morpho_tmp
+Switched to branch 'mb_morpho_tmp'
+> git status
+# On branch mb_morpho_tmp
+nothing to commit (working directory clean)
+```
+
 
  
