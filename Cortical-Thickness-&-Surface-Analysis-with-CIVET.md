@@ -255,34 +255,6 @@ Use brain-view2, the .obj file you created using the surfaces, and your output s
 
 Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
 
-# Quality Control (QC) with CIVET
-Its important to check the results of the CIVET processing for failures of analysis. Thankfully CIVET provides a QC tool to generate a number of measures for you to check.
-
-First, it's a good idea to identify any empty directories in the output, which is the first sign of failure. 
-```shell
-find output/ -type d -empty
-```
-
-If any empty directories show up, these are likely due to CIVET pre-processing failures. 
-
-The CIVET QC pipeline can be run with the following command:
-```shell
-> CIVET_QC_Pipeline -sourcedir input/ -targetdir output/ -prefix OASIS $(ls output | grep -v QC | grep -v References)
-```
-
-When this completes, a directory ``QC`` will exist in the ``output/`` containing a number of results, most importantly ``civet_PREFIX.html`` where PREFIX is your CIVET prefix for your job.
-
-The webpage generated looks like this:
-FIXME: Image here.
-
-Subject IDs highlighted in red have "failed" CIVET's standard measures for quality, subjects in yellow are borderline cases.
-
-If you would like to quickly extract the subject failures from the file, run this snip of code:
-```
-> grep 'bgcolor="red"' civet_PREFIX.html  | grep -oE '>\w+</a>' | cut --complement -c 1 | sed 's?</a>$??'
-```
-The most important part of CIVET QC is a visual inspection of the images in the verify subdirectory of each subject output folder.  Here, you can see a display of how well/poor CIVET fitted the grey and white surfaces of your image.
-
 # Using CIVET-1.1.12
 
 CIVET-1.1.12 has a known bug where the FWHM of blurring kernels is off by sqrt(2). Thankfully, this can be compensated for by adjusting the command-line parameters so that after the error the values are correct. From a post to minc-users mailing list:
