@@ -113,8 +113,7 @@ As mentioned, you should decide on a name for your set of jobs.  Other than that
 > qbatch -N ADNI_civet joblist 1 8:00:00
 ```
 
-### What now? Monitoring Jobs and QC
-
+### Monitoring Jobs
 After submitting your jobs, you can use the qstat command to monitor their status. When you qstat, if there is no output it means that your jobs have finished. cd into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
 
 Use the following command to search through the log files for any failures:
@@ -227,7 +226,7 @@ FDR Thresholds:
 0.2     1.665635           2.016547       1.329860   2.828436                NA
 ```
 
-The first column indicates the level of FDR corection (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
+The first column indicates the level of FDR correction (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
 ```R
 R> vs
 Multidimensional Vertstats file
