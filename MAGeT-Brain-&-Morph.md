@@ -6,7 +6,8 @@ Given a set of labelled MR images (atlases) and unlabelled images (subjects), MA
 
 It is recommended to read over this entire document before going through any of the steps so that you have a high level understanding of the steps involved.
 
-MAGeT brain is configured to run on SciNet, a super computing cluster.  To run MAGeT brain you will need a SciNet account.  
+MAGeT brain is configured to run on SciNet, a super computing cluster.  To run MAGeT brain you will need a SciNet account.
+  
 
 ## Logging in and Setting up your SciNet Account
 
@@ -67,7 +68,10 @@ You can now travel directly to your `scratch` folder from your home folder.
 
 Make sure you have a copy of the .bashrc in your home. `cp -v /project/m/mchakrav/bashrc-template ~/.bashrc`
 
+
 ## MAGeT Brain (simplified branch)
+
+The difference between the `simplified` and `morpho` branches is that the first one only performs the segmentation and volumetric pipeline, whereas the `morpho` performs segmentation, volumetric and morphology analysis. You cannot mix the analyses, therefore if you only want segmentation and volumetric analysis use `simplified`, but if you will do `morpho` on a later stage, then do everything in the `morpho` branch. Also remember that at the moment `morpho` is only available for the following structures: thalamus, globus pallidus, striatum and hippocampus.
 
 ### Cloning (downloading) MAGeTbrain
 
@@ -87,46 +91,27 @@ MAGeTbrain  scratch
 ```
 
 ## Checking out the right branch
-MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements.  
+MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements. The morphology pipeline is explained more ahead.   
 
 
-## Load the appropriate software
-The next step is to load the required software modules, and add the `MAGeTbrain/bin` folder to your path.  You can use the 'module avail' command to see which module are available to you, 'module list' to see which modules you have loaded, and `module load MODULE` to load modules.  Use the `module avail` command, you should expect to see a large number of modules being listed, and the end of the output text should look similar to below:
-```
-> module avail
-...
-...
-------------------------/project/m/mchakrav/quarantine/modules ------------------------------
-CIVET/1.1.10            FSL/5.0.7               minc-tools/mice-chihiro quarantine
-CIVET/1.1.12            minc-toolkit/1.0.01     python/2.7.8
-```
-If the above modules are not available to you, it is likely that your bashrc needs to be edited.  Contact `patelraihaan@gmail.com`.  
+### Load the appropriate software
+The only module you need is `scinet`, it will automatically load all the others needed.
 
-MAGeTbrain requires the `minc-tools/mice-chihiro` module.  Load it, and list your modules to confirm it is loaded.
-```
-> module load minc-tools/mice-chihiro
-> module list
-Currently Loaded Modulefiles:
-  1) quarantine                     4) nano/2.2.4                     7) python/2.7.2                  10) gotoblas/1.13-singlethreaded
-  2) gnu-parallel/20140622          5) intel/12.1.3                   8) use.own                       11) openmpi/1.4.4-intel-v12.1
-  3) gcc/4.6.1                      6) extras/64_6.4                  9) gnuplot/4.6.1                 12) minc-tools/mice-chihiro
-```
-You now have access to the `minc-tools`.  Next, add the MAGeTbrain folder to your path so that you can easily use the MAGeTbrain commands.
-```
-> source ~/MAGeTbrain/bin/activate
-```
+`$ module load scinet`
 
-## Setting up your input folder
+### Setting up your input folder
+
 Now it is time to set up your input folder.  Your project folder, along with your data, should live in your `scratch` folder on scinet.  `scratch` has much more space than your home folder.  However, `scratch` is purged every three months by scinet.  Any data that is untouched for three months will be deleted at that point, be sure to save your data elsewhere (note that your home folder on scinet is not the place to save data long term either, you will have to download it to your local machine).
 
-Go into your `scratch` folder and create a folder for your current project.  Name your folder something relevant to your project. 
+Go into your `scratch` folder and create a folder for your current project.  Name your folder something relevant to your project. You need one folder for each atlas, here we will use the Colin atlas (thalamus, globus pallidus and striatum).
+
 ```
 > cd
 > ls
 MAGeTbrain  scratch
 > cd scratch
-> mkdir maget_example
-> cd maget_example/
+> mkdir magetb_colin
+> cd magetb_colin/
 > ls
 
 ``` 
@@ -140,11 +125,10 @@ input
 atlases model subjects templates
 ```
 
-## Populating your input folder
+### Populating your input folder
 The next step is to populate each of the subdirectories in your input directory.
 
-### A note on symbolic links
-MAGeTBrain requires atlases to be physically present in the input folder rather than linked to another location. Although it's a nice space-saver to use symbolic links to point to atlases in their original location, you must actually copy the files directly for MAGeT to run correctly.  The same applies for the subjects and templates.
+(MAGeTBrain requires atlases to be physically present in the input folder rather than linked to another location. Although it's a nice space-saver to use symbolic links to point to atlases in their original location, you must actually copy the files directly for MAGeT to run correctly.  The same applies for the subjects and templates.)
 
 ### Subjects
 In your input folder, you will find a `subjects/brains` folder, which is where your subjects will be stored.  You can upload images using the `rsync` command.  This must be done **from your local machine**.
@@ -159,7 +143,7 @@ rsync -avz *mnc patelmo6@login.scinet.utoronto.ca:/home/m/mchakrav/patelmo6/scra
 ### Templates
 Your templates folder should be populated with 21 images from your subject set.  It is important to note that these 21 images should be found in both your `templates` folder AND your `subjects` folder.  A common error is to remove them from the `subjects` folder, and then wonder why there are no segmentations for them at the end of the pipeline.  You should have copy in both the `templates` and `subjects` folders.
 
-Your 21 templates should be chosen as a demographically representative set of your subject set.  Choose a representative number of patients and controls, and try to achieve a similar gender and age spread as well.
+Your 21 templates should be chosen as a demographically representative set of your subject set.  Choose a representative number of patients and controls, and try to achieve a similar gender and age spread as well. You could also use the alternative method mentioned [here](https://github.com/CobraLab/documentation/wiki/Best-Templates-for-MAGeT).
 
 ### Atlases 
 The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum (https://github.com/CobraLab/atlases).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself.  
@@ -282,7 +266,7 @@ Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sche
 Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
 ```
 
-## MAGeT Morph
+## MAGeT Morph (mb_morpho branch)
 
 As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
 
