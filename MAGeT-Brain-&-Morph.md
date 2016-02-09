@@ -116,7 +116,7 @@ MAGeTbrain  scratch
 
 ``` 
 
-MAGeTbrain has a command to instantly setup your input folder structure, `mb init`.  After using this command, you should have a newly created folder within your project folder called input.  You may explore your input folder to fine the `atlases`, `templates, and `subjects` subdirectories.  Morphology users should also have a `model` subfolder.
+MAGeTbrain has a command to instantly setup your input folder structure, `mb init`.  After using this command, you should have a newly created folder within your project folder called input.  You may explore your input folder to fine the `atlases`, `templates`, and `subjects` subdirectories.  Morphology users should also have a `model` subfolder.
 ```
 > mb init
 > ls
@@ -146,9 +146,10 @@ Your templates folder should be populated with 21 images from your subject set. 
 Your 21 templates should be chosen as a demographically representative set of your subject set.  Choose a representative number of patients and controls, and try to achieve a similar gender and age spread as well. You could also use the alternative method mentioned [here](https://github.com/CobraLab/documentation/wiki/Best-Templates-for-MAGeT).
 
 ### Atlases 
-The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum (https://github.com/CobraLab/atlases).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself.  
+The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum ([https://github.com/CobraLab/atlases](https://github.com/CobraLab/atlases)).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself.  
 
-The atlas brains live on scinet, as they are too large to store on github.  It is important to note that the labels for subcortical structures are painted on one brain, while HC, amygdala and cerebellum labels are painted on a different set of 5 atlas brains.  
+The atlas brains live on scinet, as they are too large to store on github.  It is important to note that the labels for subcortical structures (thal, gp, striatum) are painted on one brain, while hyppocampus, amygdala and cerebellum labels are painted on a different set of 5 atlas brains. Make sure you use the correct `brain` `label` combination.  
+
 For subcortical labels, you require the atlas brain:
 ```
 /home/m/mchakrav/patelmo6/models/colin27-subcortical/brains/colin27_t1_tal_lin.mnc
