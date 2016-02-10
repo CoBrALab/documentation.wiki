@@ -172,7 +172,11 @@ For hippocampus, amygdala or cerebellum, you would instead do the following:
 brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 ```
 
-In similar fashion, copy the required labels into the `input/atlases/labels` folder.  At this point, you can only run one label set at a time.  for example, if I want both hippocampus and amygdala segmentations, MAGeTbrains current configuration will not allow me to place labels from both of those label sets into my input folder.  I would have to do one run with hippocampus labels, and a separate run with amygdala labels.  Further to this point, MAGeTbrain expects a certain naming convention between your atlas brains and labels.  If I have an atlas brain titled `brain1.mnc`, in `input/atlases/brains`, I must have a `brain1_labels.mnc` in `input/atlases/labels`.  
+In similar fashion, copy the required labels into the `input/atlases/labels` folder.  It is important to note that at this point, you can only run one label set at a time.  If I want both hippocampus and amygdala segmentations, MAGeTbrain's current configuration will not allow me to place labels from both of those label sets into my input folder. 
+I would have to do one run with hippocampus labels, and a separate run with amygdala labels, meaning they need to be a whole other folder and process from the beginning. For example, you can have a folder called `maget_subcort` and another called `maget_hippo`, separated from each other.  
+
+Further to this point, MAGeTbrain expects a certain naming convention between your atlas brains and labels.  If I have an atlas brain titled `brain1.mnc`, in `input/atlases/brains`, I must have a `brain1_labels.mnc` in `input/atlases/labels`.  
+
 The following would be incorrect:
 ```
 > ls input/atlases/brains
@@ -203,43 +207,12 @@ brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 brain1_labels.mnc  brain2_labels.mnc  brain3_labels.mnc  brain4_labels.mnc  brain5_labels.mnc
 ```
 
-### Model
-This input only applies to those running the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
-
-For convenience, pipeline ready model folders have already been set up under `/home/m/mchakrav/patelmo6/models/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder. Importantly, the file or files inside `brains` have to match the name of the files in the `xfms` folder with a `to_` prefix (i.e. `brains/brain1.mnc` | `xfms/to_brain1.xfm`).  For example, if I am interested in the hippocampus, I would do the following:
-```
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
-```
-
 ## Running MAGeTbrain
-Now that your model, atlases, templates and subjects folders have been populated, you are ready to run MAGeTbrain.  In addition to the `mb init` command you have already used, there are 3 more MAGeT commands to learn - `mb status`, `mb check` and `mb run`.  `mb check` looks through your input folder, and confirms you are set up correctly and your naming conventions are correct.  If `mb check` returns nothing, that means you have no errors in your set up.  `mb status` gives you an update on how many commands are still required to run.
+Now that your model, atlases, templates and subjects folders have been populated, you are ready to run MAGeTbrain.  In addition to the `mb init` command you have already used, there are 3 more MAGeT commands to learn: `mb status`, `mb check` and `mb run`.  `mb check` looks through your input folder, and confirms you are set up correctly and your naming conventions are correct.  If `mb check` returns nothing, that means you have no errors in your set up.  `mb status` gives you an update on how many commands are still required to run.
 ```
 > ls
 input
 > mb check
-> mb status --surfaces --voronoi
-1 models, 5 atlases, 1 templates, 1 subjects found
-2 preprocessing of images commands left
-5 atlas-to-template registration commands left
-2 template-to-subject registration commands left
-5 transform merging commands left
-5 label propagation commands left
-1 label fusion commands left
-10 model to subj transform merging commands left
-5 subject grid commands left
-1 grid average calculation commands left
-12 model object displacement calculation commands left
-60 model to subject object transformation commands left
-12 median surface calculations commands left
-12 recompute normals for median surface commands left
-12 calculate voronoi commands left
-12 calculate voronoi sa commands left
-12 surface blurring commands left
-```
-Note that the above was run with the morphology branch checked out, with simplified you could expect something like:
-```
 > mb status 
 1 models, 5 atlases, 1 templates, 1 subjects found
 2 preprocessing of images commands left
@@ -249,23 +222,68 @@ Note that the above was run with the morphology branch checked out, with simplif
 5 label propagation commands left
 1 label fusion commands left
 ```
-The `--surfaces` and `--voronoi` options apply to the morphology branch only.
 
-To run the MAGeTbrain pipeline, use `mb run` for the simplified branch, or `mb run --surfaces --voronoi` for the morphology branch.  After either of those commands, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
-```
-> mb run --surfaces --voronoi
-1 models, 5 atlases, 1 templates, 1 subjects found
-running 2 commands after stage NONE*
-DBG: MOD mb: LINE 578: exec: qbatch -N mb_imageprep_2015-02-04T18-19-24 --afterok_pattern NONE* - 24 4:00:00
-	subj_prep....
-...
-...
-Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sched-ib0)
-...
-...
-	/home/m/mchakrav/patelmo6/MAGeTbrain-dev/bin/mb run morpho -s subject1 --surfaces --voronoi -q parallel
-Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
-```
+To run the MAGeTbrain pipeline, use `mb run` for the simplified branch. 
+
+Simply `$ mb run`
+
+After that, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
+
+### Check the Output
+
+Check that the jobs are being run in the cluster.
+
+`$ qstat -a |less` [this allows you to see your jobs - press q to exit]
+
+To see all the jobs on Scinet:
+
+`$ showq -r` [shows all scinet running jobs]
+`$ showq -i` [shows all scinet jobs in que]
+`$ showq -b` [shows all scinet blocked jobs]
+
+After your jobs have completed, you should now have two addiitonal folders where you did `mb run` (in addition to your initial input folder):
+
+`$ ls`
+`input`  `logs`  `output`
+
+Check to see if there are any errors in the log files:
+
+While in your /home/m/mchakrav/YOURUSERNAME/scratch/YOURPROJECTNAME directory do:
+
+`$ grep -i error logs/*`  [is to check which of the log files have error listed in them]
+`$ grep -il error logs/*` [lists the files themselves that have error listed in them]
+
+All the labels that are completed will be in the `/output/fusion/majority_vote` folder.  First, make sure you have the correct number of labels respective to the subject brains using the `ls|wc` (list to pipe wordcount) command.  If you notice that a few did not go through the pipeline, it may be because that subject crashed during voting.  If this happens just re-run the pipeline.  MAGeT Brain will not overwrite any of the correctly and successfully completed files.  It will understand where it left off and will run the brains that failed. 
+
+As a note, if you want to include more subjects at a later stage, you just input them in `input/subjects/brains` and `mb run` again. It will only process the new ones.
+
+### Quality Control
+
+Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
+
+`$ cp -v output/fusion/majority_vote/* labels/`
+
+For the time being, the only way to do proper quality control is to check each subject's brain against each label. You can do this by downloading the data where you can use Register or Display, then check each one.
+
+`$ Display -gray input/subjects/brains/subject1.mnc -label labels/subject1_labels.mnc`
+
+or 
+
+`$ register input/subjects/brains/subject1.mnc labels/subject1_labels.mnc`
+
+### Volume extraction
+
+Now that you have all the labels you can extract the volumes and carry on with your analyses.  To extract the volumes of your label files you can use the label_vols script that is in your original MAGeT brain folder you downloaded.  This should be located here:
+
+`$ label_vols *`
+
+This will only print out on screen all of the corresponding volumes.  Ideally you want the volumetric data in a format readable by Excel, R, or SPSS. For this you do:
+
+`$ label_vols * > output.csv` 
+
+Note that the first line indicates the label number.  The user must already know what label number is associated to which structure (you can check the atlas README or the atlas page in here). 
+In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
+
 
 ## MAGeT Morph (mb_morpho branch)
 
@@ -324,4 +342,49 @@ nothing to commit (working directory clean)
 ```
 
 
- 
+ ### Model
+This input only applies to those running the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
+
+For convenience, pipeline ready model folders have already been set up under `/home/m/mchakrav/patelmo6/models/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder. Importantly, the file or files inside `brains` have to match the name of the files in the `xfms` folder with a `to_` prefix (i.e. `brains/brain1.mnc` | `xfms/to_brain1.xfm`).  For example, if I am interested in the hippocampus, I would do the following:
+```
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
+> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
+```
+
+> mb status --surfaces --voronoi
+1 models, 5 atlases, 1 templates, 1 subjects found
+2 preprocessing of images commands left
+5 atlas-to-template registration commands left
+2 template-to-subject registration commands left
+5 transform merging commands left
+5 label propagation commands left
+1 label fusion commands left
+10 model to subj transform merging commands left
+5 subject grid commands left
+1 grid average calculation commands left
+12 model object displacement calculation commands left
+60 model to subject object transformation commands left
+12 median surface calculations commands left
+12 recompute normals for median surface commands left
+12 calculate voronoi commands left
+12 calculate voronoi sa commands left
+12 surface blurring commands left
+```
+
+To run the MAGeTbrain pipeline, use `mb run` for the simplified branch, or `mb run --surfaces --voronoi` for the morphology branch.  After either of those commands, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
+
+```
+> mb run --surfaces --voronoi
+1 models, 5 atlases, 1 templates, 1 subjects found
+running 2 commands after stage NONE*
+DBG: MOD mb: LINE 578: exec: qbatch -N mb_imageprep_2015-02-04T18-19-24 --afterok_pattern NONE* - 24 4:00:00
+	subj_prep....
+...
+...
+Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sched-ib0)
+...
+...
+	/home/m/mchakrav/patelmo6/MAGeTbrain-dev/bin/mb run morpho -s subject1 --surfaces --voronoi -q parallel
+Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
+```
