@@ -93,6 +93,14 @@ MAGeTbrain  scratch
 ## Checking out the right branch
 MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements. The morphology pipeline is explained more ahead.   
 
+Remember to export the MAGeTbrain path in the bashrc file so you can use it.
+Edit the `.bashrc` using `nano` as such `$ nano ~/.bashrc`
+
+
+Your .bashrc should have this line at the end:
+
+`export PATH=$HOME/MAGeTbrain/bin:$HOME/bin/:$PATH`
+
 
 ### Load the appropriate software
 The only module you need is `scinet`, it will automatically load all the others needed.
