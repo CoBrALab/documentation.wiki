@@ -2,7 +2,7 @@
 
 This code will allow you to change options for creating and stylizing an XY scatter plot for a simple plot.  In this example we will create a graph of age plotted on the x axis and volume on the y axis.  We will also change the colour of each point to denote age as well as ad a line of best fit and error bar.
 
-![](http://tinypic.com/r/fwniaw/9)
+![](http://s7.postimg.org/bekr39e9n/github.jpg)
 
 ```R
     #install reqired packages for the following
