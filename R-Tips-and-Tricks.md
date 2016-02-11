@@ -131,17 +131,20 @@ You will need the coordinates of your peak voxel x, y, and z (world voxel).
 ```R
 library(RMINC)
 library(ggplot2)
-##Load in your .csv file 
-data = read.csv("/data/scratch/gumeli/D2_KO_Analysis_File.csv")
-##You will need to use original jacobians for this as you want the precise location of your voxel.
-data$orig_jacobians     <- paste("/data/scratch/gumeli-registration-chain/D2KO/registration-chain/D2KO_processed/RMS.",data$Date.of.scan,"_BGI_D2K",data$Timepoint,data$Genotype,data$Treatment,"_",data$ID,"_FISP","/stats-volumes/RMS.",data$Date.of.scan,"_BGI_D2K",data$Timepoint,data$Genotype,data$Treatment,"_",data$ID,"_FISP-final-nlin_with_additional_inverted_pure_nlin_relative_log_determinant.mnc", sep="")
-##Here you must input the coordinates of your peak voxel (ensure that they are world voxels). X is v1, Y is v2, and Z is v3.
+```
+You will need to use original jacobians for this as you want the precise location of your voxel.
+From your t-statistic maps, you must input the coordinates of your peak voxel (ensure that they are world voxels). X is v1, Y is v2, and Z is v:
+```R
 filtered.data$stri_voxel = mincGetWorldVoxel(filenames = filtered.data$orig_jacobians, v1 = -2.8, v2 = 2.3, v3 = 2.0 )
 str.vox.genotype = subset(filtered.data, filtered.data$QC == 1 )
-##Here I am plotting genotype differences. "main": title, "theme_grey": grey color scheme, "base_size=7" for font size.
+```
+"Genotype" is the variable I am interested in comparing, so a box will be made for each genotype. "main": title, "theme_grey": grey color scheme, "base_size=7" for font size, ylab and xlab will let you label the x and y axes.
+```R
 figure = qplot(Genotype, stri_voxel,geom="boxplot", data=str.vox.genotype, ylab="Relative Volume", xlab=NULL, main='Left Primary \nSomatosensory Cortex') + theme_grey(base_size=7)
 figure
-##ggsave allows you to save the image as a .pdf; you can choose the width, height, and font size of your figure. 
+```
+Since you've created your figure as "figure" you can now use the "ggsave" command to save the image as a .pdf; you can choose the width, height, and font size of your figure. 
+```R
 ggsave(filename="/data/scratch/gumeli/D2-basline-L-PSMC.pdf", device=cairo_pdf, plot=figure, width=35, height=26.25, units="mm", pointsize=7 )
 ```
 
