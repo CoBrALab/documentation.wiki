@@ -127,6 +127,8 @@ The **scale_y_continuous(limits=c(1800,3200))** is the area that places the limi
 # Generating Boxplot from Peak Voxel
 This code example is useful for generating boxplots at your peak voxel, if you want to highlight group differences (ex: between genotypes as shown below).
 You will need the coordinates of your peak voxel x, y, and z (world voxel).
+
+
 ![](http://s11.postimg.org/tbecse7eb/D2_basline_L_STR_Page_1.jpg)
 ```R
 library(RMINC)
