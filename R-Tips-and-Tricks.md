@@ -243,3 +243,19 @@ fdr.lin.left = vertexFDR(vs.lin.left)
 vertexHistogram(vs.lin.left, fdr.lin.left, "tvalue-Age")
 
 ```
+
+#Random Effects Syntax in lme
+In a mixed effects model, you can specify random effects.  Whether you are new to R or not, you may find the syntax for specifying random effects a bit funky.  Here is a breakdown:
+
+Intercept Only Model - Allow each Group to have it's own intercept
+```R
+(1|Group)
+```
+Correlated Intercept and Slope Model - Allow each Group to have it's own intercept, and allow the effect of Age to vary by Group.  In this notation, the intercept and slope are correlated, i.e. a higher intercept will mean an increase in slope
+```R
+(1+Age|Group)
+```
+Uncorrelated Intercept and Slope Model - Allow each Group to have it's own intercept, and allow the effect of Age to vary by Group.  Here, the restriction on the correlation between intercept and slope is removed.
+```R
+(1|Group) + (Age-1|Group)
+```
