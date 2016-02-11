@@ -1,4 +1,4 @@
-# So you wanna build a bootstrapped & residualized correlation plot?
+# So you wanna build a bootstrapped & residualized correlation matrix?
 
 The following contains an explanation and example of how to create a structural correlation plot.  This means that we have a bunch of structures (or other variables of interest) that we want to correlate together.  In addition, we will do this while covarying for confounding variables and bootstraping our results to ensure robust results. For this example, we will build such a plot using data of many subjects who each have volumes from many different regions in the brain.  We want to correlate all these volumes together to see if there is any correlational relationship between the volumes of various structures.  We will also be residualizing this specific data for sex and total brain volume.
 
