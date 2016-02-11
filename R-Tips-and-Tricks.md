@@ -1,3 +1,92 @@
+# So you wanna build a bootstrapped & residualized correlation plot?
+
+The following contains an explanation and example of how to create a structural correlation plot.  This means that we have a bunch of structures (or other variables of interest) that we want to correlate together.  In addition, we will do this while covarying for confounding variables and bootstraping our results to ensure robust results. For this example, we will build such a plot using data of many subjects who each have volumes from many different regions in the brain.  We want to correlate all these volumes together to see if there is any correlational relationship between the volumes of various structures.  We will also be residualizing this specific data for sex and total brain volume.
+
+![](http://s23.postimg.org/91u087bwr/Corr_Matrix_Page_1.jpg)
+
+```R
+#first install the required packages
+library(corrplot)
+library(ggplot2)
+library(Hmisc)
+library(reshape2)
+library(plyr)
+library(gplots)
+options(digits=3)
+theme_set(theme_bw(base_size = 20))
+```
+The first thing you must do to your data is residualize for your covariates.  For example if you are running a General Linear Model (GLM), typically you would run your GLM while simultaneously covarying for the effects of age, sex, education, etc.  Here, since we will be working only with correlations, we would want to resudualize (or remove) the factors of age, sex etc. from our data beforehand.  You can skip this step if your data does not require any residualizing.
+```R
+#to residualize, we need to first make a residualizing function
+#here we are residualizing for total brain volume (eTIV) and sex (M1.F0)
+
+f <- function(name) {
+  linmod <- lm(as.formula(paste(name, "~ M1.F0 + eTIV")), data = OASIS_master)
+  results<- residuals(linmod)
+  return (results) }
+```
+After completing the above step you will notice you have a new function called “**f**” in the functions pane (if you are using rstudio).  This function will allow you to do the residualization of your dataset.  Now, before we continue, we must first create a list of the column names of our new dataset that will be created with the residualized data in it from the “f” function.  Remember in this example we have our **OASIS_master** file that has volumes of brain structures (as well as other data like age, education, scan type, QC rating etc.) and we will change these volumes into different numbers that are “residualized” for our covariates.  Yes! Thats right, your numbers will change, and become different after residualizing!  For example, a volume of 1000mm^3 could now be a value of -1.342.  I know, weird right?!
+```R
+#lets create a list of the column names for input to the function itself “f”
+my_collumn_names <- colnames(OASIS_master)
+```
+Now under the values pane you will notice we have created a list called **my_collumn_names**.  In here our original dataset that we had (**OASIS_master**) with all the headings are listed here.  BUT REMEMBER! We are only are going to want to correlate the structure volumes only.  We dont wantt hings like education or scan type or QC ratings in there!  So our end result data sheet should only have structure names, so lets subset the column names to include collumns number 2 though 23 (these are the ones that are only for structures).
+```R
+#subsetting the names to include only the subfields
+my_collumn_names_sub <- my_collumn_names[2:23]
+```
+Now that we have this all set up, we can apply the function to work on the subset of data.
+```R
+#applying the function to work on the subset of data
+results = lapply(my_collumn_names_sub, f)
+```
+After doing this, you will see that there is a new entry under values that is called “**results**”.  This is a list of all the residualized data (using the **f** function that we created).  So now what do we do?  Well we cant access that data yet because we need to create a **csv** version of all those results:
+```R
+#writing it out to csv file format
+write.csv(results, file="residualstest.csv")
+#here we renamed the results to residualstest.csv
+```
+**NOTE** that we need to manually change the headings in this new **residualstest.csv**.  So lets go into our Libre Office suite (or other editor) and change the collumn names of residualstest.csv.  Now lets call it **residualstestmatrix.csv** to show that it is a matrix.
+
+Now you might be thinking we are going to correlate all the structures together... Wait! To do this properly we cant simply correlate.  The most thurough approach is to correlate with bootstraping. Well what is bootstraping though?  Well, the bootstrapping procedure essentially pulls out some of the data and re-runs the correlation matrix.  It does this multiple times and then places data back and repeats the process; this is called sampling with replacement.  Lets go ahead and do this:
+```R
+#doing the bootsrapping for residualstestmatrix.csv
+#load the library
+library(boot)
+```
+We will need to build the bootstrapping function around the correlation function.  So lets go ahead and do that:
+```R
+#Create a function to wrap around cor, to allow for boot to sample
+boot.cor = function(data, i) {
+  boot.cor = cor(data[i,])
+}
+
+bootresults = boot(residualstestmatrix, boot.cor, R = 100000)
+```
+The resulting bootstrap runs are in **bootresults$t**.  Now it is important to note that everything is not separated into columns.  It is more like a single line of data, so we must split it back up into columns of data based on our structures.  We had 22 structures correlated so we should have a 22x22 matrix.  That is 22 columns and 22 rows.
+```R
+#There are 22 structures in the original input so:
+bootstrapmeans = matrix(colMeans(bootresults$t), nrow=22, ncol=22)
+```
+If you you try to plot this like so:
+```R
+#plotting it without names
+corrplot(bootstrapmeans, method="square", type = "lower")
+```
+You will notice that there are no names.  You can either enter the names manually or specify the names in R as such:
+```R
+#fixing the names
+#you must know the order of your structures!
+colnames(bootstrapmeans) <- c("R_CA1", "R_CA2/3", "R_CA4/DG",	"R_SLRM",	"R_Sub",	"R_Alv",	"R_Fimb",	"R_Fornix", “R_Mam”, "R_WMTot",	"R_HippTotal", "L_CA1",	"L_CA2/3", "L_CA4/DG",	"L_SLRM",	"L_Sub",	"L_Alv",	"L_Fimb",	"L_Fornix",	“L_Mam”,	"L_WMTot",	"L_HippTotal")
+rownames(bootstrapmeans) <- c("R_CA1", "R_CA2/3", "R_CA4/DG",  "R_SLRM",	"R_Sub",	"R_Alv",	"R_Fimb",	"R_Fornix", “R_Mam”, "R_WMTot",	"R_HippTotal", "L_CA1",	"L_CA2/3", "L_CA4/DG",	"L_SLRM",	"L_Sub",	"L_Alv",	"L_Fimb",	"L_Fornix", “L_Mam”,	"L_WMTot",	"L_HippTotal")
+```
+Now we can plot this all with the names!
+```R
+#plotting again it all again
+corrplot(bootstrapmeansNoMam, method="square", type = "lower")
+```
+You can change the details of the corrplot function.  For example instead of “square” you can choose other shapes and colours.  The given is the default.
+
 # Create Attractive XY Scatter Plots
 
 This code will allow you to change options for creating and stylizing an XY scatter plot for a simple plot.  In this example we will create a graph of age plotted on the x axis and volume on the y axis.  We will also change the colour of each point to denote age as well as ad a line of best fit and error bar.
