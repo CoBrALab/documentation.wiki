@@ -135,7 +135,7 @@ library(RMINC)
 library(ggplot2)
 ```
 You will need to use original jacobians for this as you want the precise location of your voxel.
-From your t-statistic maps, you must input the coordinates of your peak voxel (ensure that they are world voxels). X is v1, Y is v2, and Z is v:
+From your t-statistic maps viewed in Display, you must input the coordinates of your peak voxel (ensure that they are world voxels). X is v1, Y is v2, and Z is v:
 ```R
 filtered.data$stri_voxel = mincGetWorldVoxel(filenames = filtered.data$orig_jacobians, v1 = -2.8, v2 = 2.3, v3 = 2.0 )
 str.vox.genotype = subset(filtered.data, filtered.data$QC == 1 )
