@@ -293,17 +293,19 @@ Note that the first line indicates the label number.  The user must already know
 In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
 
 
-## MAGeT Morph (mb_morpho branch) (UNDER CONSTRUCTION)
+## MAGeT Morph (mb_morpho_tmp branch) (UNDER CONSTRUCTION)
 
-As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
+In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs (variables) such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
 
-If you are running simplified, you may skip ahead to the next section.  If you are looking for morphology analysis, you will need to use a combination of the following commands which navigate in and out of the git branches.
+You will need to use a combination of the following commands which navigate in and out of the git branches.
+
 ```
 > git status #shows which branch you are currently on
 > git branch #shows which branches are available to you
 > git checkout #allows you to switch from branch to branch
 ```
 Go into you MAGeTbrain folder.  Use `git branch -a` to view a complete list of existing branches.  Those branches prefixed with 'remotes' are those that exist, but you are not currently tracking.  You should see a `remotes/origin/mb_morpho_tmp`, which is the branch you want to get your hands on.  Checkout a copy of it using `git checkout -t`.
+
 ```
 > cd MAGeTbrain/
 > ls
@@ -329,7 +331,8 @@ CITATION  README.md  bin  doc
 Branch mb_morpho_tmp set up to track remote branch mb_morpho_tmp from origin.
 Switched to a new branch 'mb_morpho_tmp'
 ```
-You have now checked out the morphology branch, mb_morpho_tmp.  If you run MAGeTbrain with this branch checked out, you are running the morphology pipeline.  If you wish to run the simplified branch, you must check that branch out.  If you were to log out now, you would still have the morphology branch checked out when you log back in, it will not reset.  If you ever need to check what branch you are on, you can use `git status`.  Below is an example of using the git commands to navigate.
+You have now checked out the morphology branch, `mb_morpho_tmp`.  If you run MAGeTbrain with this branch checked out, you are running the morphology pipeline.  If you wish to run the simplified branch, you must check that branch out.  If you were to log out now, you would still have the morphology branch checked out when you log back in, it will not reset.  If you ever need to check what branch you are on, you can use `git status`.  Below is an example of using the git commands to navigate.
+
 ```
 > git status
 # On branch mb_morpho_tmp
@@ -349,15 +352,51 @@ Switched to branch 'mb_morpho_tmp'
 nothing to commit (working directory clean)
 ```
 
+### Load the appropriate software
+The only module you need is `scinet`, it will automatically load all the others needed.
+
+`$ module load scinet`
+
+### Setting up your input folder
+
+This is done the same as for the `simplified` branch. In fact, all of the input folder files are exactly the same, except, that you include a folder called `model`. I will avoid repeating the same steps as in the `simplified` branch, so just make sure you follow the steps and come back here. Just make sure you use: `mb init`, check the folders (with the `model` folder added as well) and populate the folders.
 
  ### Model
-This input only applies to those running the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
+This input only applies to the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
 
 For convenience, pipeline ready model folders have already been set up under `/home/m/mchakrav/patelmo6/models/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder. Importantly, the file or files inside `brains` have to match the name of the files in the `xfms` folder with a `to_` prefix (i.e. `brains/brain1.mnc` | `xfms/to_brain1.xfm`).  For example, if I am interested in the hippocampus, I would do the following:
 ```
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
+```
+
+Example of the input folders' files:
+
+```
+input/
+
+-atlases/
+--brains/
+---colin27_t1_tal_lin_tgps.mnc
+--labels/
+---colin27_t1_tal_lin_tgps_labels.mnc  
+
+-model/
+--brains/
+---colin27_t1_tal_lin_tgps.mnc
+--objects/
+---gp_left.obj  gp_right.obj  striatum_left.obj  striatum_right.obj  thalamus_left.obj  thalamus_right.obj
+--xfms/
+---to_colin27_t1_tal_lin_tgps.xfm
+ 
+-subjects
+--brains/
+---*.mnc 
+-templates/
+--brains/
+---*.mnc (21 brains)
+
 ```
 
 > mb status --surfaces --voronoi
