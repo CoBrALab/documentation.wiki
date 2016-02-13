@@ -293,7 +293,7 @@ Note that the first line indicates the label number.  The user must already know
 In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
 
 
-## MAGeT Morph (mb_morpho_tmp branch) (UNDER CONSTRUCTION)
+## MAGeT Morph (mb_morpho_tmp branch)
 
 In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs (variables) such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
 
@@ -371,7 +371,7 @@ For convenience, pipeline ready model folders have already been set up under `/h
 > cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
 ```
 
-Example of the input folders' files:
+Example of the input folders' files for the Colin brain (thalamus, globus pallidus, striatum):
 
 ```
 input/
@@ -393,12 +393,19 @@ input/
 -subjects
 --brains/
 ---*.mnc 
+
 -templates/
 --brains/
 ---*.mnc (21 brains)
-
 ```
 
+## Running MAGeTmoprh
+
+In the same way as with the `simplified` branch, you need to use `mb check` and `mb status`. 
+
+Example with with `hippocampus`, one subject and one template:
+
+```
 > mb status --surfaces --voronoi
 1 models, 5 atlases, 1 templates, 1 subjects found
 2 preprocessing of images commands left
@@ -419,7 +426,7 @@ input/
 12 surface blurring commands left
 ```
 
-To run the MAGeTbrain pipeline, use `mb run` for the simplified branch, or `mb run --surfaces --voronoi` for the morphology branch.  After either of those commands, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
+To run the MAGeTmoprh use `mb run --surfaces --voronoi`.  After either of those commands, expect to see a large list of commands printed to the screen.  This is the pipeline spitting out all the commands it needs to run.  You should also be able to see it submitting scripts to the scinet scheduler.
 
 ```
 > mb run --surfaces --voronoi
@@ -435,3 +442,161 @@ Submitting .scripts/mb_imageprep_2015-02-04T18-19-24_0 (jobid: 27094694.gpc-sche
 	/home/m/mchakrav/patelmo6/MAGeTbrain-dev/bin/mb run morpho -s subject1 --surfaces --voronoi -q parallel
 Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib0)
 ```
+
+### Check the Output
+
+The output is checked in the same way as in the `simplified` branch, except for the modelspace, gridavg and displacement now included.
+
+```
+project_folder/
+    output/
+      modelspace/     - subject images registered (lsq9) to the model image
+      registrations/  - XFM files (e.g. from pairwise registrations)
+      gridavg/        - averaged grid transform for each subject, as <subject>_grid.mnc
+      displacement/   - .txt vertex displacement files for each subject, as <subject>_<obj>.txt
+```
+
+### Quality Control
+
+For checking the labels, use the same QC as in `simplified`. For the `morpho` QC, you can use `brain-view2`.
+
+First, check the models:
+
+```
+cd ~/SUBCORT_MODELS_Oct282011
+
+brain-view2 striatum_left_rot.obj striatum_right_rot.obj
+```
+
+Models also exist for the thalamus and the gp (globus pallidus)
+
+Then, to visualize an individual's morphmetry data we can also use brain-view2:
+
+```
+cd ~/MRI/MAGeT_morph/Eduardopp_ap_015_t1
+
+brain-view2 ~/SUBCORT_MODELS_Oct282011/striatum_left_rot.obj Eduardopp_ap_015_t1_striatum_left_dp.txt
+```
+
+This shows the dot product after any residual linear components are removed (this is the one you should use for analysis):
+
+```
+brain-view2 ~/SUBCORT_MODELS_Oct282011/striatum_left_rot.obj Eduardopp_ap_015_t1_striatum_left_nl_only_dp.txt
+```
+
+This shows only local surface area changes (use the 5 mm or 3 mm blur files):
+
+```
+brain-view2 ~/SUBCORT_MODELS_Oct282011/striatum_left_rot.obj Eduardopp_ap_015_t1_striatum_left_vorn_SA_5mm_blur.txt
+```
+
+### Analysis
+
+Your variables of interest are in the TXT files in the `output/displacement` folder. Those variables are `displacement` and `surface area`. The analysis is done in the same fashion as CIVET cortical thickness analysis.
+
+First start R in the directory that contains all of the MAGeTmorph outputs. Remember from here on, the commands are in R:
+
+```
+R
+```
+
+(As an insider's tip, I prefer to use Rstudio because it let's me see the command line and the database at the same time).
+
+Then in the R terminal load the RMINC library:
+
+```
+library(RMINC)
+```
+
+To do analysis we need to read in a data file (make sure you have one subject per row, and one variable per column):
+
+```
+gf <- read.csv('Absolutepitch_Ed2.csv')
+```
+
+Do a quick check that you read the file in directory:
+
+```
+names(gf)
+
+summary(gf)
+```
+
+Access the contents of a column using '$' eg:
+```
+gf$ID
+```
+
+Create a new column with all of the file names within it (and paths). RMINC needs the paths to each subject TXT file:
+
+```
+gf$left_thalamus_morph <- paste("/home/egarza/MRI/MAGeT_morph/Eduardopp_", gf$ID,"_t1/Eduardopp_", gf$ID, "_t1_thalamus_left_dp.txt", sep="")
+```
+
+Now check to see that you did this correctly.
+
+In R print the new column:
+
+```
+gf$left_thalamus_morph
+```
+
+Then check for the existance of at least one of the files:
+
+```
+ls /home/egarza/MRI/MAGeT_morph/Eduardopp_c_035_t1/Eduardopp_c_035_t1_thalamus_left_dp.txt
+```
+
+So now its time for stats!!! Yeah!
+
+Use vertexLm for the GLM analysis (if you don't know what GLM or ANOVA is, you shouldn't be doing this alone). In this example, I'm doing the `displacement` as my dependent variable and group as the independent dichotic variable. The other variables are my covariates:
+
+```
+vs <- vertexLm(left_thalamus_morph ~ group + age + gender, gf)
+```
+
+Now check for significance after multiple comparisons:
+
+```
+vertexFDR(vs)
+```
+
+The output tells you if anything survives FDR correction. My interest column here is `group`. In this example, there are no significant differences between groups. Each line represents an alpha, use the one you chose (usually 0.05):
+
+```
+FDR Thresholds:
+ 	F-statistic (Intercept) group age gender
+0.01     	NaN     	NaN   NaN NaN	NaN
+0.05     	NaN     	NaN   NaN NaN	NaN
+0.1      	NaN     	NaN   NaN NaN	NaN
+0.15     	NaN     	NaN   NaN NaN	NaN
+0.2      	NaN	2.327472   NaN NaN	NaN
+```
+
+If you get anything significant, output the vertex-wise t-stats so you can visualize them with `brain-view2`:
+
+```
+ write.table(vs, file='AP_processors_thalamus_left.txt',col.names=F, row.names=F)
+```
+
+Visualize stats:
+
+```
+$ brain-view2 thalamus_left_rot.obj Eduardopp_c_035_t1_thalamus_left_dp.txt
+```
+
+The VS file contains the columns of what the results mean in brain-view2:
+
+```
+Columns:  
+0 F-statistic
+1 R-squared
+2 beta-(Intercept)
+3 beta-sexM
+4 beta-age
+5 t-value-(intercept)
+6 t-value-sexM
+7 tvalue-age
+```
+
+Remember that mallar is lazy. Mallar has coded the stats such that -ve t vals mean outward displacement and +ve tvals mean inward displacement.
