@@ -293,7 +293,7 @@ Note that the first line indicates the label number.  The user must already know
 In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
 
 
-## MAGeT Morph (mb_morpho branch)
+## MAGeT Morph (mb_morpho branch) (UNDER CONSTRUCTION)
 
 As of February 4th, 2015, our shiny new morphology branch is also available.  In addition to segmentations and volumes, this branch of MAGeTbrain also produces morphology outputs such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
 
