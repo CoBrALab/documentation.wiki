@@ -59,11 +59,11 @@ Run the jobs `qbatch joblist 100 2:00:00`
 
 ## STEP 3 > Check the QC of the images
 
-You will find the QC images in `/output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. 
+You will find the QC images in `/output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. Compare the original subject brain with the resulting label.
 
 Example:
 
-`Display -gray atlases/brains/brain1_t1.mnc -label output/labels/brain1_t1/template1/template1.mnc`
+`Display -gray subjects/brains/subject1_t1.mnc -label output/labels/brain1_t1/template1/template1.mnc`
 
 ## STEP 4 > Choose the best templates
 
@@ -107,12 +107,6 @@ Here is a quote from Raihaan:
 "One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likley be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have."
 
 ### Example of a bad registration:
-
-![QC](http://i63.tinypic.com/2nghczm.png)
-
-### This one is still not great but is better than the earlier one:
-
-![QC](http://i68.tinypic.com/2exwt2p.png)
 
 
 
