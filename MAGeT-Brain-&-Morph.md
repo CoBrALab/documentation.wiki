@@ -561,13 +561,13 @@ Now check for significance after multiple comparisons:
 vertexFDR(vs)
 ```
 
-The output tells you if anything survives FDR correction. My interest column here is `group`. In this example, there are no significant differences between groups. Each line represents an alpha, use the one you chose (usually 0.05):
+The output tells you if anything survives FDR correction. My interest column here is `group`. In this example, there is a significant difference between groups. Each line represents an alpha, use the one you chose (usually 0.05):
 
 ```
 FDR Thresholds:
  	F-statistic (Intercept) group age gender
 0.01     	NaN     	NaN   NaN NaN	NaN
-0.05     	NaN     	NaN   NaN NaN	NaN
+0.05     	NaN     	3.5433  NaN NaN	NaN
 0.1      	NaN     	NaN   NaN NaN	NaN
 0.15     	NaN     	NaN   NaN NaN	NaN
 0.2      	NaN	2.327472   NaN NaN	NaN
@@ -595,8 +595,9 @@ Columns:
 3 beta-sexM
 4 beta-age
 5 t-value-(intercept)
-6 t-value-sexM
+6 t-value-group
 7 tvalue-age
 ```
+In `brain-view2`, choose the appropriate column (in my case 6+1 because brain-view2 does not have 0) and threshold it to the significant T value after FDR correction (i.e. t= 3.54). 
 
 Remember that mallar is lazy. Mallar has coded the stats such that -ve t vals mean outward displacement and +ve tvals mean inward displacement.
