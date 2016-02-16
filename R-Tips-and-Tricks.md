@@ -1,3 +1,18 @@
+# How to merge two (or more) data frames 
+
+```R
+#Load in your csvs
+data <- read.csv('mydata.csv')
+meanCT_ASD <- read.csv('meanCT_ASD.csv')
+meanCT_ADHD <- read.csv('meanCT_ADHD.csv')
+
+#Merge vertically (add rows): 
+total_meanCT <- rbind(meanCT_ASD, meanCT_ADHD)
+
+#Merge horizontally (add columns) by Subject ID:
+total <- merge(data, total_meanCT, select="Subject_ID", all.x=TRUE)
+```
+
 # So you wanna build a bootstrapped & residualized correlation matrix?
 
 The following contains an explanation and example of how to create a structural correlation plot.  This means that we have a bunch of structures (or other variables of interest) that we want to correlate together.  In addition, we will do this while covarying for confounding variables and bootstraping our results to ensure robust results. For this example, we will build such a plot using data of many subjects who each have volumes from many different regions in the brain.  We want to correlate all these volumes together to see if there is any correlational relationship between the volumes of various structures.  We will also be residualizing this specific data for sex and total brain volume.
