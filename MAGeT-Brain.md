@@ -71,7 +71,7 @@ Make sure you have a copy of the .bashrc in your home. `cp -v /project/m/mchakra
 
 ## MAGeT Brain (simplified branch)
 
-The difference between the `simplified` and `morpho` branches is that the first one only performs the segmentation and volumetric pipeline, whereas the `morpho` performs segmentation, volumetric and morphology analysis. You cannot mix the analyses, therefore if you only want segmentation and volumetric analysis use `simplified`, but if you will do `morpho` on a later stage, then do everything in the `morpho` branch. Also remember that at the moment `morpho` is only available for the following structures: thalamus, globus pallidus, striatum and hippocampus.
+The difference between the `simplified` and `morpho` branches is that the first one only performs the segmentation and volumetric pipeline, whereas the `morpho` performs segmentation, volumetric and morphology analysis. You cannot mix the analyses, therefore if you only want segmentation and volumetric analysis use `simplified`, but if you will do `morpho` on a later stage, then do everything in the `morpho` branch. Also remember that at the moment `morpho` is only available for the following structures: thalamus, globus pallidus, striatum and hippocampus. If you wish to perform the `morpho` pipeline, read this tutorial first and then follow this tutorial (https://github.com/CobraLab/documentation/wiki/MAGeT-Morph).
 
 ### Cloning (downloading) MAGeTbrain
 
