@@ -1,3 +1,48 @@
+# How to make histograms to visualise your data
+
+```R
+#install packages
+library(RMINC)
+library(ggplot2)
+```
+
+Create a histogram of age distribution 
+```R
+qplot(x=Age,geom="histogram",data=data,binwidth = 1,main = "Histogram for Age",xlab = "Age", ylab = "Count", fill=I("blue"),col=I("red"),alpha=I(.2),xlim=c(5,40))
+```
+
+![](http://s21.postimg.org/p4ghbppdj/ABIDE_histogram_Age.jpg)
+
+
+Same histogram, but this time split by DX (Autism and Controls)
+```R
+qplot(x=Age, fill=DX, geom="histogram",data=data,binwidth = 1,main = "Histogram for Age",xlab = "Age", ylab = "Count",col=I("red"),alpha=I(.5),xlim=c(5,40))
+```
+
+![](http://s24.postimg.org/z0cbm3gth/ABIDE_histogram_Age_DX.jpg)
+
+
+
+**geom="histogram"** creates a histogram for Age (x=Age)
+
+**binwidth = 1** : set each bin to represent 1 year (if you don't specify anything, the default is 1) 
+	You could also specify "bins = 10", and instead it will give you 10 equal sized bins
+
+**main = "Histogram for Age"** : Creates a title for your histogram
+
+**xlab = "Age"**, **ylab = "Count"** : labels for x and y axis 
+
+**fill = DX** : Allows you to visualise how much of each bin is made up of by each group, in this case Control or Autism (it will assign each group a colour)
+
+OR, if not splitting by group, **fill=I("blue")** : choose the colour of your bars  
+
+**col=I("red")** : Choose the colour of the border of your bars
+
+**alpha=I(.2)** :  Transparency of the fill [0 (fully transparent) - 1 (opaque)]
+
+**xlim=c(20,50))** : Range from values 20 to 50 on the x-axis
+
+
 # How to merge two (or more) data frames 
 
 ```R
