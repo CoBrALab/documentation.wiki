@@ -64,7 +64,7 @@ The only module you need is `scinet`, it will automatically load all the others 
 
 ### Setting up your input folder
 
-This is done the same as for the `simplified` branch. In fact, all of the input folder files are exactly the same, except, that you include a folder called `model`. I will avoid repeating the same steps as in the `simplified` branch, so just make sure you follow the steps and come back here. Just make sure you use: `mb init`, check the folders (with the `model` folder added as well) and populate the folders.
+This is done the same as for the `simplified` branch ([https://github.com/CobraLab/documentation/wiki/MAGeT-Brain](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain). In fact, all of the input folder files are exactly the same, except, that you include a folder called `model`. I will avoid repeating the same steps as in the `simplified` branch, so just make sure you follow the steps and come back here. Just make sure you use: `mb init`, check the folders (with the `model` folder added as well) and populate the folders.
 
  ### Model
 This input only applies to the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
