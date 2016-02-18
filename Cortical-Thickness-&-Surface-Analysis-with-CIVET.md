@@ -88,7 +88,7 @@ If you do not specify options, CIVET will run using a default set of options.  T
 > civet_make_joblist input/ ADNI > joblist
 ```
 
-If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  One option which may commonly change is the N3-distance option.  The default settings are for 1.5T images, for 3T images the default N3 distance is 50.  A sample usage of the civet_make_joblist script for 3T images is as follows:
+If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  One option which may commonly change is the N3-distance option.  CIVET's N3 is very sensitive to initial conditions, while help recommends "50 for 3T images and 200 for 1.5T images" this does not apply to preprocessed images, and the actual recommendation when the CIVET authors provide help is "try every 25 until CIVET works the way you want.  A sample usage of the civet_make_joblist script for 3T images may be as follows:
 ```shell
 > civet_make_joblist input/ ADNI -- -N3-distance 50 -interp sinc -lsq12 -resample-surfaces -thickness tlink 28.28 -no-combine-surfaces -area-fwhm 56.57 -volume-fwhm 56.57 > joblist
 ```
