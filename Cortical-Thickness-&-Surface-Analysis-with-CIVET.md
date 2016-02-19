@@ -198,14 +198,30 @@ Input this:
 
 `$ qbatch -N civet job_list 8 12:00:00`
 
-### Monitoring Jobs
-After submitting your jobs, you can use the qstat command to monitor their status. When you qstat, if there is no output it means that your jobs have finished. cd into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
+### Monitoring Jobs (CIC & Scinet)
+After submitting your jobs, you can use the `qstat` command to monitor their status. When you `qstat`, if there is no output it means that your jobs have finished (meaning they ran and finished or they did not run at all and finished quickly). `cd` into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
 
 Use the following command to search through the log files for any failures:
 ```shell
-> grep fail logs/*
+> grep -i fail logs/*
+
+> grep -i error logs/*
 ```
-If this returns nothing, then the pipeline ran to completion for each of your inputs.  In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
+If this returns nothing, then the pipeline ran to completion for each of your inputs.  
+
+## Quality Control (CIC & Scinet)
+In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
+
+You can copy them in a new folder for visual inspection.
+
+```
+$ mkdir QC
+$ cp -v output/*/verify/*verify.png QC/
+```
+
+Example of the verify:
+
+![](http://i67.tinypic.com/2d00w0.png)
 
 ###Compute the average surfaces for your output
 
