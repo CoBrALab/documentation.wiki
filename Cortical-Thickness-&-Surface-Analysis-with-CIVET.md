@@ -1,6 +1,9 @@
 [CIVET](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET) is software for computing cortical surfaces and thickness maps from T1 images. 
 
-### Logging in to a workstation
+Depending if you are using CIC or Scinet, follow the instructions.
+
+## Logging in to a workstation
+### CIC
 
 At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to access a workstation (01-10).  Pick any machine you like.
 ```shell
@@ -8,7 +11,16 @@ At the CIC, we run CIVET on our compute nodes, which you can submit jobs to usin
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
 
-### Loading modules from the quarantine
+### Scinet
+
+In Scinet, log in and access a node:
+
+```
+$ ssh username@login.scinet.utoronto.ca
+$gpcdev
+```
+## Loading modules from the quarantine
+### CIC
 
 CIVET requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute node:
 ```shell
@@ -28,7 +40,13 @@ Currently Loaded Modulefiles:
   1) quarantine    2) anaconda/2.3      3) SGE-extras/1.0      4) CIVET/1.1.12       5) CIVET-extras/1.0
 ```
 
-### Setting up your folders and files
+### Scinet
+
+CIVET requieres only the CIVET/1.1.12 module
+
+`$ module load CIVET/1.1.12`
+
+### Setting up your folders and files (same for CIC & Scinet)
 
 CIVET has a required folder structure and naming convention for your input files.  Make a folder in which you will run CIVET.  cd into your project folder and make input and output folders.
 ```shell
@@ -69,7 +87,8 @@ Add characters to the end of the filename before the extension. Example: PING_P1
 rename 's/\.mnc$/_t1.mnc/' *mnc
 ```
 
-### Setting Options and Creating a job list
+## Setting Options and Creating a job list
+### CIC
 
 Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
 ```shell
@@ -96,7 +115,67 @@ If you wish to run CIVET with options different from the default settings, you m
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
 http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
 
-### Submitting jobs to the compute nodes
+### Scinet
+
+Personally, I already have a `civet_run` file that I edit according to my needs.
+
+You can make your own using `touch`:
+
+`$ touch civet_run`
+
+Then open the file in `nano`, copy this, and edit to your own needs:
+
+`$nano civet_run`
+
+```
+CIVET_FOLDER=$PWD
+PREFIX=addimex                       #MODIFY: your input file name prefix
+ID_LIST=${CIVET_FOLDER}/id_list
+
+# generate a list of IDs from the files in the input/ folder
+for i in input/*t1.mnc; do
+  bn=$(basename $i);
+  pf=${bn##${PREFIX}_};
+  id=${pf%%_t1.mnc};
+  cat <<EOF
+CIVET_Processing_Pipeline \
+-sourcedir ${CIVET_FOLDER}/input \
+-targetdir ${CIVET_FOLDER}/output \
+-prefix ${PREFIX} \
+-no-granular \
+-spawn \
+-model icbm152nl_09s \
+-N3-distance 50 \
+-interp sinc \
+-lsq12 \
+-resample-surfaces \
+-thickness tlink 28.28 \
+-no-combine-surfaces \
+-area-fwhm 56.57 \
+-volume-fwhm 56.57 \
+-mean-curvature \
+-surface-atlas /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt \
+-no-VBM \
+-run \
+$@ \
+${id}
+EOF
+echo $id >> ids
+done > job_list
+echo
+echo "File job_list contains CIVET jobs. Run the following command to run it:"
+echo "qbatch -N civet job_list 8 12:00:00 "
+echo
+```
+
+Once it is created, run it:
+
+`./civet_run`
+
+This will create the `job_list` file to run CIVET in parallel. 
+
+## Submitting jobs to the compute nodes
+### CIC
 
 Up until this point, we have not yet started the pipeline.  We simply have a file called ``joblist`` which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
 ```shell
@@ -112,6 +191,12 @@ As mentioned, you should decide on a name for your set of jobs.  Other than that
 ```shell
 > qbatch -N ADNI_civet joblist 1 8:00:00
 ```
+
+### Scinet
+
+Input this:
+
+`$ qbatch -N civet job_list 8 12:00:00`
 
 ### Monitoring Jobs
 After submitting your jobs, you can use the qstat command to monitor their status. When you qstat, if there is no output it means that your jobs have finished. cd into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
