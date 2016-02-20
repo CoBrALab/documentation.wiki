@@ -232,9 +232,28 @@ After you have your output, you can compute the average surfaces of each hemisph
 > average_surfaces lh_average.obj none none 2  /data/scratch/civet-course/complete/output/*/surfaces/ADNI_*_gray_surface_rsl_left_81920.obj
 ```
 
+### Cortical variables available
+
+With CIVET you have the following morphological variables, which are shown in the following file examples:
+
+-Cortical Volume
+File example: 
+`surfaces/prefix_id_surface_rsl_left_native_volume_40mm.txt`
+
+-Cortical Thickness
+File example: 
+`thickness/prefix_id_native_rms_rsl_tlink_20mm.txt`
+
+-Cortical Surface Area:
+File example: 
+`surfaces/prefix_id_mid_surface_rsl_left_native_area_40mm.txt`
+
+-Mean Curvature
+File example: 
+`thickness/prefix_id_native_mc_rsl_20mm_left.txt`
+
 ### Statistical Analysis in RMINC
 We now move to use RMINC to investigate out output. If you are using Scinet, then you need to have R, Minc-toolkit and RMINC installed in your local computer and download the output from CIVET. From here on the tutorial applies to the use of R in any environment. 
-
 
 Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
 ```shell
@@ -270,6 +289,8 @@ R> data$Age
 [16] 76.5 87.8 84.5 69.5 69.5 72.0 73.5 70.8 78.6 57.1 78.3 72.0 71.5 80.8 76.9
 [31] 75.5 76.4 68.5 78.6 85.3 71.3 70.0 84.6 72.9 89.1
 ```
+
+This example shows Cortical Thickness.
 
 Now we make a column that encodes all of the cortical thickness files from the CIVET output.
 Create a new column called data$left_thickness that contains references to all of the files:
