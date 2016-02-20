@@ -237,19 +237,27 @@ After you have your output, you can compute the average surfaces of each hemisph
 With CIVET you have the following morphological variables, which are shown in the following file examples:
 
 -Cortical Volume
+
 File example: 
+
 `surfaces/prefix_id_surface_rsl_left_native_volume_40mm.txt`
 
 -Cortical Thickness
+
 File example: 
+
 `thickness/prefix_id_native_rms_rsl_tlink_20mm.txt`
 
--Cortical Surface Area:
+-Cortical Surface Area
+
 File example: 
+
 `surfaces/prefix_id_mid_surface_rsl_left_native_area_40mm.txt`
 
 -Mean Curvature
+
 File example: 
+
 `thickness/prefix_id_native_mc_rsl_20mm_left.txt`
 
 ### Statistical Analysis in RMINC
