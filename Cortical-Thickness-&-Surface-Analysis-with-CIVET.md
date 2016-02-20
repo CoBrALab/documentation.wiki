@@ -231,7 +231,10 @@ After you have your output, you can compute the average surfaces of each hemisph
 ```
 
 ### Statistical Analysis in RMINC
-We now move to use RMINC to investigate out output.  Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
+We now move to use RMINC to investigate out output. If you are using Scinet, then you need to have R, Minc-toolkit and RMINC installed in your local computer and download the output from CIVET. From here on the tutorial applies to the use of R in any environment. 
+
+
+Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
 ```shell
 module load R/3.1.1
 module load minc-toolkit/1.0.01
