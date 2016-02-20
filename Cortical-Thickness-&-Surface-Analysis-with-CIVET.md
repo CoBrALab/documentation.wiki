@@ -223,6 +223,8 @@ Example of the verify:
 
 ![](http://i67.tinypic.com/2d00w0.png)
 
+Make sure the last row, which is showing the borders of the cortex, doesn't show big errors.
+
 ###Compute the average surfaces for your output
 
 After you have your output, you can compute the average surfaces of each hemisphere using the `average_surface` command.  
