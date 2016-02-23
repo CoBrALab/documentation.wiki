@@ -71,5 +71,5 @@ If all went well, you should get only the ROI data.
 
 ![](http://i63.tinypic.com/qna1hk.png)
 
-![](ttp://i64.tinypic.com/4ifqeq.png)
+![](http://i64.tinypic.com/4ifqeq.png)
 
