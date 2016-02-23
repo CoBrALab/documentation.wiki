@@ -49,4 +49,10 @@ Make sure the output has the flag -old_style_file or it will create it with a he
 
 * Use those files to do your statistics in R.
 
+As in, make a new column with the ROI files in R.
+
+`R> database_8_forR_noCC$left_thick_rois <- paste("/media/INP_MRI_Backup/projects/INP/conectome_inp/analysis/structural/ct2/roi_thickness/","addimex_",database_8_forR_noCC$id,"_native_rms_rsl_tlink_28.28mm_left_rois.txt", sep="")`
+
 * Use the "mask" file you've created in `vertexFDR(....., mask="thefile.txt")` to limit FDR calculations to only that area.
+
+## Under construction
