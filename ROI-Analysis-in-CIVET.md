@@ -53,6 +53,23 @@ As in, make a new column with the ROI files in R.
 
 `R> database_8_forR_noCC$left_thick_rois <- paste("/media/INP_MRI_Backup/projects/INP/conectome_inp/analysis/structural/ct2/roi_thickness/","addimex_",database_8_forR_noCC$id,"_native_rms_rsl_tlink_28.28mm_left_rois.txt", sep="")`
 
-* Use the "mask" file you've created in `vertexFDR(....., mask="thefile.txt")` to limit FDR calculations to only that area.
+* Load the mask into R
 
-## Under construction
+* Use the "mask" file you've created in `mincFDR.mincMultiDim(....., mask=mask)` to limit FDR calculations to only that area.
+
+`R> mincFDR.mincMultiDim(vs_rthick_rois, mask = AAL_atlas_right_mask)`
+
+* Write the ROI data to visualize
+
+`write.table(x=vs_lthick_rois[,"tvalue-groupHC"], col.names=FALSE, row.names=FALSE, file="ROI_test.txt")`
+
+* The  output file (i.e. "ROI_test.txt") will have NA values in the non-ROI areas, so replace with "0".
+
+`sed -i 's/NA/0/g' ROI_test.txt`
+
+If all went well, you should get only the ROI data.
+
+![](http://i63.tinypic.com/qna1hk.png)
+
+![](ttp://i64.tinypic.com/4ifqeq.png)
+
