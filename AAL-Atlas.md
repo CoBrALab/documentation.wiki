@@ -15,11 +15,11 @@ The package includes:
 2. AAL_atlas_right.txt: 163842 labels for the ICBM surface model on right hemisphere 
 3. AAL_license.txt: reference and license agreement
 
-Note that: 1. bilateral labels are different 
-           2. the labelling number and regional name are consistent with the orignal 
-              reference (Tzourio-Mazoyer et al., 2002, Neuroimage).
-           3. the ICBM surface model refers to the surface after resampling (i.e. surface  
-              registration) to the averaged surface model (Lyttelton et al., 2007, Neuroimage).  
+Note that: 
+
+1. bilateral labels are different 
+2. the labelling number and regional name are consistent with the original reference (Tzourio-Mazoyer et al., 2002, Neuroimage).
+3. the ICBM surface model refers to the surface after resampling (i.e. surface registration) to the averaged surface model (Lyttelton et al., 2007, Neuroimage).  
 
 ## Viewing the AAL Atlas
 
