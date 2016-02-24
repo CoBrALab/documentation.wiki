@@ -40,7 +40,7 @@ In the image below you can see my my_all_out.csv file. Notice column A has the I
 
 ![](http://i65.tinypic.com/286vhh1.png)
 
-In this example you will delete columns B, C and D. And so forth, you have to delete all columns without headers (they are 16 columns in total). Look through all the file to be sure you deleted all headerless columns.
+In this example you would delete columns B, C and D. And so forth, you have to delete all columns without headers (they are 16 columns in total). Look through all the file to be sure you deleted all headerless columns.
 
 * The output headers have all the information you need. It tells you the number in AAL atlas, the code and the name of the area, as well as the type of information being shown (SA = surface area, CT= thickness). The output CSV file has SA and CT for left and right. The first 39 columns have left lobe sa, then you get right lobe, and so forth.
 
