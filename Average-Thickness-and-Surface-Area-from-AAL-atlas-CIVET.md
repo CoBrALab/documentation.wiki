@@ -6,6 +6,12 @@ Raihaan provided a good, but a bit messy, script to do this. It works.
 
 ## Method
 
+* You need to specify in CIVET the use of the AAL Atlas as such:
+
+```-surface-atlas /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt```
+
+IF YOU DON'T, IT WON'T WORK.
+
 * Make a new directory where you will copy the thickness and sa files.
 
 `mkdir lobe_averages`
