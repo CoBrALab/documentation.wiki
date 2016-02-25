@@ -3,6 +3,7 @@
 At the moment is quite difficult due to RMINC, but Gabriel made a small workaround.
 
 * This only works if you ran CIVET using the surface information from the AAL or any other atlas (here we used the AAL).
+* You NEED to run CIVET with specifying the [AAL Atlas](https://github.com/CobraLab/documentation/wiki/AAL-Atlas).
 * Take a look at the AAL readme, and figure out which ROIs are of interest, note their numbers.
 * Create a "masking AAL" file, by using sed code to replace all labels not of interest with 0 in the AAL_left and AAL_right, while setting all numbers of interest to 1.
 
@@ -72,4 +73,3 @@ If all went well, you should get only the ROI data.
 ![](http://i63.tinypic.com/qna1hk.png)
 
 ![](http://i64.tinypic.com/4ifqeq.png)
-
