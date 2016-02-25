@@ -3,7 +3,12 @@
 At the moment is quite difficult due to RMINC, but Gabriel made a small workaround.
 
 * This only works if you ran CIVET using the surface information from the AAL or any other atlas (here we used the AAL).
-* You NEED to run CIVET with specifying the [AAL Atlas](https://github.com/CobraLab/documentation/wiki/AAL-Atlas), meaning you either have to specify it in your command window or in the civet_run file for Scinet as such: `-surface-atlas /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt`. If you don't do this, it won't work.
+* You NEED to run CIVET with specifying the [AAL Atlas](https://github.com/CobraLab/documentation/wiki/AAL-Atlas), meaning you either have to specify it in your command window or in the civet_run file for Scinet as such: 
+
+```-surface-atlas /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt```
+
+If you don't do this, it won't work.
+
 * Take a look at the AAL readme, and figure out which ROIs are of interest, note their numbers.
 * Create a "masking AAL" file, by using sed code to replace all labels not of interest with 0 in the AAL_left and AAL_right, while setting all numbers of interest to 1.
 
