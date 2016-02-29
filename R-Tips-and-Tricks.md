@@ -1,3 +1,23 @@
+# How to summarize a dataframe by arbirary groups
+
+```R
+library(doBy)
+#> Loading required package: survival
+#> Loading required package: splines
+
+# Run the functions length, mean, and sd on the value of "change" for each group, 
+# broken down by sex + condition
+cdata <- summaryBy(change ~ sex + condition, data=data, FUN=c(length,mean,sd))
+cdata
+#>   sex condition change.length change.mean change.sd
+#> 1   F   aspirin             5   -3.420000 0.8642916
+#> 2   F   placebo            12   -2.058333 0.5247655
+#> 3   M   aspirin             9   -5.411111 1.1307569
+#> 4   M   placebo             4   -0.975000 0.7804913
+
+```
+
+
 # How to make histograms to visualise your data
 
 ```R
