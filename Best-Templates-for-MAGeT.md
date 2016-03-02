@@ -110,7 +110,7 @@ Here is a quote from Raihaan:
 
 ![](http://i63.tinypic.com/25gaseg.jpg)
 
-### Example of good registration
+### Example of good registration:
 
 ![](http://i66.tinypic.com/2cfyy2r.jpg)
 
