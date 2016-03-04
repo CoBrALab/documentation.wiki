@@ -1,0 +1,54 @@
+So you want to run 2 level model building version of pydpiper?
+
+Why: You have MRI scans and want to know if there are volume differences between groups (e.g. stimulated animals vs not, or mutant vs not), AND you have a longitudinal design with multiple scans per subject over time.
+
+Note: This volumetric assay is deformation based (it stretches and fits your brain images to an average and asks HOW MUCH stretching or shrinking was needed to make a single scan overlap with said average). It gives you an estimate of this for every voxel (a jacobian) which you can then test statistically at every voxel. Then you can map these statistics back onto the average to see where groups are different and in what way (bigger or smaller). If you want raw volumes, MAGeT brain is probably a better idea.
+
+The following example deals with a longitudinal mouse experiment done at the CIC.
+
+#Running
+
+1) Make a directory for your run.
+
+2) Make a csv file in this directory with a list of all the ABSOLUTE PATHS of scans you want to include. E.g. /data/chamal/projects/dan/scans/mincs/subject1scan1.mnc
+
+a) The first column contains paths to each scan at the first timepoint, the second column for the second timepoint, etc.
+
+b) Each row is assumed to be a different subject. Subjects must have at least two timepoints or the pipeline will fail. 
+
+c) Don't put in headers at the top of the columns, don't put subject number in the rows. Only paths.
+
+3) Make a script for the run in the directory. Here is an example:
+
+    module load anaconda/2.3
+    module load minc-toolkit/1.9.10
+    module load pyminc/0.41
+    module load minc-stuffs
+    module load pydpiper/1.15
+
+    twolevel_model_building.py --verbose --pipeline-name=20160217acuablong \
+    --num-executors 80 \
+    --lsq6-simple \
+    --init-model /opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1.mnc \
+    --lsq12-subject-matter mousebrain \
+    mnclist.csv
+
+a) "twolevel_model_building.py" is the program that runs the pipeline
+
+b) Type "twolevel_model_building.py --help" to get options for the command.
+
+c) "verbose" means the terminal will talk to you as the cluster
+
+c) Name your pipeline. This one is called "20160217acuablong".
+
+d) You must specific the number of executors (processing units) to use.
+
+e) The lsq6 stage involves the initial major alignment by rotation. This script used "simple", which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use "--lsq6-large-rotations" which tests a large amount of orientations before settling on a best fit.
+
+f) The "init-model" is where you tell the script which atlas to use. Do so!
+
+g) The finer adjustments in lsq12 must be told if they are trying to fit a human or mouse brain.
+
+h) Finally, you must point the script at the csv you previously made with all the absolute paths to scans listed.
+
+4) Run your script. In the mean time you can ponder, why am I running this script? What do I hope to accomplish? Am I happy with the choices I've made? Why am I here? What is existence? And so on. The point is, you'll have a lot of time.
