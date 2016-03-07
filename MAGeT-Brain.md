@@ -267,6 +267,14 @@ As a note, if you want to include more subjects at a later stage, you just input
 
 ### Quality Control
 
+There are two methods:
+
+1. The [Automatized Image Method](https://github.com/CobraLab/documentation/wiki/Quality-Control-MAGeT-Brain).
+
+or
+
+2. The long but more precise:
+
 Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
 
 `$ cp -v output/fusion/majority_vote/* labels/`
