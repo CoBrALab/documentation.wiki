@@ -73,7 +73,7 @@ printf "\n";
 done
 
 ```
-
+Make sure the file definitions inside the Shell script are similar to yours (ie, 28.28 mm).
 
 * Place `get-aal.sh`, `header_good.csv` and ALL your lobe_areas and lobe_thickness .dat files into the same folder.  
 
