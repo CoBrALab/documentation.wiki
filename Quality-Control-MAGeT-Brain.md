@@ -13,13 +13,13 @@ $ git clone https://github.com/CobraLab/MAGeTDocker.git
 3. Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop. Importantly, you need to copy the `labels_colors.map` file inside the main folder or it won't run.
 
 ```
-cd MyMagetfolder
+$ cd MyMagetfolder
 
-mkdir QC
+$ mkdir QC
 
-cp -v ~/MAGeTDocker/labels_colors.map .
+$ cp -v ~/MAGeTDocker/labels_colors.map .
 
-for file in input/subjects/brains/*.mnc; do mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
+$ for file in input/subjects/brains/*.mnc; do mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
 
 ```
 
