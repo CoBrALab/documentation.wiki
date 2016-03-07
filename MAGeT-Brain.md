@@ -267,6 +267,10 @@ As a note, if you want to include more subjects at a later stage, you just input
 
 ### Quality Control
 
+Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
+
+`$ cp -v output/fusion/majority_vote/* labels/`
+
 There are two methods:
 
 1. The [Automatized Image Method](https://github.com/CobraLab/documentation/wiki/Quality-Control-MAGeT-Brain).
@@ -275,11 +279,7 @@ or
 
 2. The long but more precise:
 
-Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
-
-`$ cp -v output/fusion/majority_vote/* labels/`
-
-For the time being, the only way to do proper quality control is to check each subject's brain against each label. You can do this by downloading the data where you can use Register or Display, then check each one.
+Check each subject's brain against each label. You can do this by downloading the data where you can use Register or Display, then check each one.
 
 `$ Display -gray input/subjects/brains/subject1.mnc -label labels/subject1_labels.mnc`
 
@@ -299,4 +299,3 @@ This will only print out on screen all of the corresponding volumes.  Ideally yo
 
 Note that the first line indicates the label number.  The user must already know what label number is associated to which structure (you can check the atlas README or the atlas page in here). 
 In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
-
