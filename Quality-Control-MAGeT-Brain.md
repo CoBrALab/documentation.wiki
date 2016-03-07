@@ -1,0 +1,30 @@
+# Quality Control for MAGeT Brain
+
+After finishing MAGeT Brain, you can produce PNG images of each subject for QC.
+
+1. You need several tools in the [MAGeT Docker](https://github.com/CobraLab/MAGeTDocker).
+
+```
+$ git clone https://github.com/CobraLab/MAGeTDocker.git
+```
+
+2. Add the path for MAGeTDocker in the `bashrc`.
+
+3. Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop. Importantly, you need to copy the `labels_colors.map` file inside the main folder or it won't run.
+
+```
+cd MyMagetfolder
+
+mkdir QC
+
+cp -v ~/MAGeTDocker/labels_colors.map .
+
+for file in input/subjects/brains/*.mnc; do mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
+
+```
+
+4. You should be able to see PNG files for each subject.
+
+Example:
+
+![](http://i65.tinypic.com/wtejhe.png) 
