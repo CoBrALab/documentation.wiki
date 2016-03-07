@@ -8,7 +8,7 @@ After finishing MAGeT Brain, you can produce PNG images of each subject for QC.
 $ git clone https://github.com/CobraLab/MAGeTDocker.git
 ```
 
-* Add the path for MAGeTDocker in the `bashrc`.
+* Add the path for MAGeTDocker to the `bashrc`.
 
 * Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop. Importantly, you need to copy the `labels_colors.map` file inside the main folder or it won't run.
 
