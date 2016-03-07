@@ -23,7 +23,7 @@ for file in input/subjects/brains/*.mnc; do mincmontage -isostep 1 -slices 16 $f
 
 ```
 
-4. You should be able to see PNG files for each subject.
+4. You should be able to see PNG files for each subject. Make sure the labels (in color) match the brain areas you are studying.
 
 Example:
 
