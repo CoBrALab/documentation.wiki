@@ -96,4 +96,8 @@ And summon the image with
 
     eog *_secondlevel/*_QC.png
 
-Again, check if everything is roughly the same size and orientation, with a pretty average.
+Again, check if everything is roughly the same size and orientation, with a pretty average. There should be one image this time as all subject's averages are present and registered to a final one. As such, the number of mnc's shown here is subject number + 1.
+
+#Looking at Results
+
+Great so everything worked out honky dory
