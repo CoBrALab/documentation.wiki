@@ -100,4 +100,6 @@ Again, check if everything is roughly the same size and orientation, with a pret
 
 #Looking at Results
 
-Great so everything worked out honky dory
+Great so everything worked out honky dory, but where do your results live? How do you make fancy brain maps to impress the boss? WHAT DOES IT ALL MEAN?
+
+1) 
