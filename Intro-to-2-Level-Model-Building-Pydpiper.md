@@ -57,4 +57,43 @@ h) Finally, you must point the script at the csv you previously made with all th
 
 So your terminal seems to be accepting commands again, so your pipeline run finished... or did it? How can you tell? Did it do a good job? QC'ing is a must before moving on to look at your results. Your results are meaningless if the process failed at some point.
 
-1) Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average).
+1) Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you're the kind of person who can make sense of that. For everyone else who's not a computer or Gabe, move to step 2.
+
+2) Load the "minc-tools" module. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
+
+    # set scale to 1 for human data, and to 20 for mouse data
+    scale=20;
+    for nlindir in *_firstlevel/*_nlin;
+      do topleveldir=`dirname $nlindir`;
+      subjectbase=`basename $nlindir _nlin`;
+      for subj in ${topleveldir}/${subjectbase}_processed/*/resampled/*final-nlin.mnc;
+        do subjbase=`basename $subj .mnc`;
+        mincpik -clobber -scale $scale  --triplanar $subj /tmp/${subjectbase}_sample_${subjbase}.png;
+      done;
+      mincpik -clobber  -scale $scale   --triplanar ${nlindir}/*nlin-3.mnc /tmp/${subjectbase}_avg.png;
+      montage -geometry +2+2 /tmp/${subjectbase}_avg.png /tmp/${subjectbase}_sample_*png ${topleveldir}/${subjectbase}_QC.png;
+    done
+
+Now look at those .png's with
+
+    eog  *_firstlevel/*_QC.png
+
+What you'll see is each subject pop up one at a time. Three slices at different orientations for each scan appear. So if subject 1 has 3 timepoints, three scans (with 3 orientations each) show up plus the final average (also 3 orientations). The average is the one on the bottom right. Check to make sure the orientations and sizes are similar and in the same place. Press right arrow key to move to the next subject's scans and average. If you have 17 subjects for instance, you will have 17 of these to go through.
+
+3) Now it's time to QC the second level registrations. Create the image with
+
+    for secondlevelnlin in *_secondlevel/*_nlin;
+      do secondleveltopdir=`dirname $secondlevelnlin`;
+      for subjavg in ${secondleveltopdir}/second_level_processed/*/resampled/*final-nlin.mnc;
+        do subjavgbase=`basename $subjavg .mnc`;
+        mincpik -clobber -scale $scale  --triplanar $subjavg /tmp/second_level_sample_${subjavgbase}.png;
+      done
+      mincpik -clobber -scale $scale  --triplanar *_secondlevel/*_nlin/*nlin-3.mnc /tmp/second_level_avg.png;
+      montage -geometry +2+2 /tmp/second_level_avg.png /tmp/second_level_sample_*.png ${secondleveltopdir}/secondlevel_QC.png
+    done
+
+And summon the image with
+
+    eog *_secondlevel/*_QC.png
+
+Again, check if everything is roughly the same size and orientation, with a pretty average.
