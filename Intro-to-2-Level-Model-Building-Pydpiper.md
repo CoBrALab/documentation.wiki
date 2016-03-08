@@ -37,7 +37,7 @@ a) "twolevel_model_building.py" is the program that runs the pipeline
 
 b) Type "twolevel_model_building.py --help" to get options for the command.
 
-c) "verbose" means the terminal will talk to you as the cluster
+c) "verbose" means the terminal will talk to you as the cluster crunches through the steps of the pipeline.
 
 c) Name your pipeline. This one is called "20160217acuablong".
 
@@ -52,3 +52,9 @@ g) The finer adjustments in lsq12 must be told if they are trying to fit a human
 h) Finally, you must point the script at the csv you previously made with all the absolute paths to scans listed.
 
 4) Run your script. In the mean time you can ponder, why am I running this script? What do I hope to accomplish? Am I happy with the choices I've made? Why am I here? What is existence? And so on. The point is, you'll have a lot of time.
+
+#Quality Control
+
+So your terminal seems to be accepting commands again, so your pipeline run finished... or did it? How can you tell? Did it do a good job? QC'ing is a must before moving on to look at your results. Your results are meaningless if the process failed at some point.
+
+1) Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average).
