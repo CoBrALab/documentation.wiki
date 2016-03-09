@@ -154,34 +154,34 @@ Your templates folder should be populated with 21 images from your subject set. 
 Your 21 templates should be chosen as a demographically representative set of your subject set.  Choose a representative number of patients and controls, and try to achieve a similar gender and age spread as well. You could also use the alternative method mentioned [here](https://github.com/CobraLab/documentation/wiki/Best-Templates-for-MAGeT).
 
 ### Atlases 
-The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum ([https://github.com/CobraLab/atlases](https://github.com/CobraLab/atlases)).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself.  
+The inputs at the atlas level consist of an atlas brain, as well as a corresponding label or segmentation file for each atlas brain.  These serve as the starting point for MAGeTbrain.  CobraLab provides atlases for subcortical structures (striatum, thalamus, gp), hippocampus subfields, amygdala and cerebellum ([https://github.com/CobraLab/atlases](https://github.com/CobraLab/atlases)).  You may clone a copy of the atlases repository to your home folder, so that you have a copy of the labels for yourself. Or, if you are in Scinet copy them from '/project/m/mchakrav/atlases' 
 
 The atlas brains live on scinet, as they are too large to store on github.  It is important to note that the labels for subcortical structures (thal, gp, striatum) are painted on one brain, while hyppocampus, amygdala and cerebellum labels are painted on a different set of 5 atlas brains. Make sure you use the correct `brain` `label` combination.  
 
 For subcortical labels, you require the atlas brain:
 ```
-/home/m/mchakrav/patelmo6/models/colin27-subcortical/brains/colin27_t1_tal_lin.mnc
+/project/m/mchakrav/atlases/colin27-subcortical/brains/colin27_t1_tal_lin.mnc
 ```
 For hippocampus, amygdala or cerebellum, you require the five atlas brains in:
 ```
-/home/m/mchakrav/patelmo6/models/brains/*mnc
+/project/m/mchakrav/atlases/Hippocampus_amygdala/brains/*.mnc
+/project/m/mchakrav/atlases/cerebellum/brains/*.mnc
 ```
 
 Copy the appropriate atlas brains into your `input/atlases/brains/` folder.  For subcortical, this would be done using the following command:
 ```
-> cp /home/m/mchakrav/patelmo6/models/colin27-subcortical/brains/colin27_t1_tal_lin.mnc input/atlases/brains
+> cp /project/m/mchakrav/atlases/colin27-subcortical/brains/colin27_t1_tal_lin.mnc input/atlases/brains
 > ls input/atlases/brains
 colin27_t1_tal_lin.mnc
 ```
 For hippocampus, amygdala or cerebellum, you would instead do the following:
 ```
-> cp /home/m/mchakrav/patelmo6/models/brains/*mnc input/atlases/brains
+> cp /project/m/mchakrav/atlases/Hippocampus_amygdala/brains/*.mnc input/atlases/brains
 > ls input/atlases/brains
 brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 ```
 
-In similar fashion, copy the required labels into the `input/atlases/labels` folder.  It is important to note that at this point, you can only run one label set at a time.  If I want both hippocampus and amygdala segmentations, MAGeTbrain's current configuration will not allow me to place labels from both of those label sets into my input folder. 
-I would have to do one run with hippocampus labels, and a separate run with amygdala labels, meaning they need to be a whole other folder and process from the beginning. For example, you can have a folder called `maget_subcort` and another called `maget_hippo`, separated from each other.  
+In similar fashion, copy the required labels into the `input/atlases/labels` folder.  It is important to note that at this point, you can only run one label set at a time.  For example, you can have a folder called `maget_subcort` and another called `maget_hippoamyg`, separated from each other.  
 
 Further to this point, MAGeTbrain expects a certain naming convention between your atlas brains and labels.  If I have an atlas brain titled `brain1.mnc`, in `input/atlases/brains`, I must have a `brain1_labels.mnc` in `input/atlases/labels`.  
 
