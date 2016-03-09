@@ -69,11 +69,11 @@ This is done the same as for the `simplified` branch ([https://github.com/CobraL
  ### Model
 This input only applies to the morphology pipeline.  The model provides a common space in which to investigate morphological displacements.  The surface objects also live at the model level.  Similar to atlases, there is one model for subcortical structures and another for hippocampus/amygdala/cerebellum.  MAGeTbrain expects input transforms as well, which are calculated transforms from the model to the atlas or atlases.
 
-For convenience, pipeline ready model folders have already been set up under `/home/m/mchakrav/patelmo6/models/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder. Importantly, the file or files inside `brains` have to match the name of the files in the `xfms` folder with a `to_` prefix (i.e. `brains/brain1.mnc` | `xfms/to_brain1.xfm`).  For example, if I am interested in the hippocampus, I would do the following:
+For convenience, pipeline ready model folders have already been set up under Scinet `/project/m/mchakrav/atlases/morpho_models`.  There, you will find one folder for subcortical runs, and another for hippocampus, amygdala or cerebellum runs.  Depending on your structures of interest, copy the appropriate .mnc file to your `input/model/brains` folder, the appropriate objects to your `input/model/objects` folder, and the appropriate transforms to your `input/model/xfms` folder. Importantly, the file or files inside `brains` have to match the name of the files in the `xfms` folder with a `to_` prefix (i.e. `brains/brain1.mnc` | `xfms/to_brain1.xfm`).  For example, if I am interested in the hippocampus, I would do the following:
 ```
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
-> cp /home/m/mchakrav/patelmo6/models/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
+> cp /project/m/mchakrav/atlases/morpho_models/hc_amyg_cerebellum/model/brains/model.mnc input/model/brains
+> cp /project/m/mchakrav/atlases/morpho_models/hc_amyg_cerebellum/model/objects_hc/*obj input/model/objects
+> cp /project/m/mchakrav/atlases/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms
 ```
 
 Example of the input folders' files for the Colin brain (thalamus, globus pallidus, striatum):
