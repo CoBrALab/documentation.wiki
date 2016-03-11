@@ -116,8 +116,47 @@ c) The csv should contain columns with the jacobians you're interested in, liste
 
 Note: These folders are named after your first timepoint scan names, but don't be fooled, info for all of your scanning timepoints is contained within each!
 
-Inside each of the "whatever_processed" folders here are folders for each timepoint for that subject. Inside each of those folders is a stats-volumes folder for that one scan. Inside this finially is where your Jacobians live. But there are many.
+Inside each of the "whatever_processed" folders here are folders for each timepoint for that subject. Inside each of those folders is a stats-volumes folder for that one scan. Inside this finially is where your Jacobians live. But there are many. What to choose?
 
 Absolute Jacobians tell you how much overall deformation was necessary, taking into account major brain size differences. It ignores the major linear-scaling steps. So if one mouse had a huge brain compared to the rest, it's deformations are going to be massive. This can obscure more subtle effects, so you're likely going to want to look at...
 
-Relative Jacobians have the overall brain size pre-accounted for because they use the major linear scaling steps. here, your one massive mouse brain will not stand out. instead, relative Jacobians 
+Relative Jacobians have the overall brain size pre-accounted for because they use the major linear scaling steps. Here, your one massive mouse brain will not stand out. Instead, relative Jacobians will indicate relative size differences. So if your male mice brains (which are bigger absolutely) shrink 10%, they'll show up as having gotten relatively smaller over time.
+
+The next thing to look at is blurring factor, which shows up near the end of the file (0.1,0.2,0.5,1). This allows some amount of deformation "bleeding" from one voxel to the nearby voxels. Some amount of influence on neighbouring voxels is necessary. It's unlikely that only a single voxel would grow or shrink in isolation, it must "tug" on surrounding tissue. It smooths out the deformation field which you can imagine as a 3D grid embedded in your scans.
+
+Finally, use Jacobians ending in common. Because reasons.
+
+The csv can be filled out with the Jacobian absolute paths by clever use of "paste" function, but that is not included here because I can't remember how to do that.
+
+3) Wow! Step 2 was long. In the terminal, navigate to the folder you made in step 1 for the statistical analysis. Load up the following modules in this order: R, rstudio, minc-toolkit, anaconda, pyminc, minc-stuffs, RMINC, R-extras.
+
+4) Start rstudio by typing "rstudio". Intuitive!
+
+5) Set the working directory for rstudio to the folder that you made for this analysis.
+
+6) Write and run a script to model your Jacobians. Example below:
+
+    library(ggplot2)
+    library(RMINC)
+    library(lme4)
+    #load necessary libraries
+    squeak<-read.csv(file="jacobian.csv",head=TRUE,sep=",")
+    #make thing called squeak which summons your csv with jacobians
+    squeak$sex = relevel(squeak$sex, ref = "f")
+    #set female as default for comparison
+    squeak$treat_group = relevel(squeak$treat_group, ref = "sham")
+    #set sham as default for comparisons
+    filtered.squeak = subset(squeak, ! squeak$treat_group == "none")
+    #subset data to exclude skullhole controls "!" means do not include
+    cheese<-mincLmer(reljacob02 ~ treat_group*week + sex +(1|mouse_batch) + (week-1|mouse_batch), filtered.squeak, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
+    #actual model. things after + are covariates (sex) and | expressions are random effects to be taken out (1st takes out individual varience in intercept, 2nd allows for individual slopes) 
+    cheese = mincLmerEstimateDF(cheese)
+    #degrees of freedom estimator
+    FDR = mincFDR(cheese, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
+    #do FDR correction on cheese
+    FDR
+    #displays FDR stuff
+    mincWriteVolume(cheese, "LMER_treat_groupstim:timepoint3.mnc", column = 'tvalue-treat_groupstim:timepoint3')
+    #makes a minc file that puts your t values onto voxels, choose column of tstats from the FDR output
+    mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
+    #makes a minc file that puts your t values onto voxels
