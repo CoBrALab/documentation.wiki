@@ -102,4 +102,12 @@ Again, check if everything is roughly the same size and orientation, with a pret
 
 Great so everything worked out honky dory, but where do your results live? How do you make fancy brain maps to impress the boss? WHAT DOES IT ALL MEAN?
 
-1) 
+1) As always, make a folder to run your analysis in.
+
+2) Make a csv with your subjects, whatever information you might want to include in your model (timepoint will be present because 2 level model building is longitudinal, then sex, genotype etc) and whatever jacobians you're interested in.
+
+a) For R to do statistics on your csv, its easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. So have subject number in one column, sex in another, etc.
+
+!(http://s27.postimg.org/d0o6rfvg3/Screenshot_from_2016_03_11_13_45_54.png)
+
+b) When it comes to scan timepoint however, you'll have multiple ones. R likes to have one row per scan, so instead of having just one row per subject, 
