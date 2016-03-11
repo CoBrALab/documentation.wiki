@@ -108,6 +108,6 @@ Great so everything worked out honky dory, but where do your results live? How d
 
 a) For R to do statistics on your csv, its easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. So have subject number in one column, sex in another, etc.
 
-![(http://s27.postimg.org/d0o6rfvg3/Screenshot_from_2016_03_11_13_45_54.png)]
+![](http://s27.postimg.org/d0o6rfvg3/Screenshot_from_2016_03_11_13_45_54.png)
 
 b) When it comes to scan timepoint however, you'll have multiple ones. R likes to have one row per scan, so instead of having just one row per subject, 
