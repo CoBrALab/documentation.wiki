@@ -106,8 +106,18 @@ Great so everything worked out honky dory, but where do your results live? How d
 
 2) Make a csv with your subjects, whatever information you might want to include in your model (timepoint will be present because 2 level model building is longitudinal, then sex, genotype etc) and whatever jacobians you're interested in.
 
-a) For R to do statistics on your csv, its easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. So have subject number in one column, sex in another, etc.
+a) For R to do statistics on your csv, its easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. Underscores are fine though. So have subject number in one column, sex in another, etc.
 
 ![](http://s27.postimg.org/d0o6rfvg3/Screenshot_from_2016_03_11_13_45_54.png)
 
-b) When it comes to scan timepoint however, you'll have multiple ones. R likes to have one row per scan, so instead of having just one row per subject, 
+b) When it comes to scan timepoint however, you'll have multiples. R likes to have one row per scan, so the csv shown above simply runs through all the subjects for timepoint 1, then repeats all subjects (and all their other info) for timepoint 2 and then again for timepoint 3. R doesn't mind redundancy and doesn't care if subject 1a is listed as female 3 separate times or just once. We organize things this way so that every scan can have an associated jacobian (deformation value) file listed with it.
+
+c) The csv should contain columns with the jacobians you're interested in, listed as absolute paths. So where do you find them? You're probably interested in the deformations needed to match each scan to the final average, so in your analysis folder for running the 2 level model building, check the "pipelinename_firstlevel" folder. Inside are a series of folders with different steps of registration for all of your subjects.
+
+Note: These folders are named after your first timepoint scan names, but don't be fooled, info for all of your scanning timepoints is contained within each!
+
+Inside each of the "whatever_processed" folders here are folders for each timepoint for that subject. Inside each of those folders is a stats-volumes folder for that one scan. Inside this finially is where your Jacobians live. But there are many.
+
+Absolute Jacobians tell you how much overall deformation was necessary, taking into account major brain size differences. It ignores the major linear-scaling steps. So if one mouse had a huge brain compared to the rest, it's deformations are going to be massive. This can obscure more subtle effects, so you're likely going to want to look at...
+
+Relative Jacobians have the overall brain size pre-accounted for because they use the major linear scaling steps. here, your one massive mouse brain will not stand out. instead, relative Jacobians 
