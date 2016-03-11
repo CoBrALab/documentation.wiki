@@ -134,7 +134,7 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
 
 5) Set the working directory for rstudio to the folder that you made for this analysis.
 
-6) Write and run a script to model your Jacobians. Example below:
+6) Write and run a script to model your Jacobians. Example below with commentary:
 
     library(ggplot2)
     library(RMINC)
@@ -149,7 +149,7 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
     filtered.squeak = subset(squeak, ! squeak$treat_group == "none")
     #subset data to exclude skullhole controls "!" means do not include
     cheese<-mincLmer(reljacob02 ~ treat_group*week + sex +(1|mouse_batch) + (week-1|mouse_batch), filtered.squeak, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
-    #actual model. things after + are covariates (sex) and | expressions are random effects to be taken out (1st takes out individual varience in intercept, 2nd allows for individual slopes) 
+    #actual model. things after + are covariates (sex) and | expressions are random effects to be taken out (1st takes out individual varience in intercept, 2nd allows for individual slopes), reljacob02 is the column header that contained the absolute paths for jacobian files
     cheese = mincLmerEstimateDF(cheese)
     #degrees of freedom estimator
     FDR = mincFDR(cheese, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
@@ -160,3 +160,27 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
     #makes a minc file that puts your t values onto voxels, choose column of tstats from the FDR output
     mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
     #makes a minc file that puts your t values onto voxels
+
+a) Reference groups set that condition as 0. So if your reference group is female and you inquire about what effects sex has, it'll display where males are smaller or larger than females. 
+
+b) In this case, the data csv is "filtered" to ignore subjects whose "treat_group" is none.
+
+c) The linear mixed effect model (LMER) formula will be different depending on how you want to build your model and what you want to test. (I'll add to this section when I have a better grasp of what's going on here). "filtered.squeak" is the data frame you're calling from. Note that you can input a mask which greatly speeds up the program because it tells R where NOT to compute the model.
+
+d) Degrees of freedom is so messy for LMERs that an entire program is called here to estimate how many there are for the purposes of statistical testing.
+
+e) FDR or "false discovery rate" corrects for multiple comparisons and the chance of finding significant results  when doing the same test over and over and over again. You expect some things to pass by chance. You can see if any voxels pass significance (have different slopes, aka getting bigger or smaller over timepoints on average by group), and at what t-values are necessary to pass at what thresholds you set.
+
+f) You can then map these T-values by writing them into a minc file. The FDR output has different columns testing various aspects of your model. Above, "tvalue-week" was the column showing t-values for timepoint effects for instance.
+
+6) Once you written your t-values into a minc, you can pull it up in display, mapped on top of the final average brain.
+
+a) Hunt for the final average. Go back to your 2-level run folder and look in the "whatever_secondlevel" folder this time. Then choose the second_level_nlin folder, then second_level-nlin-3.mnc file. Copy it into your R-stats analysis folder where your t-stats map minc file is living.
+
+b) Navigate terminal back to the R-stats folder and open both file in Display. For example:
+
+Display second_level-nlin-3.mnc myt-statsmap.mnc
+
+This should conjure your t-stats map on top of your final average.
+
+c) Using the t-value cut-off for whatever threshold you choose, you can slide the max and min for the displayed t-values around on the left hand scale of Display. There are ways to make this prettier, and those will be added soon.
