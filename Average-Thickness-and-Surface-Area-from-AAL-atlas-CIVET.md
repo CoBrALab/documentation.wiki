@@ -41,5 +41,5 @@ done
 ```
 
 ```shell
-> get-AAL-values.sh outputfile.csv
+> bash get-AAL-values.sh outputfile.csv
 ```
