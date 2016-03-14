@@ -12,91 +12,34 @@ Raihaan provided a good, but a bit messy, script to do this. It works.
 
 IF YOU DON'T, IT WON'T WORK.
 
-* Make a new directory where you will copy the thickness and sa files.
+When CIVET is complete and all files have successfully processed, run this script:
 
-`mkdir lobe_averages`
-
-* Copy all necessary `.dat` files: `output/surfaces/prefix_subject_lobe_areas_*_left.dat`. You can use a loop for that or whatever you wish, just make sure you copy left-right lobes and thickness-area files. 4 per subject in total.
-
-Example:
-
-```
-for subject in AD_002 AD_003 AD_006 AD_008 AD_009 AD_010 AD_011 AD_012 AD_013 AD_014 AD_015 AD_016 AD_017 AD_018 AD_019 AD_020 AD_023 AD_024 AD_025 AD_026 AD_027 AD_030 AD_034 AD_035 AD_040 AD_043 AD_045 AD_046 AD_047 AD_048 AD_052 AD_053 AD_056 AD_057 AD_058 AD_060 AD_061 AD_064 AD_066 AD_067 AD_069 AD_070 AD_071 AD_072 AD_073 AD_074 AD_076 AD_080 AD_081 AD_083 AD_091 AD_092 AD_103 HC_001 HC_004 HC_005 HC_007 HC_021 HC_022 HC_028 HC_029 HC_031 HC_032 HC_033 HC_036 HC_037 HC_038 HC_039 HC_041 HC_042 HC_044 HC_049 HC_050 HC_051 HC_054 HC_055 HC_059 HC_062 HC_063 HC_065 HC_068 HC_075 HC_077 HC_078 HC_082 HC_084 HC_085 HC_086 HC_087 HC_088 HC_093 HC_094 HC_095 HC_097 HC_098 HC_099 HC_100 HC_101 HC_102; do cp -v output/${subject}/surfaces/addimex_${subject}_lobe_areas*.dat lobe_average/; done
-```
-
-* Get the necessary files from [here](https://github.com/egarza/civet_average_aal): `get-all.sh` and `header_good.csv`.
-
-If you can't get them, you can just create the SH script:
-
-```
-
+```shell
 #!/bin/bash
 
-for file in *lobe_areas_56.57mm_left.dat; 
+output=$1
 
-do 
+if [[ -s $output ]]
+then
+  echo "Output file $output exists"
+  exit 1
+fi
 
-printf "$file,"; 
+echo "subject,PreCG.L_SA,SFGdor.L_SA,ORBsup.L_SA,MFG.L_SA,ORBmid.L_SA,IFGoperc.L_SA,IFGtriang.L_SA,ORBinf.L_SA,ROL.L_SA,SMA.L_SA,OLF.L_SA,SFGmed.L_SA,ORBsupmed.L_SA,REC.L_SA,INS.L_SA,ACG.L_SA,DCG.L_SA,PCG.L_SA,PHG.L_SA,CAL.L_SA,CUN.L_SA,LING.L_SA,SOG.L_SA,MOG.L_SA,IOG.L_SA,FFG.L_SA,PoCG.L_SA,SPG.L_SA,IPL.L_SA,SMG.L_SA,ANG.L_SA,PCUN.L_SA,PCL.L_SA,HES.L_SA,STG.L_SA,TPOsup.L_SA,MTG.L_SA,TPOmid.L_SA,ITG.L_SA,Total.L_SA,PreCG.R_SA,SFGdor.R_SA,ORBsup.R_SA,MFG.R_SA,ORBmid.R_SA,IFGoperc.R_SA,IFGtriang.R_SA,ORBinf.R_SA,ROL.R_SA,SMA.R_SA,OLF.R_SA,SFGmed.R_SA,ORBsupmed.R_SA,REC.R_SA,INS.R_SA,ACG.R_SA,DCG.R_SA,PCG.R_SA,PHG.R_SA,CAL.R_SA,CUN.R_SA,LING.R_SA,SOG.R_SA,MOG.R_SA,IOG.R_SA,FFG.R_SA,PoCG.R_SA,SPG.R_SA,IPL.R_SA,SMG.R_SA,ANG.R_SA,PCUN.R_SA,PCL.R_SA,HES.R_SA,STG.R_SA,TPOsup.R_SA,MTG.R_SA,TPOmid.R_SA,ITG.R_SA,Total.R_SA,PreCG.L_CT,SFGdor.L_CT,ORBsup.L_CT,MFG.L_CT,ORBmid.L_CT,IFGoperc.L_CT,IFGtriang.L_CT,ORBinf.L_CT,ROL.L_CT,SMA.L_CT,OLF.L_CT,SFGmed.L_CT,ORBsupmed.L_CT,REC.L_CT,INS.L_CT,ACG.L_CT,DCG.L_CT,PCG.L_CT,PHG.L_CT,CAL.L_CT,CUN.L_CT,LING.L_CT,SOG.L_CT,MOG.L_CT,IOG.L_CT,FFG.L_CT,PoCG.L_CT,SPG.L_CT,IPL.L_CT,SMG.L_CT,ANG.L_CT,PCUN.L_CT,PCL.L_CT,HES.L_CT,STG.L_CT,TPOsup.L_CT,MTG.L_CT,TPOmid.L_CT,ITG.L_CT,Total.L_CT,PreCG.R_CT,SFGdor.R_CT,ORBsup.R_CT,MFG.R_CT,ORBmid.R_CT,IFGoperc.R_CT,IFGtriang.R_CT,ORBinf.R_CT,ROL.R_CT,SMA.R_CT,OLF.R_CT,SFGmed.R_CT,ORBsupmed.R_CT,REC.R_CT,INS.R_CT,ACG.R_CT,DCG.R_CT,PCG.R_CT,PHG.R_CT,CAL.R_CT,CUN.R_CT,LING.R_CT,SOG.R_CT,MOG.R_CT,IOG.R_CT,FFG.R_CT,PoCG.R_CT,SPG.R_CT,IPL.R_CT,SMG.R_CT,ANG.R_CT,PCUN.R_CT,PCL.R_CT,HES.R_CT,STG.R_CT,TPOsup.R_CT,MTG.R_CT,TPOmid.R_CT,ITG.R_CT,Total.R_CT,PreCG.L_CV,SFGdor.L_CV,ORBsup.L_CV,MFG.L_CV,ORBmid.L_CV,IFGoperc.L_CV,IFGtriang.L_CV,ORBinf.L_CV,ROL.L_CV,SMA.L_CV,OLF.L_CV,SFGmed.L_CV,ORBsupmed.L_CV,REC.L_CV,INS.L_CV,ACG.L_CV,DCG.L_CV,PCG.L_CV,PHG.L_CV,CAL.L_CV,CUN.L_CV,LING.L_CV,SOG.L_CV,MOG.L_CV,IOG.L_CV,FFG.L_CV,PoCG.L_CV,SPG.L_CV,IPL.L_CV,SMG.L_CV,ANG.L_CV,PCUN.L_CV,PCL.L_CV,HES.L_CV,STG.L_CV,TPOsup.L_CV,MTG.L_CV,TPOmid.L_CV,ITG.L_CV,Total.L_CV,PreCG.R_CV,SFGdor.R_CV,ORBsup.R_CV,MFG.R_CV,ORBmid.R_CV,IFGoperc.R_CV,IFGtriang.R_CV,ORBinf.R_CV,ROL.R_CV,SMA.R_CV,OLF.R_CV,SFGmed.R_CV,ORBsupmed.R_CV,REC.R_CV,INS.R_CV,ACG.R_CV,DCG.R_CV,PCG.R_CV,PHG.R_CV,CAL.R_CV,CUN.R_CV,LING.R_CV,SOG.R_CV,MOG.R_CV,IOG.R_CV,FFG.R_CV,PoCG.R_CV,SPG.R_CV,IPL.R_CV,SMG.R_CV,ANG.R_CV,PCUN.R_CV,PCL.R_CV,HES.R_CV,STG.R_CV,TPOsup.R_CV,MTG.R_CV,TPOmid.R_CV,ITG.R_CV,Total.R_CV" > $output
 
-while read line; 
 
-do 
-
-printf "${line:4:10},";
-
-done <$file; while read line; 
-
-do 
-
-printf "${line:4:10},"; 
-
-done < $(basename $file _lobe_areas_56.57mm_left.dat)_lobe_areas_56.57mm_right.dat; 
-
-while read line; 
-
-do 
-
-printf "${line:4:15},"; 
-
-done < $(basename $file _lobe_areas_56.57mm_left.dat)_lobe_thickness_tlink_28.28mm_left.dat; 
-
-while read line; 
-
-do 
-
-printf "${line:4:15},"; 
-
-done < $(basename $file _lobe_areas_56.57mm_left.dat)_lobe_thickness_tlink_28.28mm_right.dat; 
-
-printf "\n"; 
-
+for subject in $(ls -d output/* | grep -v References.txt | grep -v QC)
+do
+    echo $(basename $subject)
+    echo -n $(basename $subject), >> $output
+    for datatype in $subject/surfaces/*lobe_areas*dat $subject/surfaces/*lobe_thickness*dat $subject/surfaces/*lobe_volumes*dat
+    do
+      tr -s ' ' < $datatype | tail -n +4 | cut -d " " -f3 | tr '\n' ','
+    done | sed 's/,$//g' >> $output
+    echo "" >> $output
 done
-
 ```
-Make sure the file definitions inside the Shell script are similar to yours (ie, 28.28 mm).
 
-* Place `get-aal.sh`, `header_good.csv` and ALL your lobe_areas and lobe_thickness .dat files into the same folder.  
-
-* Copy & rename `header_good.csv` and rename it according to how you want your output named.  Make sure to keep a copy of header_good.csv for future runs. The header_good.csv file has been custom made to have the labels and corresponding structures in the correct columns to line up with output from get-aal.sh, and this will be reflected in my_aal_out.csv.
-
-Example:
-
-`$ cp header_good.csv my_aal_out.csv`
-
-* Run the script using the folowing:
-
-`$ ./get-aal.sh >> my_aal_out.csv`
-
-* After you run the script, open up my_aal_out.csv. You will now have to delete some columns that are not important. The first column is the ID of the file, DO NOT ERASE THAT. then, you delete every column WITHOUT any header.
-
-Here is an example:
-
-In the image below you can see my my_all_out.csv file. Notice column A has the ID of the files. Then you have 3 columns with no header (columns B, C and D), then you have column E which has a header (1, PreCG.L.SA, Left_SA_Precentral_gyrus) which has the average subject surface area. You also see column F with a header.
-
-![](http://i65.tinypic.com/286vhh1.png)
-
-In this example you would delete columns B, C and D. And so forth, you have to delete all columns without headers (they are 16 columns in total). Look through all the file to be sure you deleted all headerless columns.
-
-* The output headers have all the information you need. It tells you the number in AAL atlas, the code and the name of the area, as well as the type of information being shown (SA = surface area, CT= thickness). The output CSV file has SA and CT for left and right. The first 39 columns have left lobe sa, then you get right lobe, and so forth.
-
-* The CSV file is ready to create graphs and do statistics in R.
+```shell
+> get-AAL-values.sh outputfile.csv
+```
