@@ -102,23 +102,23 @@ Great so everything worked out honky dory, but where do your results live? How d
 
 1) As always, make a folder to run your analysis in.
 
-2) Make a csv with your subjects, whatever information you might want to include in your model (timepoint will be present because 2 level model building is longitudinal, then sex, genotype etc) and whatever jacobians you're interested in.
+2) Make a csv with your subject numbers, whatever information you might want to include in your model (timepoint will be present because 2 level model building is longitudinal, then sex, genotype etc), and whatever jacobians you're interested in.
 
-a) For R to do statistics on your csv, its easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. Underscores are fine though. So have subject number in one column, sex in another, etc.
+a) For R to do statistics on your csv, it's easiest to put all these categories into their own labelled columns. Try to avoid special characters in your column headers. Underscores are fine though. So have subject number in one column, sex in another, etc.
 
 ![](http://s27.postimg.org/d0o6rfvg3/Screenshot_from_2016_03_11_13_45_54.png)
 
-b) When it comes to scan timepoint however, you'll have multiples. R likes to have one row per scan, so the csv shown above simply runs through all the subjects for timepoint 1, then repeats all subjects (and all their other info) for timepoint 2 and then again for timepoint 3. R doesn't mind redundancy and doesn't care if subject 1a is listed as female 3 separate times or just once. We organize things this way so that every scan can have an associated jacobian (deformation value) file listed with it.
+b) When it comes to scan timepoint however, you'll have multiples (due to longitudinality). R likes to have one row per scan, so the csv shown above simply runs through all the subjects for timepoint 1, then repeats all subjects (and all their other info) for timepoint 2 and then again for timepoint 3. R doesn't mind redundancy and doesn't care if subject 1a is listed as being female 3 separate times or just once. We organize things this way so that every scan can have an associated jacobian (deformation value) file listed with it.
 
 c) The csv should contain columns with the jacobians you're interested in, listed as absolute paths. So where do you find them? You're probably interested in the deformations needed to match each scan to the final average, so in your analysis folder for running the 2 level model building, check the "pipelinename_firstlevel" folder. Inside are a series of folders with different steps of registration for all of your subjects.
 
 Note: These folders are named after your first timepoint scan names, but don't be fooled, info for all of your scanning timepoints is contained within each!
 
-Inside each of the "whatever_processed" folders here are folders for each timepoint for that subject. Inside each of those folders is a stats-volumes folder for that one scan. Inside this finially is where your Jacobians live. But there are many. What to choose?
+Inside each of the "whatever_processed" folders are folders for each timepoint for that subject. Inside each of those folders is a stats-volumes folder for that one scan. Inside this finally is where your Jacobians live. But there are many. What to choose?
 
-Absolute Jacobians tell you how much overall deformation was necessary, taking into account major brain size differences. It ignores the major linear-scaling steps. So if one mouse had a huge brain compared to the rest, it's deformations are going to be massive. This can obscure more subtle effects, so you're likely going to want to look at...
+Absolute Jacobians tell you how much overall deformation was necessary, taking into account major brain size differences. It ignores the major linear-scaling steps. So if one mouse had a huge brain compared to the rest, its deformations are going to be massive. This can obscure more subtle effects, so you're likely going to want to look at...
 
-Relative Jacobians have the overall brain size pre-accounted for because they use the major linear scaling steps. Here, your one massive mouse brain will not stand out. Instead, relative Jacobians will indicate relative size differences. So if your male mice brains (which are bigger absolutely) shrink 10%, they'll show up as having gotten relatively smaller over time.
+Relative Jacobians have the overall brain size pre-accounted for because they use the major linear scaling steps. Here, your one massive mouse brain will not stand out. Instead, relative Jacobians will indicate relative size differences. So if your male mice brains (which are bigger absolutely) have hippocampi that shrink 10%, they'll show up as having gotten relatively smaller over time.
 
 The next thing to look at is blurring factor, which shows up near the end of the file (0.1,0.2,0.5,1). This allows some amount of deformation "bleeding" from one voxel to the nearby voxels. Some amount of influence on neighbouring voxels is necessary. It's unlikely that only a single voxel would grow or shrink in isolation, it must "tug" on surrounding tissue. It smooths out the deformation field which you can imagine as a 3D grid embedded in your scans.
 
@@ -126,7 +126,7 @@ Finally, use Jacobians ending in common. Because reasons.
 
 The csv can be filled out with the Jacobian absolute paths by clever use of "paste" function, but that is not included here because I can't remember how to do that.
 
-3) Wow! Step 2 was long. In the terminal, navigate to the folder you made in step 1 for the statistical analysis. Load up the following modules in this order: R, rstudio, minc-toolkit, anaconda, pyminc, minc-stuffs, RMINC, R-extras.
+3) Wow! Step 2 was long. In the terminal, navigate to the folder you made in step 1 for the statistical analysis. Load up the following modules in this order: R, rstudio, minc-toolkit, anaconda, pyminc, minc-stuffs, RMINC, R-extras. You should probably write a script for that.
 
 4) Start rstudio by typing "rstudio". Intuitive!
 
@@ -159,23 +159,23 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
     mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
     #makes a minc file that puts your t values onto voxels
 
-a) Reference groups set that condition as 0. So if your reference group is female and you inquire about what effects sex has, it'll display where males are smaller or larger than females. 
+a) Reference groups set that condition as 0 or baseline. So if your reference group is female and you inquire about what effects sex has, it'll display where males are smaller or larger than females, etc. 
 
 b) In this case, the data csv is "filtered" to ignore subjects whose "treat_group" is none.
 
-c) The linear mixed effect model (LMER) formula will be different depending on how you want to build your model and what you want to test. (I'll add to this section when I have a better grasp of what's going on here). "filtered.squeak" is the data frame you're calling from. Note that you can input a mask which greatly speeds up the program because it tells R where NOT to compute the model.
+c) The linear mixed effect model (LMER) formula will be different depending on how you want to build your model and what you want to test. (I'll add to this section when I have a better grasp of what's going on here). "filtered.squeak" is the data frame you're calling from. Note that you can input a mask here which greatly speeds up the program because it tells R where NOT to compute the model.
 
 d) Degrees of freedom is so messy for LMERs that an entire program is called here to estimate how many there are for the purposes of statistical testing.
 
-e) FDR or "false discovery rate" corrects for multiple comparisons and the chance of finding significant results  when doing the same test over and over and over again. You expect some things to pass by chance. You can see if any voxels pass significance (have different slopes, aka getting bigger or smaller over timepoints on average by group), and at what t-values are necessary to pass at what thresholds you set.
+e) FDR or "false discovery rate" corrects for multiple comparisons and the chance of finding significant results  when doing the same test over and over and over again. You expect some things to pass by chance. You can see if any voxels pass significance after correction (have different slopes, aka getting bigger or smaller over timepoints on average by group), and at what t-values are necessary to pass at what thresholds you set.
 
 f) You can then map these T-values by writing them into a minc file. The FDR output has different columns testing various aspects of your model. Above, "tvalue-week" was the column showing t-values for timepoint effects for instance.
 
-6) Once you written your t-values into a minc, you can pull it up in display, mapped on top of the final average brain.
+6) Once you've written your t-values into a minc, you can pull it up in display, mapped on top of the final, average brain.
 
 a) Hunt for the final average. Go back to your 2-level run folder and look in the "whatever_secondlevel" folder this time. Then choose the second_level_nlin folder, then second_level-nlin-3.mnc file. Copy it into your R-stats analysis folder where your t-stats map minc file is living.
 
-b) Navigate terminal back to the R-stats folder and open both file in Display. For example:
+b) Navigate terminal back to the R-stats folder and open both files in Display. For example:
 
 Display second_level-nlin-3.mnc myt-statsmap.mnc
 
