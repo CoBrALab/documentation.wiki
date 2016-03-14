@@ -4,8 +4,6 @@ Why: You have MRI scans and want to know if there are volume differences between
 
 Note: This volumetric assay is deformation based (it stretches and fits your brain images to an average and asks HOW MUCH stretching or shrinking was needed to make a single scan overlap with said average). It gives you an estimate of this for every voxel (a jacobian) which you can then test statistically at every voxel. Then you can map these statistics back onto the average to see where groups are different and in what way (bigger or smaller). If you want raw volumes, MAGeT brain is probably a better idea.
 
-The following example deals with a longitudinal mouse experiment done at the CIC.
-
 #Running
 
 1) Make a directory for your run.
