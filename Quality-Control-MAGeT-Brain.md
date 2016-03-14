@@ -8,7 +8,7 @@ After finishing MAGeT Brain, you can produce PNG images of each subject for QC.
 $ git clone https://github.com/CobraLab/MAGeTDocker.git
 ```
 
-* Add the path for MAGeTDocker to the `bashrc`.
+* Add the path (your path) for MAGeTDocker to the `bashrc`.
 
 ```
 $ nano ~/.bashrc
