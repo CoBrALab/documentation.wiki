@@ -2,8 +2,6 @@
 
 If you wish to obtain a CSV file with each subject's mean thickness and surface area for each of the AAL atlas regions, then this tutorial is for you.
 
-Raihaan provided a good, but a bit messy, script to do this. It works.
-
 ## Method
 
 * You need to specify in CIVET the use of the AAL Atlas as such:
