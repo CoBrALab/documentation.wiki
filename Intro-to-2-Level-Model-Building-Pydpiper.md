@@ -134,6 +134,7 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
 
 6) Write and run a script to model your Jacobians. Example below with commentary:
 
+```R
     library(ggplot2)
     library(RMINC)
     library(lme4)
@@ -158,7 +159,7 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
     #makes a minc file that puts your t values onto voxels, choose column of tstats from the FDR output
     mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
     #makes a minc file that puts your t values onto voxels
-
+```
 a) Reference groups set that condition as 0 or baseline. So if your reference group is female and you inquire about what effects sex has, it'll display where males are smaller or larger than females, etc. 
 
 b) In this case, the data csv is "filtered" to ignore subjects whose "treat_group" is none.
