@@ -139,24 +139,34 @@ The csv can be filled out with the Jacobian absolute paths by clever use of "pas
     library(RMINC)
     library(lme4)
     #load necessary libraries
+    
     squeak<-read.csv(file="jacobian.csv",head=TRUE,sep=",")
     #make thing called squeak which summons your csv with jacobians
+    
     squeak$sex = relevel(squeak$sex, ref = "f")
     #set female as default for comparison
+    
     squeak$treat_group = relevel(squeak$treat_group, ref = "sham")
     #set sham as default for comparisons
+    
     filtered.squeak = subset(squeak, ! squeak$treat_group == "none")
     #subset data to exclude skullhole controls "!" means do not include
+    
     cheese<-mincLmer(reljacob02 ~ treat_group*week + sex +(1|mouse_batch) + (week-1|mouse_batch), filtered.squeak, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
     #actual model. things after + are covariates (sex) and | expressions are random effects to be taken out (1st takes out individual varience in intercept, 2nd allows for individual slopes), reljacob02 is the column header that contained the absolute paths for jacobian files
+    
     cheese = mincLmerEstimateDF(cheese)
     #degrees of freedom estimator
+    
     FDR = mincFDR(cheese, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
     #do FDR correction on cheese
+    
     FDR
     #displays FDR stuff
+    
     mincWriteVolume(cheese, "LMER_treat_groupstim:timepoint3.mnc", column = 'tvalue-treat_groupstim:timepoint3')
     #makes a minc file that puts your t values onto voxels, choose column of tstats from the FDR output
+    
     mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
     #makes a minc file that puts your t values onto voxels
 ```
