@@ -182,7 +182,7 @@ e) FDR or "false discovery rate" corrects for multiple comparisons and the chanc
 
 f) You can then map these T-values by writing them into a minc file. The FDR output has different columns testing various aspects of your model. Above, "tvalue-week" was the column showing t-values for timepoint effects for instance.
 
-6) Once you've written your t-values into a minc, you can pull it up in display, mapped on top of the final, average brain.
+7) Once you've written your t-values into a minc, you can pull it up in display, mapped on top of the final, average brain.
 
 a) Hunt for the final average. Go back to your 2-level run folder and look in the "whatever_secondlevel" folder this time. Then choose the second_level_nlin folder, then second_level-nlin-3.mnc file. Copy it into your R-stats analysis folder where your t-stats map minc file is living.
 
