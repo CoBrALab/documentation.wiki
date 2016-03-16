@@ -291,7 +291,11 @@ or
 
 Now that you have all the labels you can extract the volumes and carry on with your analyses.  To extract the volumes of your label files you can use the label_vols script that is in your original MAGeT brain folder you downloaded.  This should be located here:
 
-`$ label_vols *`
+`$ label_vols labels/*`
+
+or
+
+`$ label_vols output/fusion/majority_vote/*`
 
 This will only print out on screen all of the corresponding volumes.  Ideally you want the volumetric data in a format readable by Excel, R, or SPSS. For this you do:
 
