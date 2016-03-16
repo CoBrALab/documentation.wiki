@@ -299,7 +299,7 @@ or
 
 This will only print out on screen all of the corresponding volumes.  Ideally you want the volumetric data in a format readable by Excel, R, or SPSS. For this you do:
 
-`$ label_vols * > output.csv` 
+`$ label_vols labels/* > output.csv` 
 
 Note that the first line indicates the label number.  The user must already know what label number is associated to which structure (you can check the atlas README or the atlas page in here). 
 In the CSV file, each row corresponds to a subject and each column to a label. The cells contain the volume data in mm3.
