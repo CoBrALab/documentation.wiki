@@ -18,22 +18,23 @@ Don't put in headers at the top of the columns, don't put subject number in the 
 
 Make a script for the run in the directory. Here is an example:
 
-    module load anaconda/2.3
-    module load minc-toolkit/1.9.10
-    module load pyminc/0.41
-    module load minc-stuffs
-    module load pydpiper/1.15
+```shell
+> module load anaconda/2.3
+> module load minc-toolkit/1.9.10
+> module load pyminc/0.41
+> module load minc-stuffs
+> module load pydpiper/1.15
 
-    twolevel_model_building.py --verbose --pipeline-name=20160217acuablong \
+> twolevel_model_building.py --verbose --pipeline-name=20160217acuablong \
     --num-executors 80 \
     --lsq6-simple \
     --init-model /opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1.mnc \
     --lsq12-subject-matter mousebrain \
     mnclist.csv
-
+```
 "twolevel_model_building.py" is the program that runs the pipeline
 
-Type "twolevel_model_building.py --help" to get options for the command.
+Type ``twolevel_model_building.py --help`` to get options for the command.
 
 "verbose" means the terminal will talk to you as the cluster crunches through the steps of the pipeline.
 
