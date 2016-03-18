@@ -10,6 +10,8 @@ Make a directory for your run.
 
 Make a csv file in this directory with a list of all the ABSOLUTE PATHS of scans you want to include. E.g. /data/chamal/projects/dan/scans/mincs/subject1scan1.mnc
 
+![]http://s10.postimg.org/tvohk1kqh/Screenshot_from_2016_03_18_10_50_14.png
+
 The first column contains paths to each scan at the first timepoint, the second column for the second timepoint, etc.
 
 Each row is assumed to be a different subject. Subjects must have at least two timepoints or the pipeline will fail. 
@@ -32,19 +34,15 @@ Make a script for the run in the directory. Here is an example:
     --lsq12-subject-matter mousebrain \
     mnclist.csv
 ```
-"twolevel_model_building.py" is the program that runs the pipeline
-
-Type ``twolevel_model_building.py --help`` to get options for the command.
-
-"verbose" means the terminal will talk to you as the cluster crunches through the steps of the pipeline.
+Twolevel_model_building.py is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. Verbose means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
 
 Name your pipeline. This one is called "20160217acuablong".
 
 You must specific the number of executors (processing units) to use.
 
-The lsq6 stage involves the initial major alignment by rotation. This script used "simple", which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use "--lsq6-large-rotations" which tests a large amount of orientations before settling on a best fit.
+The lsq6 stage involves the initial major alignment by rotation. This script used "simple", which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
 
-The "init-model" is where you tell the script which atlas to use. Do so!
+The "init-model" is where you tell the script which atlas to use. Do so.
 
 The finer adjustments in lsq12 must be told if they are trying to fit a human or mouse brain.
 
