@@ -138,7 +138,15 @@ Start rstudio
 
 Set the working directory for rstudio to the folder that you made for this analysis.
 
-Write and run a script to model your Jacobians. Example below with commentary:
+Write and run a script to model your Jacobians.
+
+The linear mixed effect model (LMER) formula will be different depending on how you want to build your model and what you want to test. "squeak" is the data frame being calling from. Note that you can input a mask here which greatly speeds up the program because it tells R where NOT to compute the model. Parallel processing can speed things up, you can use the snowfall to dedicate more cores.
+
+Degrees of freedom is so messy for LMERs that an entire program is called here to estimate how many there are for the purposes of statistical testing.
+
+FDR or "false discovery rate" corrects for multiple comparisons and the chance of finding significant results  when doing the same test over and over and over again. You expect some things to pass by chance. You can see if any voxels pass significance after correction (have different slopes, aka getting bigger or smaller over timepoints on average by group), and at what t-values are necessary to pass at what thresholds you set.
+
+Example below with commentary:
 
 ```R
 > library(ggplot2)
@@ -171,33 +179,33 @@ Write and run a script to model your Jacobians. Example below with commentary:
 #displays FDR corrected stats for your run
 ```
 
+This will generate output that looks like this
+
 ![](http://s10.postimg.org/6wmb86dyx/Screenshot_from_2016_03_18_11_53_03.png)
 
-Reference groups set that condition as 0 or baseline. So if your reference group is female and you inquire about what effects sex has, it'll display where males are smaller or larger than females, etc. 
+Here are displayed the various components of the formula you constructed with LMER and any t-values that passed FDR at the thresholds listed here. Reference groups set that condition as 0 or baseline. Timepoint 1 was reference in this case, which means the model tested if timepoint 2 and 3 were different. Both timepoints tested contained voxels which were significantly different at each threshold, from the less stringent .2 (20% FDR) to the more stringent 0.01 (1% FDR). For instance, at timepoint 3, there were voxels that passed 0.01 FDR. The t-values of these significant voxels will be greater than 3.094227. Positive t-score indicates greater than reference group, negative indicates smaller than reference group. In this case, timepoint 3 scans were significantly larger than timepoint 1 in our case, simply because these younger mice aged 1.5 months in between.
 
-The linear mixed effect model (LMER) formula will be different depending on how you want to build your model and what you want to test. "squeak" is the data frame being calling from. Note that you can input a mask here which greatly speeds up the program because it tells R where NOT to compute the model. Parallel processing can speed things up, you can use the snowfall to dedicate more cores.
+You can then map the T-values in one of these columns by writing them into a minc file. To to write timepoint 3 to mnc format, we use the mincWriteVolume command.
 
-Degrees of freedom is so messy for LMERs that an entire program is called here to estimate how many there are for the purposes of statistical testing.
-
-FDR or "false discovery rate" corrects for multiple comparisons and the chance of finding significant results  when doing the same test over and over and over again. You expect some things to pass by chance. You can see if any voxels pass significance after correction (have different slopes, aka getting bigger or smaller over timepoints on average by group), and at what t-values are necessary to pass at what thresholds you set.
+In this case, the data frame now containing our FDR and t-stat info is now called "cheese". It is followed by a chosen name of the new t-stat mnc file, and what column of t-stat data you'd like to write. The new file is saved in whatever your current working directory is.
 
 ```R
-> mincWriteVolume(cheese, "LMER_treat_groupstim:timepoint3.mnc", column = 'tvalue-treat_groupstim:timepoint3')
+> mincWriteVolume(cheese, "myt-statsmap.mnc", column = 'tvalue-treat_groupstim:timepoint3')
 #makes a minc file that puts your t values onto voxels, choose column of tstats from the FDR output
-    
-> mincWriteVolume(cheese, "LMER_weekv3.mnc", column = 'tvalue-week')
-#makes a minc file that puts your t values onto voxels
 ```
-You can then map these T-values by writing them into a minc file. The FDR output has different columns testing various aspects of your model. Above, "tvalue-week" was the column showing t-values for timepoint effects for instance.
 
 Once you've written your t-values into a minc, you can pull it up in display, mapped on top of the final, average brain.
 
-Hunt for the final average. Go back to your 2-level run folder and look in the "whatever_secondlevel" folder this time. Then choose the second_level_nlin folder, then second_level-nlin-3.mnc file. Copy it into your R-stats analysis folder where your t-stats map minc file is living.
+Hunt for the final average. Go back to your 2-level run folder and look in the "*_secondlevel" folder this time. Then choose the second_level_nlin folder, then second_level-nlin-3.mnc file. Copy it into your R-stats analysis folder where your t-stats map minc file is living.
 
 Navigate terminal back to the R-stats folder and open both files in Display. For example:
 
-Display second_level-nlin-3.mnc myt-statsmap.mnc
+```
+> Display second_level-nlin-3.mnc myt-statsmap.mnc
+```
 
 This should conjure your t-stats map on top of your final average.
 
-Using the t-value cut-off for whatever threshold you choose, you can slide the max and min for the displayed t-values around on the left hand scale of Display. There are ways to make this prettier, and those will be added soon.
+Keep the FDr output summary handy. Using the t-value cut-off for whatever threshold you choose, you can slide the max and min for the displayed t-values around on the left hand scale of Display. If you want to display t-values at 0.05 FDR cutoff for instance, you'd choose to put the minimum at 2.377592 and max as high as the values actually go. For a more complete guide on changing Display's options to make the map visualizations more visually appealing, see
+
+!(https://en.wikibooks.org/wiki/File:Display_MINC_toolkit_overlay_images_input.png)
