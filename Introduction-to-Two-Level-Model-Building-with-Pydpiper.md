@@ -10,13 +10,9 @@ Make a directory for your run.
 
 Make a csv file in this directory with a list of all the ABSOLUTE PATHS of scans you want to include. E.g. /data/chamal/projects/dan/scans/mincs/subject1scan1.mnc
 
-![]http://s10.postimg.org/tvohk1kqh/Screenshot_from_2016_03_18_10_50_14.png
+![](http://s10.postimg.org/tvohk1kqh/Screenshot_from_2016_03_18_10_50_14.png)
 
-The first column contains paths to each scan at the first timepoint, the second column for the second timepoint, etc.
-
-Each row is assumed to be a different subject. Subjects must have at least two timepoints or the pipeline will fail. 
-
-Don't put in headers at the top of the columns, don't put subject number in the rows. Only paths.
+The first column contains paths to each scan at the first timepoint, the second column for the second timepoint, etc. Each row is assumed to be a different subject. Subjects must have at least two timepoints or the pipeline will fail. Don't put in headers at the top of the columns, don't put subject number in the rows. Only paths.
 
 Make a script for the run in the directory. Here is an example:
 
@@ -40,7 +36,7 @@ Name your pipeline. This one is called "20160217acuablong".
 
 You must specific the number of executors (processing units) to use.
 
-The lsq6 stage involves the initial major alignment by rotation. This script used "simple", which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
+The lsq6 stage involves the initial major alignment by rotation. This script used the simple option, which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
 
 The "init-model" is where you tell the script which atlas to use. Do so.
 
@@ -48,29 +44,30 @@ The finer adjustments in lsq12 must be told if they are trying to fit a human or
 
 Finally, you must point the script at the csv you previously made with all the absolute paths to scans listed.
 
-Run your script. In the mean time you can ponder, why am I running this script? What do I hope to accomplish? Am I happy with the choices I've made? Why am I here? What is existence? And so on. The point is, you'll have a lot of time.
+Run your script and wait.
 
 #Quality Control
 
 So your terminal seems to be accepting commands again, so your pipeline run finished... or did it? How can you tell? Did it do a good job? QC'ing is a must before moving on to look at your results. Your results are meaningless if the process failed at some point.
 
-Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you're the kind of person who can make sense of that. For everyone else who's not a computer or Gabe, move to step 2.
+Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you'd like.
 
 Load the "minc-tools" module. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
 
-    # set scale to 1 for human data, and to 20 for mouse data
-    scale=20;
-    for nlindir in *_firstlevel/*_nlin;
-      do topleveldir=`dirname $nlindir`;
-      subjectbase=`basename $nlindir _nlin`;
-      for subj in ${topleveldir}/${subjectbase}_processed/*/resampled/*final-nlin.mnc;
-        do subjbase=`basename $subj .mnc`;
-        mincpik -clobber -scale $scale  --triplanar $subj /tmp/${subjectbase}_sample_${subjbase}.png;
-      done;
-      mincpik -clobber  -scale $scale   --triplanar ${nlindir}/*nlin-3.mnc /tmp/${subjectbase}_avg.png;
-      montage -geometry +2+2 /tmp/${subjectbase}_avg.png /tmp/${subjectbase}_sample_*png ${topleveldir}/${subjectbase}_QC.png;
+```shell
+# set scale to 1 for human data, and to 20 for mouse data
+> scale=20;
+> for nlindir in *_firstlevel/*_nlin;
+  do topleveldir=`dirname $nlindir`;
+  subjectbase=`basename $nlindir _nlin`;
+  for subj in ${topleveldir}/${subjectbase}_processed/*/resampled/*final-nlin.mnc;
+    do subjbase=`basename $subj .mnc`;
+    mincpik -clobber -scale $scale  --triplanar $subj /tmp/${subjectbase}_sample_${subjbase}.png;
+  done;
+> mincpik -clobber  -scale $scale   --triplanar ${nlindir}/*nlin-3.mnc /tmp/${subjectbase}_avg.png;
+> montage -geometry +2+2 /tmp/${subjectbase}_avg.png /tmp/${subjectbase}_sample_*png ${topleveldir}/${subjectbase}_QC.png;
     done
-
+```
 Now look at those .png's with
 
     eog  *_firstlevel/*_QC.png
