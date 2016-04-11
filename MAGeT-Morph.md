@@ -108,7 +108,7 @@ input/
 
 In the same way as with the `simplified` branch, you need to use `mb check` and `mb status`. 
 
-Example with with `hippocampus`, one subject and one template:
+Example with `hippocampus`, one subject and one template:
 
 ```
 > mb status --surfaces --voronoi
