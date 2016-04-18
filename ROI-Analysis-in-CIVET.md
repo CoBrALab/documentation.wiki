@@ -48,7 +48,7 @@ As in, make a new column with the ROI files in R.
 
 `R> database_8_forR_noCC$left_thick_rois <- paste("/media/INP_MRI_Backup/projects/INP/conectome_inp/analysis/structural/ct2/roi_thickness/","addimex_",database_8_forR_noCC$id,"_native_rms_rsl_tlink_28.28mm_left_rois.txt", sep="")`
 
-* Load the mask into R
+* Load the mask into R, `` AAL_left_mask = read.table("/path/to/mask/AAL_atlas_left_mask.txt") ``
 
 * Use the "mask" file you've created in `mincFDR.mincMultiDim(....., mask=mask)` to limit FDR calculations to only that area.
 
