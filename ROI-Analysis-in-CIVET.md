@@ -25,11 +25,10 @@ Repĺace every label with 1s and 0s.
 ```
 $ sed -r -i 's/^(1)$/0/g' AAL_atlas_right_mask.txt (label 1 has to be 0 first otherwise it will pass as part of your mask)
 $ sed -r -i 's/^(31|5|9|15|3|6|10|16|32|4)$/1/g' AAL_atlas_right_mask.txt (ROIs)
-$ sed -r -i 's/^(27|21|25|7|11|13|23|19|69|17|57|59|61|63|65|67|49|51|53|43|45|47|55|79|81|85|89|83|87|39|33|35|29|28|26|8|12|14|24|20|70|2|18|58|60|62|64|66|68|50|52|54|44|46|48|56|80|82|86|90|84|88|40|34|36|30)$/0/g' AAL_atlas_right_mask.txt (rest of the labels)
+$ sed -r -i 's/^.*[^1].*$/0/g' AAL_atlas_right_mask.txt (rest of the labels)
 ```
-* Clip the AAL_atlas_left_mask.txt files. They are too long for the next step, clip them to be 40962 lines long. This means, erase all lines beyond that number (i.e. use gedit)
-
-* Copy all thickness and surface area (SA) individual files from the output to a new directory (i.e. `rois_thickness`)
+* Clip the AAL_atlas_left_mask.txt files. They are too long for the next step, clip them to be 40962 lines long, this might be longer if you do hi-res surfaces in CIVET 2.0
+``head -n 40962 AAL_atlas_left_mask.txt > AAL_atlas_left_mask_short.txt``
 
 * Use `vertstats_math` to multiply your thickness/SA files by the mask.
 
@@ -37,22 +36,10 @@ Example:
 
 Left hemisphere
 
-Cortical Thickness
-
-`vertstats_math -mult rois/AAL_atlas_left_mask.txt roi_thickness/addimex_AD_002_native_rms_rsl_tlink_28.28mm_left.txt -old_style_file roi_thickness/addimex_AD_002_native_rms_rsl_tlink_28.28mm_left_rois.txt`
-
-Surely a loop is more helpful (example with my database)
-
+Example loop
 ```
-for subject in AD_002 AD_003 AD_006 AD_008 AD_009 AD_010 AD_011 AD_012 AD_013 AD_014 AD_015 AD_016 AD_017 AD_018 AD_019 AD_020 AD_023 AD_024 AD_025 AD_026 AD_027 AD_030 AD_034 AD_035 AD_040 AD_043 AD_045 AD_046 AD_047 AD_048 AD_052 AD_053 AD_056 AD_057 AD_058 AD_060 AD_061 AD_064 AD_066 AD_067 AD_069 AD_070 AD_071 AD_072 AD_073 AD_074 AD_076 AD_080 AD_081 AD_083 AD_091 AD_092 AD_103 HC_001 HC_004 HC_005 HC_007 HC_021 HC_022 HC_028 HC_029 HC_031 HC_032 HC_033 HC_036 HC_037 HC_038 HC_039 HC_041 HC_042 HC_044 HC_049 HC_050 HC_051 HC_054 HC_055 HC_059 HC_062 HC_063 HC_065 HC_068 HC_075 HC_077 HC_078 HC_082 HC_084 HC_085 HC_086 HC_087 HC_088 HC_093 HC_094 HC_095 HC_097 HC_098 HC_099 HC_100 HC_101 HC_102; do vertstats_math -mult rois/AAL_atlas_left_mask.txt roi_thickness/addimex_${subject}_native_rms_rsl_tlink_28.28mm_left.txt -old_style_file roi_thickness/addimex_${subject}_native_rms_rsl_tlink_28.28mm_left_rois.txt; done
+for file in output/*/thickness/**_native_rms_rsl_tlink_30mm_left.txt output/*/surfaces/**_mid_surface_rsl_left_native_area_40mm.txt; do vertstats_math -mult AAL_atlas_left_mask.txt $file -old_style_file $(dirname $file)/$(basename $file .txt)_roi.txt; done
 ```
-
-Surface Area
-
-```
-for subject in AD_002 AD_003 AD_006 AD_008 AD_009 AD_010 AD_011 AD_012 AD_013 AD_014 AD_015 AD_016 AD_017 AD_018 AD_019 AD_020 AD_023 AD_024 AD_025 AD_026 AD_027 AD_030 AD_034 AD_035 AD_040 AD_043 AD_045 AD_046 AD_047 AD_048 AD_052 AD_053 AD_056 AD_057 AD_058 AD_060 AD_061 AD_064 AD_066 AD_067 AD_069 AD_070 AD_071 AD_072 AD_073 AD_074 AD_076 AD_080 AD_081 AD_083 AD_091 AD_092 AD_103 HC_001 HC_004 HC_005 HC_007 HC_021 HC_022 HC_028 HC_029 HC_031 HC_032 HC_033 HC_036 HC_037 HC_038 HC_039 HC_041 HC_042 HC_044 HC_049 HC_050 HC_051 HC_054 HC_055 HC_059 HC_062 HC_063 HC_065 HC_068 HC_075 HC_077 HC_078 HC_082 HC_084 HC_085 HC_086 HC_087 HC_088 HC_093 HC_094 HC_095 HC_097 HC_098 HC_099 HC_100 HC_101 HC_102; do vertstats_math -mult rois/AAL_atlas_left_mask.txt roi_sa/addimex_${subject}_mid_surface_rsl_left_native_area_56.57mm.txt -old_style_file roi_sa/addimex_${subject}_mid_surface_rsl_left_native_area_56.57mm_rois.txt; done
-```
-
 Make sure the output has the flag -old_style_file or it will create it with a header.
 
 * Use those files to do your statistics in R.
