@@ -8,16 +8,13 @@ After finishing MAGeT Brain, you can produce PNG images of each subject for QC.
 $ git clone https://github.com/CobraLab/MAGeTDocker.git
 ```
 
-* Add the path (your path) for MAGeTDocker to the `bashrc`.
-
+MAGeTDocker was intended to be run in a virtualized machine, be sure to fix the path to ``labels_colors.map``
 ```
-$ nano ~/.bashrc
-
-$ export PATH=$HOME/bin/MAGeTDocker:$PATH
-
+#Fix the path to labels_colours.map
+$ nano MAGeTDocker/mincmontage
 ```
 
-* Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop. Importantly, you need to copy the `labels_colors.map` file inside the main folder or it won't run.
+* Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop.
 
 ```
 $ cd MyMagetfolder
@@ -26,7 +23,7 @@ $ mkdir QC
 
 $ cp -v ~/MAGeTDocker/labels_colors.map .
 
-$ for file in input/subjects/brains/*.mnc; do mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
+$ for file in input/subjects/brains/*.mnc; do /path/to/MAGeTDocker/mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
 
 ```
 
