@@ -52,7 +52,7 @@ So your terminal seems to be accepting commands again, so your pipeline run fini
 
 Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you'd like.
 
-Load the "minc-tools" module. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
+Load the "minc-tools" and "minc-toolkit" modules. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
 
 ```shell
 # set scale to 1 for human data, and to 20 for mouse data
