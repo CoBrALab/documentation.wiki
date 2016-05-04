@@ -204,8 +204,6 @@ After submitting your jobs, you can use the `qstat` command to monitor their sta
 Use the following command to search through the log files for any failures:
 ```shell
 > grep -i fail logs/*
-
-> grep -i error logs/*
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
