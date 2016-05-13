@@ -1,3 +1,7 @@
+# Computers
+
+http://software-carpentry.org/lessons/
+
 # Writing Clearly
 
 [Strunk and White, The Elements of Style](http://www.amazon.ca/dp/020530902X)
