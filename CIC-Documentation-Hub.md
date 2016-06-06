@@ -16,3 +16,4 @@ Additional documentation for CIC computing systems is available at
 * https://github.com/CobraLab/documentation/wiki/Software-Quarantine-at-the-CIC
 * https://github.com/CobraLab/documentation/wiki/Running-multiple-MATLAB-cluster-pools-as-a-single-user
 * https://github.com/CobraLab/documentation/wiki/Running-interactive-MATLAB-jobs-on-the-cluster
+* https://github.com/CobraLab/documentation/wiki/Running-batch-MATLAB-jobs-on-the-cluster
