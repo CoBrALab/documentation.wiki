@@ -207,6 +207,19 @@ Use the following command to search through the log files for any failures:
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
+### I USED BPIPE (or FSL) AND I HAVE BRAIN MASKS I WANT TO USE IN CIVET.
+
+If you used Bpipe, you will get whole brain masks using BEAsT. BEAsT does a better job than 'mincbet' (CIVET) creating brain masks. If you wish to use them for CIVET, you can provide them as PREFIX_SUBJECT_mask.mnc inside the 'input' folder. For example:
+
+```
+> ls input/
+addimex_001_t1.mnc
+addimex_001_mask.mnc
+
+```
+
+They get used during registration and during some extraction phases. Make sure the 'ids' and 'joblist' files do not include the images, just the subjects' names.
+
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
