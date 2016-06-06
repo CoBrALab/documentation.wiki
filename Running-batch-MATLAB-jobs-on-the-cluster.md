@@ -21,16 +21,24 @@ If each of the inputN.mat files is an independent run, instead you could create 
 ```MATLAB
 %mybatchjob1.m
 %Setup a parallel pool to make matlab faster
-matlabpool open local
+number_of_cores=12;
+d=tempname(); %get a temporary location;
+mkdir(d);
+cluster = parallel.cluster.Local('JobStorageLocation',d,'NumWorkers',number_of_cores);
+matlabpool(cluster,number_of_cores);
 %Run my analysis
 plsbatch input1.mat
 ```
 
 ```MATLAB
-#mybatchjob2.m
-#Setup a parallel pool to make matlab faster
-matlabpool open local
-#Run my analysis
+%mybatchjob2.m
+%Setup a parallel pool to make matlab faster
+number_of_cores=12;
+d=tempname(); %get a temporary location;
+mkdir(d);
+cluster = parallel.cluster.Local('JobStorageLocation',d,'NumWorkers',number_of_cores);
+matlabpool(cluster,number_of_cores);
+%Run my analysis
 plsbatch input2.mat
 ```
 
