@@ -42,7 +42,7 @@ matlabpool(cluster,number_of_cores);
 plsbatch input2.mat
 ```
 
-etc for each job.
+etc for each job. This extra temporary directory code is to prevent MATLAB's parallel features from clobbering other running jobs.
 
 Now with individual MATLAB scripts, we can submit these to the cluster using ``qbatch``
 
@@ -64,12 +64,7 @@ Finally, we setup our environment and submit our job:
 > module load MATLAB/R2012a
 > module load PLS
 > module load qbatch
-> qbatch myjobs
-```
-
-This would submit each job to the cluster, assigning it 1 CPU and 1.75GB of RAM. Your jobs are likely to be bigger than that, and could benefit from more CPUs, to request more:
-```
 > qbatch --ppj 12 myjobs
 ```
 
-This would request 12 CPUs and 12*1.75GB of RAM. MATLAB is licence-restricted to no more than 12 CPUs, but any value between 1 and 12 is allowable.
+This would submit each job to the cluster, assigning each job 12 CPUs and 12*1.75GB of RAM.  
