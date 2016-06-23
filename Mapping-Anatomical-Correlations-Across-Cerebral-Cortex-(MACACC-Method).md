@@ -14,4 +14,15 @@ First you need to run the Cortical Thickness Pipeline using CIVET and have the d
 
 ## Localize a seed vertex of interest
 
-This part is the most important. You cannot do this at random or correlate everything and find some map that fits your story. I recommend having a seed of interest based on your CT results (i.e. significant group differences), using the bibliography or using meta-analysis websites such as [Neurosynth](http://neurosynth.org). 
+This part is the most important. You cannot do this at random or correlate everything and find some map that fits your story. I recommend having a seed of interest based on your CT results (i.e. significant group differences), based on the bibliography or based on meta-analysis websites such as [Neurosynth](http://neurosynth.org). 
+
+Once you have a region of interest, localize the vertex point using 'Display' (minc-tookit) and write down the specific number (i.e. '13088'). You can write it in R as a variable 'seed=13089'. Notice it's the same 'number + 1' because 'R' starts at '1' while Display starts at '0'. Remember you can have more than one seed per brain, sometimes you want the same point for both hemispheres, or sometimes you are interested in more than one seed.
+
+'Insert Figure 1'
+
+## Perform Correlations
+
+In 'R', the equivalent for Pearson's Correlation is the use of a Linear Model. In 'R', it looks like this.
+
+``
+  
