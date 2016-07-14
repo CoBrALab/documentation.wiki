@@ -254,17 +254,16 @@ After your jobs have completed, you should now have two addiitonal folders where
 `$ ls`
 `input`  `logs`  `output`
 
-Check to see if there are any errors in the log files:
+The first thing you need to do is to check if there are outputs. Sometimes you will get warnings or errors but the outputs are correct. All the labels that are completed will be in the `/output/fusion/majority_vote` folder.  First, make sure you have the correct number of labels respective to the subject brains using the `ls|wc` (list to pipe wordcount) command.  If you notice that a few did not go through the pipeline, it may be because that subject crashed during voting.  If this happens just re-run the pipeline.  MAGeT Brain will not overwrite any of the correctly and successfully completed files.  It will understand where it left off and will run the brains that failed. 
+
+As a note, if you want to include more subjects at a later stage, you just input them in `input/subjects/brains` and `mb run` again. It will only process the new ones.
+
+You can check to see if there are any errors in the log files:
 
 While in your /home/m/mchakrav/YOURUSERNAME/scratch/YOURPROJECTNAME directory do:
 
 `$ grep -i error logs/*`  [is to check which of the log files have error listed in them]
 `$ grep -il error logs/*` [lists the files themselves that have error listed in them]
-
-All the labels that are completed will be in the `/output/fusion/majority_vote` folder.  First, make sure you have the correct number of labels respective to the subject brains using the `ls|wc` (list to pipe wordcount) command.  If you notice that a few did not go through the pipeline, it may be because that subject crashed during voting.  If this happens just re-run the pipeline.  MAGeT Brain will not overwrite any of the correctly and successfully completed files.  It will understand where it left off and will run the brains that failed. 
-
-As a note, if you want to include more subjects at a later stage, you just input them in `input/subjects/brains` and `mb run` again. It will only process the new ones.
-
 ### Quality Control
 
 Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
