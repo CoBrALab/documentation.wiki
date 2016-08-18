@@ -66,9 +66,6 @@ You can now travel directly to your `scratch` folder from your home folder.
 /home/m/mchakrav/USERNAME/scratch
 ```
 
-Make sure you have a copy of the .bashrc in your home. `cp -v /project/m/mchakrav/bashrc-template ~/.bashrc`
-
-
 ## MAGeT Brain (simplified branch)
 
 The difference between the `simplified` and `morpho` branches is that the first one only performs the segmentation and volumetric pipeline, whereas the `morpho` performs segmentation, volumetric and morphology analysis. You cannot mix the analyses, therefore if you only want segmentation and volumetric analysis use `simplified`, but if you will do `morpho` on a later stage, then do everything in the `morpho` branch. Also remember that at the moment `morpho` is only available for the following structures: thalamus, globus pallidus, striatum and hippocampus. If you wish to perform the `morpho` pipeline, read this tutorial first and then follow this tutorial (https://github.com/CobraLab/documentation/wiki/MAGeT-Morph).
@@ -93,19 +90,15 @@ MAGeTbrain  scratch
 ## Checking out the right branch
 MAGeTbrain has different branches, or different versions, each with different functions.  When you initially clone MAGeTbrain though, you only have one branch - the 'simplified' branch which is the default branch.  This version of MAGeTbrain will produce a segmentation for each of your input images, which you can visualize and use to obtain volume measurements. The morphology pipeline is explained more ahead.   
 
-Remember to export the MAGeTbrain path in the bashrc file so you can use it.
-Edit the `.bashrc` using `nano` as such `$ nano ~/.bashrc`
-
-
-Your .bashrc should have this line at the end:
-
-`export PATH=$HOME/MAGeTbrain/bin:$HOME/bin/:$PATH`
-
+Remember to activate the MAGeTbrain software so you can use it:
+```
+> source MAGeTbrain/bin/actiave
+```
 
 ### Load the appropriate software
 The only module you need is `scinet`, it will automatically load all the others needed.
 
-`$ module load scinet`
+``> module load scinet``
 
 ### Setting up your input folder
 
