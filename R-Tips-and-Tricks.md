@@ -292,24 +292,90 @@ A nice way to visualize the t-values and FDR levels for a vertexLm run is to plo
 The highlighted areas 1% (dark green) 5% (light green), 10% (yellow) and 20% (red), the legend shows the FDR 5%, Max and Min t-values.
 
 ```R
-vertexHistogram = function(linmodel, fdrmodel, column ){
+vertexHistogram = function(linmodel, fdrmodel) {
+  columns = grep("Intercept", invert=TRUE, value=TRUE, grep("tvalue", colnames(fdrmodel), value=TRUE))
+  for (column in columns) {
   #Generates a nice histogram of vertexLm t-values, with FDR levels labelled
-  legendline = c(c("FDR 5%", attributes(fdrmodel)$thresholds["0.05",column]), c("MAX", max(linmodel[,column])), c("MIN", min(linmodel[,column]) )   )
-  hist(linmodel[,column],breaks = seq(floor(min(linmodel[,column])),ceiling(max(linmodel[,column])), by=0.25),
-       xlab = paste( deparse(substitute(linmodel)), ",", column), main =  paste( deparse(substitute(linmodel)), ",", column))
+  legendline = c(c("FDR 5%", attributes(fdrmodel)$thresholds["0.05", column]),
+                 c("MAX", max(linmodel[, column])),
+                 c("MIN", min(linmodel[, column])))
+  hist(
+    linmodel[, column],
+    breaks = seq(floor(min(linmodel[, column])), ceiling(max(linmodel[, column])), by =
+                   0.25),
+    xlab = paste(deparse(substitute(linmodel)), ",", column),
+    main =  paste(deparse(substitute(linmodel)), ",", column)
+  )
   legend("topleft", legend = legendline)
   lim <- par("usr")
-  rect(lim[1], lim[3], -attributes(fdrmodel)$thresholds["0.01",column], lim[4], border = '#00FF0055', col = '#00FF0077')
-  rect(attributes(fdrmodel)$thresholds["0.01",column], lim[3], lim[2], lim[4], border = '#00FF0055', col = '#00FF0077')
+  rect(
+    lim[1],
+    lim[3],
+    -attributes(fdrmodel)$thresholds["0.01", column],
+    lim[4],
+    border = '#00FF0055',
+    col = '#00FF0077'
+  )
+  rect(
+    attributes(fdrmodel)$thresholds["0.01", column],
+    lim[3],
+    lim[2],
+    lim[4],
+    border = '#00FF0055',
+    col = '#00FF0077'
+  )
 
-  rect(-attributes(fdrmodel)$thresholds["0.01",column], lim[3], -attributes(fdrmodel)$thresholds["0.05",column], lim[4], border = '#00FF0055', col = '#00FF0055')
-  rect(attributes(fdrmodel)$thresholds["0.05",column], lim[3], attributes(fdrmodel)$thresholds["0.01",column], lim[4], border = '#00FF0055', col = '#00FF0055')
+  rect(
+    -attributes(fdrmodel)$thresholds["0.01", column],
+    lim[3],
+    -attributes(fdrmodel)$thresholds["0.05", column],
+    lim[4],
+    border = '#00FF0055',
+    col = '#00FF0055'
+  )
+  rect(
+    attributes(fdrmodel)$thresholds["0.05", column],
+    lim[3],
+    attributes(fdrmodel)$thresholds["0.01", column],
+    lim[4],
+    border = '#00FF0055',
+    col = '#00FF0055'
+  )
 
-  rect(-attributes(fdrmodel)$thresholds["0.05",column], lim[3], -attributes(fdrmodel)$thresholds["0.1",column], lim[4], border = '#FFFF0055', col = '#FFFF0055')
-   rect(attributes(fdrmodel)$thresholds["0.1",column], lim[3], attributes(fdrmodel)$thresholds["0.05",column], lim[4], border = '#FFFF0055', col = '#FFFF0055')
+  rect(
+    -attributes(fdrmodel)$thresholds["0.05", column],
+    lim[3],
+    -attributes(fdrmodel)$thresholds["0.1", column],
+    lim[4],
+    border = '#FFFF0055',
+    col = '#FFFF0055'
+  )
+  rect(
+    attributes(fdrmodel)$thresholds["0.1", column],
+    lim[3],
+    attributes(fdrmodel)$thresholds["0.05", column],
+    lim[4],
+    border = '#FFFF0055',
+    col = '#FFFF0055'
+  )
 
-  rect(-attributes(fdrmodel)$thresholds["0.1",column], lim[3], -attributes(fdrmodel)$thresholds["0.2",column], lim[4], border = '#FF000055', col = '#FF000055')
-  rect(attributes(fdrmodel)$thresholds["0.2",column], lim[3], attributes(fdrmodel)$thresholds["0.1",column], lim[4], border = '#FF000055', col = '#FF000055')
+  rect(
+    -attributes(fdrmodel)$thresholds["0.1", column],
+    lim[3],
+    -attributes(fdrmodel)$thresholds["0.2", column],
+    lim[4],
+    border = '#FF000055',
+    col = '#FF000055'
+  )
+  rect(
+    attributes(fdrmodel)$thresholds["0.2", column],
+    lim[3],
+    attributes(fdrmodel)$thresholds["0.1", column],
+    lim[4],
+    border = '#FF000055',
+    col = '#FF000055'
+  )
+  }
 }
 
 #vs.lin.left is the output of a vertexLm run
@@ -320,7 +386,7 @@ vs.lin.left = vertexLm(left_thickness ~ M.F + Age, data )
 fdr.lin.left = vertexFDR(vs.lin.left)
 
 
-vertexHistogram(vs.lin.left, fdr.lin.left, "tvalue-Age")
+vertexHistogram(vs.lin.left, fdr.lin.left)
 
 ```
 
