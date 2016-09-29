@@ -92,7 +92,7 @@ MAGeTbrain has different branches, or different versions, each with different fu
 
 Remember to activate the MAGeTbrain software so you can use it:
 ```
-> source MAGeTbrain/bin/actiave
+> source MAGeTbrain/bin/activate
 ```
 
 ### Load the appropriate software
