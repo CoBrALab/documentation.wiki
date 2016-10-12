@@ -17,11 +17,11 @@ The first column contains paths to each scan at the first timepoint, the second 
 Make a script for the run in the directory. Here is an example:
 
 ```shell
-> module load anaconda/2.3
-> module load minc-toolkit/1.9.10
-> module load pyminc/0.41
+> module load anaconda
+> module load minc-toolkit
+> module load pyminc
 > module load minc-stuffs
-> module load pydpiper/1.15
+> module load pydpiper
 
 > twolevel_model_building.py --verbose --pipeline-name=20160217acuablong \
     --num-executors 80 \
@@ -52,7 +52,7 @@ So your terminal seems to be accepting commands again, so your pipeline run fini
 
 Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you'd like.
 
-Load the "minc-tools" and "minc-toolkit" modules. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
+Load the "minc-toolkit" module. To get a visual idea of each registration, use the following for-loop to make .png's for quality control for first level registrations. This was lifted directly from https://wiki.mouseimaging.ca/display/MICePub/twolevel_model_building
 
 ```shell
 # set scale to 1 for human data, and to 20 for mouse data
@@ -206,6 +206,6 @@ Navigate terminal back to the R-stats folder and open both files in Display. For
 
 This should conjure your t-stats map on top of your final average.
 
-Keep the FDr output summary handy. Using the t-value cut-off for whatever threshold you choose, you can slide the max and min for the displayed t-values around on the left hand scale of Display. If you want to display t-values at 0.05 FDR cutoff for instance, you'd choose to put the minimum at 2.377592 and max as high as the values actually go. For a more complete guide on changing Display's options to make the map visualizations more visually appealing, see
+Keep the FDR output summary handy. Using the t-value cut-off for whatever threshold you choose, you can slide the max and min for the displayed t-values around on the left hand scale of Display. If you want to display t-values at 0.05 FDR cutoff for instance, you'd choose to put the minimum at 2.377592 and max as high as the values actually go. For a more complete guide on changing Display's options to make the map visualizations more visually appealing, see
 
 https://en.wikibooks.org/wiki/File:Display_MINC_toolkit_overlay_images_input.png
