@@ -29,7 +29,7 @@ R > lh_ct_table <- vertexTable(left_ct)
 Then, make a variable (column) showing the CT value at the seed vertex in each subject (row).
 
 ```
-R > dataset$seed_vertex <- [seed_point,]
+R > dataset$seed_vertex <- lh_ct_table[seed_point,]
 ```
 
 ## Perform Correlations
