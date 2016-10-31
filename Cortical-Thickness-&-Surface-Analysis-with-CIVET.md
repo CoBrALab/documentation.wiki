@@ -122,24 +122,17 @@ http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
 
 Up until this point, we have not yet started the pipeline.  We simply have a file called ``joblist`` which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
 ```shell
-qbatch -N [jobname] [jobsfile] [chunksize] [walltime]
+qbatch -N [jobname] -w [walltime] [jobsfile]
 ```
 qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
   - ``jobname``: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
   - ``jobsfile``: A file containing a list of the commands you want to run, in this case joblist
-  - ``chunksize``: An integer, telling qbatch how many commands per job submission
   - ``walltime``: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
 
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
 ```shell
-> qbatch -N ADNI_civet joblist 1 8:00:00
+> qbatch -N ADNI_civet -w 8:00:00 1
 ```
-
-### Scinet
-
-Input this:
-
-`$ qbatch -N civet job_list 8 12:00:00`
 
 ### Monitoring Jobs (CIC & Scinet)
 After submitting your jobs, you can use the `qstat` command to monitor their status. When you `qstat`, if there is no output it means that your jobs have finished (meaning they ran and finished or they did not run at all and finished quickly). `cd` into your output folder and use the ls command to see what is there.  You should expect to find one folder for each of your inputs.  The folders will be named according to the ID of your subjects.
