@@ -143,7 +143,7 @@ Use the following command to search through the log files for any failures:
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
-### I USED BPIPE AND I HAVE BRAIN MASKS I WANT TO USE IN CIVET.
+### Using pre-computed brain masks in CIVET
 
 If you used Bpipe, you will get whole brain masks using BEAsT. BEAsT does a better job than 'mincbet' (CIVET) creating brain masks. If you wish to use them for CIVET, you can provide them as PREFIX_SUBJECT_mask.mnc inside the 'input' folder. For example:
 
