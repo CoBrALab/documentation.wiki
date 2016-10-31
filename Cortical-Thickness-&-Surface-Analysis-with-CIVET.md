@@ -16,8 +16,8 @@ The -Y option allows for graphics usage on the compute node (e.g. viewing a surf
 In Scinet, log in and access a node:
 
 ```
-$ ssh username@login.scinet.utoronto.ca
-$gpcdev
+> ssh username@login.scinet.utoronto.ca
+> gpcdev
 ```
 ## Loading modules from the quarantine
 ### CIC
@@ -44,7 +44,9 @@ Currently Loaded Modulefiles:
 
 CIVET requieres only the CIVET/1.1.12 module
 
-`$ module load CIVET/1.1.12`
+```sh
+> module load CIVET/1.1.12
+```
 
 ### Setting up your folders and files (same for CIC & Scinet)
 
@@ -88,7 +90,7 @@ rename 's/\.mnc$/_t1.mnc/' *mnc
 ```
 
 ## Setting Options and Creating a job list
-### CIC
+### SciNet & CIC
 
 Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
 ```shell
@@ -114,64 +116,6 @@ If you wish to run CIVET with options different from the default settings, you m
 
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
 http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
-
-### Scinet
-
-Personally, I already have a `civet_run` file that I edit according to my needs.
-
-You can make your own using `touch`:
-
-`$ touch civet_run`
-
-Then open the file in `nano`, copy this, and edit to your own needs:
-
-`$nano civet_run`
-
-```
-CIVET_FOLDER=$PWD
-PREFIX=addimex                       #MODIFY: your input file name prefix
-ID_LIST=${CIVET_FOLDER}/id_list
-
-# generate a list of IDs from the files in the input/ folder
-for i in input/*t1.mnc; do
-  bn=$(basename $i);
-  pf=${bn##${PREFIX}_};
-  id=${pf%%_t1.mnc};
-  cat <<EOF
-CIVET_Processing_Pipeline \
--sourcedir ${CIVET_FOLDER}/input \
--targetdir ${CIVET_FOLDER}/output \
--prefix ${PREFIX} \
--no-granular \
--spawn \
--model icbm152nl_09s \
--N3-distance 50 \
--lsq12 \
--resample-surfaces \
--thickness tlink 28.28 \
--no-combine-surfaces \
--area-fwhm 56.57 \
--volume-fwhm 56.57 \
--mean-curvature \
--surface-atlas /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt \
--no-VBM \
--run \
-$@ \
-${id}
-EOF
-echo $id >> ids
-done > job_list
-echo
-echo "File job_list contains CIVET jobs. Run the following command to run it:"
-echo "qbatch -N civet job_list 8 12:00:00 "
-echo
-```
-
-Once it is created, run it:
-
-`./civet_run`
-
-This will create the `job_list` file to run CIVET in parallel. 
 
 ## Submitting jobs to the compute nodes
 ### CIC
