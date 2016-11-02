@@ -131,7 +131,7 @@ qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs
 
 As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
 ```shell
-> qbatch -N ADNI_civet -w 8:00:00 1
+> qbatch -N ADNI_civet -w 8:00:00 -c 1 joblist
 ```
 
 ### Monitoring Jobs (CIC & Scinet)
