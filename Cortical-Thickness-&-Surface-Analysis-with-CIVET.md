@@ -32,17 +32,17 @@ Currently Loaded Modulefiles:
 This shows that only the quarantine module is loaded, which contains some basic software.  In order to run CIVET, you will need to load some additional modules using the following command:
 ```shell
 module load anaconda/2.3
-module load SGE-extras/1.0
+module load qbatch
 module load CIVET/1.1.12
 module load CIVET-extras/1.0
 module list
 Currently Loaded Modulefiles:
-  1) quarantine    2) anaconda/2.3      3) SGE-extras/1.0      4) CIVET/1.1.12       5) CIVET-extras/1.0
+  1) quarantine    2) anaconda/2.3      3) qbatch      4) CIVET/1.1.12       5) CIVET-extras/1.0
 ```
 
 ### Scinet
 
-CIVET requieres only the CIVET/1.1.12 module
+CIVET requires only the CIVET/1.1.12 module
 
 ```sh
 > module load CIVET/1.1.12
