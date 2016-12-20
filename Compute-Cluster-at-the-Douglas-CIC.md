@@ -31,26 +31,25 @@ If your pipeline is self-contained (such as a big MATLAB script) this is the qui
 ### Multiple Job Submission
 If you wish to run your analysis pipeline on a number of subjects/datafiles/databases you could just submit your jobs with your own ``for`` loop in the shell, however since this is a common scenario, we provide a tool to assist.
 ```shell
-> module load SGE-extras/1.0
+> module load qbatch
 ```
-The tool ``qbatch`` in the SGE-extras module is a simple submission tool, which accepts a list of commands from a file and submits them to the scheduler with appropriate defaults.
+The tool ``qbatch``  is a simple submission tool, which accepts a list of commands from a file and submits them to the scheduler with appropriate defaults.
 
 ```shell
 > qbatch
-Usage: qbatch [options] <task_list> <chunk_size> <walltime> 
-    eg.     qbatch jobs 50 03:00:00
+Usage: qbatch [options] <joblist> 
 > cat jobs
 ./mypipeline file1.mnc --myoptions 
 ./mypipeline file2.mnc --myoptions
 ./mypipeline file3.mnc --myoptions
 ./mypipeline file4.mnc --myoptions
-> qbatch -N mypipelinejobs jobs 1 08:00:00
+> qbatch -N mypipelinejobs jobs
 Your job nnnn ("mypipelinejobs") has been submitted
 Your job nnnn ("mypipelinejobs") has been submitted
 Your job nnnn ("mypipelinejobs") has been submitted
 Your job nnnn ("mypipelinejobs") has been submitted
 ```
-``qbatch`` supports naming your jobs (``-N <myname>``), chunking them into groups (``<chunk_size>``) (best choice is usually 1) and specifying how long they will run (``<walltime>``), to stop the job in case it runs away.
+``qbatch`` supports naming your jobs (``-N <myname>``)
 
 ### Jobs with different stages
 If you have jobs with different stages where the next stage requires the parallel steps to have been completed the scheduler supports specifying dependencies for jobs, see your friendly neighbourhood Research Computing Associate to discuss how to handle this.
