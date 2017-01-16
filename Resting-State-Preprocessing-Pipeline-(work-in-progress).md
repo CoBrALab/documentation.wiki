@@ -36,6 +36,9 @@ The method we use is CompCor and nuisance regression (24 motion parameters + Com
 
 ### Volume Censoring aka Scrubbing
 
+Usually 2 mm - 2.5 mm of threshold is adviced.
+
+How many bad volumes can I accept per subject before rejecting it? It is a very personal question. Depends on the type of population, the brain area of study and volumes acquired. I suggest a maximum of 40% loss of volumes, but this varies.
 
 ### Bandpass
 
