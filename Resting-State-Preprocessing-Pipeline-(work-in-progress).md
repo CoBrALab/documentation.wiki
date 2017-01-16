@@ -26,7 +26,7 @@ This does not correct for motion artifacts in the BOLD signal of the voxels, it 
 
 This is usually done after the Motion Correction. It is important to know about the details of how the data was acquired, in this case the order and direction of the acquired fMRI sequence (i.e. bottom-up). The best practice for this would be to find the exact direction, order and timming by reading the header using AFNI, and then correct based on the header of the file. However, using FSL with prior information should be good enough.
 
-### Field Mapping
+### Field Mapping (Distorsion Correction)
 
 For this we use the fMRI sequence with the opposite acquisition direction to the original EPI sequence (ie. AP vs PA), and we use FSL-TOPUP. Here is a script example for it. It may be also possible to adapt 'dwipreproc' from MRTRIX to do this, as it read the necessary information from the header. Not everyone does Field Mapping but it is preferable.
 
