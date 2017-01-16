@@ -10,7 +10,7 @@ Importantly, all preprocessing is usually done in NIFTI format.
 
 Humans should always do a quick check of the data by hand (eye). You can use FSLVIEW, AFNI or MRVIEW (mrtrix). The FSLVIEW movie feature is quite useful for fMRI data.
 
-### DESPIKE
+### Despike
 
 AFNI tool for despiking data should be run first.
 
