@@ -45,7 +45,11 @@ Not necessary, but used. AFNI is preferable.
 
 AFNI is preferable.
 
+### Normalization
 
+rsfMRI to MNI space.
+
+After this preprocessing, the data is ready for processing using Seed-based, ICA or Graph theory-based analysis.
 
 
 
