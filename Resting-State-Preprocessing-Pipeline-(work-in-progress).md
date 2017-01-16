@@ -34,6 +34,22 @@ For this we use the fMRI sequence with the opposite acquisition direction to the
 
 The method we use is CompCor and nuisance regression (24 motion parameters + CompCor (CSF & WM).
 
+### Volume Censoring aka Scrubbing
+
+
+### Bandpass
+
+Not necessary, but used. AFNI is preferable.
+
+### Spatial Smoothing
+
+AFNI is preferable.
+
+
+
+
+
+
 
 
 
