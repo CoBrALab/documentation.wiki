@@ -1,6 +1,6 @@
 # Resting State Preprocessing Pipeline
 
-## Preprocessing Steps suggested by Eduardo
+## Preprocessing Steps suggested by Eduardo (in the order presented).
 
 ### DICOM to NIFTI
 
@@ -8,4 +8,18 @@ Importantly, all preprocessing is usually done in NIFTI format.
 
 ### Quality Control
 
-Humans should always do a quick check of the data by hand. You can use FSLVIEW, AFNI or MRVIEW (mrtrix). The FSLVIEW movie feature is quite useful for fMRI data.
+Humans should always do a quick check of the data by hand (eye). You can use FSLVIEW, AFNI or MRVIEW (mrtrix). The FSLVIEW movie feature is quite useful for fMRI data.
+
+### DESPIKE
+
+AFNI tool for despiking data should be run first.
+
+### Motion Correction aka Realignment
+
+This does not correct for motion artifacts in the BOLD signal of the voxels, it only realigns every volume to a reference volume. It does provide information for the motion correction afterwards, therefore it is important to save the outputs. 
+
+### Slice-Timming Correction
+
+This is usually done after the Motion Correction. It is important to know about the details of how the data was acquired, in this case the order and direction of the acquired fMRI sequence (i.e. bottom-up). The best practice for this would be to find the exact direction, order and timming by reading the header using AFNI, and then correct based on the header of the file. However, using FSL with prior information should be good enough.
+
+###     
