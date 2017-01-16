@@ -30,6 +30,11 @@ This is usually done after the Motion Correction. It is important to know about 
 
 For this we use the fMRI sequence with the opposite acquisition direction to the original EPI sequence (ie. AP vs PA), and we use FSL-TOPUP. Here is a script example for it. It may be also possible to adapt 'dwipreproc' from MRTRIX to do this, as it read the necessary information from the header. Not everyone does Field Mapping but it is preferable.
 
+### Artifact and Structured Noise Removal
+
+The method we use is CompCor and nuisance regression (24 motion parameters + CompCor (CSF & WM).
+
+
 
 
 
