@@ -2,6 +2,10 @@
 
 ## Preprocessing Steps suggested by Eduardo (in the order presented).
 
+### T1w Preprocessing
+
+For rsfMRI, we need tissue segmentation of the T1w images and registration to the EPI space. This can be achieved using the Bpipe, then the CIVET pipeline. If we can join this, it would be easy to extract the GM, WM, CSF and Brain masks, convert them to NIFTI, register and resample to EPI space for nuisance variables extraction.
+
 ### DICOM to NIFTI
 
 Importantly, all preprocessing is usually done in NIFTI format.
@@ -24,7 +28,9 @@ This is usually done after the Motion Correction. It is important to know about 
 
 ### Field Mapping
 
-For this we use the fMRI sequence with the opposite acquisition direction to the original EPI sequence (ie. AP vs PA), and we use FSL-TOPUP. Here is a script example for it. It may be also possible to adapt 'dwipreproc' from MRTRIX to do this, as it read the necessary information from the header.
+For this we use the fMRI sequence with the opposite acquisition direction to the original EPI sequence (ie. AP vs PA), and we use FSL-TOPUP. Here is a script example for it. It may be also possible to adapt 'dwipreproc' from MRTRIX to do this, as it read the necessary information from the header. Not everyone does Field Mapping but it is preferable.
+
+
 
 
  
