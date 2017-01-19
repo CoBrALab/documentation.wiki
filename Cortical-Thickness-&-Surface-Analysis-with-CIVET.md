@@ -118,7 +118,6 @@ An overview of all available options can be found under the Basic Usage tab of t
 http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
 
 ## Submitting jobs to the compute nodes
-### CIC
 
 Up until this point, we have not yet started the pipeline.  We simply have a file called ``joblist`` which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
 ```shell
