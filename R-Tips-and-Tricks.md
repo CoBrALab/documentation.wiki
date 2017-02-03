@@ -410,3 +410,48 @@ Uncorrelated Intercept and Slope Model - Allow each Group to have it's own inter
 ```R
 (1|Group) + (Age-1|Group)
 ```
+
+#The order of predictors matters: How Type I/II/III sums of squares can influence your regression results with lm in R
+Hello all, after a short discussion with a few people in the lab, we thought that it would be a good idea to circulate this information. This is important for anyone who is currently running linear models (lm) in R or will be doing so at any point in the future. (i provide a bit of a summary here, but I definitely do not touch everything that is covered in the link included below, so please refer to it for the details)
+
+The crux of the issue is that R treats predictor variables in a linear regression in an ordered fashion, such that the first predictor takes up as much variance as possible, the next then takes from what is left, and so on ... this means that the position of predictors in the equation matters (type I SS). I.e., if you want to a linear regression that controls for the effects of age and sex on the relationship between behaviour and brain volume, then you would need to enter age and sex first and behaviour last. And just to note that it is not always the case that order will have a big effect, from what I have read it is primarily an issue when the design of the experiment (or test) is unbalanced and if the predictors are not orthogonal. In many cases, the results will not change at all.
+
+e.g: volume ~ age + sex + behaviour (correct way to run an analysis in R that controls for age and sex) note that if you ran this analysis: volume ~ behaviour + age + sex you would not necessarily be controlling for the effects of age and sex (again, depending on how balanced the design is and if the variables are orthogonal this could have a large or negligent effect).
+
+If you are using and/or interested in comparing your results with additional tools (such as SPSS and SAS), their defaults are that order does not matter (type III SS). There are, of course, times when you have a specific hypothesis that you can test with ordered entry of variables.
+
+If you want to be able to talk about the unique effects of all of the predictors in your model, then you are probably interested in running a lm with type III SS. See the link for details though, there are more issues to consider :-/.
+
+So you know, there are ways to calculate the regression based on Type II and Type III SS in R. I have taken one method for calculating results based on I and III and implemented it below. If anyone has experience with setting/unsetting these options I would appreciate if you could confirm that this does what I expect it to do when implemented in RStudio (the R universe seems to do random things sometimes...)
+
+Reference:
+http://goanna.cs.rmit.edu.au/~fscholer/anova.php
+
+```R
+lm_type1_and_3 <- function(model_formula,data){
+  # function to calculate lm regression based on type I and type III
+sum of squares
+  # both stored in output variable and accessible as usual
+  # for details, see: http://goanna.cs.rmit.edu.au/~fscholer/anova.php
+
+  my_contrasts = getOption("contrasts")   #get the default contrast option that has been set (or was the original default)
+  #print(my_contrasts)
+  new_contrasts = my_contrasts
+  new_contrasts[1] ="contr.sum"
+  new_contrasts[2] = "contr.poly"
+
+  res_out = list()
+  res_orig <- lm(model_formula, data=data)
+
+  options(contrasts = new_contrasts)
+  res <- lm(model_formula, data=data)
+  res_type3 <- drop1(res, .~., test="F")
+
+  res_out$res_type1 = res_orig
+  res_out$res_type3 = res_type3
+  #print(options()$contrasts)
+  options(contrasts=my_contrasts) # set the contrasts back to what they were originally
+  #print(options()$contrasts)
+  return(res_out)
+}
+```
