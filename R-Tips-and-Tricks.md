@@ -429,15 +429,14 @@ http://goanna.cs.rmit.edu.au/~fscholer/anova.php
 
 ```R
 lm_type1_and_3 <- function(model_formula,data){
-  # function to calculate lm regression based on type I and type III
-sum of squares
+  # function to calculate lm regression based on type I and type III sum of squares
   # both stored in output variable and accessible as usual
   # for details, see: http://goanna.cs.rmit.edu.au/~fscholer/anova.php
 
   my_contrasts = getOption("contrasts")   #get the default contrast option that has been set (or was the original default)
   #print(my_contrasts)
   new_contrasts = my_contrasts
-  new_contrasts[1] ="contr.sum"
+  new_contrasts[1] = "contr.sum"
   new_contrasts[2] = "contr.poly"
 
   res_out = list()
