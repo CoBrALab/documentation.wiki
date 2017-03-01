@@ -49,7 +49,7 @@ Examples of how to view one of the atlases, as well as a superposition of the tw
 > register register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
 
 The output should look as follows:
-![registered atlases](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/Atlas_v_atlas2.png)
+![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png)
 
 If you are checking multiple images against the atlas, it might be useful to set it as a variable. 
 > export $var_name=location/of/atlas/atlas.mnc
@@ -63,10 +63,10 @@ Then you can use the Register command with this variable.
 Following image file conversion, the orientation of the volume may not be identical to the atlas image. In this case the processing pipelines will not function properly. Below are two example images of instances where the converted image does not match the atlas. 
 
 Axial, sagittal, coronal orientations match but need to be rotated. 
-![Fig. 2](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/wrongThings1.png)
+![volflip](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
 Axial, sagittal, coronal orientations do not match. 
-![Fig. 3](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/WrongThings2.png)
+![volmash](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
 Before attempting to fix any image, contact the provider and inquire if you can get the original, not-converted, MRs. 
 
@@ -76,13 +76,13 @@ Two commands can be used to rotate the MR volumes: volflip, volmash. For a full 
 The following command will make the axial orientation of Fig. 2 match the atlas.
 >  volflip -y input.mnc output.mnc
 
-![Fig. 4](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/volflip.png)
+![Fig. 4](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
 The following command will swap the orientations of Fig.3 such that they match the atlas.
 > volmash -swap xz input.mnc temp1.mnc
 > volmash -swap xy temp1.mnc output.mnc
 
-![Fig. 5](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/volmash.png)
+![Fig. 5](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
 The general rules for volmash are:
 volmash -swap xy -OR- volmash -swap yx : swap bottom two orientations
@@ -107,16 +107,16 @@ The following command will register the image in Fig. 5 to MNI space:
 It should now be easier to make comparisons to the atlas. 
 > register output_reg.mnc $MNIMODEL
 
-![Fig. 6](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/registered.png)
+![Fig. 6](https://cloud.githubusercontent.com/assets/22841108/23474502/fa15654a-fe81-11e6-8302-ab58f8db668b.png)
 
 ## Check for brain asymmetry
 One way to ensure that the orientation is correct is to check for brain asymmetries. In particular look at the frontal and occipital regions of the brain. In a correctly oriented image, the anterior part of the right hemisphere should protrude across the mid-line. In the posterior part of the brain the left hemisphere should protrude past the mid-line. The right frontal hemisphere is wider than the left and the left occipital hemisphere is wider than the right. 
 
-![Fig. 7](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/Petalia.png)
+![Fig. 7](https://cloud.githubusercontent.com/assets/22841108/23474498/f819f12a-fe81-11e6-9fcf-391d6100f2f5.jpg)
 
 Additional information on Petalia and Yakovlevian torque can be found here:
 Toga, Arthur W., and Paul M. Thompson. "Mapping brain asymmetry." Nature Reviews Neuroscience 4, no. 1 (2003): 37-48.
 
 When comparing against the atlas, first make sure that the locations are synced. This can be done by toggling the "Not Synced" button in the Register window to show "Synced". Then scroll through the slices and check for brain asymmetries. An example is shown in Fig. 8. 
 
-![Fig. 8](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/asym.png)
+![Fig. 8](https://cloud.githubusercontent.com/assets/22841108/23474489/f399d55c-fe81-11e6-833c-637ae794f91b.png)
