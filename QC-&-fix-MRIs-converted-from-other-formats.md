@@ -23,6 +23,25 @@ All of the options for the commands are listed in the help files. To view the he
 
 ```ana2mnc -help```
 
+World coordinate systems for the different file formats:
+
+Analyze: (Left, Anterior, Superior) LAS
+
+Nifti: (Right, Anterior, Superior) RAS
+
+MINC: (Right, Anterior, Superior) RAS
+
+Positive x: increases from left to right
+
+Positive y: increases from posterior to anterior
+
+Positive z: increases from inferior to superior
+
+Dicom file format is the most complete, containing information about the pixels, orientation, procedure and the patient. Nifti files storage is not standardised and can be stored either in the RAS or LAS coordinate system. Nifti header files may contain transformation matrices, ``qform`` and ``sform``, that can be used to bring the data coordinates into real world coordinates, but sometimes this information is missing, or dependent on the software used in the conversion. Analyze file format does not store enough information to establish the image orientation. 
+
+For more information about Nifti orientation see:
+https://nifti.nimh.nih.gov/nifti-1/documentation/faq#Q14
+
 # Check the output of every conversion
 Useful atlases to compare conversion against are located in the following folder:
 
