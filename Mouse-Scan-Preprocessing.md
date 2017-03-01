@@ -14,9 +14,9 @@ To do in parallel, for-loop the script itself over multiple files. For example:
 
 This one script/new tool does the following in one step:
 
--fixes axis orientation (two axis are differently listed vs our atlases)
--flips right/left (our scans come out with right-left unfaithful)
--coordinate system reset (helps to align with atlases as our scans are in different space)
--denoising (makes it look pretty)
--quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that)
+-fixes axis orientation (two axis are differently listed vs our atlases) 
+-flips right/left (our scans come out with right-left unfaithful) 
+-coordinate system reset (helps to align with atlases as our scans are in different space) 
+-denoising (makes it look pretty) 
+-quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that) 
 -biasfield calculation and correction (corrects intensity difference due to magnetic field inhomogeneities) 
