@@ -26,21 +26,21 @@ All of the options for the commands are listed in the help files. To view the he
 # Check the output of every conversion
 Useful atlases to compare conversion against are located in the following folder:
 
-```/opt/quarantine/resources/```
+/opt/quarantine/resources/
 
 Symmetric atlas:
 
-```/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
+/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
 
 Asymmetric atlas
 
-```/opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
+/opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
 
 To view the atlases use the MINC visualisation tools. The Display and Register commands are the most useful for this application. To view a single MRI use the Display command. To view two MRIs side by side as well as a superposition of the two use the Register command. 
 
 Load the appropriate modules
 
-```module load minc-toolkit minc-toolkit-extras```
+``module load minc-toolkit minc-toolkit-extras```
 
 The Display command is used as follows:
 
@@ -55,29 +55,41 @@ http://www.bic.mni.mcgill.ca/ServicesSoftwareVisualization/HomePage
 
 Examples of how to view one of the atlases, as well as a superposition of the two atlases is given below. 
 
-```module load minc-toolkit minc-toolkit-extras 
-Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
+```module load minc-toolkit minc-toolkit-extras``` 
+
+```Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
 register register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
 
 The output should look as follows:
+
 Fig. 1
-![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png | width=100)
+![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png)
 
 If you are checking multiple images against the atlas, it might be useful to set it as a variable. 
-> export $var_name=location/of/atlas/atlas.mnc
+
+```export $var_name=location/of/atlas/atlas.mnc```
+
 For example:
-> export MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
+
+```export MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
 
 Then you can use the Register command with this variable. 
-> register myfile.mnc $MNIMODEL
+
+```register myfile.mnc $MNIMODEL```
 
 ## Things that can go wrong
 Following image file conversion, the orientation of the volume may not be identical to the atlas image. In this case the processing pipelines will not function properly. Below are two example images of instances where the converted image does not match the atlas. 
 
 Axial, sagittal, coronal orientations match but need to be rotated. 
+
+Fig. 2
+
 ![volflip](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
-Axial, sagittal, coronal orientations do not match. 
+Axial, sagittal, coronal orientations do not match.
+
+Fig. 3
+ 
 ![volmash](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
 Before attempting to fix any image, contact the provider and inquire if you can get the original, not-converted, MRs. 
@@ -86,13 +98,20 @@ Before attempting to fix any image, contact the provider and inquire if you can 
 Two commands can be used to rotate the MR volumes: volflip, volmash. For a full explanation as well as a list of options see the help files. Volflip can be used if the order of the orientations is correct but some of the slice orientation need to be flipped, as is seen in Fig. 2. Volmash is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
 
 The following command will make the axial orientation of Fig. 2 match the atlas.
->  volflip -y input.mnc output.mnc
+
+```volflip -y input.mnc output.mnc```
+
+Fig. 4
 
 ![Fig. 4](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
 The following command will swap the orientations of Fig.3 such that they match the atlas.
-> volmash -swap xz input.mnc temp1.mnc
-> volmash -swap xy temp1.mnc output.mnc
+
+```volmash -swap xz input.mnc temp1.mnc```
+
+```volmash -swap xy temp1.mnc output.mnc```
+
+Fig. 5
 
 ![Fig. 5](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
@@ -105,24 +124,32 @@ volmash -swap yz -OR- volmash -swap zy : swap top and bottom orientations
 Edited images can be checked against the atlas using the Register command. To perform a thorough comparison, and ensure that all of the changes are correct, register your MRI to MNI space before comparing it to the atlas. This can be done using the bestlinreg command. 
 
 The form of the command is:
-bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK source.mnc $MNIMODEL transform.xfm [optional transformed source.mnc] 
+
+```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK source.mnc $MNIMODEL transform.xfm [optional transformed source.mnc]``` 
 
 The MNI mask is located here in the following folder:
 /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc
 
 And can be set as a variable using the following command:
-> export MNI_MASK=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc
+
+```export MNI_MASK=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc```
 
 The following command will register the image in Fig. 5 to MNI space: 
-> bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK input.mnc $MNIMODEL output_reg.xfm output_reg.mnc
+
+```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK input.mnc $MNIMODEL output_reg.xfm output_reg.mnc```
 
 It should now be easier to make comparisons to the atlas. 
-> register output_reg.mnc $MNIMODEL
+
+```register output_reg.mnc $MNIMODEL```
+
+Fig. 6
 
 ![Fig. 6](https://cloud.githubusercontent.com/assets/22841108/23474502/fa15654a-fe81-11e6-8302-ab58f8db668b.png)
 
 ## Check for brain asymmetry
 One way to ensure that the orientation is correct is to check for brain asymmetries. In particular look at the frontal and occipital regions of the brain. In a correctly oriented image, the anterior part of the right hemisphere should protrude across the mid-line. In the posterior part of the brain the left hemisphere should protrude past the mid-line. The right frontal hemisphere is wider than the left and the left occipital hemisphere is wider than the right. 
+
+Fig. 7
 
 ![Fig. 7](https://cloud.githubusercontent.com/assets/22841108/23474498/f819f12a-fe81-11e6-9fcf-391d6100f2f5.jpg)
 
@@ -130,5 +157,7 @@ Additional information on Petalia and Yakovlevian torque can be found here:
 Toga, Arthur W., and Paul M. Thompson. "Mapping brain asymmetry." Nature Reviews Neuroscience 4, no. 1 (2003): 37-48.
 
 When comparing against the atlas, first make sure that the locations are synced. This can be done by toggling the "Not Synced" button in the Register window to show "Synced". Then scroll through the slices and check for brain asymmetries. An example is shown in Fig. 8. 
+
+Fig. 8
 
 ![Fig. 8](https://cloud.githubusercontent.com/assets/22841108/23474489/f399d55c-fe81-11e6-833c-637ae794f91b.png)
