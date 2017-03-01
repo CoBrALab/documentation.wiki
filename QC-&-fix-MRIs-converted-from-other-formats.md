@@ -31,11 +31,9 @@ Nifti: (Right, Anterior, Superior) RAS
 
 MINC: (Right, Anterior, Superior) RAS
 
-Positive x: increases from left to right
+In the case of RAS coordinate system:
 
-Positive y: increases from posterior to anterior
-
-Positive z: increases from inferior to superior
+Positive x: increases from left to right, positive y: increases from posterior to anterior, positive z: increases from inferior to superior. 
 
 Dicom file format is the most complete, containing information about the pixels, orientation, procedure and the patient. Nifti files storage is not standardised and can be stored either in the RAS or LAS coordinate system. Nifti header files may contain transformation matrices, ``qform`` and ``sform``, that can be used to bring the data coordinates into real world coordinates, but sometimes this information is missing, or dependent on the software used in the conversion. Analyze file format does not store enough information to establish the image orientation. 
 
