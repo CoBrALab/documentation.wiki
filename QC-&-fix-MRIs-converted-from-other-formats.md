@@ -53,21 +53,22 @@ The Register command is used as follows:
 More information can be found at:
 http://www.bic.mni.mcgill.ca/ServicesSoftwareVisualization/HomePage
 
-Examples of how to view one of the atlases, as well as a superposition of the two atlases is given below. 
+Below is an example of how to use the Display command to view one of the atlases and the register command to register two atlases together. 
 
 ```module load minc-toolkit minc-toolkit-extras``` 
 
-```Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
-register register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
+```Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
+
+```register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
 
 The output should look as follows:
 
 Fig. 1
 ![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png)
 
-If you are checking multiple images against the atlas, it might be useful to set it as a variable. 
+If you are checking multiple images against the atlas, it might be useful to set the atlas location as a variable. 
 
-```export $var_name=location/of/atlas/atlas.mnc```
+```export var_name=location/of/atlas/atlas.mnc```
 
 For example:
 
@@ -80,13 +81,13 @@ Then you can use the Register command with this variable.
 ## Things that can go wrong
 Following image file conversion, the orientation of the volume may not be identical to the atlas image. In this case the processing pipelines will not function properly. Below are two example images of instances where the converted image does not match the atlas. 
 
-Axial, sagittal, coronal orientations match but need to be rotated. 
+Fig. 2 shows an instance where the axial, sagittal, and coronal orientations match but need to be rotated. 
 
 Fig. 2
 
 ![volflip](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
-Axial, sagittal, coronal orientations do not match.
+Fig. 3 shows an instance where the axial, sagittal, coronal orientations do not match.
 
 Fig. 3
  
@@ -95,7 +96,7 @@ Fig. 3
 Before attempting to fix any image, contact the provider and inquire if you can get the original, not-converted, MRs. 
 
 ## Possible fixes
-Two commands can be used to rotate the MR volumes: volflip, volmash. For a full explanation as well as a list of options see the help files. Volflip can be used if the order of the orientations is correct but some of the slice orientation need to be flipped, as is seen in Fig. 2. Volmash is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
+Two commands can be used to rotate the MR volumes: volflip, volmash. For a full explanation, as well as a list of options, see the help files. Volflip can be used if the order of the orientations is correct but some of the slice orientation need to be rotated, as is seen in Fig. 2. Volmash is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
 
 The following command will make the axial orientation of Fig. 2 match the atlas.
 
@@ -116,8 +117,11 @@ Fig. 5
 ![Fig. 5](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
 The general rules for volmash are:
+
 volmash -swap xy -OR- volmash -swap yx : swap bottom two orientations
+
 volmash -swap xz -OR- volmash -swap zx : swap top two orientations
+
 volmash -swap yz -OR- volmash -swap zy : swap top and bottom orientations
 
 ## Check against atlas
@@ -128,6 +132,7 @@ The form of the command is:
 ```bestlinreg_g -nmi -lsq12 -target_mask $MNI_MASK source.mnc $MNIMODEL transform.xfm [optional transformed source.mnc]``` 
 
 The MNI mask is located here in the following folder:
+
 /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c_mask.mnc
 
 And can be set as a variable using the following command:
@@ -147,7 +152,7 @@ Fig. 6
 ![Fig. 6](https://cloud.githubusercontent.com/assets/22841108/23474502/fa15654a-fe81-11e6-8302-ab58f8db668b.png)
 
 ## Check for brain asymmetry
-One way to ensure that the orientation is correct is to check for brain asymmetries. In particular look at the frontal and occipital regions of the brain. In a correctly oriented image, the anterior part of the right hemisphere should protrude across the mid-line. In the posterior part of the brain the left hemisphere should protrude past the mid-line. The right frontal hemisphere is wider than the left and the left occipital hemisphere is wider than the right. 
+One way to ensure that the orientation is correct is to check for brain asymmetries. In particular, look at the frontal and occipital regions of the brain. In a correctly oriented image, the anterior part of the right hemisphere should protrude across the mid-line. In the posterior part of the brain the left hemisphere should protrude past the mid-line. The right frontal hemisphere is wider than the left and the left occipital hemisphere is wider than the right. 
 
 Fig. 7
 
