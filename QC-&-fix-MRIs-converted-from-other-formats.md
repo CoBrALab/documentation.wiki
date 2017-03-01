@@ -27,9 +27,9 @@ World coordinate systems for the different file formats:
 
 Analyze: (Left, Anterior, Superior) LAS
 
-Nifti: (Right, Anterior, Superior) RAS
-
 MINC: (Right, Anterior, Superior) RAS
+
+Nifti: RAS or LAS
 
 In the case of RAS coordinate system:
 
