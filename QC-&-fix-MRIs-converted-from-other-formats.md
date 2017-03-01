@@ -36,24 +36,24 @@ Asymmetric atlas:
 
 /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
 
-To view the atlases use the MINC visualisation tools. The Display and Register commands are the most useful for this application. To view a single MRI use the Display command. To view two MRIs side by side as well as a superposition of the two use the Register command. 
+To view the atlases use the MINC visualisation tools. The ``Display`` and ``Register`` commands are the most useful for this application. To view a single MRI use the ``Display`` command. To view two MRIs side by side as well as a superposition of the two use the ``Register`` command. 
 
 Load the appropriate modules
 
 ``module load minc-toolkit minc-toolkit-extras```
 
-The Display command is used as follows:
+The ``Display`` command is used as follows:
 
 ```Display minc_volume.mnc```
 
-The Register command is used as follows:
+The ``Register`` command is used as follows:
 
 ```register minc_volume1.mnc minc_volume2.mnc```
 
 More information can be found at:
 http://www.bic.mni.mcgill.ca/ServicesSoftwareVisualization/HomePage
 
-Below is an example of how to use the Display command to view one of the atlases and the register command to register two atlases together. 
+Below is an example of how to use the ``Display`` command to view one of the atlases and the ``register`` command to register two atlases together. 
 
 ```module load minc-toolkit minc-toolkit-extras``` 
 
@@ -74,7 +74,7 @@ For example:
 
 ```export MNIMODEL=/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
 
-Then you can use the Register command with this variable. 
+Then you can use the ``Register`` command with this variable. 
 
 ```register myfile.mnc $MNIMODEL```
 
@@ -93,12 +93,12 @@ Fig. 3
  
 ![volmash](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
-Before attempting to fix any image, contact the provider and inquire if you can get the original, not-converted, MRs. 
+Before attempting to fix any image, contact the provider and inquire if you can get the original, dicom format, MRIs. If the original files are not available, information about which converter was used to transform the images to Nifti or ANALYZE would be useful in determining the orientation. If none of this information is available from the provider, continue to possible fixes. 
 
 ## Possible fixes
-Two commands can be used to rotate the MR volumes: volflip, volmash. For a full explanation, as well as a list of options, see the help files. Volflip can be used if the order of the orientations is correct but some of the slice orientation need to be rotated, as is seen in Fig. 2. Volmash is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
+Two commands can be used to rotate the MR volumes: ``volflip``, ``volmash``. For a full explanation, as well as a list of options, see the help files. ``Volflip`` can be used if the order of the orientations is correct but some of the slice orientation need to be rotated, as is seen in Fig. 2. ``Volmash`` is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
 
-The following command will make the axial orientation of Fig. 2 match the atlas.
+The following will make the axial orientation of Fig. 2 match the atlas.
 
 ```volflip -y input.mnc output.mnc```
 
@@ -106,7 +106,7 @@ Fig. 4
 
 ![Fig. 4](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
 
-The following command will swap the orientations of Fig.3 such that they match the atlas.
+The following will swap the orientations of Fig.3 such that they match the atlas.
 
 ```volmash -swap xz input.mnc temp1.mnc```
 
@@ -116,7 +116,7 @@ Fig. 5
 
 ![Fig. 5](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
 
-The general rules for volmash are:
+The general rules for ``volmash`` are:
 
 volmash -swap xy -OR- volmash -swap yx : swap bottom two orientations
 
@@ -125,7 +125,7 @@ volmash -swap xz -OR- volmash -swap zx : swap top two orientations
 volmash -swap yz -OR- volmash -swap zy : swap top and bottom orientations
 
 ## Check against atlas
-Edited images can be checked against the atlas using the Register command. To perform a thorough comparison, and ensure that all of the changes are correct, register your MRI to MNI space before comparing it to the atlas. This can be done using the bestlinreg command. 
+Edited images can be checked against the atlas using the ``Register`` command. To perform a thorough comparison, and ensure that all of the changes are correct, register your MRI to MNI space before comparing it to the atlas. This can be done using the ``bestlinreg`` command. 
 
 The form of the command is:
 
