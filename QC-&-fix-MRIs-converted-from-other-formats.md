@@ -8,48 +8,60 @@ Converting from different data types to MINC:
 http://www.bic.mni.mcgill.ca/ServicesSoftware/ConvertingOtherFileTypesToMINC
 
 Dicom [.dcm] -> MINC: dcm2mnc
-> dcm2mnc [options] -usecoordinates <dicomdirectoryname> <output>
+
+```dcm2mnc [options] -usecoordinates <dicomdirectoryname> <output>```
 
 Analyze [.img, .hdr]-> MINC: ana2mnc
-> ana2mnc [options] <filename>.img <output>.mnc
+
+```ana2mnc [options] <filename>.img <output>.mnc```
                        
 Nifti [.nii, or separate image and header file]-> MINC: nii2mnc
-> nii2mnc [options] <filename>.nii <output>.mnc
+
+```nii2mnc [options] <filename>.nii <output>.mnc```
 
 All of the options for the commands are listed in the help files. To view the help files use the -help command.
-> ana2mnc -help
+
+```ana2mnc -help```
 
 # Check the output of every conversion
 Useful atlases to compare conversion against are located in the following folder:
-> /opt/quarantine/resources/
+
+```/opt/quarantine/resources/```
 
 Symmetric atlas:
-> /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
+
+```/opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc```
 
 Asymmetric atlas
-> /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
+
+```/opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
 
 To view the atlases use the MINC visualisation tools. The Display and Register commands are the most useful for this application. To view a single MRI use the Display command. To view two MRIs side by side as well as a superposition of the two use the Register command. 
 
 Load the appropriate modules
-> module load minc-toolkit minc-toolkit-extras 
+
+```module load minc-toolkit minc-toolkit-extras```
 
 The Display command is used as follows:
-> Display minc_volume.mnc
+
+```Display minc_volume.mnc```
 
 The Register command is used as follows:
-> register minc_volume1.mnc minc_volume2.mnc
+
+```register minc_volume1.mnc minc_volume2.mnc```
 
 More information can be found at:
 http://www.bic.mni.mcgill.ca/ServicesSoftwareVisualization/HomePage
 
 Examples of how to view one of the atlases, as well as a superposition of the two atlases is given below. 
-> module load minc-toolkit minc-toolkit-extras 
-> Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
-> register register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
+
+```module load minc-toolkit minc-toolkit-extras 
+Display /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
+register register /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc```
 
 The output should look as follows:
-![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png)
+Fig. 1
+![Fig. 1](https://cloud.githubusercontent.com/assets/22841108/23474470/e647c08a-fe81-11e6-9e1d-86d974f2d6d9.png | width=100)
 
 If you are checking multiple images against the atlas, it might be useful to set it as a variable. 
 > export $var_name=location/of/atlas/atlas.mnc
