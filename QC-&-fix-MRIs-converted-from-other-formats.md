@@ -1,4 +1,4 @@
-# Convert MRIs from other formats
+## Convert MRIs from other formats
 There are 4 common medical image file formats: Analyze, Neuroimaging Informatics Technology Initiative (Nifti), Digital Imaging and Communication in Medicine (Dicom), Medical Image NetCDF (MINC). Medical image processing may start with some form of image conversion from Dicom to a format compatible with available pipelines. For bpipe, CIVET, or MAGeT brain, it is necessary that the files are in MINC format. 
 
 Additional information on file formats can be found here:
@@ -16,7 +16,7 @@ Analyze [.img, .hdr]-> MINC: ana2mnc
 Nifti [.nii, or separate image and header file]-> MINC: nii2mnc
 > nii2mnc [options] <filename>.nii <output>.mnc
 
-All of the options for the commands are listed in the help files. To view the help files use the -help command. 
+All of the options for the commands are listed in the help files. To view the help files use the -help command.
 > ana2mnc -help
 
 # Check the output of every conversion
@@ -33,6 +33,7 @@ To view the atlases use the MINC visualisation tools. The Display and Register c
 
 Load the appropriate modules
 > module load minc-toolkit minc-toolkit-extras 
+
 The Display command is used as follows:
 > Display minc_volume.mnc
 
@@ -58,7 +59,7 @@ For example:
 Then you can use the Register command with this variable. 
 > register myfile.mnc $MNIMODEL
 
-# Things that can go wrong
+## Things that can go wrong
 Following image file conversion, the orientation of the volume may not be identical to the atlas image. In this case the processing pipelines will not function properly. Below are two example images of instances where the converted image does not match the atlas. 
 
 Axial, sagittal, coronal orientations match but need to be rotated. 
@@ -69,7 +70,7 @@ Axial, sagittal, coronal orientations do not match.
 
 Before attempting to fix any image, contact the provider and inquire if you can get the original, not-converted, MRs. 
 
-# Possible fixes
+## Possible fixes
 Two commands can be used to rotate the MR volumes: volflip, volmash. For a full explanation as well as a list of options see the help files. Volflip can be used if the order of the orientations is correct but some of the slice orientation need to be flipped, as is seen in Fig. 2. Volmash is useful when the orientations are not in the proper order, as exemplified in Fig. 3.
 
 The following command will make the axial orientation of Fig. 2 match the atlas.
@@ -88,7 +89,7 @@ volmash -swap xy -OR- volmash -swap yx : swap bottom two orientations
 volmash -swap xz -OR- volmash -swap zx : swap top two orientations
 volmash -swap yz -OR- volmash -swap zy : swap top and bottom orientations
 
-# Check against atlas
+## Check against atlas
 Edited images can be checked against the atlas using the Register command. To perform a thorough comparison, and ensure that all of the changes are correct, register your MRI to MNI space before comparing it to the atlas. This can be done using the bestlinreg command. 
 
 The form of the command is:
@@ -108,7 +109,7 @@ It should now be easier to make comparisons to the atlas.
 
 ![Fig. 6](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/registered.png)
 
-# Check for brain asymmetry
+## Check for brain asymmetry
 One way to ensure that the orientation is correct is to check for brain asymmetries. In particular look at the frontal and occipital regions of the brain. In a correctly oriented image, the anterior part of the right hemisphere should protrude across the mid-line. In the posterior part of the brain the left hemisphere should protrude past the mid-line. The right frontal hemisphere is wider than the left and the left occipital hemisphere is wider than the right. 
 
 ![Fig. 7](/data/chamal/projects/atalpala/processed_data/Z_picturesForQCdoc/Petalia.png)
