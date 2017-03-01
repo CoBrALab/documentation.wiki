@@ -32,7 +32,7 @@ Symmetric atlas:
 
 /opt/quarantine/resources/mni_icbm152_nlin_sym_09c_minc2/mni_icbm152_t1_tal_nlin_sym_09c.mnc
 
-Asymmetric atlas
+Asymmetric atlas:
 
 /opt/quarantine/resources/mni_icbm152_nlin_asym_09c_minc2/mni_icbm152_t1_tal_nlin_asym_09c.mnc
 
