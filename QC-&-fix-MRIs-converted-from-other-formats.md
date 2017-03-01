@@ -25,9 +25,9 @@ All of the options for the commands are listed in the help files. To view the he
 
 World coordinate systems for the different file formats:
 
-Analyze: +x Left, +y Anterior, +z Superior) LAS
+Analyze: +x Left, +y Anterior, +z Superior (LAS)
 
-MINC: +x Right, +y Anterior, +z Superior) RAS
+MINC: +x Right, +y Anterior, +z Superior (RAS)
 
 Nifti: RAS or LAS
 
