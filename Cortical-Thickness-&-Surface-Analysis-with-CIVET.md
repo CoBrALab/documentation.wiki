@@ -42,10 +42,9 @@ Currently Loaded Modulefiles:
 
 ### Scinet
 
-CIVET requires only the CIVET/1.1.12 module
-
 ```sh
 > module load CIVET/1.1.12
+> module load qbatch
 ```
 
 ### Setting up your folders and files (same for CIC & Scinet)
