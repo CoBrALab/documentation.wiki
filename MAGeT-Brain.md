@@ -253,11 +253,13 @@ As a note, if you want to include more subjects at a later stage, you just input
 
 You can check to see if there are any errors in the log files:
 
-While in your /home/m/mchakrav/YOURUSERNAME/scratch/YOURPROJECTNAME directory do:
+Please open and read all logfiles for indications of errors, common problems include:
 
-`$ grep -i error logs/*`  [is to check which of the log files have error listed in them]
-`$ grep -il error logs/*` [lists the files themselves that have error listed in them]
-### Quality Control
+ - "Out of memory aka OOM
+ - Running out of disk space either due to your account or the group be at it's limit
+ - Running out of walltime, check the Resources vs. Limits line at the end of the file.
+
+Bottom line is that before asking for help, be sure to fully read log files to find possible issues.
 
 Once you have all the labels, make a folder named `labels` in your main folder and copy the labels there:
 
