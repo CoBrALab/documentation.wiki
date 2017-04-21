@@ -57,7 +57,7 @@ To view the atlases use the MINC visualisation tools. The ``Display`` and ``Regi
 
 Load the appropriate modules
 
-``module load minc-toolkit minc-toolkit-extras```
+```module load minc-toolkit minc-toolkit-extras```
 
 The ``Display`` command is used as follows:
 
