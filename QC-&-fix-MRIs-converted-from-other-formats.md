@@ -102,13 +102,13 @@ Fig. 2 shows an instance where the axial, sagittal, and coronal orientations mat
 
 Fig. 2
 
-![volflip](https://cloud.githubusercontent.com/assets/22841108/23474507/fc15718c-fe81-11e6-9341-b3eaf9772296.png)
+![volflip](https://cloud.githubusercontent.com/assets/22841108/23474513/ffb1022a-fe81-11e6-8047-6b23292ea16e.png)
 
 Fig. 3 shows an instance where the axial, sagittal, coronal orientations do not match.
 
 Fig. 3
  
-![volmash](https://cloud.githubusercontent.com/assets/22841108/23474510/fe022788-fe81-11e6-98f4-e5e61a6b9cf0.png)
+![volmash](https://cloud.githubusercontent.com/assets/22841108/23474515/00d3bee0-fe82-11e6-9329-dd28fc1dfedf.png)
 
 Before attempting to fix any image, contact the provider and inquire if you can get the original, dicom format, MRIs. If the original files are not available, information about which converter was used to transform the images to Nifti or ANALYZE would be useful in determining the orientation. If none of this information is available from the provider, continue to possible fixes. 
 
