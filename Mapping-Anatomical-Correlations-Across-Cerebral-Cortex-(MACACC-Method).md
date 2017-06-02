@@ -77,7 +77,7 @@ macacc_r_corr = sqrt(macacc_corr[,"R-squared"])*sign(macacc_corr[,"tvalue-lv1"])
 Then, write the table
 
 ```
-write.table(macacc_r_corr, file="macacc_r_corr.txt")
+write.table(macacc_r_corr, col.names=FALSE, row.names=FALSE, file="macacc_r_corr.txt")
 ```
 
 The threshold here will be `1` and `-1`.
