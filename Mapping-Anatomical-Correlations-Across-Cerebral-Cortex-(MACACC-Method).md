@@ -71,7 +71,7 @@ Threshold the t-value and look at your correlated areas.
 You may want to show correlation coefficient maps apart from the t-values. To do this, you need to extract convert the r^2 values to r using this forumla:
 
 ```
-correlation formula
+macacc_r_corr = sqrt(macacc_corr[,"R-squared"])*sign(macacc_corr[,"tvalue-lv1"])
 ```
 
 Then, write the table
