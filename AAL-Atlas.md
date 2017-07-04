@@ -1,7 +1,7 @@
 # AAL Atlas
 
 The AAL atlas (Automated Anatomical Labeling) can be used for CIVET.
-It is located at ``/scratch/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models``
+It is located at ``/project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models``
 This AAL labeling package is specific to the resampled surfaces 
 (163842/40962 vertices per hemisphere) generated from CIVET pipeline 
 (Ad-Dab'bagh et al, Neuroimage, 2006). Note that the AAL template was 
