@@ -212,10 +212,7 @@ It is important to select the correct label set for your application.  For subco
 ```
 
 For running MAGeTbrain with the 5brain atlas set, you may select labels from one of the following:
-Hippocampus Subfields and White Matter:
-```
-/project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/*mnc
-```
+Hippocampus Subfields and White Matter: ```/project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/*mnc```
 Hippocampus Subfields:
 ```
 /project/m/mchakrav/atlases_from_git/hippocampus-subfields/labels/*mnc
