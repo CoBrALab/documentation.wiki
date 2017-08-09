@@ -206,6 +206,7 @@ brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 > ls input/atlases/labels
 brain1_labels.mnc  brain2_labels.mnc  brain3_labels.mnc  brain4_labels.mnc  brain5_labels.mnc
 ```
+
 It is important to select the correct label set for your application.  For subcortical segmentation with the colin27 atlas, you can find the label set for the striatum, thalamus and pallidum at
 ```
 /project/m/mchakrav/atlases_from_git/colin27-subcortical/labels/thalamus-globus_pallidus-striatum.mnc
@@ -224,7 +225,7 @@ Cerebellum:```/project/m/mchakrav/atlases_from_git/cerebellum/labels/*mnc```
 
 Amygdala:```/project/m/mchakrav/atlases_from_git/amygdala/labels/*mnc```
 
-Users interested in hippocampus subfield segmentation are recommended to use the Hippocampus Subfields and White Matter label set, which includes both the hippocampus subfields and white matter structures (alveus, fimbria, fornix, mamillary).
+Users interested in hippocampus subfield segmentation are recommended to use the Hippocampus Subfields and White Matter label set, which includes both the hippocampus subfields and white matter structures (alveus, fimbria, fornix, mamillary).  Appropriate references and legends (i.e. which label value corresponds to which structure) can be found on the CobraLab github at https://github.com/CobraLab/atlases
 
 
 ### Running MAGeTbrain
