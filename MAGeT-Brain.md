@@ -153,7 +153,8 @@ The atlas brains live on scinet, as they are too large to store on github.  It i
 
 For subcortical labels, you require the atlas brain:
 ```
-/project/m/mchakrav/atlases_from_git/T1/colin27_t1_tal_lin.mnc```
+/project/m/mchakrav/atlases_from_git/T1/colin27_t1_tal_lin.mnc
+```
 For hippocampus, amygdala or cerebellum, you require the five atlas brains in:
 ```
 /project/m/mchakrav/atlases_from_git/T1/brain*mnc
