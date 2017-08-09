@@ -153,22 +153,21 @@ The atlas brains live on scinet, as they are too large to store on github.  It i
 
 For subcortical labels, you require the atlas brain:
 ```
-/project/m/mchakrav/atlases/colin27-subcortical/brains/colin27_t1_tal_lin.mnc
-```
+/project/m/mchakrav/atlases_from_git/T1/colin27_t1_tal_lin.mnc```
 For hippocampus, amygdala or cerebellum, you require the five atlas brains in:
 ```
-/project/m/mchakrav/atlases_from_git/T1/*mnc
+/project/m/mchakrav/atlases_from_git/T1/brain*mnc
 ```
 
 Copy the appropriate atlas brains into your `input/atlases/brains/` folder.  For subcortical, this would be done using the following command:
 ```
-> cp /project/m/mchakrav/atlases/colin27-subcortical/brains/colin27_t1_tal_lin.mnc input/atlases/brains
+> cp /project/m/mchakrav/atlases_from_git/T1/colin27_t1_tal_lin.mnc input/atlases/brains
 > ls input/atlases/brains
 colin27_t1_tal_lin.mnc
 ```
 For hippocampus, amygdala or cerebellum, you would instead do the following:
 ```
-> cp /project/m/mchakrav/atlases_from_git/T1/*.mnc input/atlases/brains
+> cp /project/m/mchakrav/atlases_from_git/T1/brain*.mnc input/atlases/brains
 > ls input/atlases/brains
 brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 ```
@@ -212,11 +211,15 @@ It is important to select the correct label set for your application.  For subco
 ```
 
 For running MAGeTbrain with the 5brain atlas set, you may select labels from one of the following:
+
 Hippocampus Subfields and White Matter:```/project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/*mnc```
+
 
 Hippocampus Subfields:```/project/m/mchakrav/atlases_from_git/hippocampus-subfields/labels/*mnc```
 
+
 Cerebellum:```/project/m/mchakrav/atlases_from_git/cerebellum/labels/*mnc```
+
 
 Amygdala:```/project/m/mchakrav/atlases_from_git/amygdala/labels/*mnc```
 
