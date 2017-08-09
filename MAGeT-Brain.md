@@ -157,8 +157,7 @@ For subcortical labels, you require the atlas brain:
 ```
 For hippocampus, amygdala or cerebellum, you require the five atlas brains in:
 ```
-/project/m/mchakrav/atlases/Hippocampus_amygdala/brains/*.mnc
-/project/m/mchakrav/atlases/cerebellum/brains/*.mnc
+/project/m/mchakrav/atlases_from_git/T1/*mnc
 ```
 
 Copy the appropriate atlas brains into your `input/atlases/brains/` folder.  For subcortical, this would be done using the following command:
@@ -169,7 +168,7 @@ colin27_t1_tal_lin.mnc
 ```
 For hippocampus, amygdala or cerebellum, you would instead do the following:
 ```
-> cp /project/m/mchakrav/atlases/Hippocampus_amygdala/brains/*.mnc input/atlases/brains
+> cp /project/m/mchakrav/atlases_from_git/T1/*.mnc input/atlases/brains
 > ls input/atlases/brains
 brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 ```
@@ -207,6 +206,29 @@ brain1.mnc  brain2.mnc  brain3.mnc  brain4.mnc  brain5.mnc
 > ls input/atlases/labels
 brain1_labels.mnc  brain2_labels.mnc  brain3_labels.mnc  brain4_labels.mnc  brain5_labels.mnc
 ```
+It is important to select the correct label set for your application.  For subcortical segmentation with the colin27 atlas, you can find the label set for the striatum, thalamus and pallidum at
+```
+/project/m/mchakrav/atlases_from_git/colin27-subcortical/labels/thalamus-globus_pallidus-striatum.mnc
+```
+
+For running MAGeTbrain with the 5brain atlas set, you may select labels from one of the following:
+Hippocampus Subfields and White Matter:
+```
+/project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/*mnc
+```
+Hippocampus Subfields:
+```
+/project/m/mchakrav/atlases_from_git/hippocampus-subfields/labels/*mnc
+```
+Cerebellum:
+```
+/project/m/mchakrav/atlases_from_git/cerebellum/labels/*mnc
+```
+Amygdala:
+```
+/project/m/mchakrav/atlases_from_git/amygdala/labels/*mnc
+```
+
 
 ### Running MAGeTbrain
 Now that your model, atlases, templates and subjects folders have been populated, you are ready to run MAGeTbrain.  In addition to the `mb init` command you have already used, there are 3 more MAGeT commands to learn: `mb status`, `mb check` and `mb run`.  `mb check` looks through your input folder, and confirms you are set up correctly and your naming conventions are correct.  If `mb check` returns nothing, that means you have no errors in your set up.  `mb status` gives you an update on how many commands are still required to run.
