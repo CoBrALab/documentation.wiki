@@ -5,14 +5,23 @@ The ANTs multivariate template construction tool can be used to create a group a
 The script, titled antsMultivariateTemplateConstruction2.sh, is available as part of the ANTs module and is configured to communicate with the CIC compute cluster.  It works with nifti images (.nii.gz).  If using this script in your work, you should reference http://www.ncbi.nlm.nih.gov/pubmed/20851191.
 
 # Setup
-To start, create a folder and copy your images to the folder.  You may use symbolic links.  Copy the script to your folder as well, you will have to make a direct edit to it.  In the example below, I have also renamed the script slightly to allude to changes being made.
+First, convert your ```.mnc``` files to ```.nii.gz``` nifti files, if needed.  Use the ```mnc2nii``` tool that is part of the minc-toolkit module to convert from ```.mnc``` to ```.nii```, then ```gzip``` your nifti files.  The following loops should provide a good start:
+```
+>> module load minc-toolkit
+>> for file in *mnc; do mnc2nii $file $(basename $file mnc)nii; done
+>> for file in *nii; do gzip $file; done
+>> module unload minc-toolkit
+```
+In the above, minc-toolkit is unloaded after use as it will conflict with the ANTs module loaded later on.
+
+Create a folder and copy your images to the folder.  You may use symbolic links.  Copy the script to your folder as well, you will have to make a direct edit to it.  In the example below, I have also renamed the script slightly to allude to changes being made.
 ```
 >> mkdir ants_template_example
 >> cd ants_template_example
 >> cp -s /path/to/mydata/*nii.gz .
 >> cp /opt/quarantine/ANTs/git/build/bin/antsMultivariateTemplateConstruction2.sh ./my-antsMultivariateTemplateConstruction2.sh
 ```
-The script requires a .csv file containing the names of all your input files.  Each column of the .csv file should contain the names of the files from a unique modality, and each row should contain the names of files pertaining to the same subject.  For example, if I have multimodal data for 10 subjects with 10 T1 weighted images and 10 T2 weighted images, my .csv file should contain two columns (1 column for T1w files, 1 column for T2w files), and 10 rows (1 row for each subject).  Row 1 contains the names for subject 1, row 2 contains the names for subject 2.  If this is not correct, the script will confuse the files of one subject with another and you will get poor registrations.  A two modality example is below:
+The script requires a ```.csv``` file containing the names of all your input files.  Each column of the ```.csv``` file should contain the names of the files from a unique modality, and each row should contain the names of files pertaining to the same subject.  For example, if I have multimodal data for 10 subjects with 10 T1 weighted images and 10 T2 weighted images, my ```.csv``` file should contain two columns (1 column for T1w files, 1 column for T2w files), and 10 rows (1 row for each subject).  Row 1 contains the names for subject 1, row 2 contains the names for subject 2.  If this is not correct, the script will confuse the files of one subject with another and you will get poor registrations.  A two modality example is below:
 ```
 100206_t1_crop.nii.gz,100206_t2_crop.nii.gz
 100307_t1_crop.nii.gz,100307_t2_crop.nii.gz
@@ -27,7 +36,7 @@ The script requires a .csv file containing the names of all your input files.  E
 ```
 # Options
 
-Use the -h flag to view some information about the script, as well as all the available options.  
+Use the ```-h``` flag to view some information about the script, as well as all the available options.  
 ```
 >> ./my-antsMultivariateTemplateConstruction2.sh -h
 ```
@@ -54,7 +63,7 @@ You are required to specify the number of CPUs required per job.  Using your pre
 ```
 QSUBOPTS="" # EDIT THIS
 ```
-Within the quotations, add in ‘-pe smp’ followed by the number of CPUs per job.  For example, to specify 6 CPUs per job, you would edit line 488 to read as follows:
+Within the quotations, add in ```-pe smp``` followed by the number of CPUs per job.  For example, to specify 6 CPUs per job, you would edit line 488 to read as follows:
 ```
 QSUBOPTS="-pe smp 6" # EDIT THIS
 ```
@@ -71,7 +80,7 @@ The script will then begin to run.  You’ll need to leave the terminal open (sc
 # Outputs
 There are two main types of output files that may be of use to you - the group average and the transform files.  
 
-A group average will be created for each modality.  If you used two modalities, you will have a group average for each.  These files will be names as ‘outputprefix_template0.nii.gz’, ‘outputprefix_template1.nii.gz’, … etc.  You can expect template 0 to correspond to the modality specified in the first column of your inputs.csv file.  If you used multiple modalities, the group average for the modality in column 2 of your inputs.csv file will be named template 1, the group average for modality in column 3 will be template 2, and so on.
+A group average will be created for each modality.  If you used two modalities, you will have a group average for each.  These files will be names as ```outputprefix_template0.nii.gz```, ```outputprefix_template1.nii.gz```, … etc.  You can expect template 0 to correspond to the modality specified in the first column of your inputs.csv file.  If you used multiple modalities, the group average for the modality in column 2 of your ```inputs.csv``` file will be named template 1, the group average for modality in column 3 will be template 2, and so on.
 
 Transform files should exist for each input file, describing the transformation for that subject to the group average.  The GenericAffine.mat file describes the affine transform, Warp.nii.gz describes the non linear transform, and InverseWarp.nii.gz describes the inverse of the non linear transform.  For a given input file with name filename and prefix outputprefix, try the following to identify the transform files:
 ```
