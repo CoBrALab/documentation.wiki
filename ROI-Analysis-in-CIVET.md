@@ -38,7 +38,7 @@ Left hemisphere
 
 Example loop
 ```
-for file in output/*/thickness/**_native_rms_rsl_tlink_28.28mm_left.txt output/*/surfaces/**_mid_surface_rsl_left_native_area_56.57mm.txt; do vertstats_math -mult AAL_atlas_left_mask_short.txt $file -old_style_file $(dirname $file)/$(basename $file .txt)_roi.txt; done
+for file in output/*/thickness/*_native_rms_rsl_tlink_28.28mm_left.txt output/*/surfaces/*_mid_surface_rsl_left_native_area_56.57mm.txt; do vertstats_math -mult AAL_atlas_left_mask_short.txt $file -old_style_file $(dirname $file)/$(basename $file .txt)_roi.txt; done
 ```
 Make sure the output has the flag -old_style_file or it will create it with a header.
 
