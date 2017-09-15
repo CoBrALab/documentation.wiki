@@ -50,7 +50,7 @@ As in, make a new column with the ROI files in R.
 
 * Load the mask into R, `` AAL_left_mask = read.table("/path/to/mask/AAL_atlas_left_mask.txt") ``
 
-* Use the "mask" file you've created in `mincFDR.mincMultiDim(....., mask=mask)` to limit FDR calculations to only that area.
+* Use the "mask" file you've created in `vertexFDR(....., mask=mask)` to limit FDR calculations to only that area.
 
 `R> vertexFDR(vs_rthick_rois, mask = AAL_atlas_right_mask)`
 
