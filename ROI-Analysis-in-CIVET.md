@@ -52,7 +52,7 @@ As in, make a new column with the ROI files in R.
 
 * Use the "mask" file you've created in `mincFDR.mincMultiDim(....., mask=mask)` to limit FDR calculations to only that area.
 
-`R> mincFDR.mincMultiDim(vs_rthick_rois, mask = AAL_atlas_right_mask)`
+`R> vertexFDR(vs_rthick_rois, mask = AAL_atlas_right_mask)`
 
 * Write the ROI data to visualize
 
