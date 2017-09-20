@@ -23,6 +23,7 @@ Things to look out for:
 Ringing
 Ex: 
 ![](https://s26.postimg.org/q4fa0jsd5/ringing.png)
+
 Blurring
 Ex: 
 ![](https://s26.postimg.org/60r2arazd/blurring.png)
