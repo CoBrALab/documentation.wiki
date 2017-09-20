@@ -19,6 +19,7 @@ Screenshot examples included below, but it is quite hard to tell from the image,
 
 
 Things to look out for: 
+
 Ringing
 Ex: 
 ![](https://s26.postimg.org/q4fa0jsd5/ringing.png)
