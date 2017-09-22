@@ -58,7 +58,7 @@ Detailed below are options which you may be expected to specify in a standard se
 
       -r:  As described in the help, specify 1 if you do not have an initial template.
 
-Edit the qsub options
+# Edit the qsub options
 You are required to specify the number of CPUs required per job.  Using your preferred editor, open up the script and go to line 488 where you will find the following text:
 ```
 QSUBOPTS="" # EDIT THIS
