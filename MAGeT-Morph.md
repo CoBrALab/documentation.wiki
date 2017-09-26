@@ -170,6 +170,29 @@ project_folder/
       obj_from_input/ - folder will be named according to files in you `input/model/objects/` folder.  Eg, you may have a `striatum_left` folder. .txt surface area files for each subject are here as <subject>_vorn_SA_<blurringkernel>_blur.txt
 ```
 
+### Morph Outputs
+
+In addition to labels, you will also get displacement and surface area outputs from the morph branch.  This section describes where to find them, and what to use for your stats.
+
+Displacement
+`output/displacement/` - displacement .txt files, describing the displacement of each vertex in a structure, for each subject.  In this folder, you will find displacement outputs for all .obj files in your input/model/objects folder.  The files of interest for statistics are the `*blur.txt` files.  For a given .obj, you will have one of these for every subject.  Naming is as follows:
+<inputfilebasename>_<objectfilebasename>_<blurringkernel>_blur.txt
+eg, for the file `input/subjects/subjectbrain.mnc`, and for `input/model/striatum_left.obj`, you will find:
+`output/displacement/subjectbrain_striatum_left_5mm_blur.txt`
+
+Surface Area
+`output/<objectbasename>/` - for each .obj in your `input/model/objects` folder, there will be an output folder with the same basename containing surface area outputs  (eg for `input/model/objects/striatum_left.obj`, look in `output/striatum_left` for left striatum surface area files).  The files of interest for statistics are the `*blur.txt` files.  Naming is as follows:
+`output/<objectbasename>/<inputfilebasename>_vorn_SA_<blurringkernel>_blur.txt`
+  
+Eg: for `input/model/objects/striatum_left.obj`, look for:
+`output/striatum_left/subjectbrain_vorn_SA_5mm_blur.txt`
+
+for `input/model/objects/striatum_right.obj`, look for:
+`output/striatum_right/subjectbrain_vorn_SA_5mm_blur.txt`
+
+Note that for surface area outputs, you must look in the appropriately named folder or else you will confuse outputs.  The surface area files for `striatum_left.obj` and `striatum_right.obj` will have the same basename, but will be found in different folders.  Therefore, it is important to keep surface area outputs in separate folders.
+
+
 ### Quality Control
 
 For checking the labels, use the same QC as in `simplified`. For the `morpho` QC, you can use `brain-view2`.
