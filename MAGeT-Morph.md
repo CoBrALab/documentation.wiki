@@ -158,7 +158,7 @@ Submitting .scripts/mb_morph_2015-02-04T18-19-24_0 (jobid: 27094698.gpc-sched-ib
 
 ### Check the Output
 
-The output is checked in the same way as in the `simplified` branch, except for the modelspace, gridavg and displacement now included.
+The output is checked in the same way as in the `simplified` branch, except for the modelspace, gridavg and displacement now included.  You will also have one folder for each of the .obj surfaces in your `input/model/objects` folder, containing surface area outputs
 
 ```
 project_folder/
@@ -166,7 +166,8 @@ project_folder/
       modelspace/     - subject images registered (lsq9) to the model image
       registrations/  - XFM files (e.g. from pairwise registrations)
       gridavg/        - averaged grid transform for each subject, as <subject>_grid.mnc
-      displacement/   - .txt vertex displacement files for each subject, as <subject>_<obj>.txt
+      displacement/   - .txt vertex displacement files for each subject, as <subject>_<obj>_<blurringkernel>mm_blur.txt
+      obj_from_input/ - folder will be named according to files in you `input/model/objects/` folder.  Eg, you may have a `striatum_left` folder. .txt surface area files for each subject are here as <subject>_vorn_SA_<blurringkernel>_blur.txt
 ```
 
 ### Quality Control
