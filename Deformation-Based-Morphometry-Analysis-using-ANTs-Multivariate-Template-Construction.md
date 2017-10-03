@@ -29,3 +29,4 @@ Now you create the Jacobian Determinants out of these composite distortion field
 The files can now be analysed in R using RMINC. One might want to bpipe the group-average to obtain a mask for the analysis.
 
 # Longitudinal repeated measures analysis
+soon to come
