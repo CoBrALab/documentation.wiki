@@ -1,5 +1,5 @@
 # Cross-sectional analysis
-1. have all your converted your input-files (.nii format) in an input folder   
+1. have all your converted input-files (.nii format) in an input folder   
 2. run ANTs Multivariate Template Construction as instructed (https://github.com/CobraLab/documentation/wiki/ANTs-Multivariate-Template-Construction)
 3. now you can create your JacobianDeterminants - make a folder e.g. called "JacDeterminant"
  similar to mbm you can create a relative Jacobian only looking at the non-linear part of the registration:
