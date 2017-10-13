@@ -199,6 +199,10 @@ convert $TMPDIR/unlabelled.png \
 -stroke  none   -fill white  -pointsize 45 -annotate +5+1725 'FDR<1%' \
 -flatten $output
 ```
+The command in this case includes the stats maps and the correct FDR values for your threshold (i.e. 10%).
+
+`./civet_create.sh lh_average.obj left_stat_map.txt 1 1.92 rh_average.obj right_stat_map.txt 1 2.95 imagefile.ppm`
+
 
 Now, if you want to create correlation maps with the Pearson's R text files you output, then you need this other script which will constrain the min and max to -1 1 respectively, and it will have different colors. 
 
@@ -290,6 +294,10 @@ convert $TMPDIR/unlabelled.png \
 -flatten $output
 
 ```
+In this case, the command should be:
+
+`./civet_create.sh lh_average.obj left_corr_map.txt 1 1 rh_average.obj right_corr_map.txt 1 1 imagefile.ppm`
+
 
 ## I have 2 Groups
 
