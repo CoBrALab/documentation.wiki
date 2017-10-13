@@ -296,7 +296,7 @@ convert $TMPDIR/unlabelled.png \
 ```
 In this case, the command should be:
 
-`./civet_create.sh lh_average.obj left_corr_map.txt 1 1 rh_average.obj right_corr_map.txt 1 1 imagefile.ppm`
+`./civet_create.sh lh_average.obj left_corr_map.txt 1 0 rh_average.obj right_corr_map.txt 1 0 imagefile.ppm`
 
 
 ## I have 2 Groups
