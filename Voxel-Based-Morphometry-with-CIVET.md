@@ -28,10 +28,25 @@ For people in Scinet, here are the ones I used:
 /project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc
 /project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc
 ```
- 
-Mask has to be the same dimension, so we need to resample if they are not the same.
+I created a new folder (VBM) for all the analyses.
 
+The mask has to be the same dimension, so we need to resample if they are not the same. You can check with `mincinfo`.
+
+To resample, do:
 
 ```
 mincresample mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc -like ../output/HC_001/VBM/coca_HC_001_smooth_8mm_gm.mnc mni_icbm152_t1_tal_nlin_sym_09a_mask2.mnc
 ```
+where the `like` file is an individual VBM file.
+
+Load RMINC.
+
+## Linear models
+
+You want your linear model with a mask:
+
+```
+VBM_gm_vs <- mincLm(vbm_gm ~ group + age + sex, morpho_dataset_3, mask = file.path(volDir, "mni_icbm152_t1_tal_nlin_sym_09a_mask2.mnc"))
+```
+
+
