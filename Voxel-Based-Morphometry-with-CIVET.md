@@ -39,7 +39,7 @@ mincresample mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc -like ../output/HC_001/VBM
 ```
 where the `like` file is an individual VBM file.
 
-Load RMINC.
+## Load RMINC.
 
 ## Linear models
 
@@ -47,6 +47,13 @@ You want your linear model with a mask:
 
 ```
 VBM_gm_vs <- mincLm(vbm_gm ~ group + age + sex, morpho_dataset_3, mask = file.path(volDir, "mni_icbm152_t1_tal_nlin_sym_09a_mask2.mnc"))
+```
+
+## Using TFCE for multiple comparisons
+Make sure you have RMINC loaded and you need the TFCE command from terminal. If you are using the VM in VirtualBox, you don't need anything. If you are using your own PC, then you need to make sure [Minc-Stuffs](https://github.com/Mouse-Imaging-Centre/minc-stuffs) is installed. If it won't run in R-studio, you will need to run R-studio from the terminal to include the `.bashrc`.
+
+```
+VBM_gm_tfce <- mincTFCE(VBM_gm_vs, R= 5000, d= 0.1, E = 0.5, H = 2, side = "both", replace = FALSE, parallel = NULL)
 ```
 
 
