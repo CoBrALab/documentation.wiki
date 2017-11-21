@@ -1,9 +1,9 @@
-#Mouse Scan Preprocessing
+# Mouse Scan Preprocessing
 
-##Assumptions
+## Assumptions
 You have minc files from scans acquired here at the CIC, and have already generated them from DICOM format output by the Bruker computer. For conversion to minc, please see "DICOM to MINC Conversion (Mouse)".
 
-##mouse-preprocessing-v2.sh
+## mouse-preprocessing-v2.sh
 Having the modules minc-toolkit and minc-toolkit-extras loaded is required to start. Put simply, the preprocessing pipeline is now summed up in a single script/tool (mouse-preprocessing-v2.sh). Point it at a minc and tell it where to stick the new one. This takes care of the rest of the preprocessing and outputs a new minc along with a mask for each subject.
 
     >mouse-preprocessing-v2.sh /path/to/converted/scan/scan.mnc /path/to/save/preprocessed/scan.mnc
@@ -19,4 +19,6 @@ This one script/new tool does the following in one step:
 -coordinate system reset (helps to align with atlases as our scans are in different space)  
 -denoising (makes it look pretty)  
 -quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that)  
--biasfield calculation and correction (corrects intensity difference due to magnetic field inhomogeneities) 
+-biasfield calculation and correction (corrects intensity difference due to magnetic field inhomogeneities)
+
+For an example script /data/chamal/projects/dan/bin/prepro
