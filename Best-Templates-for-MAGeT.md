@@ -45,13 +45,13 @@ Go back to your `best_template` directory and run `$ mb run` as normal. It will 
 
 In your `best_template` directory, there will be the `logs` and `output` directories.
 
-## STEP 2 > Create the QC images 
+## STEP 2 > Warp the atlas labels to each template 
 
-Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1_t1) and inside one folder per template (subject1, subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
+Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1) and inside one folder per template (brain1/subject1, brain1/subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
 
-To create the QC images, copy the script inside the `best_template` folder and be sure to run this from the project directory, (ie in the parent directory of input and output).
+In this step, you want to use the `xfm` files to warp each atlas label to each template.  You can do this using the `generate-template-label-jobs.sh` script inside your `MAGeTbrain/bin` folder.  Make sure you are in your project directory (ie in the parent directory of input and output) and run as follows:
 
-`$ ./generate-template-label-jobs.sh > joblist`
+`$ generate-template-label-jobs.sh > joblist`
 
 This will create a file `joblist`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
 
