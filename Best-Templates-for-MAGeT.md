@@ -18,32 +18,15 @@ Create a new directory wherever you want. Let's call it `best_template`
 `mkdir best_template`
 
 
-Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph. This means, include the files `subjects/brains`, `atlas/labels`, `atlas/brains` and for `template/brains` include all the brains in `subjects/brains` and not the standard "21".
+Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph. Populate the `input/atlas` folder as usual.  Place 1 image in your `input/subjects/brains`, as opposed to your full dataset.  In `input/templates/brains`, place the 100-200 candidate templates which you want to assess.  The following steps will allow you to check the atlas-template registration for these files.
 
+Run MAGeTbrain as usual, using the `mb run` command.
 
-This step involves changing the `mb` script structure, therefore, you need to be careful not to change anything else.
+`$ mb run`
 
-Go to your MAGeTbrain directory and inside the folder `bin` you will find the script `mb`. Make sure you decide on either the `simplified` or the `morpho` branch. I suggest using the `simplified` branch, but as of now it's the same method.
+This should submit jobs to perform all atlas-template registrations.  For the 1 subject in your `input/subjects/brains` folder, it should fail to submit the voting job.  There is a limit to the number of dependencies a job can have.  By default, voting jobs are dependant on atlas-template jobs.  In standard setup with 21 templates, this results in <30 dependencies for each voting job.  In this case, you have more than 21 templates, and >>30 dependencies for each voting job.  Likely, the number of dependencies for your single voting job is above the allowed limit, and so this job will fail to submit.  This is fine for selecting templates, as we are only interested in seeing the atlas-template registrations complete.
 
-There are many ways to edit the `mb` script, I use `nano`. Write `nano mb` and click `Enter`. Once you are editing the file, click `ctrl + w` to find a text line (2 text lines if you are using the `morpho` branch), and comment them out (add # at the beginning): 
-
-`p.queue.append_commands(STAGE_VOTE, [commandline])` (only simplified)
-
-and 
-
-`p.queue.append_commands(STAGE_MORPHO, [commandline])` (only for morpho)
-
-Example (in `simplified`):
-
-`# p.queue.append_commands(STAGE_VOTE, [commandline])`
-
-Click `ctrl + x` to exit, then you will be asked if you want to save, click `Y` for yes and enter the same name.
-
-
-Go back to your `best_template` directory and run `$ mb run` as normal. It will take about ~12 hours to run (I haven't checked exactly).
-
-
-In your `best_template` directory, there will be the `logs` and `output` directories.
+This will create `output/registrations` folder, which will be populated with atlas-template transforms as your jobs run.
 
 ## STEP 2 > Warp the atlas labels to each template 
 
@@ -67,7 +50,7 @@ Example:
 
 ## STEP 4 > Choose the best templates
 
-Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible. The registrations are done only once so the quality will not be the final one. A good tip is to do a type of quality distribution of your data and use the best, even if they are not exactly registered. See the examples below.
+Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible. The registrations are done only once so the quality will not be as good as the final segmentation. A good tip is to do a type of quality distribution of your data and use the best, even if they are not exactly registered. See the examples below.
 
 Example: 
 
