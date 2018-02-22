@@ -358,5 +358,5 @@ Now, ssh to your GPC, source MAGET, then load the modules. After that, the way y
 
 `mb run -j 1 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
 
-I've done this with 0.4 mm data and it works really great. 
+I've done this with 0.4 mm data and it works really great. Though, it won't finish the first run. You need plenty of runs before it can finish so, hang in there.
 
