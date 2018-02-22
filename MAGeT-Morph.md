@@ -338,3 +338,25 @@ Columns:
 In `brain-view2`, choose the appropriate column (in my case 6+1 because brain-view2 does not have 0) and threshold it to the significant T value after FDR correction (i.e. t= 3.54). 
 
 Remember that mallar is lazy. Mallar has coded the stats such that -ve t vals mean outward displacement and +ve tvals mean inward displacement.
+
+## Hey, my data is below 1 mm and things are not running smoothly.
+
+Well, Timmy, there is a solution.
+
+First, you need to modify the qbatch file inside your MaGET folder. This implies that you are already on the morpho branch. Also implies you won't be able to update your MAGET due to the changes being made. You can just delete the whole folder and clone it again if you wish.
+
+`sudo nano MAGeTbrain/bin/qbatch`
+
+Then go to line 93 or 96 and modify the following line:
+`qsub_options = ['-l nodes=1:ppn=%i,walltime=%s' % (options.processes, walltime),` 
+
+With `qsub_options = ['-l nodes=1:m32g:ppn=%i,walltime=%s' % (options.processes, walltime),`
+
+This will run MAGeT in the 32gb nodes. You need to also increase walltime. You can do that inside `mb` (I just topped all of them to 48 hrs) or, within the `mb run` command (see help).
+
+Now, ssh to your GPC, source MAGET, then load the modules. After that, the way you run Morpho will be:
+
+`mb run -j 1 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
+
+I've done this with 0.4 mm data and it works really great. 
+
