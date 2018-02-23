@@ -354,9 +354,11 @@ First, you need to modify the qbatch file inside your MaGET folder. This implies
 `sudo nano MAGeTbrain/bin/qbatch`
 
 Then go to line 93 or 96 and modify the following line:
+
 `qsub_options = ['-l nodes=1:ppn=%i,walltime=%s' % (options.processes, walltime),` 
 
-With `qsub_options = ['-l nodes=1:m32g:ppn=%i,walltime=%s' % (options.processes, walltime),`
+with: 
+`qsub_options = ['-l nodes=1:m32g:ppn=%i,walltime=%s' % (options.processes, walltime),`
 
 This will run MAGeT in the 32gb nodes. You need to also increase walltime. You can do that inside `mb` (I just topped all of them to 48 hrs) or, within the `mb run` command (see help).
 
@@ -364,5 +366,5 @@ Now, ssh to your GPC, source MAGET, then load the modules. After that, the way y
 
 `mb run -j 1 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
 
-I've done this with 0.4 mm data and it works really great. Though, it won't finish the first run. You need plenty of runs before it can finish so, hang in there.
+I've done this with 0.4 mm data and it works really great. Though, it won't finish running all data on the first run. You need plenty of runs before it can finish, so, hang in there.
 
