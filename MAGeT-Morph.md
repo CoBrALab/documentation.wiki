@@ -1,6 +1,6 @@
 # MAGeT Morph (mb_morpho_tmp branch)
 
-In addition to segmentations and volumes, this branch of [MAGeTbrain](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain) also produces morphology outputs (variables) such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures (striatum, thalamus, gp) and hippocampus.  
+In addition to segmentations and volumes, this branch of [MAGeTbrain](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain) also produces morphology outputs (variables) such as 3D surfaces and displacements for each input image.  This branch is functional, and will in time become the default as it also provides the standard volume output.  For the time being however, if you wish to run the morphology branch we ask that you check out it out separately from simplified.  Note that at this time, morphology is available for subcortical stuctures striatum, thalamus, gp, hippocampus and amygdala.  
 
 You will need to use a combination of the following commands which navigate in and out of the git branches.
 
@@ -60,7 +60,7 @@ nothing to commit (working directory clean)
 ### Load the appropriate software
 The only module you need is `scinet`, it will automatically load all the others needed.
 
-`$ module load scinet`
+`$ module load scinet-2017`
 
 ### Setting up your input folder
 
