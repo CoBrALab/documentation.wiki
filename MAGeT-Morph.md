@@ -337,7 +337,13 @@ Columns:
 ```
 In `brain-view2`, choose the appropriate column (in my case 6+1 because brain-view2 does not have 0) and threshold it to the significant T value after FDR correction (i.e. t= 3.54). 
 
-Remember that mallar is lazy. Mallar has coded the stats such that -ve t vals mean outward displacement and +ve tvals mean inward displacement.
+Gabe:
+The way the metrics are computed for morpho, we average all the displacement fields between the subject and the model and then we evaluate the dot product of the surface normal at every vertex with the displacement field
+the surface normal always points outwards.
+So, by virtue of dot product, normal*outward deformation field is a positive displacement metric
+normal*inward is always negative
+-ve = negative
++ve = positive
 
 ## Hey, my data is below 1 mm and things are not running smoothly.
 
