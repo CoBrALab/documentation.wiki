@@ -362,6 +362,14 @@ with:
 
 This will run MAGeT in the 32gb nodes. You need to also increase walltime. You can do that inside `mb` (I just topped all of them to 48 hrs) or, within the `mb run` command (see help).
 
+Also, modify lines 66 and 67:
+
+`STAGE_SUBJECTDISPLACE: {'procs': 100, 'walltime': '2:00:00'},`
+
+`STAGE_SUBJECTGRID_AVG: {'procs': 4, 'walltime': '4:00:00'},`
+
+Just change the `procs` to `2`.
+
 Now, ssh to your GPC, source MAGET, then load the modules. After that, the way you run Morpho will be:
 
 `mb run -j 1 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
