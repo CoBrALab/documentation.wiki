@@ -6,14 +6,14 @@
 
 >for file in *InverseWarp.nii.gz; do CreateJacobianDeterminantImage 3 $file JacDeterminant/$('creative name matching for new name using basename for example')_relJAc.nii.gz 1; done
 
-you can also create an absolute Jacobian -combining the linear and non-linear transformations- by first creating the composite distortion field (mkdir CompDistField). These combine the 'GenericAffine' linear transformation associated with each file (inversed) with the 'InverseWarp' non-linear transformation to capture the entire transformation necessary to go from the average template back to the original file: 
+you can also create an absolute Jacobian -combining the linear and non-linear transformations- by first creating the composite distortion field (mkdir CompDistField). These combine the 'GenericAffine' linear transformation associated with each file (inversed) with the 'InverseWarp' non-linear transformation to capture the entire transformation necessary to go from the average template back to the original file but in the space of the final template: 
 again I will leave the creative name matching up to you...
 
 An example:
->antsApplyTransforms -d 3 -r ../input/s27_t1new_extractedtemplate0.nii.gz -t [FLAPARKs27_t1new_extractedtemplate0170GenericAffine.mat,1] -t FLAPARKs27_t1new_extractedtemplate0171InverseWarp.nii.gz -o [CompDistField/s27_t1new_extracted_cdf.nii.gz,1] --verbose
+>antsApplyTransforms -d 3 -r FLAtemplate0.nii.gz -t [FLAPARKs27_t1new_extractedtemplate0170GenericAffine.mat,1] -t FLAPARKs27_t1new_extractedtemplate0171InverseWarp.nii.gz -o [CompDistField/s27_t1new_extracted_cdf.nii.gz,1] --verbose
 
 The for loop to do it:
->for file in ../input/*.nii.gz; do antsApplyTransforms -d 3 -r $file -t [$(ls FLAPARK$(basename $file 0.nii.gz)*GenericAffine.mat),1] -t FLAPARK$(basename $file 0.nii.gz)*InverseWarp.nii.gz -o [CompDistField/$(basename $file template0.nii.gz)_cdf.nii.gz,1] --verbose; done
+>for file in ../input/*.nii.gz; do antsApplyTransforms -d 3 -r FLAtemplate0.nii.gz -t [$(ls FLAPARK$(basename $file 0.nii.gz)*GenericAffine.mat),1] -t FLAPARK$(basename $file 0.nii.gz)*InverseWarp.nii.gz -o [CompDistField/$(basename $file template0.nii.gz)_cdf.nii.gz,1] --verbose; done
 
 Now you create the Jacobian Determinants out of these composite distortion field files like above.
 
