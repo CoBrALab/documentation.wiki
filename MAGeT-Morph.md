@@ -349,7 +349,7 @@ So, by virtue of dot product, `normal*outward deformation field` is a positive d
 
 Well, Timmy, there is a solution.
 
-First, you need to modify the qbatch file inside your MaGET folder. This implies that you are already on the morpho branch. Also implies you won't be able to update your MAGET due to the changes being made. You can just delete the whole folder and clone it again if you wish.
+First, you need to modify the `qbatch`, `qbatch_morph`and `qbatch_vote` files inside your MaGET folder. This implies that you are already on the morpho branch. Also implies you won't be able to update your MAGET due to the changes being made. You can just delete the whole folder and clone it again if you wish.
 
 `sudo nano MAGeTbrain/bin/qbatch`
 
@@ -360,7 +360,9 @@ Then go to line 93 or 96 and modify the following line:
 with: 
 `qsub_options = ['-l nodes=1:m32g:ppn=%i,walltime=%s' % (options.processes, walltime),`
 
-This will run MAGeT in the 32gb nodes. You need to also increase walltime. You can do that inside `mb` (I just topped all of them to 48 hrs) or, within the `mb run` command (see help).
+Do this for all 3 files. This will run MAGeT in the 32gb nodes. You need to also increase walltime. You can do that inside `mb` (I just topped all of them to 48 hrs) or, within the `mb run` command (see help).
+
+Then, edit your `mb` file script by commenting out line 630 and uncomment line 631. This will make the `-j` really work (before this, the voting did not obey the `-j`).
 
 Also, modify lines 66 and 67:
 
@@ -372,7 +374,9 @@ Just change the `procs` to `2`.
 
 Now, ssh to your GPC, source MAGET, then load the modules. After that, the way you run Morpho will be:
 
-`mb run -j 1 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
+`mb run -j 4 --stage-templatelib-procs 1 --stage-voting-procs 1 --stage-votinglib-procs 1 --surfaces --voronoi --separate`
+
+`-j` 4 processes or less if you wish.
 
 I've done this with 0.4 mm data and it works really great. Though, it won't finish running all data on the first run. You need plenty of runs before it can finish, so, hang in there.
 
