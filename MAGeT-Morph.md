@@ -365,6 +365,7 @@ Do this for all 3 files. This will run MAGeT in the 32gb nodes. You need to also
 Then, edit your `mb` file script by commenting out line 630 and uncomment line 631. This will make the `-j` really work (before this, the voting did not obey the `-j`).
 
 `#command = 'parallel -j%i' % parlevel`
+
 `command = 'parallel -j%i' % self.processors`
 
 Also, modify lines 66 and 67:
