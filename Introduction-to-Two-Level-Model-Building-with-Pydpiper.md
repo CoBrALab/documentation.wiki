@@ -8,31 +8,30 @@ Note: This volumetric assay is deformation based (it stretches and fits your bra
 
 Make a directory for your run.
 
-Make a csv file in this directory with a list of all the ABSOLUTE PATHS of scans you want to include. E.g. /data/chamal/projects/dan/scans/mincs/subject1scan1.mnc
+Make a csv file in this directory with a list of all the ABSOLUTE PATHS of scans you want to include. E.g. /data/chamal/projects/chloe/chloe_preprocessed/structural_lsq6/mch_rca111_001_20171121_102212_131073_mri_lsq6.mnc. 
 
-![](http://s10.postimg.org/tvohk1kqh/Screenshot_from_2016_03_18_10_50_14.png)
+![](https://github.com/mousechloe/documentation/blob/master/Screenshot%20from%202018-03-29%2012_37_29.png)
 
-The first column contains paths to each scan at the first timepoint, the second column for the second timepoint, etc. Each row is assumed to be a different subject. Subjects must have at least two timepoints or the pipeline will fail. Don't put in headers at the top of the columns, don't put subject number in the rows. Only paths.
+The first column contains paths to each scan (all timepoints included, the order does not matter), and the second column a unique identifier for each subject. Subjects must have at least two timepoints (i.e. appear twice in the second column) or the pipeline will fail. 
 
 Make a script for the run in the directory. Here is an example:
 
 ```shell
-> module load anaconda
-> module load minc-toolkit
-> module load pyminc
-> module load minc-stuffs
-> module load pydpiper
+> module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
 
-> twolevel_model_building.py --verbose --pipeline-name=20160217acuablong \
-    --num-executors 80 \
-    --lsq6-simple \
-    --init-model /opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1.mnc \
-    --lsq12-subject-matter mousebrain \
-    mnclist.csv
+> twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
+--num-executors 150 \
+--lsq6-simple \
+--no-nuc \
+--init-model /opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/100um/DSURQE.mnc \
+--maget-atlas-library /opt/quarantine/resources/DSUR_2016/MAGeT \
+--run-maget \
+--maget-mask \
+--csv-file mnc-list.csv
 ```
 Twolevel_model_building.py is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. Verbose means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
 
-Name your pipeline. This one is called "20160217acuablong".
+Name your pipeline. This one is called "whateveryouwant".
 
 You must specific the number of executors (processing units) to use.
 
@@ -42,7 +41,7 @@ The "init-model" is where you tell the script which atlas to use. Do so.
 
 The finer adjustments in lsq12 must be told if they are trying to fit a human or mouse brain.
 
-Finally, you must point the script at the csv you previously made with all the absolute paths to scans listed.
+Finally, you must point the script at the csv (e.g.: "mnc-list", kept in the same folder as the scans) you previously made with all the absolute paths to scans listed.
 
 Run your script and wait.
 
