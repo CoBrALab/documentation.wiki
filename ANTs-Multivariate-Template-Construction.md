@@ -19,7 +19,7 @@ Create a folder and copy your images to the folder.  You may use symbolic links.
 >> mkdir ants_template_example
 >> cd ants_template_example
 >> cp -s /path/to/mydata/*nii.gz .
->> cp /opt/quarantine/ANTs/git/build/bin/antsMultivariateTemplateConstruction2.sh ./my-antsMultivariateTemplateConstruction2.sh
+>> cp /opt/quarantine/ANTs/git/install/bin/antsMultivariateTemplateConstruction2.sh ./my-antsMultivariateTemplateConstruction2.sh
 ```
 The script requires a ```.csv``` file containing the names of all your input files.  Each column of the ```.csv``` file should contain the names of the files from a unique modality, and each row should contain the names of files pertaining to the same subject.  For example, if I have multimodal data for 10 subjects with 10 T1 weighted images and 10 T2 weighted images, my ```.csv``` file should contain two columns (1 column for T1w files, 1 column for T2w files), and 10 rows (1 row for each subject).  Row 1 contains the names for subject 1, row 2 contains the names for subject 2.  If this is not correct, the script will confuse the files of one subject with another and you will get poor registrations.  A two modality example is below:
 ```
