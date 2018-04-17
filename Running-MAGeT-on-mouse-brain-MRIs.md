@@ -17,10 +17,15 @@ MAGeT.py --verbose --pipeline-name=whateveryouwant \
 ```
 You can always type MAGeT.py --help in your terminal to get options for the command.
 MAGeT.py: the pipeline that runs MAGeT
+
 --verbose: will print jobs to screen
+
 --pipeline-name: whatever name makes sense to you
+
 --num-executors: number of processing units you will use
+
 --subject-matter: specify that you are using mouse brains
+
 --files: points it to the files to use as inputs. In this case, if you have a twolevel model run, you can point it to the resampled lsq6 files in your first level. These are already registered to each other so MAGeT will have an easier time running them. If you have outputs from an MBM.py run, you can point it to the lsq6 outputs of that. 
 
 Now that you've saved your run script, you can run it in your run folder using `bash`. Keep that terminal window open, otherwise you will end your run. 
