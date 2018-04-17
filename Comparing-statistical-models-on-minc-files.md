@@ -40,6 +40,6 @@ Next, you have to visualize where in the brain your new model best fits your dat
 
 Finally, you will use Display to overlay your model_comp_lin_vs_quad.mnc file over your nlin-3.mnc average. 
 
-![](<a href="https://ibb.co/gTzqj7"><img src="https://preview.ibb.co/fofKcS/cohort4.png" alt="cohort4" border="0"></a>)
+<a href="https://ibb.co/gTzqj7"><img src="https://preview.ibb.co/fofKcS/cohort4.png" alt="cohort4" border="0"></a>
 
 Here I have set my q-value threshold to 0.05. Areas in white/color are areas in which the more complex model (i.e. quadratic) better fits the data. 
