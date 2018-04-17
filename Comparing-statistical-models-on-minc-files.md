@@ -38,5 +38,6 @@ FDR Thresholds:
 Next, you have to visualize where in the brain your new model best fits your data. To do so, you will output your model comparison results as a minc file:
 `mincWriteVolume(buffer = linvsquad, column = "mod_quad", output.filename = "model_comp_lin_vs_quad.mnc", like.filename = "second_level-nlin-3.mnc")`
 
-Finally, you will use Display to overlay your model_comp_lin_vs_quad.mnc file over your nlin-3.mnc average.
-
+Finally, you will use Display to overlay your model_comp_lin_vs_quad.mnc file over your nlin-3.mnc average. 
+![](https://ibb.co/gTzqj7)
+Here I have set my q-value threshold to 0.05. Areas in white/color are areas in which the more complex model (i.e. quadratic) better fits the data. 
