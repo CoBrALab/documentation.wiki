@@ -1,0 +1,69 @@
+Once you've run either twolevel_model_building.py if you have longituidnal data or MBM.py if you have cross sectional data, you may be interested in segmenting and generating volumes for certain structures. NOTE: you cannot run MAGeT without having ran one of these first. 
+
+MAGeTBrain works by performing non-linear deformation-based alignment using ANTS (Avants, Epstein, Grossman, & Gee, 2008) to map the high-resolution atlas to 25 template subjects, stratified across the data. All other subjects are then warped to the 25 templates, yielding 25 candidate segmentations per subject; final structure label was chosen by a voxel majority-voting procedure. 
+
+In order to run MAGeT, make a directory for your run.
+
+Make a script for the run in the directory using a text editing tool like nano. Here is an example:
+
+```shell
+module load minc-toolkit/1.9.15 anaconda/5.0.1-python3 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch pydpiper/2.0.8
+export PYDPIPER_CONFIG_FILE=/opt/quarantine/pydpiper/2.0.8/CIC-maget.cfg
+
+MAGeT.py --verbose --pipeline-name=whateveryouwant \
+--num-executors 240 \
+--subject-matter mousebrain \
+--files /data/chamal/projects/elisa/maternal_infection/two_level_november/20171115_november_first_level/*_processed/*/resampled/*I_lsq6.mnc
+```
+You can always type MAGeT.py --help in your terminal to get options for the command.
+MAGeT.py: the pipeline that runs MAGeT
+--verbose: will print jobs to screen
+--pipeline-name: whatever name makes sense to you
+--num-executors: number of processing units you will use
+--subject-matter: specify that you are using mouse brains
+--files: points it to the files to use as inputs. In this case, if you have a twolevel model run, you can point it to the resampled lsq6 files in your first level. These are already registered to each other so MAGeT will have an easier time running them. If you have outputs from an MBM.py run, you can point it to the lsq6 outputs of that. 
+
+Now that you've saved your run script, you can run it in your run folder using `bash`. Keep that terminal window open, otherwise you will end your run. 
+
+Once your jobs have finished running, you'll want to perform quality control on your images. In your run directory you'll see a directory "pipeline-name_processed", in which you'll have a directory for each subject, in which there will be a voted.mnc file. This is your label file. You'll want to overlay each subject's voted.mnc file as a label on the input scan to ensure that the segmentation was successful. 
+You'll want to do so using: `Display 'input_scan.mnc' -label voted.mnc`.
+Things to look out of are areas in which the scan was under segmented (the label does not cover the region completely) or oversegmented (the label bleeds outside of the ROI or outside the brain). These would be segmentation failures, or segmentations to be treated with caution. 
+
+Now you're ready to do statistics, so load:
+```shell
+module load R/3.4.0
+module load rstudio
+module load R-extras/3.4.0
+module load minc-toolkit/1.9.16
+module load RMINC/1.5.1.0^minc-toolkit-1.9.16^R-3.4.0
+module load rstudio
+```
+In your R session, you'll want to load the following files as minc arrays or 3d volumes:
+```R
+labelVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron_labels.mnc"))
+anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron.mnc"))
+```
+These are going to be your label set (labelVol) and your atlas scan (anatVol). 
+
+Next, load in your demographics files and set up your data frames so you are ready to do statistics.
+
+Finally, you'll want to add a column to your dataframe with the absolute paths to your voted.mnc files, for example: 
+```R
+dataframe$label_file = paste0("path_to_voted.mnc")
+```
+
+In order to turn your voted.mnc label files in to volumes, you will use the anatGetAll command. It will need your example atlas and label file as inputs. Here is an example:
+```R
+demographics$vols = anatGetAll(demographics$label_file, atlas = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron_labels.mnc",
+                                         defs = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", method = "labels")
+```
+Now you have an orthogonal column of labeled volumes per subject. You can now perform a statistical test of interested (i.e. linear model) on all of the volumes you generated, and correct for multiple comparisons using the false discovery rate correction:
+```R
+model=anatLm(vols ~ fixed_effect_of interest, data)
+anatFDR(model)
+```
+
+
+
+
+
