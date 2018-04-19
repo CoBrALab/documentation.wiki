@@ -4,7 +4,7 @@ Why: You have MRI scans and want to know if there are volume differences between
 
 Note: This volumetric assay is deformation based (it stretches and fits your brain images to an average and asks HOW MUCH stretching or shrinking was needed to make a single scan overlap with said average). It gives you an estimate of this for every voxel (a jacobian) which you can then test statistically at every voxel. Then you can map these statistics back onto the average to see where groups are different and in what way (bigger or smaller). If you want raw volumes, MAGeT brain is probably a better idea.
 
-#Running
+# Running
 
 Make a directory for your run.
 
@@ -16,7 +16,7 @@ The first column contains paths to each scan (all timepoints included, the order
 
 Make a script for the run in the directory. Here is an example:
 
-```shell
+```sh
 > module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
 
 > twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
@@ -45,7 +45,7 @@ Finally, you must point the script at the csv (e.g.: "mnc-list", kept in the sam
 
 Run your script and wait.
 
-#Quality Control
+# Quality Control
 
 So your terminal seems to be accepting commands again, so your pipeline run finished... or did it? How can you tell? Did it do a good job? QC'ing is a must before moving on to look at your results. Your results are meaningless if the process failed at some point.
 
@@ -58,7 +58,7 @@ You can use the display tool (part of "minc-toolkit" library) to visualize these
 Now it's time to QC the second level registrations. In the second level _lsq12 folder, there will be an "LSQ12_montage.png" that you can use to see if your LSQ12 stage worked for you second level. 
 
 
-#Looking at Results
+# Looking at Results
 
 Assuming your run has passed QC, the next step should be to look at your actual results and make fancy brain maps to impress the boss.
 
