@@ -9,7 +9,7 @@ module load minc-toolkit/1.9.16
 module load RMINC/1.5.1.0^minc-toolkit-1.9.16^R-3.4.0
 ```
 
-Now you can launch your `rstuio` session.
+Now you can launch your `rstudio` session.
 
 After loading in the libraries you'll need to do work, running the following lines will allow you to submit your jobs to the cluster:
 ```R
