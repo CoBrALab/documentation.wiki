@@ -83,7 +83,7 @@ The next thing to look at is blurring factor, which shows up near the end of the
 In the terminal, navigate to the folder you made in step 1 for the statistical analysis. Load up the following modules in this order:
 
 Start rstudio
-```shell
+```sh
 module load R/3.4.0
 module load rstudio
 module load R-extras/3.4.0
