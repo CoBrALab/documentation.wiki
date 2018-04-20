@@ -303,15 +303,22 @@ In this case, the command should be:
 
 If you have 2 groups, you can get MACACC maps for each one separately. There is a formula to compare them using interaction (MACACC-Slope), but I haven't seen used in papers yet aside from the core paper.
 
-To do separate MACACC:
+### MACACC-Slope
 
 ```
-R >
+# Original MACACC model
+macacc_lnacc_l <- vertexLm(ct_left ~ l_nacc_vs, data = ct_data_macacc)
+
+# Model with interaction.
+macacc_lnacc_l_slope <- vertexLm(ct_left ~ l_nacc_vs + group + l_nacc_vs*group, data = ct_data_macacc)
+
+# vertexFDR(macacc_lnacc_l_slope)
 ```
 
-To do the group interaction:
+If the interaction term is significant, you have a difference in slopes.
 
 
-## MACACC-Strength
+
+
 
 
