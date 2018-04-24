@@ -48,8 +48,8 @@ Now with individual MATLAB scripts, we can submit these to the cluster using ``q
 
 We need a job list for ``qbatch``, we provide it with a MATLAB command-line call to run each of the scripts.
 
-``myjobs``
 ```sh
+> cat myjobs
 matlab -nodisplay -nosplash -nodesktop -r "run('./mybatchjob1.m')"
 matlab -nodisplay -nosplash -nodesktop -r "run('./mybatchjob2.m')"
 matlab -nodisplay -nosplash -nodesktop -r "run('./mybatchjob3.m')"
