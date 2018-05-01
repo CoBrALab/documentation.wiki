@@ -2,7 +2,7 @@ Running MATLAB batch jobs is the best way to utilize the cluster, as it allows f
 
 Your goal when producing MATLAB scripts for the cluster is to ensure your job requires no interactivity and no displays (such as using ``plsbatch``)
 
-Furthermore, you should attempt to breakup your work into the smallest independent pieces you can, i.e. if you have a MATLAB script that runs 5 analysis runs where each run in no way needs the outputs of the others, you should break up that script into 5 individual scripts.
+Furthermore, you should attempt to breakup your work into the smallest independent pieces you can, i.e. if you have a MATLAB script that runs 5 analysis runs where each run in no way needs the outputs of the others, **you should break up that script into 5 individual scripts.**
 
 Consider a simple PLS batch matlab script:
 ```MATLAB
@@ -17,7 +17,7 @@ plsbatch input4.mat
 plsbatch input5.mat
 ```
 
-If each of the inputN.mat files is an independent run, instead you could create several files:
+If each of the ``inputN.mat`` files is an independent run, instead you should create several files:
 ```MATLAB
 %mybatchjob1.m
 %Setup a parallel pool to make matlab faster
@@ -46,7 +46,7 @@ etc for each job. This extra temporary directory code is to prevent MATLAB's par
 
 Now with individual MATLAB scripts, we can submit these to the cluster using ``qbatch``
 
-We need a job list for ``qbatch``, we provide it with a MATLAB command-line call to run each of the scripts.
+Now we need a job list for ``qbatch``, we provide it with a MATLAB command-line call to run each of the scripts.
 
 ```sh
 > cat myjobs
@@ -62,9 +62,10 @@ Each of these lines runs just the script for one analysis.
 Finally, we setup our environment and submit our job:
 ```
 > module load MATLAB/R2012a
-> module load PLS
+> module load PLS #or module load SPM12
 > module load qbatch
-> qbatch --ppj 12 myjobs
+> qbatch --ppj <number of slots to request> myjobs
 ```
 
-This would submit each job to the cluster, assigning each job 12 CPUs and 12*1.75GB of RAM.  
+For the case of PLS jobs, the number of slots requested should be "4".
+For SPM jobs, the number of slots requested should be "3"
