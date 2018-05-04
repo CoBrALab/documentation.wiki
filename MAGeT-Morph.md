@@ -1,4 +1,6 @@
-# MAGeT Morph (mb_morpho_tmp branch)
+# MAGeT Morph
+
+For setup/run instructions see https://github.com/CobraLab/documentation/wiki/MAGeTBrain
 
 ### Check the Output
 
