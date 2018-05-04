@@ -8,4 +8,61 @@ It is recommended to read over this entire document before going through any of 
 
 MAGeT brain is configured to run on Niagara, a super computing cluster.  To run MAGeT brain you will need a Niagara account.
   
+# Setting up Software
 
+MAGeTbrain requires specific software to do its processing. To enable that software in your current running Niagara login:
+
+```sh
+> module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 python/3.6.4-anaconda5.1.0 minc-stuffs/0.1.21^minc-toolkit-1.9.16 mouse-thickness/0.1.1^minc-toolkit-1.9.16 gnu-parallel qbatch/git
+```
+
+Next you need to get a copy of MAGeTbrain and turn it on
+For simplified MAGeTbrain
+```sh
+> git clone -b simplified-labelmask https://github.com/CobraLab/MAGeTbrain.git
+> source MAGeTbrain/bin/activate
+```
+Or for Morpho:
+```sh
+> git clone -b morpho-labelmask https://github.com/CobraLab/MAGeTbrain.git
+> source MAGeTbrain/bin/activate
+```
+
+# Setting up inputs
+
+Next you will need to create your directory structure and populate it
+```sh
+> mb init
+```
+
+Now you have a directory structure:
+```
+input/
+input/subjects
+input/subjects/brains
+input/templates
+input/templates/brains
+input/atlases
+input/atlases/labels
+input/atlases/brains
+```
+
+Populate your ``subjects/brains/`` directory with subject MINC files. Choose a representative subset of ~21 subjects to **also** place in ``templates/brains/``. Representative is ideally over the range of anatomical variability, but can also be random, or stratified for age/sex/diagnosis. It is **strongly recommended** to use extracted brains as inputs. If segmenting the Cerebellum, be very careful that none of it is cut off by brain extraction.
+
+You will also need to supply atlases and labels, which are manually labelled brains used as the ground truth. CoBrALab provides a number of atlases available at https://github.com/cobralab/atlases, which are available locally at: ``/project/m/mchakrav/atlases_from_git``. Copy your atlas brains into ``atlases/brains/`` and your labels into ``atlases/labels/``. Naming for atlases must be of the form ``atlases/brains/<basename>.mnc`` with a paired ``atlases/labels/<basename>_labels.mnc``.
+
+## Morpho mode
+
+If using morpho, you will additionally need to populate the ``model`` directory with a model brain, transforms between the model brain and the atlas brains, and object files for surface analysis. Model resources are located in ``/project/m/mchakrav/atlases-morpho/morpho_models``. Be sure to select whether you're using an extracted or non-extracted brain.
+
+# Running
+
+After setting up everything, you should be able to execute the pipeline,
+For simplified:
+```sh
+> mb run
+```
+For morpho:
+```sh
+> mb run --surfaces --voronoi
+```
