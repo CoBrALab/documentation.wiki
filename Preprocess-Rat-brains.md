@@ -1,4 +1,4 @@
-# Rat Fun
+# Rat Researchers (also known as Rat People in some circles).
 
 Have your rat brains in MINC.
 
