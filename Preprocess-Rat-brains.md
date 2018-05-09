@@ -1,6 +1,14 @@
 # Rat Researchers (also known as Rat People in some circles).
+Your rat data may need preprocessing, therefore here are the preprocessing steps performed by the script mentioned here:
 
-Have your rat brains in MINC.
+* flip
+* reorder dimensions to standard "RMINC" mouse ordering
+* center
+* N4 bias field correct everything
+* Otsu mask
+* re-bias field correct with otsu mask
+
+First, have your rat brains in MINC.
 
 ![MINC](https://i.imgur.com/McceRHe.png)
 
