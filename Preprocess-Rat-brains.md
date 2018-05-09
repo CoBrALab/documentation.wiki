@@ -2,6 +2,8 @@
 
 Have your rat brains in MINC.
 
+![MINC](https://i.imgur.com/Dljs39d.png)
+
 ## Preprocessing
 
 Use the tool build by Gabriel (rat-preprocessing.sh) at the end of this page.
