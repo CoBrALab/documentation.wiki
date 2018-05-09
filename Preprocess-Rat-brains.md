@@ -2,7 +2,7 @@
 
 Have your rat brains in MINC.
 
-![MINC](https://i.imgur.com/Dljs39d.png)
+![MINC](https://i.imgur.com/McceRHe.png)
 
 ## Preprocessing
 
@@ -25,6 +25,8 @@ Or, process in parallel.
 `qbatch -N fatrat_preproc --chunksize 1 --walltime=12:00:00 ratpreproc`
 
 Check the preprocessed files and that's it.
+
+![PREPROC](https://i.imgur.com/Dljs39d.png)
 
 ### rat-preprocessing.sh
 
