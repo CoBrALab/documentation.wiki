@@ -23,7 +23,8 @@ This one script/new tool does the following in one step:
 
 For an example script /data/chamal/projects/dan/bin/prepro
 
-```#!/bin/bash
+```
+#!/bin/bash
 #For preprocessing
 #Run with /data/chamal/projects/dan/bin/prepro in folder where you want the conversion to happen
 
@@ -48,3 +49,4 @@ mkdir unprocessedmncs
 
 mv ./*.mnc ./unprocessedmncs
 #move the unprocessed mncs into this folder for clean-up
+```
