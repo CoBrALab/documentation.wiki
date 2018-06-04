@@ -10,7 +10,7 @@ DICOMs can be converted easily into mincs by using the “dcm2mnc” command. It
 
 For example:
 
-`dcm2mnc -usecoordinates -dname ‘’ -fname ‘%N’ ./* .`
+`dcm2mnc -usecoordinates -dname '' -fname '%N' ./* .`
 
 * usecoordinates option should always be on for us, something to do with DICOM format having wrong spatial information in our setup
 * “./*” looks for any folders that look like DICOMs at the current location
