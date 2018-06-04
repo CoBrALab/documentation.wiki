@@ -18,6 +18,9 @@ For example:
 * -dname ‘’ gets rid of the default output of putting each minc file in it’s own directory (super annoying)
 * -fname ‘%N’ makes the converter name each output mnc file with just the patient name, instead of super long default naming pattern. I give a different patient name for each timepoint, so I can afford to cut down the info this much.
 
+Notes: 
+* dcm2mnc can also take full/absolute directory paths
+* fairly fast step, a few seconds per scan
 
 Example script with module loading and cleanup features:
 
