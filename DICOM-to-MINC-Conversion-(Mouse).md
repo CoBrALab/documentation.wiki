@@ -43,4 +43,4 @@ mkdir originaldicoms
 #makes a directory to stuff all the original dicoms you started to convert
 
 mv *MCH*MCH*/ ./originaldicoms
-#move original dicoms into a separate` folder for clean-up's sake```
+#move original dicoms into a separate` folder for clean-up's sake
