@@ -14,7 +14,7 @@ For example:
 
 * usecoordinates option should always be on for us, something to do with DICOM format having wrong spatial information in our setup
 * “./*” looks for any folders that look like DICOMs at the current location
-* “.” says dump the mcn files here
+* “.” says dump the mnc files here
 * -dname ‘’ gets rid of the default output of putting each minc file in it’s own directory (super annoying)
 * -fname ‘%N’ makes the converter name each output mnc file with just the patient name, instead of super long default naming pattern. I give a different patient name for each timepoint, so I can afford to cut down the info this much.
 
