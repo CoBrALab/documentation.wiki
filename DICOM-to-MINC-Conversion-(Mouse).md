@@ -26,7 +26,8 @@ Example script with module loading and cleanup features:
 
 /data/chamal/projects/dan/bin/dcm2mnc_v2
 
-```#!/bin/bash
+```
+#!/bin/bash
 #For converting DICOMs to mnc format
 #Run with /data/chamal/projects/dan/bin/dcm2mnc_v2.sh in folder where you want the conversion to happen
 
@@ -44,3 +45,4 @@ mkdir originaldicoms
 
 mv *MCH*MCH*/ ./originaldicoms
 #move original dicoms into a separate` folder for clean-up's sake
+```
