@@ -4,11 +4,9 @@ It is good practice to make separate copies of your raw data in a different conv
 
 This new flow replaces the old derp (Dan’s elegant and rapid preprocessing) script. Conversion to minc and the rest of the preprocessing are now separate tools. This page is only for conversion to DICOM, see "Mouse Scan Preprocessing" for the rest of the preprocessing steps.
 
-#dcm2mnc
+DICOMs can be converted easily into mincs by using the “dcm2mnc” command. It requires the modules minc-toolkit and minc-toolkit-extras pre-loaded into your terminal.
 
-Most of our tools require scans to be in .mnc format to be useable. DICOM versions of scans can be exported from the acquisition computer (but not mincs directly), and then converted easily into mincs by using the “dcm2mnc” command. It requires the modules minc-toolkit and minc-toolkit-extras pre-loaded.
-
-    >dcm2mnc   [options]   <input_files directory>   <output_files directory>
+`dcm2mnc   [options]   [input_files directory]   [output_files directory]`
 
 For example:
 
