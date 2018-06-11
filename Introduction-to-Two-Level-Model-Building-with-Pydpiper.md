@@ -17,9 +17,9 @@ The first column contains paths to each scan (all timepoints included, the order
 Make a script for the run in the directory. Here is an example:
 
 ```sh
-> module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
+module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
 
-> twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
+ twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
 --num-executors 150 \
 --lsq6-simple \
 --no-nuc \
@@ -36,8 +36,6 @@ You must specify the number of executors (processing units) to use.
 The lsq6 stage involves the initial major alignment by rotation. This script used the simple option, which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
 
 The "init-model" is where you tell the script which atlas to use. Do so.
-
-The finer adjustments in lsq12 must be told if they are trying to fit a human or mouse brain.
 
 Two pipeline has the option to run MAGeT in order to segment label volumes, however we choose not to as have found problems with the template library selection. If you are interested in running MAGeT you can do so separately, and refer to our wiki.
 
