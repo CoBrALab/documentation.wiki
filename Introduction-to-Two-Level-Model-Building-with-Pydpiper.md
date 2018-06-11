@@ -19,7 +19,7 @@ Make a script for the run in the directory. Here is an example:
 ```sh
 module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
 
- twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
+twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
 --num-executors 150 \
 --lsq6-simple \
 --no-nuc \
