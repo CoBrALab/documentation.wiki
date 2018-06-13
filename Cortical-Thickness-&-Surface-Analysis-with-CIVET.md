@@ -19,6 +19,15 @@ In Scinet, log in and access a node:
 > ssh username@login.scinet.utoronto.ca
 > gpcdev
 ```
+
+### Niagara
+
+In Niagara, log in:
+
+```
+ssh username@niagara.computecanada.ca
+
+```
 ## Loading modules from the quarantine
 ### CIC
 
@@ -45,6 +54,12 @@ Currently Loaded Modulefiles:
 ```sh
 > module load CIVET/1.1.12
 > module load qbatch
+```
+
+### Niagara
+
+```
+module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel CIVET/2.1.0 qbatch/git
 ```
 
 ### Setting up your folders and files (same for CIC & Scinet)
