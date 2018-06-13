@@ -124,6 +124,8 @@ Make sure to check them before running.
 After that just run:
 `qbatch -N civet --chunksize 8 --walltime=24:00:00 job_list`
 
+Check your progress using:
+`squeue -u username`
 ### Notes on this section: 
 
 * You can use the civet_run options as default, but I suggest you dig well on the details that may improve your particular study.
