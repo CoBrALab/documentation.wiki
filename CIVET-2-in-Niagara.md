@@ -49,5 +49,86 @@ In the end you must have your `input/` folder populated with something like this
 * Do not use long names, try shortening them.
 * If you have to mass rename files, learn loops in bash, such as `for file in *.cutneckapplyautocrop.mnc; do mv ${file} ed_${file%%.*}_t1.mnc; done`.
 
+## Prepare the settings and the job list file for processing
+
+First, choose the configuration you want for your subjects, you can find it [here](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET). Once you have it, you can run it on the command line, though it would be very long to run each subject by hand, it can be done.
+
+You just need to run this line for example: 
+
+`CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
+$MYPWD/mycivet/output -prefix ed -no-granular -spawn -model
+icbm152nl_09s -N3-distance 0 -interp sinc -lsq12 -resample-surfaces -thickness tlink 20 -no-combine-surfaces
+-area-fwhm 40 -volume-fwhm 40 -mean-curvature -surface-atlas AAL -no-animal -VBM -run sub-101_t1`
+
+However, this is a waste of time and you really want to use the processing nodes.
+
+To send just one subject, simply make a text file or a job file or list.
+
+`echo CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
+$MYPWD/mycivet/output -prefix ed -no-granular -spawn -model
+icbm152nl_09s -N3-distance 0 -interp sinc -lsq12 -resample-surfaces -thickness tlink 20 -no-combine-surfaces
+-area-fwhm 40 -volume-fwhm 40 -mean-curvature -surface-atlas AAL -no-animal -VBM -run sub-101_t1 > job_list`
+
+Then `qbatch -N mycivet --chunksize 1 --walltime=24:00:00 job_list`
+
+If you want to make a job file of all your subjects, then you can use this script, just save it as `civet_run`or whatever name you want using i.e. `nano civet_run`, and copy the contents:
+
+```
+CIVET_FOLDER=$PWD
+PREFIX=ed                       #MODIFY: your input file name prefix
+ID_LIST=${CIVET_FOLDER}/id_list
+
+# generate a list of IDs from the files in the input/ folder
+for i in input/*t1.mnc; do
+  bn=$(basename $i);
+  pf=${bn##${PREFIX}_};
+  id=${pf%%_t1.mnc};
+  cat <<EOF
+CIVET_Processing_Pipeline \
+-sourcedir ${CIVET_FOLDER}/input \
+-targetdir ${CIVET_FOLDER}/output \
+-prefix ${PREFIX} \
+-no-granular \
+-spawn \
+-model icbm152nl_09s \
+-N3-distance 0 \
+-interp sinc \
+-lsq12 \
+-resample-surfaces \
+-thickness tlink 20 \
+-no-combine-surfaces \
+-area-fwhm 40 \
+-volume-fwhm 40 \
+-mean-curvature \
+-surface-atlas AAL \
+-no-animal \
+-VBM \
+-run \
+$@ \
+${id}
+EOF
+echo $id >> ids
+done > job_list
+echo
+echo "File job_list contains CIVET jobs. Run the following command to run it:"
+echo "qbatch -N civet --chunksize 8 --walltime=24:00:00 job_list"
+echo
+```
+Then run in your `mycivet` folder `./civet_run`
+
+This should create an `ids` and a `job_list` file.
+The `ids` file contains the id of each subject per line.
+The `job_list` file contains a line of commands per subject. 
+Make sure to check them before running.
+
+After that just run:
+`qbatch -N civet --chunksize 8 --walltime=24:00:00 job_list`
+
+Notes: 
+
+You can use the civet_run options as default, but I suggest you dig well on the details that may improve your particular study.
+24 hours is the minimum time to run it in Niagara.
+
+
 
 
