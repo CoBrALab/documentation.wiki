@@ -126,8 +126,8 @@ After that just run:
 
 Notes: 
 
-You can use the civet_run options as default, but I suggest you dig well on the details that may improve your particular study.
-24 hours is the minimum time to run it in Niagara.
+* You can use the civet_run options as default, but I suggest you dig well on the details that may improve your particular study.
+* 24 hours is the minimum time to run it in Niagara.
 
 
 
