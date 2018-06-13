@@ -109,7 +109,7 @@ Pop menu --> label opacity --> open terminal --> type 0.3 (or whatever opacity y
 
 6) To move through slices, click and hold the scroll button on the mouse or use the + and - keys. This moves through the slices very quickly. 
 
-7) To erase something, pressing “ctrl” and right click on the voxels you want to erase. 
+7) To erase something, pressing “shift” and right click on the voxels you want to erase. 
 
 8) To quickly change from one label to another without typing into the terminal: 
 You should be In the segmenting part of the keyboard in minc. If you hover over the label of your choice in any section with your cursor and press D- Set paint label, it will automatically change the label. This way is quicker than clicking D – set paint label and then going into terminal to change the colour. 
