@@ -1,5 +1,7 @@
 [CIVET](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET) is software for computing cortical surfaces and thickness maps from T1w images. 
 
+For the tutorial go to: [Tutorial](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET).
+
 ## Logging in to a workstation
 
 ```
@@ -33,9 +35,15 @@ $source_t2 = <prefix>_<id>_t2.mnc
 $source_pd = <prefix>_<id>_pd.mnc
 $source_mask = <prefix>_<id>_mask.mnc
 ```
-For example, my prefix is `ed`, so my files will be `ed_sub-001_t1.mnc, ed_sub-002_t1.mnc`. If you ran the in-house Minc Bpipe pipeline, your T1w images are the ones named `*.cutneckapplyautocrop.mnc` as CIVET prefers images with skull. 
+For example, my prefix is `ed`, so my files will be `ed_sub-001_t1.mnc, ed_sub-002_t1.mnc`. 
 
-You can also add the brain mask if you already have it. In Bpipe, they are named `.cutneckapplyautocrop.beastmask.mnc`. 
+If you ran the in-house [Minc Bpipe pipeline](https://github.com/CobraLab/minc-bpipe-library), your T1w images are the ones named `*.cutneckapplyautocrop.mnc` as CIVET prefers images with skull. 
 
-MAKE SURE YOU ARE RUNNING NATIVE SPACE IMAGES AND NOT THE NORMALISED ONES.
+You can also add the brain mask if you already have it (not a necessity). In `bpipe-outputs`, they are named `*.cutneckapplyautocrop.beastmask.mnc`. Place them in the same input folder. 
+
+In the end you must have your `input/` folder populated with something like this: `ed_sub-001_t1.mnc, ed_sub-001_mask.mnc, etc.` 
+
+MAKE SURE YOU ARE RUNNING NATIVE SPACE IMAGES AND NOT THE NORMALISED ONES (or Mallar's wrath will descend upon you and your generation).
+
+
 
