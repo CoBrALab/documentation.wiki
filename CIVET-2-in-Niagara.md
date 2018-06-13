@@ -43,7 +43,11 @@ You can also add the brain mask if you already have it (not a necessity). In `bp
 
 In the end you must have your `input/` folder populated with something like this: `ed_sub-001_t1.mnc, ed_sub-001_mask.mnc, etc.` 
 
-MAKE SURE YOU ARE RUNNING NATIVE SPACE IMAGES AND NOT THE NORMALISED ONES (or Mallar's wrath will descend upon you and your generation).
+### Some important notes:
+
+* MAKE SURE YOU ARE RUNNING NATIVE SPACE IMAGES AND NOT THE NORMALISED ONES (or Mallar's wrath will descend upon you and your generation).
+* Do not use long names, try shortening them.
+* If you have to mass rename files, learn loops in bash, such as `for file in *.cutneckapplyautocrop.mnc; do mv ${file} ed_${file%%.*}_t1.mnc; done`.
 
 
 
