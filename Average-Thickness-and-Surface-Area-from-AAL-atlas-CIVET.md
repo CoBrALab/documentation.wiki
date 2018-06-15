@@ -1,5 +1,7 @@
 # Extract Average Thickness and Surface Area from CIVET
 
+### This is for CIVET 1.1.12
+
 If you wish to obtain a CSV file with each subject's mean thickness and surface area for each of the AAL atlas regions, then this tutorial is for you.
 
 ## Method
