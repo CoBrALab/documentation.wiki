@@ -132,6 +132,8 @@ Check your progress using:
 * Remember to modify the prefix in the civet_run file.
 * 24 hours is the minimum time to run it in Niagara.
 
+## Notes:
 
+The AAL atlas does not include areas 61 and 62 now (IPL.L and IPL.R), even though the README says it does.
 
 
