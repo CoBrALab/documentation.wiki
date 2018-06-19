@@ -92,7 +92,7 @@ Perfect outputs.
 Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
 
-## Examples of ratings for three- and five-point scales
+## Examples of 0, 0.5, 0.75, and 1
 
 Jump to:
 
