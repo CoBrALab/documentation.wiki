@@ -16,9 +16,9 @@ To display one image with its corresponding label:
   > Display -gray $file.mnc -label $file_label.mnc 
 ```
 
--gray is an optional flag that displays images in grayscale.
+-gray is an optional flag that displays images in grayscale
 
-To display multiple images with each image's corresponding labels, use a for loop:
+To display multiple images with each image's corresponding label, use a for loop:
 ```sh
 > for file in /path/to/subjects/*mnc; do Display -gray $file -label /path/to/labels/$(basename $file .mnc)_labels.mnc ; done 
 ```
@@ -51,7 +51,7 @@ Label accurately covers the structure and nothing else, and looks good in all sl
 ## Five-point rating scale
 If you want a rating scale that doesn't lump all less-than-perfect outputs into one bin (0.5), then this scale is for you! This rating scale helps to distinguish outputs that are imperfect but may be good enough to include in your analysis if there are not enough perfect (1) outputs, from those that are too poor to include in your analysis.
 
-Note: When the criteria below specifies "over/undersegmented by x voxels," this is referring to the number of voxels that comprise the peak orthogonal distance from edge of the anatomical structure to the edge of the region that MAGeT has erroneously assigned or not assigned to the structure. 
+Note: When the criteria below specifies "over/undersegmented by x voxels," this is referring to the number of voxels that comprise the peak orthogonal distance from edge of the anatomical structure to the edge of the region that MAGeT has erroneously assigned or not assigned to the structure (not the total area of over/undersegmentation).
 
 For example:
 
@@ -92,8 +92,7 @@ Perfect outputs.
 Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
 
-## Examples of 0, 0.5, 0.75, and 1
-
+## Examples of ratings for three- and five-point scales
 Jump to:
 
 [[Striatum | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
@@ -109,18 +108,45 @@ Jump to:
 [[Globus Pallidus | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
 
 ### Striatum:
+
+Score of 0:
+
 ![striatum 0](https://imgur.com/gUV0YU3.png)
+
+Score of 0.5:
+
 ![striatum 0.5](https://imgur.com/RBixrvl.png)
+
+Score of 0.75:
+
+![striatum 0.75](https://imgur.com/Is08j33.png)
+
+Score of 1:
+
 ![striatum 1](https://imgur.com/bWsts7w.png)
 
 ### Thalamus:
 
+Score of 0.5:
+
+![thalamus 0.5](https://imgur.com/t0pbDu9.png)
+
+Score of 0.75:
+
 ![thalamus 0.75](https://imgur.com/NsLsSkD.png)
+
+Score of 1:
+
 ![thalamus 1](https://imgur.com/rF7fB9P.png)
 
 ### Cerebellum:
 
 ### Hippocampus:
+
+Score of 0.5:
+
+![hippocampus 0.5](https://imgur.com/a/3nnuqTt.png)
+
 
 ### Amygdala
 
@@ -165,6 +191,8 @@ Often visible in more lateral sagittal sections. Label often spills into the inf
 c) Hippocampus head undersegmentation (1 example; with and without labels):
 Often visible in lateral sagittal views. 
 
+
+
 d) Hippocampus tail oversegmentation (1 example; with and without labels):
 Also usually seen in lateral sections, seen spilling into the lateral ventricle. See 1.g) for an example of what looks like an oversegmentation of the tail but is actually a correct label of the white tracts 
 
@@ -176,26 +204,43 @@ e) Hippocampus tail undersegmentation (1 example; with and without labels):
 
 f) Hippocampus patchiness; a few voxels missing outside of hole area (1 example - this view is too lateral to be seeing the hole caused by the blood vessel) (note - the tail here is also quite undersegmented)
 
+
 g) Hippocampus left posterior region looks oversegmented (blue label), but label is actually for white matter tract.
  
 ### White matter of the hippocampus
 
 ### Thalamus
 
-2. a) Thalamus undersegmentation:
+2. a) Thalamus undersegmentation (3 examples; with and without labels):
+
 
 2. b) Thalamus posterior oversegmentation
 
-### Cerebellum
 
+
+### Cerebellum
 3. a) Inferior undersegmentWhen rating a label for structure, be sure to view the label's segmentation accuracy in all views (i.e. coronal, sagittal, horizontal). Sometimes over/undersegmentations are only visible from one view.
+
+ation
+
+
+
+
 
 3. b) Cerebellum superior oversegmentation (also seen in posterior regions)
 
-### Striatum
 
+
+
+### Striatum
 4. a) ￼Oversegmentation of head/body; note that oversegmentation of the left striatum into the ventricles is a problem in multiple atlases so you may just need to find the least oversegmented outputs
 
 4. b) Oversegmentation of head between internal capsule; seen in coronal slices
 
+
+### Amygdala:
+
+### Globus Pallidus
+
+### 
 
