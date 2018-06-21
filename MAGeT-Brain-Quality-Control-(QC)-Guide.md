@@ -59,7 +59,7 @@ For example:
 
 You'll notice that in some cases if a label over/undersegments by 5 voxels at its peak, it also over/undersegments for 4 voxels, and then 3 voxels, etc. as you move through the slices around the peak error. When following the 5-point QC guide, consider these errors to count toward the number of slices in which that error is confined.
 
-There is room for subjective judgement based on the relative size of the error. For example, a label that oversegments by 3 voxels at its peak point and continues to oversegment for 4 slices meets the criteria for a score of 0.5. However, this degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
+There is room for subjective judgement based on the relative size of the error. For example, a label that oversegments by 3 voxels at its peak point and continues to oversegment for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
 
 ### 0 : Totally misses the mark
 Part of the structure over/undersegmented dramatically (> 8 voxels), even just for a few slices.
@@ -95,17 +95,19 @@ Over/undersegmentation by 1-2 voxels for 1-2 slices.
 ## Examples of ratings for three- and five-point scales
 Jump to:
 
-[[Striatum | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
+[[Striatum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
 
-[[Thalamus | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#thalamus]]
+[[Thalamus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#thalamus]]
 
-[[Cerebellum | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#cerebellum]]
+[[Cerebellum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#cerebellum]]
 
-[[Hippocampus | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#hippocampus]]
+[[Hippocampus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#hippocampus]]
 
-[[Amygdala | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#amygdala]]
+[[Amygdala | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#amygdala]]
 
-[[Globus Pallidus | https://github.com/emilyolafson/hello-world/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
+[[White Matter | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#white_matter]]
+
+[[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
 
 ### Striatum:
 
@@ -141,17 +143,49 @@ Score of 1:
 
 ### Cerebellum:
 
+Score of 0:
+
+![cerebellum 0](https://imgur.com/AMD9Dbr.png)
+
+
+
 ### Hippocampus:
+
+Score of 0 (1/2):
+
+![hippocampus 0](https://imgur.com/bcb9dtw.png)
+
+Score of 0 (2/2):
+
+![hippocampus 0](https://imgur.com/bcb9dtw.png)
 
 Score of 0.5:
 
-![hippocampus 0.5](https://imgur.com/a/3nnuqTt.png)
+![hippocampus 0.5](https://imgur.com/3nnuqTt.png)
 
+Score of 0.75 (1/2):
+
+![hippocampus 0.75](https://imgur.com/AAVsXf7.png)
+
+Score of 0.75 (2/2):
+
+![hippocampus 0.75](https://imgur.com/TwwxKfG.png)
+
+Score of 1:
+
+![hippocampus 1](https://imgur.com/2mlzznr.png)
 
 ### Amygdala
 
+### White Matter
+
+
+
 ### Globus Pallidus
 
+Score of 0.5:
+
+![globuspallidus 0.5](https://imgur.com/8xGTZiN.png)
 
 ## Common Errors:
 
@@ -191,7 +225,7 @@ Often visible in more lateral sagittal sections. Label often spills into the inf
 c) Hippocampus head undersegmentation (1 example; with and without labels):
 Often visible in lateral sagittal views. 
 
-
+![hippocampus head underseg](https://imgur.com/AAVsXf7.png)
 
 d) Hippocampus tail oversegmentation (1 example; with and without labels):
 Also usually seen in lateral sections, seen spilling into the lateral ventricle. See 1.g) for an example of what looks like an oversegmentation of the tail but is actually a correct label of the white tracts 
@@ -205,7 +239,10 @@ e) Hippocampus tail undersegmentation (1 example; with and without labels):
 f) Hippocampus patchiness; a few voxels missing outside of hole area (1 example - this view is too lateral to be seeing the hole caused by the blood vessel) (note - the tail here is also quite undersegmented)
 
 
+
 g) Hippocampus left posterior region looks oversegmented (blue label), but label is actually for white matter tract.
+
+![hippocampuswhitematter](https://imgur.com/7Fb68E4.png)
  
 ### White matter of the hippocampus
 
@@ -219,16 +256,15 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 
 ### Cerebellum
-3. a) Inferior undersegmentWhen rating a label for structure, be sure to view the label's segmentation accuracy in all views (i.e. coronal, sagittal, horizontal). Sometimes over/undersegmentations are only visible from one view.
+3. a) Inferior undersegmentation
 
-ation
+![cerebelum underseg](https://imgur.com/AAVsXf7.png)
 
+3. b) Cerebellum oversegmentation 
 
+2. c) Cerebellum cut off:
 
-
-
-3. b) Cerebellum superior oversegmentation (also seen in posterior regions)
-
+![cerebellum cut off](https://imgur.com/AAVsXf7.png)
 
 
 
@@ -243,4 +279,3 @@ ation
 ### Globus Pallidus
 
 ### 
-
