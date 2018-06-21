@@ -57,12 +57,12 @@ For example:
 
 ![show](https://imgur.com/oCxatSY.png)
 
-You'll notice that in some cases if a label over/undersegments by 5 voxels at its peak, it also over/undersegments for 4 voxels, and then 3 voxels, etc. as you move through the slices around the peak error. When following the 5-point QC guide, consider these errors to count toward the number of slices in which that error is confined.
-
-There is room for subjective judgement based on the relative size of the error. For example, a label that oversegments by 3 voxels at its peak point and continues to oversegment for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
 
 ### 0 : Totally misses the mark
+
 Part of the structure over/undersegmented dramatically (> 8 voxels), even just for a few slices.
+
+_or_
 
 Over/undersegmentation by 6-8 voxels for 4+ slices in more than one area.
 
@@ -74,25 +74,42 @@ Over/undersegmentation by 6-8 voxels for 4+ slices.
 
 Over/undersegmentation by 4-6 voxels that is confined to 2-4 slices.
 
+_or_
+
 Over/undersegmentation by 2-4 voxels that is confined to 2-4 slices for one (relatively) large area or in more than one area.
 
+_or_
+
 Over/undersegmentation by 2-4 voxels that is confined to 4-6 slices.
+
+_or_
 
 Over/undersegmentation by 1-2 voxels for 6+ slices.
 
 
 ### 0.75 : Small, contained errors
+
 Over/undersegmentation by 2-4 voxels that is confined to 2-4 slices.
+
+_or_
 
 Over/undersegmentation by 1-2 voxels for 1-2 slices in more than one area.
 
 ### 1 : Perfect (or near-perfect) outputs!
 Perfect outputs.
 
+_or_
+
 Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
+## Note: 
+
+You'll notice that in some cases if a label over/undersegments by 5 voxels at its peak, it also over/undersegments for 4 voxels, and then 3 voxels, etc. as you move through the slices around the peak error. When following the 5-point QC guide, consider these errors to count toward the number of slices in which that error is confined.
+
+There is room for subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
 
 ## Examples of ratings for three- and five-point scales
+
 Jump to:
 
 [[Striatum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
@@ -185,60 +202,41 @@ Score of 1:
 
 Score of 0.5:
 
-![globuspallidus 0.5](https://imgur.com/8xGTZiN.png)
+![globuspallidus 0.5](https://imgur.com/8xGTZiN
 
 ## Common Errors:
 
-Hippocampus
-Holes
-Head oversegmentation
-Head undersegmentation
-Tail oversegmentation
-Tail undersegmentation
-Patchiness; a few voxels missing outside of hole area
-Left tail looks oversegmented, but label is just white matter
-Thalamus
-Posterior undersegmentation
-Posterior oversegmentation
-Cerebellum	
-Inferior undersegmenation
-Inferior oversegmentation
-Striatum
-Undersegmentation of head/body of caudate nucleus
-White matter tracts
-
 ### Hippocampus:
 
-a) Hippocampus hole (3 examples):
+a) Hippocampus hole:
 
-Significant looking hole in middle of hippocampus (sagittal view) for a few slices. This is actually OK! The hole here is a blood vessel that is anatomically accurate.
+Significant looking hole in middle of hippocampus for a few slices. This is actually OK! The hole here is a blood vessel that is anatomically accurate.
 
 ![hippocampus hole 1](https://imgur.com/thZn4xc.png)
 
 ![hippocampus hole 2](https://imgur.com/sTkwg19.png)
 
-b) Hippocampus head oversegmentation (1 example - with and without labels)
+b) Hippocampus head oversegmentation:
+
 Often visible in more lateral sagittal sections. Label often spills into the inferior horn of the lateral ventricle or into the white matter subjacent to the head (pictured below - green label).
 
 ![hippocampus oversegmentation](https://imgur.com/72y7fbF.png)
 
-c) Hippocampus head undersegmentation (1 example; with and without labels):
+c) Hippocampus head undersegmentation:
 Often visible in lateral sagittal views. 
 
 ![hippocampus head underseg](https://imgur.com/AAVsXf7.png)
 
-d) Hippocampus tail oversegmentation (1 example; with and without labels):
+d) Hippocampus tail oversegmentation:
 Also usually seen in lateral sections, seen spilling into the lateral ventricle. See 1.g) for an example of what looks like an oversegmentation of the tail but is actually a correct label of the white tracts 
 
 ![hc tail overseg](https://imgur.com/7Fb68E4.png)
 
-e) Hippocampus tail undersegmentation (1 example; with and without labels):
+e) Hippocampus tail undersegmentation:
 
 ![hc tail undersg](https://imgur.com/mLz85E3.png)
 
-f) Hippocampus patchiness; a few voxels missing outside of hole area (1 example - this view is too lateral to be seeing the hole caused by the blood vessel) (note - the tail here is also quite undersegmented)
-
-
+f) Hippocampus patchiness; a few voxels missing outside of hole area 
 
 g) Hippocampus left posterior region looks oversegmented (blue label), but label is actually for white matter tract.
 
@@ -248,7 +246,7 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 ### Thalamus
 
-2. a) Thalamus undersegmentation (3 examples; with and without labels):
+2. a) Thalamus undersegmentation:
 
 
 2. b) Thalamus posterior oversegmentation
@@ -262,7 +260,7 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 3. b) Cerebellum oversegmentation 
 
-2. c) Cerebellum cut off:
+2. c) Cerebellum cut off from image:
 
 ![cerebellum cut off](https://imgur.com/AAVsXf7.png)
 
@@ -276,6 +274,6 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 ### Amygdala:
 
-### Globus Pallidus
+### White Matter: 
 
-### 
+### Globus Pallidus:
