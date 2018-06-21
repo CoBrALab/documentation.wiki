@@ -102,9 +102,7 @@ _or_
 
 Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
-## Note: 
-
-You'll notice that in some cases if a label over/undersegments by 5 voxels at its peak, it also over/undersegments for 4 voxels, and then 3 voxels, etc. as you move through the slices around the peak error. When following the 5-point QC guide, consider these errors to count toward the number of slices in which that error is confined.
+## Subjectivity is unavoidable: 
 
 There is room for subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
 
