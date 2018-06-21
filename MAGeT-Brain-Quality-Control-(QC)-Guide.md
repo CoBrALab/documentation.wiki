@@ -102,9 +102,9 @@ _or_
 
 Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
-## Subjectivity is unavoidable: 
+### Subjectivity is unavoidable: 
 
-There is room for subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. 
+Ultimately QC scores are a way for you to divide your data into outputs you want to include and outputs you want to exclude from your analysis. You can always make a subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. If you choose to incorporate this subjective judgment-calling in your QCing, ensure that you're consistent.
 
 ## Examples of ratings for three- and five-point scales
 
