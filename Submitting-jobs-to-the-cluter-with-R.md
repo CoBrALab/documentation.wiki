@@ -21,4 +21,6 @@ default.resources <-
 ```
 In order to parallelize your jobs and send them to the cluster, you will have to include the following in your model: `parallel=c("sge",200)`. The number you choose corresponds to how many jobs you are chunking your model into. An exmaple model will look something like this:
 
-`mincLmer(abs_jac ~ ns(age,1)*new_groups+(1|mouse_id),filtered.data, mask=votedmask, parallel=c("sge",100))`
+```R
+mincLmer(abs_jac ~ ns(age,1)*new_groups+(1|mouse_id),filtered.data, mask=votedmask, parallel=c("sge",100))
+```
