@@ -1,10 +1,10 @@
 For information on how to set up/run MAGeT, see [the MAGeTBrain Wiki](https://github.com/CobraLab/documentation/wiki/MAGeTBrain).
 
 ## Overview
-1. Instructions
-1. Rating scales (3-pt and 5-pt)
-1. Examples of 0, 0.5, 0.75, and 1 labels
-1. Common segmentation errors to look out for
+1. [Instructions](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#instructions)
+1. Rating scales ([3-pt](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#three-point-rating-scale) and [5-pt](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#five-point-rating-scale))
+1. [Examples of 0, 0.5, 0.75, and 1 labels](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+1. [Common segmentation errors to look out for](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#common-errors)
 
  ## Instructions
 
@@ -214,7 +214,7 @@ Score of 1:
 
 Score of 0.5:
 
-![globuspallidus 0.5](https://imgur.com/8xGTZiN
+![globuspallidus 0.5](https://imgur.com/8xGTZiN)
 
 [Back to Exmaples menu: ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
