@@ -47,6 +47,7 @@ These might be quite common depending on your data set (in some data sets you wi
 ### 1 : Perfect (or near-perfect) outputs!
 Label accurately covers the structure and nothing else, and looks good in all slices - these are usually fairly obvious. 
 
+> [Back to Main Menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
 
 ## Five-point rating scale
 If you want a rating scale that doesn't lump all less-than-perfect outputs into one bin (0.5), then this scale is for you! This rating scale helps to distinguish outputs that are imperfect but may be good enough to include in your analysis if there are not enough perfect (1) outputs, from those that are too poor to include in your analysis.
@@ -104,27 +105,27 @@ Over/undersegmentation by 1-2 voxels for 1-2 slices.
 
 ### Subjectivity is unavoidable: 
 
-Ultimately QC scores are a way for you to divide your data into outputs you want to include and outputs you want to exclude from your analysis. You can always make a subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. If you choose to incorporate this subjective judgment-calling in your QCing, ensure that you're consistent.
+Ultimately QC scores are a way for you to divide your data into outputs you want to include and outputs you want to exclude from your analysis. You can always make a subjective judgement based on the relative size of the error compared to the size of the structure. For example, a label that oversegments by 1-3 voxels for 4 slices meets the criteria for a score of 0.5. This degree of oversegmentation may be relatively small for the cerebellum, but represent a considerable proportion of the label for the hippocampus. If you choose to incorporate this subjective judgment-calling in your QCing, make sure that you're consistent.
 
 ## Examples of ratings for three- and five-point scales
 
+
 Jump to:
 
-[[Striatum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
+ - [[Striatum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#striatum]]
 
-[[Thalamus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#thalamus]]
+- [[Thalamus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#thalamus]]
 
-[[Cerebellum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#cerebellum]]
+- [[Cerebellum | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#cerebellum]]
 
-[[Hippocampus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#hippocampus]]
+- [[Hippocampus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#hippocampus]]
 
-[[Amygdala | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#amygdala]]
+- [[Amygdala | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#amygdala]]
 
-[[White Matter | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#white_matter]]
+- [[White Matter | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#white_matter]]
 
-[[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
+- [[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
 
-[Back to Page Overview](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
 
 ### Striatum:
 
@@ -144,7 +145,7 @@ Score of 1:
 
 ![striatum 1](https://imgur.com/bWsts7w.png)
 
-[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 ### Thalamus:
 
@@ -160,7 +161,7 @@ Score of 1:
 
 ![thalamus 1](https://imgur.com/rF7fB9P.png)
 
-[Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Cerebellum:
@@ -169,7 +170,7 @@ Score of 0:
 
 ![cerebellum 0](https://imgur.com/AMD9Dbr.png)
 
-[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Hippocampus:
@@ -198,16 +199,16 @@ Score of 1:
 
 ![hippocampus 1](https://imgur.com/2mlzznr.png)
 
-[Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Amygdala
 
-[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 ### White Matter
 
-[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Globus Pallidus
@@ -216,8 +217,9 @@ Score of 0.5:
 
 ![globuspallidus 0.5](https://imgur.com/8xGTZiN)
 
-[Back to Exmaples menu: ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+> [Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
+> [Back to Main Menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
 
 ## Common Errors:
 
@@ -293,4 +295,4 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 ### Globus Pallidus:
 
-[Back to Page Overview](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
+> [Back to Main Menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
