@@ -124,6 +124,8 @@ Jump to:
 
 [[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
 
+[Back to Page Overview](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
+
 ### Striatum:
 
 Score of 0:
@@ -142,6 +144,8 @@ Score of 1:
 
 ![striatum 1](https://imgur.com/bWsts7w.png)
 
+[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+
 ### Thalamus:
 
 Score of 0.5:
@@ -156,12 +160,16 @@ Score of 1:
 
 ![thalamus 1](https://imgur.com/rF7fB9P.png)
 
+[Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+
+
 ### Cerebellum:
 
 Score of 0:
 
 ![cerebellum 0](https://imgur.com/AMD9Dbr.png)
 
+[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Hippocampus:
@@ -190,10 +198,16 @@ Score of 1:
 
 ![hippocampus 1](https://imgur.com/2mlzznr.png)
 
+[Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+
+
 ### Amygdala
+
+[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 ### White Matter
 
+[Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
 ### Globus Pallidus
@@ -201,6 +215,9 @@ Score of 1:
 Score of 0.5:
 
 ![globuspallidus 0.5](https://imgur.com/8xGTZiN
+
+[Back to Exmaples menu: ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
+
 
 ## Common Errors:
 
@@ -275,3 +292,5 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 ### White Matter: 
 
 ### Globus Pallidus:
+
+[Back to Page Overview](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
