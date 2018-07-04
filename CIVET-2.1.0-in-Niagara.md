@@ -123,7 +123,7 @@ The `job_list` file contains a line of commands per subject.
 Make sure to check them before running.
 
 After that just run:
-`qbatch -N civet --chunksize 8 --walltime=24:00:00 job_list`
+`qbatch -N civet --walltime=24:00:00 job_list`
 
 Check your progress using:
 `squeue -u username`
