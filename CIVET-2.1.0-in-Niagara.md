@@ -69,8 +69,9 @@ $MYPWD/mycivet/output -prefix ed -no-granular -spawn -model
 icbm152nl_09s -N3-distance 0 -interp sinc -lsq12 -resample-surfaces -thickness tlink 20 -no-combine-surfaces
 -area-fwhm 40 -volume-fwhm 40 -mean-curvature -surface-atlas AAL -no-animal -VBM -run sub-101_t1 > job_list`
 
-Then `qbatch -N mycivet --chunksize 1 --walltime=24:00:00 job_list`
+Then `qbatch -N mycivet --chunksize 40 -j 40 --walltime=24:00:00 job_list`
 
+Niagara nodes have 40 cores, and so you can run 40 processes in each job by setting chunksize to 40.  Setting -j to 40 allows all 40 processes to run in parallel. 
 If you want to make a job file of all your subjects, then you can use this script, just save it as `civet_run`or whatever name you want using i.e. `nano civet_run`, and copy the contents:
 
 ```
