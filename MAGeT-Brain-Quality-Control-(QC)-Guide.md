@@ -170,6 +170,18 @@ Score of 0:
 
 ![cerebellum 0](https://imgur.com/AMD9Dbr.png)
 
+Score of 0.5:
+
+![cerebellum 0.5](https://imgur.com/a/ZeSBfjR.png)
+
+Score of 0.75:
+
+![cerebellum 0.75](https://imgur.com/a/IhmO9Xu.png)
+
+Score of 1:
+
+![cerebellum 1](https://imgur.com/a/GfcryxR.png)
+
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 
@@ -201,7 +213,6 @@ Score of 1:
 
 > [Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
-
 ### Amygdala
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
@@ -209,7 +220,6 @@ Score of 1:
 ### White Matter
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
-
 
 ### Globus Pallidus
 
@@ -258,8 +268,6 @@ f) Hippocampus patchiness; a few voxels missing outside of hole area
 g) Hippocampus left posterior region looks oversegmented (blue label), but label is actually for white matter tract.
 
 ![hippocampuswhitematter](https://imgur.com/7Fb68E4.png)
- 
-### White matter of the hippocampus
 
 ### Thalamus
 
@@ -271,16 +279,18 @@ g) Hippocampus left posterior region looks oversegmented (blue label), but label
 
 
 ### Cerebellum
+
 3. a) Inferior undersegmentation
 
-![cerebelum underseg](https://imgur.com/AAVsXf7.png)
+![cerebellum underseg](https://imgur.com/AAVsXf7.png)
 
 3. b) Cerebellum oversegmentation 
+
+![cerebellum oversegmented](https://imgur.com/a/D7QY5DA.png)
 
 2. c) Cerebellum cut off from image:
 
 ![cerebellum cut off](https://imgur.com/AAVsXf7.png)
-
 
 
 ### Striatum
