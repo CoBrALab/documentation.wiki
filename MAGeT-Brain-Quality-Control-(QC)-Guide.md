@@ -219,6 +219,22 @@ Score of 1:
 
 ### White Matter
 
+Score of 0:
+
+![white_matter0](https://imgur.com/a/SUTGG5V.png)
+
+Score of 0.5:
+
+![white_matter0.5](https://imgur.com/a/PV9EvAu.ong)
+
+Score of 0.75:
+
+![white_matter0.75](https://imgur.com/a/4WKDmYJ.png)
+
+Score of 1:
+
+1[whit_matter1](https://imgur.com/a/5FuQKZF.png)
+
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
 ### Globus Pallidus
