@@ -172,15 +172,15 @@ Score of 0:
 
 Score of 0.5:
 
-![cerebellum 0.5](https://imgur.com/a/ZeSBfjR.png)
+![cerebellum 0.5](https://imgur.com/ZeSBfjR.png)
 
 Score of 0.75:
 
-![cerebellum 0.75](https://imgur.com/a/IhmO9Xu.png)
+![cerebellum 0.75](https://imgur.com/IhmO9Xu.png)
 
 Score of 1:
 
-![cerebellum 1](https://imgur.com/a/GfcryxR.png)
+![cerebellum 1](https://imgur.com/GfcryxR.png)
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
@@ -222,19 +222,19 @@ Score of 1:
 Score of 0:
 
 
-![white_matter0](https://imgur.com/a/SUTGG5V.png)
+![white_matter0](https://imgur.com/SUTGG5V.png)
 
 Score of 0.5:
 
-![white_matter0.5](https://imgur.com/a/PV9EvAu.ong)
+![white_matter0.5](https://imgur.com/PV9EvAu.ong)
 
 Score of 0.75:
 
-![white_matter0.75](https://imgur.com/a/4WKDmYJ.png)
+![white_matter0.75](https://imgur.com/4WKDmYJ.png)
 
 Score of 1:
 
-1[whit_matter1](https://imgur.com/a/5FuQKZF.png)
+![white_matter1](https://imgur.com/5FuQKZF.png)
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
