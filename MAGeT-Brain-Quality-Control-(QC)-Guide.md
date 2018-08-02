@@ -172,15 +172,15 @@ Score of 0:
 
 Score of 0.5:
 
-![cerebellum 0.5](https://imgur.com/ZeSBfjR.png)
+![cerebellum 0.5](https://i.imgur.com/qwffs08.png)
 
 Score of 0.75:
 
-![cerebellum 0.75](https://imgur.com/IhmO9Xu.png)
+![cerebellum 0.75](https://i.imgur.com/E669A6J.png)
 
 Score of 1:
 
-![cerebellum 1](https://imgur.com/GfcryxR.png)
+![cerebellum 1](https://i.imgur.com/NlfM5mz.png)
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
@@ -193,11 +193,11 @@ Score of 0 (1/2):
 
 Score of 0 (2/2):
 
-![hippocampus 0](https://imgur.com/bcb9dtw.png)
+![hippocampus 0](https://i.imgur.com/7Fb68E4.png)
 
 Score of 0.5:
 
-![hippocampus 0.5](https://imgur.com/3nnuqTt.png)
+![hippocampus 0.5](https://i.imgur.com/vKvI7rp.png?)
 
 Score of 0.75 (1/2):
 
@@ -221,20 +221,19 @@ Score of 1:
 
 Score of 0:
 
-
-![white_matter0](https://imgur.com/SUTGG5V.png)
+![white_matter0](https://i.imgur.com/SGb6GAs.png)
 
 Score of 0.5:
 
-![white_matter0.5](https://imgur.com/PV9EvAu.ong)
+![white_matter0.5](https://i.imgur.com/kE1ID8b.png)
 
 Score of 0.75:
 
-![white_matter0.75](https://imgur.com/4WKDmYJ.png)
+![white_matter0.75](https://i.imgur.com/y9rb7rz.png)
 
 Score of 1:
 
-![white_matter1](https://imgur.com/5FuQKZF.png)
+![white_matter1](https://i.imgur.com/nJU0i3c.png)
 
 > [Back to Examples menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
