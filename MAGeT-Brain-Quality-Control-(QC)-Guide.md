@@ -221,6 +221,7 @@ Score of 1:
 
 Score of 0:
 
+
 ![white_matter0](https://imgur.com/a/SUTGG5V.png)
 
 Score of 0.5:
@@ -241,7 +242,7 @@ Score of 1:
 
 Score of 0.5:
 
-![globuspallidus 0.5](https://imgur.com/8xGTZiN)
+![globuspallidus 0.5](https://imgur.com/8xGTZiN.png)
 
 > [Back to Examples menu ](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#examples-of-ratings-for-three--and-five-point-scales)
 
