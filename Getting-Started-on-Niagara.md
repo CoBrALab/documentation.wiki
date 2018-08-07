@@ -1,6 +1,6 @@
 ## Setup the COBRA lab software modules
 
-Niagara has an extensive (library of software)[https://docs.computecanada.ca/wiki/Niagara_Quickstart] you should learn how to navigate. The use a piece of software called `environment-modules` to manage it all, and there is a great write up on their wiki on how to use it.
+Niagara has an extensive [library of software](https://docs.computecanada.ca/wiki/Niagara_Quickstart) you should learn how to navigate. The use a piece of software called `environment-modules` to manage it all, and there is a great write up on their wiki on how to use it.
 
 The CoBrA lab has its own set of software you can use through the same "modules" system. Here's how you can get access to it: 
 
