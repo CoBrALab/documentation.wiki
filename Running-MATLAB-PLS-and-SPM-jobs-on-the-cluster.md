@@ -64,7 +64,7 @@ Finally, we setup our environment and submit our job:
 > module load MATLAB/R2012a
 > module load PLS #or module load SPM12
 > module load qbatch
-> qbatch --options 'matlab=1' --options ' -R y' --ppj <number of slots to request> myjobs
+> qbatch --options '-l matlab=1' --options ' -R y' --ppj <number of slots to request> myjobs
 ```
 
 Please note the space before the `-R` in the above command, which is needed for qbatch to not interpret the option for itself.
@@ -72,4 +72,4 @@ Please note the space before the `-R` in the above command, which is needed for 
 For the case of PLS jobs, the number of slots requested should be "4".
 For SPM jobs, the number of slots requested should be "3"
 
-Please note that the matlab=1 option is essential for the cluster to manage the MATLAB licences. Failure to do so can result in your jobs running out of licences and failing.
+Please note that the ``-l matlab=1`` option is essential for the cluster to manage the MATLAB licences. Failure to do so can result in your jobs running out of licences and failing.
