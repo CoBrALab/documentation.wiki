@@ -158,6 +158,14 @@ If you you try to plot this like so:
 #plotting it without names
 corrplot(bootstrapmeans, method="square", type = "lower")
 ```
+By default the colours are blue for positive and red for negative (the opposite of what we usually do). To change this you create a custom colour palette (the inversion of the default) and call it in the corrplot call.
+```R
+mypalette = colorRampPalette(rev(c("#67001F", "#B2182B", "#D6604D", "#F4A582",
+                                   "#FDDBC7", "#FFFFFF", "#D1E5F0", "#92C5DE",
+                                   "#4393C3", "#2166AC", "#053061")))
+
+corrplot(..., col=mypalette(200))
+```
 You will notice that there are no names.  You can either enter the names manually or specify the names in R as such:
 ```R
 #fixing the names
