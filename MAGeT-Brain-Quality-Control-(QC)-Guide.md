@@ -215,10 +215,6 @@ Score of 1:
 
 ### Amygdala
 
-Score of 0:
-
-
-
 Score of 1:
 
 ![amygdala 1](https://i.imgur.com/R6lrPTV.png)
@@ -259,13 +255,13 @@ Score of 1:
 
 > [Back to Main Menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
 
-## Common Errors:
+## Common MAGeT Errors:
+
+Note that this is not an all-encompassing list of MAGeT errors.
 
 ### Hippocampus:
 
-a) Hippocampus hole:
-
-Significant looking hole in middle of hippocampus for a few slices. This is actually OK! The hole here is a blood vessel that is anatomically accurate.
+a) Hippocampus hole: Significant looking hole in middle of hippocampus for a few slices. This is actually OK! The hole here is a blood vessel that is anatomically accurate.
 
 ![hippocampus hole 1](https://imgur.com/thZn4xc.png)
 
@@ -280,7 +276,7 @@ Often visible in more lateral sagittal sections. Label often spills into the inf
 c) Hippocampus head undersegmentation:
 Often visible in lateral sagittal views. 
 
-![hippocampus head underseg](https://imgur.com/AAVsXf7.png)
+![hippocampus head underseg](https://i.imgur.com/3432XfD.png?1)
 
 d) Hippocampus tail oversegmentation:
 Also usually seen in lateral sections, seen spilling into the lateral ventricle. See 1.g) for an example of what looks like an oversegmentation of the tail but is actually a correct label of the white tracts 
@@ -297,40 +293,42 @@ f) Hippocampus patchiness; a few voxels missing outside of hole area
 
 g) Hippocampus left posterior region looks oversegmented (blue label), but label is actually for white matter tract.
 
-![hippocampuswhitematter](https://imgur.com/7Fb68E4.png)
+![hippocampuswhitematter](https://i.imgur.com/7Fb68E4.png)
 
 ### Thalamus
 
-Thalamus undersegmentation:
-Thalamus posterior oversegmentation
+a) Thalamus undersegmentation:
 
-
+![Thalamus undersegmentation](https://i.imgur.com/d1c77UI.png)
 
 ### Cerebellum
 
-Inferior undersegmentation:
+a) Inferior undersegmentation:
 
 ![cerbellum undersegmentation](https://i.imgur.com/qwffs08.png)
 
-Cerebellum oversegmentation:
+b) Cerebellum oversegmentation:
 
 ![cerebellum oversegmentation](https://i.imgur.com/KYf1Nws.png)
 
-
-Cerebellum cut off from image:
+c) Cerebellum cut off from image:
 
 ![cerebellum cut off](https://i.imgur.com/Cl7dgT3.png)
 
 ### Striatum
-4. a) ￼Oversegmentation of head/body; note that oversegmentation of the left striatum into the ventricles is a problem in multiple atlases so if you're QCing to build a template library, you may just need to find the least oversegmented outputs.
+
+a) ￼Oversegmentation of head/body; note that oversegmentation of the left striatum into the ventricles is a problem in multiple atlases so if you're QCing to build a template library, you may just need to find the least oversegmented outputs.
 
 ![Striatum body oversegmentaed](https://i.imgur.com/Zw7YR7M.png)
 
-4. b) Oversegmentation of head between internal capsule; seen best in coronal slices
+b) Oversegmentation of head between internal capsule; seen best in coronal slices
 
 ![striatum internal capsule](https://i.imgur.com/tD4WPxr.png)
 
 ### Amygdala:
 
+a) Spilling into the hippocampus:
+
+![amydala spilling](https://i.imgur.com/gT5gEs1.png) 
 
 > [Back to Main Menu](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#overview)
