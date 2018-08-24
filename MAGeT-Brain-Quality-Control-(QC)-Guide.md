@@ -122,9 +122,9 @@ Jump to:
 
 - [[Amygdala | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#amygdala]]
 
-- [[White Matter | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#white_matter]]
+- [[White Matter | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#white-matter]]
 
-- [[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus_pallidus]]
+- [[Globus Pallidus | https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide#globus-pallidus]]
 
 
 ### Striatum:
