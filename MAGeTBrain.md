@@ -13,7 +13,7 @@ MAGeT brain is configured to run on Niagara, a super computing cluster.  To run 
 MAGeTbrain requires specific software to do its processing. To enable that software in your current running Niagara login:
 
 ```sh
-> module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 python/3.6.4-anaconda5.1.0 minc-stuffs/0.1.21^minc-toolkit-1.9.16 mouse-thickness/0.1.1^minc-toolkit-1.9.16 gnu-parallel qbatch/git
+> module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 python/3.6.4-anaconda5.1.0 minc-stuffs/0.1.21^minc-toolkit-1.9.16 mouse-thickness/0.1.1^minc-toolkit-1.9.16 gnu-parallel qbatch/git ANTs/20180814
 ```
 
 Next you need to get a copy of MAGeTbrain and turn it on
