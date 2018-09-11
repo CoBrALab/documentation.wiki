@@ -7,4 +7,4 @@ The CoBrA lab has its own set of software you can use through the same "modules"
 1. ``cp /project/m/mchakrav/bashrc-template ~/.bashrc``
 2. ``source ~/.bashrc``
 
-Now CoBrALab modules are available for your account on Niagara
+Now CoBrALab modules are available for your account on Niagara. Note that you only need to do the above steps once, after that you should have access to the modules immediately after logging in.
