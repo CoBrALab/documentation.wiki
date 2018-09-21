@@ -8,7 +8,9 @@ First I made the images in my PC using the docker2singularity container. [Instru
 
 ### Load modules
 
-`module load intel/2018.2 openblas/0.2.20 gsl/2.4 gnu-parallel qbatch/git java singularity`
+```
+module load intel/2018.2 openblas/0.2.20 gsl/2.4 gnu-parallel qbatch/git java singularity
+```
 
 ### Create the joblist file
 
@@ -20,5 +22,6 @@ singularity run -B /scratch/m/mchakrav/egarza/projects/addimex_conn/bids:/bids_d
 
 ### Run it using qbatch
 
-`qbatch -N bids_test --chunksize 1 --walltime=8:00:00 joblist`
-
+```
+qbatch -N bids_test --chunksize 1 --walltime=8:00:00 joblist
+```
