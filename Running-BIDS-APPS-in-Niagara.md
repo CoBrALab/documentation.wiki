@@ -1,6 +1,6 @@
 ## Parallel Processing Bids Apps in Niagara Compute Canada
 
-Under construction by Eduardo Garza.
+*Under construction by Eduardo Garza.*
 
 If you know about [BIDS-APPS](http://bids-apps.neuroimaging.io) you know it uses Docker containers. This is fine but they won't run in clusters. If you want to run your jobs in parallel, you need to use Singularity instead, and for that you need to first download and convert the Docker container to a Singularity image.
 
