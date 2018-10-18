@@ -131,7 +131,7 @@ Example below with commentary:
 > cheese = mincLmerEstimateDF(cheese)
 #degrees of freedom estimator
     
-> FDR = mincFDR(cheese, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc")
+> FDR = mincFDR(cheese, mask= mask)
 #do FDR correction on cheese
     
 > FDR
