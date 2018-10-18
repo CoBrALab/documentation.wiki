@@ -139,8 +139,7 @@ Example below with commentary:
 ```
 
 This will generate output that looks like this:
-
-![](https://postimg.cc/MvkD690C)
+![Degrees of Freedom: 188.002164322792 188.002164322789 188.002164322792 188.002164322795 188.002164322789  FDR Thresholds:      tvalue-(Intercept) tvalue-genotype2 tvalue-timepoint2 tvalue-timepoint3 0.01           2.801642               NA          2.929002          2.807175 0.05           2.148982               NA          2.259712          2.157496 0.1            1.816631               NA          1.917197          1.825371 0.15           1.599764               NA          1.693466          1.608211 0.2            1.432213               NA          1.520069          1.440741      tvalue-timepoint4 0.01          2.789115 0.05          2.141490 0.1           1.810780 0.15          1.594782 0.2           1.428045](https://postimg.cc/MvkD690C)
 
 Here are displayed the various components of the formula you constructed with LMER and any t-values that passed FDR at the thresholds listed here. Reference groups set that condition as 0 or baseline. Timepoint 1 was reference in this case, which means the model tested if timepoint 2 and 3 were different. Both timepoints tested contained voxels which were significantly different at each threshold, from the less stringent .2 (20% FDR) to the more stringent 0.01 (1% FDR). For instance, at timepoint 3, there were voxels that passed 0.01 FDR. The t-values of these significant voxels will be greater than 3.094227. Positive t-score indicates greater than reference group, negative indicates smaller than reference group. In this case, timepoint 3 scans were significantly larger than timepoint 1 in our case, simply because these younger mice aged 1.5 months in between. NAs indicate no voxels were significantly different at those thresholds.
 
