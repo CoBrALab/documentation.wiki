@@ -111,6 +111,10 @@ Example below with commentary:
     
 > squeak<-read.csv(file="jacobian.csv",head=TRUE,sep=",")
 #make thing called squeak which summons your csv with jacobians
+
+> mask = "/path/tomask.mnc"
+# create an object that is the absolute path of the mask you created running your two-level
+# the mask can be found in the nlin directory, which includes nlin3 average and a corresponding mask  
     
 > squeak$sex = relevel(squeak$sex, ref = "f")
 #set female as default for comparison
@@ -121,7 +125,7 @@ Example below with commentary:
 > filtered.squeak = subset(squeak, ! squeak$treat_group == "none")
 #subset data to exclude skullhole controls "!" means do not include
     
-> cheese<-mincLmer(reljacob02 ~ treat_group + timepoint + (1|mouse_batch), squeak, mask="/opt/quarantine/resources/DorrSteadmanUllmann/MBM_100um/Dorr_2008_Steadman_2013_Ullmann_2013_on_NRXN1a_v1_mask.mnc", parallel = c("snowfall", 8))
+> cheese<-mincLmer(reljacob02 ~ treat_group + timepoint + (1|mouse_batch), squeak, mask = mask, parallel = c("snowfall", 8))
 #actual model. Things after + are covariates (sex) and | expressions are random effects to be taken out, reljacob02 is the column header that contained the absolute paths for jacobian files
     
 > cheese = mincLmerEstimateDF(cheese)
