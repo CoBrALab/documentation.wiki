@@ -23,7 +23,7 @@ Your home directory has a 5gb quota, so don't use this location for your large j
 Submitting a single job to the compute cluster is handled via the `qsub` command:
 
 ```shell
-> qsub -V -j yes -cwd -b ./mypipeline -- <mypipeline arguments here>
+> echo "your command to run with options" | qbatch -
 Your job nnnn ("mypipeline") has been submitted
 ```
 If your pipeline is self-contained (such as a big MATLAB script) this is the quickest way to start using the cluster. You can now log out of the machine and leave, and the job will be scheduled and run, and you can collect the results later.
