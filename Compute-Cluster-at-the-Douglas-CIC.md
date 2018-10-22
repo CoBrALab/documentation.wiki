@@ -20,7 +20,7 @@ ssh -Y username@cicws01
 Your home directory has a 5gb quota, so don't use this location for your large jobs. For temporary storage of large files during jobs, use /data/scratch. 
 
 ### Single Job Submission
-Submitting a single job to the compute cluster is handled via the `qsub` command:
+Submitting a single job to the compute cluster is handled via the `qbatch` command:
 
 ```shell
 > echo "your command to run with options" | qbatch -
