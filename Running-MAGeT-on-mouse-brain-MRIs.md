@@ -11,7 +11,7 @@ module load minc-toolkit/1.9.15 anaconda/5.0.1-python3 minc-stuffs/0.1.21^minc-t
 export PYDPIPER_CONFIG_FILE=/opt/quarantine/pydpiper/2.0.8/CIC-maget.cfg
 
 MAGeT.py --verbose --pipeline-name=whateveryouwant \
---num-executors 240 \
+--num-executors 100 \
 --subject-matter mousebrain \
 --files /data/chamal/projects/elisa/maternal_infection/two_level_november/20171115_november_first_level/*_processed/*/resampled/*I_lsq6.mnc
 ```
