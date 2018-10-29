@@ -108,7 +108,16 @@ Example below with commentary:
 > library(RMINC)
 > library(lme4)
 #load necessary libraries
-    
+
+#in a separate text file, have the following written:
+#cluster.functions <- makeClusterFunctionsSGE(system.file("parallel/sge_script.tmpl", package = "RMINC"))
+#default.resources <-
+# list(nodes = 1,
+#       cores = 2, ##if the model run fails due to error in qMincRegistry, then increase the number of cores, save the file, close and rerun your R file, until you it works. 
+#       walltime = "01:00:00")
+
+> options(RMINC_BATCH_CONF = "sge_resources.R")  
+
 > squeak<-read.csv(file="jacobian.csv",head=TRUE,sep=",")
 #make thing called squeak which summons your csv with jacobians
 
@@ -125,7 +134,7 @@ Example below with commentary:
 > filtered.squeak = subset(squeak, ! squeak$treat_group == "none")
 #subset data to exclude skullhole controls "!" means do not include
     
-> cheese<-mincLmer(reljacob02 ~ treat_group + timepoint + (1|mouse_batch), squeak, mask = mask, parallel = c("snowfall", 8))
+> cheese<-mincLmer(reljacob02 ~ treat_group + timepoint + (1|mouse_batch), squeak, mask = mask, parallel = c("sge", 200))
 #actual model. Things after + are covariates (sex) and | expressions are random effects to be taken out, reljacob02 is the column header that contained the absolute paths for jacobian files
     
 > cheese = mincLmerEstimateDF(cheese)
