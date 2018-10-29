@@ -109,11 +109,11 @@ Example below with commentary:
 > library(lme4)
 #load necessary libraries
 
-#in a separate text file in the folder where you run your analyses, have the following written:
+#in a separate R file in the folder where you run your analyses, call it "sge_resources.R", with the following content:
 #cluster.functions <- makeClusterFunctionsSGE(system.file("parallel/sge_script.tmpl", package = "RMINC"))
 #default.resources <-
 # list(nodes = 1,
-#       cores = 2, ##if the model run fails due to "error in qMincRegistry", then increase the number of cores, save the text file, close and rerun your R file, until it works. 
+#       cores = 2, ##if the model run fails due to "error in qMincRegistry", then increase the number of cores, save "sge_resources.R", then close and rerun your analysis R file, until it works. 
 #       walltime = "01:00:00")
 
 > options(RMINC_BATCH_CONF = "sge_resources.R")  
