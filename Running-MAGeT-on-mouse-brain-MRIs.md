@@ -57,6 +57,12 @@ Finally, you'll want to add a column to your dataframe with the absolute paths t
 ```R
 dataframe$label_file = paste0("path_to_voted.mnc")
 ```
+voted.mncs may be found within [name-of-pipeline]_processed/*lsq6/ . In this case, there is not a single file with all of the voted.mncs, so to get the absolute path, you may have to do something like this:
+
+```R
+squeak$labels=paste("path_to_pipeline", squeak$scanid, "voted.mnc", sep="")
+#makes a column with the absolute paths to all the labels
+``` 
 
 In order to turn your voted.mnc label files in to volumes, you will use the anatGetAll command. It will need your example atlas and label file as inputs. Here is an example:
 ```R
