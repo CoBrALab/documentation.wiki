@@ -83,7 +83,7 @@ So, to fix your over-segmented mask, follow these steps:
 6.  Run this command: voxel_vote <paste long list of filenames> statsmask.mnc
 7. Now you can display your new mask over your old average. Looks much better, eh? See mine below.
 
-![Better mask](https://postimg.cc/YLGQ5YxK)
+https://postimg.cc/YLGQ5YxK
  
 Go ahead and use your improved mask in your analysis!
 
