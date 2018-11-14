@@ -55,6 +55,37 @@ You can use the display tool (part of "minc-toolkit" library) to visualize these
 
 Now it's time to QC the second level registrations. In the second level _lsq12 folder, there will be an "LSQ12_montage.png" that you can use to see if your LSQ12 stage worked for you second level. 
 
+One more thing for you to check: how is the final mask that your two-level produced?
+This will be important when you start analyses.
+
+In your run folder, there should be a directory called "[pipeline-name]_second_level-nlin". 
+Go there. Inside you should find multiple mncs that are the averages of the images ([pipeline-name]-nlin-[1 2 3].mnc) and the masks ([pipeline-name]-nlin-[1 2 3]_mask.mnc). They will be differentiated by numbers. We will focus on the last one (with the highest number). To check how good your mask is, type this in your terminal:
+Display [pipeline-name]-nlin-3.mnc -label [pipeline-name]-nlin-3_mask.mnc
+(remember to module load minc-toolkit)
+
+In the Display:Menu, click "d" on your keyboard followed by another "d". This will grayscale your background average.
+
+You should see a semi-transparent red mask displayed on a gray background average. Here is mine: 
+
+![A poor mask](https://postimg.cc/TKYfLV3j)
+
+This mask is oversegmented, meaning it's including a lot of non-brain voxels as brain. This is especially apparent at the ventral regions; check out those olfactory bulbs!
+If your mask lines up well, you're good to move on to the next section, but if it looks more like mine, don't worry! There's a fix!
+
+The problem is that our mask is using a very generous function for considering voxels part of the mask called max (voxel-wise maximum). Any voxel that is labelled as a mask in individual scans is considered part of the brain in the final average mask as well. A more conservative approach is voxel-voting, where a voxel must be part of multiple masks for it to end up in the final average.
+
+So, to fix your over-segmented mask, follow these steps:
+1. In the directory where your mask is, run: minchistory [your final mask]
+2. My output is mincmath -clobber -2 -max \ <a long list of files>
+3. Copy the long list of filenames (you'll need them for input to the voxel-voting command
+4. Go up to the top level of your two-level run
+5. Load these modules: minc-toolkit/1.9.15; anaconda/5.0.1-python3; minc-stuffs.0.1.21^minc-toolkit-1.9.15; qbatch; pydpiper/2.0.8
+6.  Run this command: voxel_vote <paste long list of filenames> statsmask.mnc
+7. Now you can display your new mask over your old average. Looks much better, eh? See mine below.
+
+![Better mask](https://postimg.cc/YLGQ5YxK)
+ 
+Go ahead and use your improved mask in your analysis!
 
 # Looking at Results
 
