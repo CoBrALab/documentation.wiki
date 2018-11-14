@@ -67,7 +67,7 @@ In the Display:Menu, click "d" on your keyboard followed by another "d". This wi
 
 You should see a semi-transparent red mask displayed on a gray background average. Here is mine: 
 
-![A poor mask](https://postimg.cc/TKYfLV3j)
+https://postimg.cc/TKYfLV3j/91d2d7e6
 
 This mask is oversegmented, meaning it's including a lot of non-brain voxels as brain. This is especially apparent at the ventral regions; check out those olfactory bulbs!
 If your mask lines up well, you're good to move on to the next section, but if it looks more like mine, don't worry! There's a fix!
