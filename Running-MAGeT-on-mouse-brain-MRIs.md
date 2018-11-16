@@ -51,7 +51,9 @@ anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman
 ```
 These are going to be your label set (labelVol) and your atlas scan (anatVol). 
 
-Next, load in your demographics files and set up your data frames so you are ready to do statistics.
+Next, load in your demographics files and set up your data frames so you are ready to do statistics. Below is an example of my csv:
+
+https://postimg.cc/HVpP2VZr
 
 Finally, you'll want to add a column to your dataframe with the absolute paths to your voted.mnc files, for example: 
 ```R
@@ -60,13 +62,19 @@ dataframe$label_file = paste0("path_to_voted.mnc")
 voted.mncs may be found within [name-of-pipeline]_processed/*lsq6/ . In this case, there is not a single file with all of the voted.mncs, so to get the absolute path, you may have to do something like this:
 
 ```R
-squeak$labels=paste("path_to_pipeline", squeak$scanid, "voted.mnc", sep="")
+dataframe$label_file=paste("path_to_pipeline", dataframe$scanid, "voted.mnc", sep="")
 #makes a column with the absolute paths to all the labels
 ``` 
+If you like, you can check that all of the paths point to files that actually exist with something like this:
+
+```R
+# check that they exist
+for (row in 1:nrow(dataframe)) {print(file.exists(toString(dataframe$label_file[1])))}
+```
 
 In order to turn your voted.mnc label files in to volumes, you will use the anatGetAll command. It will need your example atlas and label file as inputs. Here is an example:
 ```R
-demographics$vols = anatGetAll(demographics$label_file,
+dataframe$vols = anatGetAll(dataframe$label_file,
                                          defs = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", method = "labels")
 ```
 Now you have an orthogonal column of labeled volumes per subject. You can now perform a statistical test of interested (i.e. linear model) on all of the volumes you generated, and correct for multiple comparisons using the false discovery rate correction:
@@ -74,8 +82,44 @@ Now you have an orthogonal column of labeled volumes per subject. You can now pe
 model=anatLm(vols ~ fixed_effect_of interest, data)
 anatFDR(model)
 ```
+Or maybe you have a longitudinal study design with missing data and want to run a linear mixed effects model!
 
+In that case, the best choice may be to use a hierarchical model.
+First you'll need to load the definitions of the hierarchies:
 
+```R
+hdefs <- makeMICeDefsHierachical("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", 
+                                 "/opt/quarantine/resources/Allen_Brain/Allen_hierarchy_definitions.json")
+# Then, create an array of the volumes labelled with the hierarchy
+vols <- addVolumesToHierarchy(hdefs, dataframe$vols)
+
+# Make model
+# This one is a linear mixed effects model, but before choosing one, you should compare it to quadratic and cubic,
+# consulting this page: https://github.com/CobraLab/documentation/wiki/Comparing-statistical-models-on-minc-files
+model <- hanatLmer(~ genotype * age + sex + (1|subject) + (1|cohort), dataframe, vols)
+
+# Correct for multiple comparisons and threshold
+model = hanatLmerEstimateDF(model)
+model.fdr = hanatFDR(model)
+thresholds(model.fdr)
+
+```
+Great, so you got your stats! Time to visualize. If you want to look at your brain in nice, colorful slices, follow this:
+
+```R
+# Make sure that the column name that is the third argument in hanatToVolume is a period (.), even though you might
+# think it should be a dash (-). Current format as of 2018.11.14
+
+stats <- hanatToVolume(model, labelVol, "tvalue.age")
+# threshold (low and high) at the q-value you want to look at!
+mincPlotSliceSeries(anatVol, stats, low=2.43, high=10, symmetric=T, legend="t-stats", begin=50, end=-50)
+```
+Does your image look something like this?
+
+https://postimg.cc/cK53t5Kx
+
+You can also consult this tutorial for more ways to edit and visualize your results!
+https://rawgit.com/Mouse-Imaging-Centre/RMINC/master/inst/documentation/hierarchiesTutorial.html
 
 
 
