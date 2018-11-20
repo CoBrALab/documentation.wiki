@@ -55,6 +55,7 @@ You can use the display tool (part of "minc-toolkit" library) to visualize these
 
 Now it's time to QC the second level registrations. In the second level _lsq12 folder, there will be an "LSQ12_montage.png" that you can use to see if your LSQ12 stage worked for you second level. 
 
+#Mask for nlin-3
 One more thing for you to check: how is the final mask that your two-level produced?
 This will be important when you start analyses.
 
@@ -80,9 +81,9 @@ Load the same modules you used to run pydpiper:
 `module load minc-toolkit/1.9.16 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-toolkit-1.9.16 qbatch pydpiper/2.0.12`
 
 If you run 'minchistory [your final mask]', you will see the command used to generate the original nlin-3 mask. 
-You should see the following: 'mincmath -clobber -2 -max \ <a long list of files> \ nlin-3_mask.mnc'.
+You should see the following: `mincmath -clobber -2 -max \ <a long list of files> \ nlin-3_mask.mnc`.
 
-To generate a better mask, we're going to use the 'voxel_vote' command instead of 'mincmath' and apply it to the files listed by the 'minchistory' command. This command works as follows: 'voxel_vote <list of inputs.mnc> output_mask.mnc'. To do so, move up one directory to your derivatives directory, and run 'voxel_vote <paste long list of filenames> statsmask.mnc'. 
+To generate a better mask, we're going to use the `voxel_vote` command instead of `mincmath` and apply it to the files listed by the `minchistory` command. This command works as follows: `voxel_vote <list of inputs.mnc> output_mask.mnc`. To do so, move up one directory to your derivatives directory, and run `voxel_vote <paste long list of filenames> statsmask.mnc`. 
 
 Now you can display your new mask over your old average. Looks much better, eh? See an example below.
 
