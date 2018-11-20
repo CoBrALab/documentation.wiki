@@ -75,13 +75,16 @@ If your mask lines up well, you're good to move on to the next section, but if i
 The problem is that our mask is using a very generous function for considering voxels part of the mask called max (voxel-wise maximum). Any voxel that is labelled as a mask in individual scans is considered part of the brain in the final average mask as well. A more conservative approach is voxel-voting, where a voxel must be part of multiple masks for it to end up in the final average.
 
 So, to fix your over-segmented mask, follow these steps:
-1. In the directory where your mask is, run: minchistory [your final mask]
-2. My output is mincmath -clobber -2 -max \ <a long list of files>
-3. Copy the long list of filenames (you'll need them for input to the voxel-voting command
-4. Go up to the top level of your two-level run
-5. Load these modules: minc-toolkit/1.9.15; anaconda/5.0.1-python3; minc-stuffs.0.1.21^minc-toolkit-1.9.15; qbatch; pydpiper/2.0.8
-6.  Run this command: voxel_vote <paste long list of filenames> statsmask.mnc
-7. Now you can display your new mask over your old average. Looks much better, eh? See mine below.
+
+Load the same modules you used to run pydpiper: 
+`module load minc-toolkit/1.9.16 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-toolkit-1.9.16 qbatch pydpiper/2.0.12`
+
+If you run 'minchistory [your final mask]', you will see the command used to generate the original nlin-3 mask. 
+You should see the following: 'mincmath -clobber -2 -max \ <a long list of files> \ nlin-3_mask.mnc'.
+
+To generate a better mask, we're going to use the 'voxel_vote' command instead of 'mincmath' and apply it to the files listed by the 'minchistory' command. This command works as follows: 'voxel_vote <list of inputs.mnc> output_mask.mnc'. To do so, move up one directory to your derivatives directory, and run 'voxel_vote <paste long list of filenames> statsmask.mnc'. 
+
+Now you can display your new mask over your old average. Looks much better, eh? See an example below.
 
 https://postimg.cc/YLGQ5YxK
  
