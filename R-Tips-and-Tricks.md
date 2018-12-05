@@ -462,3 +462,31 @@ lm_type1_and_3 <- function(model_formula,data){
   return(res_out)
 }
 ```
+# Regressing vertex-wise data against vertex-wise data
+
+You may have vertex-wise data (e.g. cortical thickness, tissue contrast, T1 intensity samples) and want to take other vertex-wise measurements into account in your analysis as residuals. For example, Waehnert and colleagues (2014, 2016) have found that T1 intensity values vary as a function of local curvature; if you are working with vertex-wise data that is related to intenstiy, you may want to take curvature into account when performing regression models on your data. 
+
+Conventional tools linear regression tools like mincLm, vertexLm, vertexLmer etc. do not offer the ability to extract residuals after a regression. The proposed residualizing method is equivalent to something like vertexLm that runs a linear model at each vertex, except this method returns the residuals as output.
+
+```R
+# This loop conducts a linear model at each vertex. 
+# The response variable is the distribution of values at a vertex i across your subjects, and you covariate is the distribution of values at vertex i across subjects.
+# Tables of this format (rows = vertices, columns = subjects) can be easily created by calling the vertexTable function (from the RMINC package) on an array of filenames.
+
+for (i in 1:40962){
+  residualized_vertexwise_data[i,] <- residuals(lm(vertexwise_response_variable[i,] ~ vertexwise_covariate[i,]))
+}
+```
+
+The residuals are now in a giant table with subjects as columns and vertex-wise residuals as rows, and can be parsed back into single-subject files for future regression analyses.
+
+```R
+for (i in 1:ncol(residualized_vertexwise_data)){
+  txt <- residualized_vertexwise_data[,i]
+  filename <- colnames(residualized_vertexwise_data)[i] # subject ID's go here
+  filename <- paste(filename, "_vertexdata.txt", sep = "") 
+  path <- "/path/to/subjectwise/files/"
+  filename <- paste(path, filename, sep = "")
+  write.table(txt,filename,sep="\t",row.names=FALSE, col.names =  FALSE)
+}
+```
