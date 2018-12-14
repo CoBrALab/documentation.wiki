@@ -3,6 +3,7 @@ Time to parse through your files!
 
 Let's pretend you took all possible variables from the computer. Below you will find a list of the variables and what they mean. 
 
+```
 Animal is deemed to be floating if its swim speed is below
 a user-setable threshold - default is 0.05 meters/sec (5 cms/sec).
 A typical rat swims at 0.25 meters/sec (25 cms/sec).
@@ -19,7 +20,7 @@ Some "target-platform' measures seem to have no behavioral significance,
 and are now omitted. We continue to give you values for all platform-positions.
 
 PARAMETERS
-~~~~~~~~~~
+__________
 TRIALIS$=trial name
 RUN_VER$=version # of Run module
 ANAZVER$=version # of analyze module
@@ -43,7 +44,7 @@ TIMOUTsc=inter-trial timeout, sec
 CTR_SIZE=counter diam / plat diam
 
 MEASURES
-~~~~~~~~~
+__________
 LATENTsc=latency
 PATHISmt=path length (m)
 SPEEDmts=ave speed m/sec
@@ -93,7 +94,7 @@ end of trial are changed to: ENDEDBY$ =
 "maxtime" means "Ended by trial max time" 
 "risetime"means "Ended by defined time before rise":Rem atlantis
 "dwell"   means "Ended by dwell": Rem atlantis
-
+```
 
 ## Analyzing your MWM
 
