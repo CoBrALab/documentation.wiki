@@ -4,7 +4,7 @@ The following page describes how to:
 3. Simulate basis sets for GE and SIEMENS data using FID-A
 4. Perform analyses using LCModel
 
-The FID Appliance (FID-A) is an open-source software package developed by Dr. Jamie Near (jamie.near@mcgill.ca). FID-A can be used to simulate MRS experiments, design and analyze radiofrequency pulses, and process MRS data. The citation for FID is: 
+The FID Appliance (FID-A) is an open-source software package developed by Dr. Jamie Near (jamie.near@mcgill.ca). FID-A can be used to simulate MRS experiments, design and analyze radiofrequency pulses, and process MRS data. The citation for FID-A is: 
 
 `Simpson, R., Devenyi, G. A., Jezzard, P., Hennessy, T. J. & Near, J. Advanced processing and simulation of MRS data using the FID appliance (FID-A)-An open source, MATLAB-based toolkit. Magn. Reson. Med. 77, 23–33 (2017).`
 
