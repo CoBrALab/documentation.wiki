@@ -10,7 +10,7 @@ The FID Appliance (FID-A) is an open-source software package developed by Dr. Ja
 
 FID-A can be freely downloaded at www.github.com/CIC-methods/FID-A, wherein instructions to do so can be found as well. The FID-A software package consists of four toolboxes: the stimulation toolbox, the RF-pulse toolbox, the input-output toolbox, and the processing toolbox. Also, FID-A comes with a very detailed manual on its use, example run scripts, and example data. 
 
-Notably, the steps below necessitate the download of MATLAB as well, as FID-A is primarily MATLAB command-line based. Remember to add FID-A and the directory including data to your MATLAB path; this can be done using `addpath(genpath(‘Enter full path to FID_A directory’));` 
+Notably, the steps below necessitate the download of MATLAB as well, as FID-A is primarily MATLAB command-line based. Remember to add FID-A and your data directory to your MATLAB path; this can be done using `addpath(genpath(‘Enter full path to FID_A directory’));` 
 
 # Preprocessing GE PRESS data using FID-A
 A proposed organization for your data is for each subject to have a folder within which each MRS voxel (e.g. acc, caudate, dlpfc) has a subfolder. Within each of these subfolders is a P*.7 file. 
@@ -18,20 +18,20 @@ A proposed organization for your data is for each subject to have a folder withi
 Generally, once navigating to the path within which the desired P-file is located, a single P*.7 file can be preprocessed in FID-A using the 'run_pressproc_GEauto.m' script by running:
 `[out,outw] = run_pressproc_GEauto('P*.7')`. Note that * would be replaced by the actual P-file name (e.g. P11776.7). 
 
-This generates 'out' and 'out_w' in your workspace, which can be viewed by `op_plotspec(out);` and `op_plotspec(out_w);`. Also, in the directory within which your P-file exists, two new files are created: P*.7_lcm and P*.7_w_lcm, representing water suppressed and unsuppressed data, respectively. Notably, these files are in LCmodel raw format and will be used below for LCModel analyses.
+This generates 'out' and 'out_w' in your workspace, which can be viewed by `op_plotspec(out);` and `op_plotspec(out_w);`. Also, in the directory within which your P-file exists, two new files are created: P*.7_lcm and P*.7_w_lcm, representing water suppressed and unsuppressed data, respectively. Notably, these files are in LCModel raw format and will be used below for LCModel analyses.
 
 ### To collect FWHM and SNR
 Full-width at half maximum and signal-to-noise ratio are two measures of spectral quality. To collect them for a single subject, first load in the 'P*.7_lcm' files by `out=io_readlcmraw('P33792.7_lcm','dat');`. Then, you can collect linewidth and SNR by running `[lw,snr]=run_getLWandSNR(out)`. If you wish to collect these variables individually, you can do so as well by running `SNR=op_getSNR(out);` or`LW=op_getLW(out);`.
 
 ### Some obstacles I encountered while preprocessing GE PRESS data using FID-A
-1. If the steps above are not working for you, check the value for 'rdbm_rev_num' that appears in your workspace. You can determine this by putting a stopper on 'GELoad' found in 'inputOutput/gannetTools' after 'switch num2str(rdbm_rev_num)'. Ensure that the value that you are getting for 'rdbm_rev_num' (e.g. 20.0060) is captured within the 'GELoad' script as a 'case'. 
+1. If the steps above are not working for you, check the value for 'rdbm_rev_num' that appears in your workspace. You can determine this by putting a stopper on 'GELoad.m' found in 'inputOutput/gannetTools' after 'switch num2str(rdbm_rev_num)'. Ensure that the value that you are getting for 'rdbm_rev_num' (e.g. 20.0060) is captured within the 'GELoad.m' script as a 'case'. 
 
 2. If your spectra look inverted, it may be related to a phase shift. This issue can be explored further and potentially addressed by using 'op_autophase',  'op_alignAllScans_fd', and/or 'op_removeWater'. 
 
 ### A MATLAB script to run several subjects and voxels
-To run several subjects and/or voxel at once, a MATLAB script can be found locally at `/data/chamal/projects/erics/erics_mrs_scripts/Preprocessing_GE_PRESS.m`. Any edits or suggestions to optimize this script further would be appreciated. 
+To run several subjects and/or voxels at once, a MATLAB script can be found locally at `/data/chamal/projects/erics/erics_mrs_scripts/Preprocessing_GE_PRESS.m`. Any edits or suggestions to optimize this script further would be appreciated. 
 
-The contents of the script, which preprocesses the data and gathers both FWHM and SNR (two measures of spectral quality), are as follows. Of note, here there were two voxels (acc, caudate) so the code is repeated:
+The contents of the script, which preprocesses the data and gathers both FWHM and SNR (two measures of spectral quality), are as follows. Of note, here there were two voxels (acc, caudate), so the code repeats:
 ```
 subject = dir('/home/eric/data/Multi_Site_MRS_SCZ_Study/Raw_Data/CAMH/*'); 
 OUT_acc_database = cell(length(subject)-2,3);
@@ -117,7 +117,7 @@ end
 cd(base_dir)
 ```
 ### What should I look for in the 'report' folder?
-There are a few figures in the 'report.html' generated in the 'report' folder. There are few noteworthy items to look out for. After correction, we'd expect the multi-coil combination to render everything in-phase. Also, bad averages will be removed, depending on the threshold set in run_pressproc_GEauto.m (note that this threshold can be altered by manipulating 'nsd' within this .m file). Additionally, in the spectral registration figure, lines should be thinner after correction. 
+In the 'report.html' generated in the 'report' folder, there are a few figures to view. After correction, we'd expect the multi-coil combination to render everything in-phase. Also, bad averages will be removed, depending on the threshold set in run_pressproc_GEauto.m (note that this threshold can be altered by manipulating 'nsd' within this .m file). Additionally, in the spectral registration figure, lines should be thinner after correction. 
 
 # Preprocessing SIEMENS PRESS data using FID-A
 The steps here are generally similar to those detailed above for GE PRESS data. However, there are two notable differences. First, SIEMENS MRS data in the twix format has two .dat files (one water-suppressed and one water-unsuppressed), in contrast to GE MRS data, which had one P-file. 
@@ -180,7 +180,7 @@ for i = 1:size(OUT_op,1)
 end
 ```
 # Simulating basis sets for GE PRESS data using FID-A
-To simulate a basis set to be used within LCModel analysis, the steps are as follows (using 'Lac', representing lactate, as an example). First, the metabolite is stimulated by running `out=run_simPressShaped_fast('Lac')`. Next, we adjust it to ensure that its compatibility with LCModel by running `outmove=op_movef0(out,(4.65-2.3)*127)`. Finally, we write it back (to your working directory) as a .RAW file by running `[~]=io_writelcmraw(outmove,'Lac.RAW','Lac')`. 
+To simulate a basis set to be used within LCModel analysis, the steps are as follows (using 'Lac', representing lactate, as an example). First, the metabolite is stimulated by running `out=run_simPressShaped_fast('Lac')`. Next, we adjust it to ensure its compatibility with LCModel by running `outmove=op_movef0(out,(4.65-2.3)*127)`. Finally, we write it back (to our working directory) as a .RAW file by running `[~]=io_writelcmraw(outmove,'Lac.RAW','Lac')`. 
 
 A script to do this for several metabolites at a time can be found locally at `/data/chamal/projects/erics/erics_mrs_scripts/basis_set_sim_GE.m`. For this script, prepare an excel file listing the metabolites that you want simulated. When you run this script, you are prompted to select a file; all the metabolites in your file are then simulated, prepared for LCModel, and written back to your working directory as .RAW files. 
 
@@ -252,12 +252,12 @@ Once your makebasis.in file is prepared, run the makebasis command in this way: 
 
 This generates a .basis and a .ps file, the former of which will be used in the next step.
 
-# Analyzing Your MRS
-Now, we have preprocessed data and a basis set, and it's time to analyze our data. To do so through the terminal, we use .control files. Some examples of .control files can be found locally at /home/cic/plieri/.lcmodel/controlfiles. Within a .control file, edit, 'FILBAS', 'FILPS', 'FILTAB', 'FILH20', and 'FILRAW' to reflect the to path to the .basis filename generated by the previous step, the output .ps filename, the output .table filename, the water-unsuppressed data filename, and the water-suppressed data filename, respectively. Also, other parameters need to be edited such as HZPPM, DELTAT, and NUNFIL, which represent the field strength in hz, the dwell time (1/spectralwidth), and the data points used, respectively. Finally, options such as water-scaling (dows) and eddy-current correction (DOECC) can be selected. 
+# Analyzing MRS Data with LCModel
+Now, we have preprocessed data and a basis set, and it's time to analyze our data. To do so through the terminal, we use .control files. Some examples of .control files can be found locally at /home/cic/plieri/.lcmodel/controlfiles. Within a .control file, edit 'FILBAS', 'FILPS', 'FILTAB', 'FILH20', and 'FILRAW' to reflect the path to the .basis filename generated by the previous step, the output .ps filename, the output .table filename, the water-unsuppressed data filename, and the water-suppressed data filename, respectively. Also, other parameters need to be edited such as HZPPM, DELTAT, and NUNFIL, which represent the field strength in hz, the dwell time (1/spectralwidth), and the data points used, respectively. Finally, options such as water-scaling (dows) and eddy-current correction (DOECC) can be selected. 
 
 To run LCModel using a .control file do: `~/.lcmodel/bin/lcmodel < controlfile.control`
 
-If you want to run multiple subjects at a time, a .sh can be used; a few can be found within /home/cic/plieri/.lcmodel/controlfiles. Edits the parameters of this file and then run a simple loop such as the one below to run all your subjects at once:
+If you want to run multiple subjects at a time, a .sh can be used; a few can be found within /home/cic/plieri/.lcmodel/controlfiles. Edit the parameters of this file and then run a simple loop such as the one below to run all your subjects at once:
 ```
 for file in /data/chamal/projects/eric/studies/Multi_Site_MRS/preprocessed/CAMH/acc/*; do ./run_lcmodel.sh $(basename $file) maintest lcm; done
 ```
