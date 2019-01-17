@@ -18,10 +18,18 @@ A proposed organization for your data is for each subject to have a folder withi
 Generally, once navigating to the path within which the desired P-file is located, a single P*.7 file can be preprocessed in FID-A using the 'run_pressproc_GEauto.m' script by running:
 `[out,outw] = run_pressproc_GEauto('P*.7')`. Note that * would be replaced by the actual P-file name (e.g. P11776.7). 
 
-This generates 'out' and 'out_w' in your workspace, which can be viewed by `op_plotspec(out);` and `op_plotspec(out_w);`. Also, in the directory within which your P-file exists, two new files are created: P*.7_lcm and P*.7_w_lcm, representing water suppressed and unsuppressed data, respectively. Notably, these files are in LCModel raw format and will be used below for LCModel analyses.
+This generates 'out' and 'out_w' in your workspace, which can be viewed by `op_plotspec(out);` and `op_plotspec(out_w);`. 'out' and 'out_w' are outputs of 'run_pressproc_GEauto'; 'out' is the fully processed water suppressed data, while 'out_w' is the fully processed water unsuppressed data. Notably, for GE P-file data, the raw data for both water suppressed and water unsuppressed acquistions are contained within the same P-file.
+
+Also, in the directory within which your P-file exists, two other new files are created: P*.7_lcm and P*.7_w_lcm, representing water suppressed and unsuppressed data, respectively. Notably, these files are in LCModel raw format and will be used below for LCModel analyses.
+
+Finally, after running 'run_pressproc_GEauto', a folder called 'report' will be generated, which contains an html file outlining the results of each processing step. 
 
 ### To collect FWHM and SNR
-Full-width at half maximum and signal-to-noise ratio are two measures of spectral quality. To collect them for a single subject, first load in the 'P*.7_lcm' files by `out=io_readlcmraw('P33792.7_lcm','dat');`. Then, you can collect linewidth and SNR by running `[lw,snr]=run_getLWandSNR(out)`. If you wish to collect these variables individually, you can do so as well by running `SNR=op_getSNR(out);` or`LW=op_getLW(out);`.
+Full-width at half maximum and signal-to-noise ratio are two measures of spectral quality. These indices can be collected immediately after running 'run_pressproc_GEauto.m', since the 'out' and 'out_w' variables will already be in the workspace. 
+
+However, if you forget to collect these measures for a particular dataset and you no longer have 'out' and 'out_w' in your workspace, you can bring them back into your workspace by loading in the 'P*.7_lcm' files through `out=io_readlcmraw('P33792.7_lcm','dat');`. 
+
+Linewidth and SNR can be extracted by running `[lw,snr]=run_getLWandSNR(out)`. If you wish to collect these variables individually, you can do so as well by running `SNR=op_getSNR(out);` or`LW=op_getLW(out);`.
 
 ### Some obstacles I encountered while preprocessing GE PRESS data using FID-A
 1. If the steps above are not working for you, check the value for 'rdbm_rev_num' that appears in your workspace. You can determine this by putting a stopper on 'GELoad.m' found in 'inputOutput/gannetTools' after 'switch num2str(rdbm_rev_num)'. Ensure that the value that you are getting for 'rdbm_rev_num' (e.g. 20.0060) is captured within the 'GELoad.m' script as a 'case'. 
@@ -122,7 +130,7 @@ In the 'report.html' generated in the 'report' folder, there are a few figures t
 # Preprocessing SIEMENS PRESS data using FID-A
 The steps here are generally similar to those detailed above for GE PRESS data. However, there are two notable differences. First, SIEMENS MRS data in the twix format has two .dat files (one water-suppressed and one water-unsuppressed), in contrast to GE MRS data, which had one P-file. 
 
-Thus, a proposed data organization for such analyses is for each subject to have their own folder, within which is another set of two folders named as 'something' and 'something_w' (e.g. 'test' and 'test_w'). The names of these folders is up to you. Put your water suppressed .dat file into the 'something' folder and your water unsuppressed .dat file into the 'something_w' folder. 
+Thus, a proposed data organization for such analyses is for each subject to have their own folder, within which is another set of two folders named as 'something' and 'something_w' (e.g. 'test' and 'test_w'). The names of these folders is up to you. Put your water suppressed .dat file into the 'test' folder and your water unsuppressed .dat file into the 'test_w' folder. 
 
 Second, the other major difference from above will be the use of `run_pressproc_auto.m` as the .m file. Unlike above, here, the name of the folder containing the water-suppressed .dat file ('test' from the above example) is specified: `run_pressproc_auto.m('test')`.
 
@@ -209,13 +217,15 @@ end
 ### Additional requirements to simulate GE PRESS basis sets using FID-A
 1. The refocusing pulse waveform 'GEref.pta' needs to be added and referenced appropriately in INPUT PARAMETERS in 'run_simPressShaped_fast.m'. 
 
-2. If a 137 degree flip angle is used for data acquisition, appropriate alterations are necessitated in 'io_loadRFwaveform.m' to adjust for this.
+2. If a 137 degree flip angle is used for data acquisition, appropriate alterations are necessitated in 'io_loadRFwaveform.m' to adjust for this. In speaking to Dr. Near about this, he has indicated that he will add the modified version of 'io_loadRFwaveform.m' to the repository. Thus, modification may not be necessary but utilizing the proper version of this .m is. 
 
 3. In 'run_simPressShaped_fast.m', the values of the following INPUT PARAMETERS should be adjusted: refTp (duration of refocusing pulses), Npts (number of spectral points), sw (spectral width), Bfield (field strength), lw (linewidth), thkX and thkY (slide thicknesses of refocusing pulse), fovX and fovY (size of FOV), nX and nY (number of grid points to simulate), tau1 and 2 (TE for first and second spin echo), and refPhCyc1 and 2 (phase cycling steps for 1st and 2nd refocusing pulse).
 
-4. Ensure that you have the following MATLAB toolboxes: statistics and machine learning toolbox, parallel computing toolbox, signal processing toolbox, and curve fitting toolbox. 
+4. In 'run_simPressShaped_fast.m', the line `refRF=io_loadRFwaveform(refocWaveform,'ref',0);` was changed to `refRF=io_loadRFwaveform(refocWaveform,137,0);`.
 
-5. A reference peak needs to be provided. 
+5. Ensure that you have the following MATLAB toolboxes: statistics and machine learning toolbox, parallel computing toolbox, signal processing toolbox, and curve fitting toolbox. 
+
+6. A reference peak needs to be provided. 
 
 # Simulating basis sets for SIEMENS PRESS data using FID-A
 These steps are very similar to those detailed above for GE PRESS data. A script can be found locally at `/data/chamal/projects/erics/erics_mrs_scripts/basis_set_sim_siemens.m`. For this script, prepare an excel file listing the metabolites that you want simulated. When you run this script, you are prompted to select a file; all the metabolites in your file are then simulated, prepared for LCModel, and written back to your working directory as .RAW files. 
