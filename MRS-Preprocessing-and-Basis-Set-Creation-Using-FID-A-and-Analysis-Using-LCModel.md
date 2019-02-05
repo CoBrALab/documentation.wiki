@@ -226,6 +226,7 @@ end
 5. Ensure that you have the following MATLAB toolboxes: statistics and machine learning toolbox, parallel computing toolbox, signal processing toolbox, and curve fitting toolbox. 
 
 6. A reference peak needs to be provided. 
+Notably, Dr. Near has generated a reference peak spin system called "Ref0ppm" and uploaded it into the FID-A repository on GitHub. So, `load spinSystems.mat` OR `loadRef0ppm`. Then, run your simulation program using "Ref0ppm" as the specified metabolite and it will do the simulation for that peak. Finally, once it is simulated, the reference peak can be added to all of the other simulated peaks using (for example in the case of glutamate): `simGlu=op_addScans(simGlu,simRef);`
 
 # Simulating basis sets for SIEMENS PRESS data using FID-A
 These steps are very similar to those detailed above for GE PRESS data. A script can be found locally at `/data/chamal/projects/erics/erics_mrs_scripts/basis_set_sim_siemens.m`. For this script, prepare an excel file listing the metabolites that you want simulated. When you run this script, you are prompted to select a file; all the metabolites in your file are then simulated, prepared for LCModel, and written back to your working directory as .RAW files. 
