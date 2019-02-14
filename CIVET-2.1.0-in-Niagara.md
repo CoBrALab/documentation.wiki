@@ -53,6 +53,12 @@ In the end you must have your `input/` folder populated with something like this
 
 First, choose the configuration you want for your subjects, you can find it [here](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET). Once you have it, you can run it on the command line, though it would be very long to run each subject by hand, it can be done.
 
+Gabriel recommends the following configuration:
+
+`CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -hi-res-surfaces -mask-hippocampus 
+-resample-surfaces -N3-distance 0 -correct-pve -model icbm152nl_09s -surface-atlas AAL -interp sinc 
+-template 0.50 -id-file ids.txt -thickness tlaplace:tfs:tlink 0:30:20 -granular -run`
+
 You just need to run this line for example: 
 
 `CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
