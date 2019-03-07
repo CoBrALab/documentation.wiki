@@ -95,7 +95,6 @@ CIVET_Processing_Pipeline \
 -surface-atlas AAL \
 -interp sinc \
 -template 0.50 \
--id-file ids.txt \
 -thickness tlaplace:tfs:tlink 0:30:20 \
 -granular \
 -run \
