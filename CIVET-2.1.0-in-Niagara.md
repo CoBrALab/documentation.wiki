@@ -105,7 +105,7 @@ echo $id >> ids
 done > job_list
 echo
 echo "File job_list contains CIVET jobs. Run the following command to run it:"
-echo "qbatch -N civet --chunksize 8 --walltime=24:00:00 job_list"
+echo "qbatch -N civet --chunksize 40 --walltime=24:00:00 job_list"
 echo
 ```
 Then run in your `mycivet` folder `./civet_run`
@@ -116,7 +116,7 @@ The `job_list` file contains a line of commands per subject.
 Make sure to check them before running.
 
 After that just run:
-`qbatch -N civet --walltime=24:00:00 job_list`
+`qbatch -N civet -c 40 --walltime=24:00:00 job_list`
 
 Check your progress using:
 `squeue -u username`
