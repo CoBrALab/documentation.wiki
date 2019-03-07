@@ -59,6 +59,7 @@ Gabriel recommends the following configuration:
 -resample-surfaces -N3-distance 0 -correct-pve -model icbm152nl_09s -surface-atlas AAL -interp sinc 
 -template 0.50 -id-file ids.txt -thickness tlaplace:tfs:tlink 0:30:20 -granular -run`
 
+New in CIVET 2.1 is the ability to run multiple thickness blurs and methods, as done above using `-thickness tlaplace:tfs:tlink 0:30:20`.  This is useful for checking how your results hold up across different blur settings.  The default recommendation is to use the tlaplace setting at 30mm blur (https://www.ncbi.nlm.nih.gov/pubmed/15588607).  Another new feature is the ability to compute high resolution surfaces (by adding the `-hi-res-surfaces` option), although in the current version it is still recommended to use the lower resolution surfaces.
 You just need to run this line for example: 
 
 `CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
