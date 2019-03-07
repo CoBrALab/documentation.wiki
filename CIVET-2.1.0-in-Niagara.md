@@ -55,30 +55,21 @@ First, choose the configuration you want for your subjects, you can find it [her
 
 Gabriel recommends the following configuration:
 
-`CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -hi-res-surfaces -mask-hippocampus 
+`CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mask-hippocampus 
 -resample-surfaces -N3-distance 0 -correct-pve -model icbm152nl_09s -surface-atlas AAL -interp sinc 
 -template 0.50 -id-file ids.txt -thickness tlaplace:tfs:tlink 0:30:20 -granular -run`
 
 You just need to run this line for example: 
 
 `CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
-$MYPWD/mycivet/output -prefix ed -no-granular -spawn -model
-icbm152nl_09s -N3-distance 0 -interp sinc -lsq12 -resample-surfaces -thickness tlink 20 -no-combine-surfaces
--area-fwhm 40 -volume-fwhm 40 -mean-curvature -surface-atlas AAL -no-animal -VBM -run sub-101_t1`
+$MYPWD/mycivet/output -prefix ed -lsq12 -mask-hippocampus 
+-resample-surfaces -N3-distance 0 -correct-pve -model icbm152nl_09s -surface-atlas AAL -interp sinc 
+-template 0.50 -thickness tlaplace:tfs:tlink 0:30:20 -granular -run sub-101_t1`
 
 However, this is a waste of time and you really want to use the processing nodes.
 
-To send just one subject, simply make a text file or a job file or list.
-
-`echo CIVET_Processing_Pipeline -sourcedir $MYPWD/mycivet/input -targetdir
-$MYPWD/mycivet/output -prefix ed -no-granular -spawn -model
-icbm152nl_09s -N3-distance 0 -interp sinc -lsq12 -resample-surfaces -thickness tlink 20 -no-combine-surfaces
--area-fwhm 40 -volume-fwhm 40 -mean-curvature -surface-atlas AAL -no-animal -VBM -run sub-101_t1 > job_list`
-
-Then `qbatch -N mycivet --chunksize 40 -j 40 --walltime=24:00:00 job_list`
-
 Niagara nodes have 40 cores, and so you can run 40 processes in each job by setting chunksize to 40.  Setting -j to 40 allows all 40 processes to run in parallel. 
-If you want to make a job file of all your subjects, then you can use this script, just save it as `civet_run`or whatever name you want using i.e. `nano civet_run`, and copy the contents:
+If you want to make a job file of all your subjects, then you can use the script below which will loop through the contents of your input folder and create a command for each input. Save it as `civet_run`or whatever name you want (e.g. `nano civet_run`) and copy the contents.  Make sure to modify the script as needed, particularly to change the prefix to the prefix you are using:
 
 ```
 CIVET_FOLDER=$PWD
@@ -95,21 +86,18 @@ CIVET_Processing_Pipeline \
 -sourcedir ${CIVET_FOLDER}/input \
 -targetdir ${CIVET_FOLDER}/output \
 -prefix ${PREFIX} \
--no-granular \
--spawn \
--model icbm152nl_09s \
--N3-distance 0 \
--interp sinc \
 -lsq12 \
+-mask-hippocampus \
 -resample-surfaces \
--thickness tlink 20 \
--no-combine-surfaces \
--area-fwhm 40 \
--volume-fwhm 40 \
--mean-curvature \
+-N3-distance 0 \
+-correct-pve \
+-model icbm152nl_09s \
 -surface-atlas AAL \
--no-animal \
--VBM \
+-interp sinc \
+-template 0.50 \
+-id-file ids.txt \
+-thickness tlaplace:tfs:tlink 0:30:20 \
+-granular \
 -run \
 $@ \
 ${id}
