@@ -11,7 +11,7 @@ ssh username@niagara.computecanada.ca
 ## Load the modules
 
 ```
-module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel CIVET/2.1.0 qbatch/git
+module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel CIVET/2.1.0 qbatch/2.1 gnuplot/5.2.2
 ```
 
 ## Setting up your folders and files
