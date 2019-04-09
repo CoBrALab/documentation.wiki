@@ -72,7 +72,7 @@ module load rstudio
 module load R-extras/3.4.0
 module load minc-toolkit/1.9.16
 module load RMINC/1.5.1.0^minc-toolkit-1.9.16^R-3.4.0
-module laod rstudio
+module load rstudio
 ```
 Set the working directory for rstudio to the folder that you made for this analysis.
 
