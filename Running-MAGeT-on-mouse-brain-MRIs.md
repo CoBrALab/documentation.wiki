@@ -79,7 +79,7 @@ dataframe$vols = anatGetAll(dataframe$label_file,
 ```
 Now you have an orthogonal column of labeled volumes per subject. You can now perform a statistical test of interested (i.e. linear model) on all of the volumes you generated, and correct for multiple comparisons using the false discovery rate correction:
 ```R
-model=anatLm(vols ~ fixed_effect_of interest, data)
+model=anatLm(~ fixed_effect_of_interest , data = data, anat = data$vols)
 anatFDR(model)
 ```
 Or maybe you have a longitudinal study design with missing data and want to run a linear mixed effects model!
