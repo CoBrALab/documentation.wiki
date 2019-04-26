@@ -17,12 +17,12 @@ Further notes: the olfactory bulb was omitted, and the PL together with the ILA,
 The ABI labels can be viewed at any hierarchical level at http://atlas.brain-map.org/
 
 All files are in /data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchical_downsample
-* atlas_downsample.py - the script which was run to generate the downsampled atlas
-* DSURQE_downsample_info.csv - A csv file with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
-* DSURQE_downsample_labels.pkl - A dictionary with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
-* DSURQE_downsample.nii.gz - The atlas labels
+* `atlas_downsample.py` - the script which was run to generate the downsampled atlas
+* `DSURQE_downsample_info.csv` - A csv file with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
+* `DSURQE_downsample_labels.pkl` - A dictionary with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
+* D`SURQE_downsample.nii.gz` - The atlas labels
 
-**Details on the process**
+## Details on the process
 
 1. Every DSURQE label was associated to its corresponding ABI label. Based on this association, every grey matter (GM) DSURQE label was given its corresponding ABI hierarchy. The ABI hierarchy of a given ABI label consists of a list of ABI label ids, separated by a '/' in the csv file, which describes the hierarchical path from the root (whole atlas) to the leaf (the given ABI label) of the hierarchical tree (e.g. /997/8/567/688/695/315/500/985/320/ for the label with the id 320). 
 2. For each ABI ROI selected, its corresponding id was identified, and all GM DSURQE labels were assigned the ROI which was part of their hierarchy. 
