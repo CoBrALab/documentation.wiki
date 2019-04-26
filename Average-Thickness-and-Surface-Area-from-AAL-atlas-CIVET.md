@@ -1,5 +1,3 @@
-# Extract Average Thickness and Surface Area from CIVET
-
 ### This is for CIVET 1.1.12
 
 If you wish to obtain a CSV file with each subject's mean thickness and surface area for each of the AAL atlas regions, then this tutorial is for you.
@@ -8,13 +6,9 @@ If you wish to obtain a CSV file with each subject's mean thickness and surface 
 
 * You need to specify in CIVET the use of the AAL Atlas as such:
 
-On scinet:
-```-surface-atlas /project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_left.txt /project/m/mchakrav/quarantine/CIVET/1.1.12/build/Linux-x86_64/CIVET-1.1.12/models/AAL_atlas_right.txt```
+```-surface-atlas ${QUARANTINE_PATH}/CIVET/1.1.12/build/CIVET-1.1.12/models/AAL_atlas_left.txt ${QUARANTINE_PATH}/CIVET/1.1.12/build/CIVET-1.1.12/models/AAL_atlas_right.txt```
 
-At CIC:
-```-surface-atlas /opt/quarantine/CIVET/1.1.12/build/CIVET-1.1.12/models/AAL_atlas_left.txt /opt/quarantine/CIVET/1.1.12/build/CIVET-1.1.12/models/AAL_atlas_right.txt```
-
-IF YOU DON'T, IT WON'T WORK.
+If you don't there will be no atlas files to process.
 
 When CIVET is complete and all files have successfully processed, run this script:
 
