@@ -1,6 +1,6 @@
-While the MAGeTbrain algorithm has been shown to be insensitive to the choice of templates, referees will typically expect template selection to be stratified across age/gender and other factors.
+While the MAGeTbrain algorithm has been shown to be insensitive to the choice of templates, referees will typically expect template selection to be stratified across age/sex and other factors.
 
-The following is example code that takes a dataset with ID, Age and Gender, and calculates an age-stratitifed, gender balanced template set from the original data. If you also need to split based on some group, this step would be done similar to the Age splitting.
+The following is example code that takes a dataset with ID, Age and Sex, and calculates an age-stratitifed, sex balanced template set from the original data. If you also need to split based on some group, this step would be done similar to the Age splitting.
 
 ```R
 #filtered.data is only valid subjects (QC == 1)
