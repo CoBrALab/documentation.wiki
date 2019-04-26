@@ -37,12 +37,12 @@ Very pretty, but not very meaningful! To view areas of growth/atrophy we need to
 Your background should now be grayscale! 
 ![](https://i.postimg.cc/vZHnjYHB/Screenshot-from-2018-11-29-10-53-28.png) 
 
-1. Click Space-pop menu
-2. Click S-Slice view
-3. Click T-Curr Volume (after click should read Curr Volume:2)
-4. Click Space
-5. Click T-File
-6. Click Y-Load UserDef ColC
+1. Click `Space-pop menu`
+2. Click `S-Slice view`
+3. Click `T-Curr Volume` (after click should read Curr Volume:2)
+4. Click `Space`
+5. Click `T-File`
+6. Click `Y-Load UserDef ColC`
 7. A file GUI should open. Navigate to `/opt/quarantine/resources/Display-colormaps/`
 8. Select "RMINC_red.lut" -- this will be the colormap we use for our positive stats (areas of growth)
 
@@ -51,22 +51,22 @@ Let's suppose when you look at your FDR results for this column, you have signif
 
 Now you might notice something kind of weird about mine. Not only does it look pretty unexciting, but my blue line for the upper bound doesn't even go as high as my t-scores! Not to worry, that's actually expected. The t-scores represent both the negative and positive change, and I don't really expect to see much growth when I compare my weird mice to my normal mice. Forge ahead and wait to interpret things at the end.  
 
-1. Click Space-pop menu
-2. Click S-Slice view
-3. Click T-Curr Volume (after click should read Curr Volume:3)
-4. Click Space
-5. Click T-File
-6. Click Y-Load UserDef ColC
-7. This time you probably won't have to navigate anywhere.
+1. Click `Space-pop menu`
+2. Click `S-Slice view`
+3. Click `T-Curr Volume` (after click should read Curr Volume:3)
+4. Click `Space`
+5. Click `T-File`
+6. Click `Y-Load UserDef ColC`
+7. A file GUI should open. Navigate to `/opt/quarantine/resources/Display-colormaps/`
 8. Select "RMINC_blue.lut"
 
 This time, since we're looking at negative change, we're going to put a negative sign in front of our t-scores. The blue line is still the "upper bound" but it should be more negative. In my case, set the blue line to -4.67 and the green line to -3.63. 
 
 One last thing before we look:
 
-1. Click space-pop menu
-2. Click Q-Volume config
-3. Click S-Interp:
+1. Click `Space-pop menu`
+2. Click `Q-Volume config`
+3. Click `S-Interp`
 
 Look how smooth and pretty (and meaningful) your visualization is now!
 ![Final visualization](https://i.postimg.cc/brYZDg5T/Screenshot-from-2018-11-29-11-12-55.png)
