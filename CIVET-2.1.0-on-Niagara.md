@@ -2,7 +2,7 @@
 
 For the tutorial go to: [Tutorial](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET).
 
-## Logging in to a workstation
+## Logging in to a development node
 
 ```
 ssh username@niagara.computecanada.ca
@@ -16,7 +16,7 @@ module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel gnuplot/5.2.2 CIVET/
 
 ## Setting up your folders and files
 
-CIVET has a required folder structure and naming convention for your input files.  Make a folder in which you will run CIVET.  cd into your project folder and make input and output folders.
+CIVET has a required folder structure and naming convention for your input files.  Make a folder in which you will run CIVET.  `cd` into your project folder and make input and output folders.
 
 ```
 mkdir mycivet
@@ -51,7 +51,7 @@ In the end you must have your `input/` folder populated with something like this
 
 ## Prepare the settings and the job list file for processing
 
-First, choose the configuration you want for your subjects, you can find it [here](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET). Once you have it, you can run it on the command line, though it would be very long to run each subject by hand, it can be done.
+First, choose the configuration you want for your subjects, you can find full details at http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Basic-Usage-of-CIVET. Once you have it, you can run it on the command line, though it would be very long to run each subject by hand, it can be done.
 
 Gabriel recommends the following configuration:
 
