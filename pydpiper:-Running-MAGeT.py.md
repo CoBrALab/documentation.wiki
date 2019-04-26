@@ -103,7 +103,7 @@ mincPlotSliceSeries(anatVol, stats, low=2.43, high=10, symmetric=T, legend="t-st
 ```
 Does your image look something like this?
 
-https://postimg.cc/cK53t5Kx
+![](https://i.postimg.cc/qRpxYP43/prettyquad.png)
 
 You can also consult this tutorial for more ways to edit and visualize your results!
 https://rawgit.com/Mouse-Imaging-Centre/RMINC/master/inst/documentation/hierarchiesTutorial.html
