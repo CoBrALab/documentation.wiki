@@ -12,3 +12,4 @@ This wiki's purpose is to provide documentation about the use of software at the
 | Rodent Imaging | Misc |
 |---------------|---------------------|
 | [DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion) | [Finding an optimal mixed effects model](https://github.com/CobraLab/documentation/wiki/Finding-an-optimal-mixed-effects-model) |
+| [Mouse Scan Preprocessing](https://github.com/CobraLab/documentation/wiki/Mouse-Scan-Preprocessing) | 
