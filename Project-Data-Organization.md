@@ -36,11 +36,11 @@ subjects
 
 ``preprocessed/``
 * Data from raw_data/ preprocessed or otherwise transformed into more usable form
-* README per data type
+* ``README`` per data type
    * Document what actions were taken
    * E.g. for behavioural data explain manual reformatting
    * Document renaming or such
-   * Okay to exclude raw_data QC failures
+   * Okay to exclude raw data QC failures
 
 ``derivatives/``
 * Contains processing pipelines/results from things such as MAGeT/CIVET
