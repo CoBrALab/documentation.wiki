@@ -2,7 +2,7 @@ This wiki's purpose is to provide documentation about the use of software at the
 
 | MAGeTbrain    | CIVET         | Mouse Imaging  |
 |:-------------|:-------------:|-----:|
-| [Running MAGeTbrain and MAGeTbrain Morpho](https://github.com/CobraLab/documentation/wiki/MAGeTBrain) | |
+| [Running MAGeTbrain and MAGeTbrain Morpho](https://github.com/CobraLab/documentation/wiki/MAGeTBrain) | [Sampling Multimodal Data onto CIVET Surfaces](https://github.com/CobraLab/documentation/wiki/Surface-Sampling-Using-CIVET-surfaces) |
 | [Best Templates for MAGeT](https://github.com/CobraLab/documentation/wiki/Best-Templates-for-MAGeT)  |  |  |
 | [Demographically Stratified Templates for MAGeT](https://github.com/CobraLab/documentation/wiki/Demographically-Stratified-Templates-for-MAGeTbrain)      |       |    |
 | [MAGeTbrain Guide to QC Rating](https://github.com/CobraLab/documentation/wiki/MAGeT-Brain-Quality-Control-(QC)-Guide)|       |    |
