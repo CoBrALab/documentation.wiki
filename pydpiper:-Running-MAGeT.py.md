@@ -1,4 +1,4 @@
-Once you've run either twolevel_model_building.py if you have longituidnal data or MBM.py if you have cross sectional data, you may be interested in segmenting and generating volumes for certain structures. NOTE: you cannot run MAGeT without having ran one of these first. 
+Once you've run either `twolevel_model_building.py` or `registration_chain.py`, then the built-in MAGeT processing doesn't work properly (at least as of pydpiper 2.0.13) because MAGeT is run only within-subject. So, this tutorial documents how to run MAGeT for mouse brains afterwards.
 
 MAGeTBrain works by performing non-linear deformation-based alignment using ANTS (Avants, Epstein, Grossman, & Gee, 2008) to map the high-resolution atlas to 25 template subjects, stratified across the data. All other subjects are then warped to the 25 templates, yielding 25 candidate segmentations per subject; final structure label was chosen by a voxel majority-voting procedure. 
 
