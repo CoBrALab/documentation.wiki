@@ -11,15 +11,6 @@ At the CIC, we run CIVET on our compute nodes, which you can submit jobs to usin
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
 
-### Scinet
-
-In Scinet, log in and access a node:
-
-```
-> ssh username@login.scinet.utoronto.ca
-> gpcdev
-```
-
 ### Niagara
 
 In Niagara, log in:
