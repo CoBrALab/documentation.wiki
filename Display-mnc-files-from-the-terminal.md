@@ -3,9 +3,11 @@ So you have mnc files and you want to use "Display" to visualize them from the t
 One great resource is: [https://en.wikibooks.org/wiki/MINC/VisualTools/Display](https://en.wikibooks.org/wiki/MINC/VisualTools/Display), but I'll walk through some useful tricks here. 
 
 First of all, the modules I have loaded are:   
-1) quarantine            2) minc-toolkit/1.9.16
+1. quarantine           
+2. minc-toolkit/1.9.16
+
 They are sufficient for what I will describe below. By the way, you can check which modules you have listed with the command $ module list
-If you don't have minc-toolkit, you  can load it with this command: $ module load minc-toolkit
+If you don't have minc-toolkit, you  can load it with this command: `module load minc-toolkit`
 
 For these examples, I will be referring primarily to the output of my two-level DBM model built with Pydpiper. Mouse brains! Here's that wiki, if you're confused:  [https://github.com/CobraLab/documentation/wiki/Introduction-to-Two-Level-Model-Building-with-Pydpiper](https://github.com/CobraLab/documentation/wiki/Introduction-to-Two-Level-Model-Building-with-Pydpiper)
 
