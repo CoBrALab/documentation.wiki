@@ -6,27 +6,19 @@ In order to run MAGeT, make a directory for your run.
 
 Make a script for the run in the directory using a text editing tool like nano. Here is an example:
 
-```shell
-module load minc-toolkit/1.9.15 anaconda/5.0.1-python3 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch pydpiper/2.0.8
-export PYDPIPER_CONFIG_FILE=/opt/quarantine/pydpiper/2.0.8/CIC-maget.cfg
+```sh
+module load anaconda/5.0.1-python3 minc-toolkit/1.9.17  minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
+export PYDPIPER_CONFIG_FILE=/opt/quarantine/pydpiper/2.0.13/CIC-maget.cfg
 
 MAGeT.py --verbose --pipeline-name=whateveryouwant \
---num-executors 100 \
---subject-matter mousebrain \
 --files /data/chamal/projects/elisa/maternal_infection/two_level_november/20171115_november_first_level/*_processed/*/resampled/*I_lsq6.mnc
 ```
 You can always type MAGeT.py --help in your terminal to get options for the command.
-MAGeT.py: the pipeline that runs MAGeT
+``--verbose``: will print jobs to screen
 
---verbose: will print jobs to screen
+``--pipeline-name``: whatever name makes sense to you
 
---pipeline-name: whatever name makes sense to you
-
---num-executors: number of processing units you will use
-
---subject-matter: specify that you are using mouse brains
-
---files: points it to the files to use as inputs. In this case, if you have a twolevel model run, you can point it to the resampled lsq6 files in your first level. These are already registered to each other so MAGeT will have an easier time running them. If you have outputs from an MBM.py run, you can point it to the lsq6 outputs of that. 
+``--files``: points it to the files to use as inputs. In this case, if you have a two-level model run, you can point it to the resampled lsq6 files in your first level. These are already registered to each other so which is required for ``MAGeT.py``.
 
 Now that you've saved your run script, you can run it in your run folder using `bash`. Keep that terminal window open, otherwise you will end your run. 
 
@@ -36,12 +28,10 @@ Things to look out of are areas in which the scan was under segmented (the label
 
 Now you're ready to do statistics, so load:
 ```shell
-module load R/3.4.0
+module load R
 module load rstudio
-module load R-extras/3.4.0
-module load minc-toolkit/1.9.16
-module load RMINC/1.5.1.0^minc-toolkit-1.9.16^R-3.4.0
-module load rstudio
+module load minc-toolkit
+module load RMINC
 ```
 In your R session, you'll want to load the following files as minc arrays or 3d volumes:
 ```R
@@ -53,7 +43,7 @@ These are going to be your label set (labelVol) and your atlas scan (anatVol).
 
 Next, load in your demographics files and set up your data frames so you are ready to do statistics. Below is an example of my csv:
 
-https://postimg.cc/HVpP2VZr
+![](https://i.postimg.cc/ZK3tJN6x/Screenshot-from-2018-11-16-08-39-07.png)
 
 Finally, you'll want to add a column to your dataframe with the absolute paths to your voted.mnc files, for example: 
 ```R
