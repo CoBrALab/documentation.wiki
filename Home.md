@@ -9,5 +9,5 @@ This wiki's purpose is to provide documentation about the use of software at the
 | [MAGeTbrain Morpho Analysis](https://github.com/CobraLab/documentation/wiki/MAGeT-Morph)                                                             |                                                                                                                                                     |
 | [Generating MAGeTbrain QC Images](https://github.com/CobraLab/documentation/wiki/Generating-MAGeTbrain-Quality-Control-Images)                       |                                                                                                                                                     |
 
-| Mouse Imaging | Statistical Methods |
+| Mouse Imaging | Misc |
 |---------------|---------------------|
