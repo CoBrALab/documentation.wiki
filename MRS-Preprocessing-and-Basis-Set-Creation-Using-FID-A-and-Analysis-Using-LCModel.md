@@ -4,11 +4,15 @@ The following page describes how to:
 3. Simulate basis sets for GE and SIEMENS data using FID-A
 4. Perform analyses using LCModel
 
-The FID Appliance (FID-A) is an open-source software package developed by Dr. Jamie Near (jamie.near@mcgill.ca). FID-A can be used to simulate MRS experiments, design and analyze radiofrequency pulses, and process MRS data. The citation for FID-A is: 
+The FID Appliance (FID-A) is an open-source software package developed by Dr. Jamie Near. FID-A can be used to simulate MRS experiments, design and analyze radiofrequency pulses, and process MRS data. The citation for FID-A is: 
 
-`Simpson, R., Devenyi, G. A., Jezzard, P., Hennessy, T. J. & Near, J. Advanced processing and simulation of MRS data using the FID appliance (FID-A)-An open source, MATLAB-based toolkit. Magn. Reson. Med. 77, 23–33 (2017).`
+```
+Simpson, R., Devenyi, G. A., Jezzard, P., Hennessy, T. J. & Near, J.
+Advanced processing and simulation of MRS data using the FID appliance (FID-A)-An open source, MATLAB-based toolkit.
+Magn. Reson. Med. 77, 23–33 (2017).
+```
 
-FID-A can be freely downloaded at www.github.com/CIC-methods/FID-A, wherein instructions to do so can be found as well. The FID-A software package consists of four toolboxes: the stimulation toolbox, the RF-pulse toolbox, the input-output toolbox, and the processing toolbox. Also, FID-A comes with a very detailed manual on its use, example run scripts, and example data. 
+FID-A can be freely downloaded at http://www.github.com/CIC-methods/FID-A, wherein instructions to do so can be found as well. The FID-A software package consists of four toolboxes: the stimulation toolbox, the RF-pulse toolbox, the input-output toolbox, and the processing toolbox. Also, FID-A comes with a very detailed manual on its use, example run scripts, and example data. 
 
 Notably, the steps below necessitate the download of MATLAB as well, as FID-A is primarily MATLAB command-line based. Remember to add FID-A and your data directory to your MATLAB path; this can be done using `addpath(genpath(‘Enter full path to FID_A directory’));` 
 
