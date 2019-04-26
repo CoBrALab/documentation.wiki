@@ -1,4 +1,3 @@
-# Rat Researchers.
 Your rat data may need preprocessing, therefore here are the preprocessing steps performed by the script mentioned here:
 
 * flip
