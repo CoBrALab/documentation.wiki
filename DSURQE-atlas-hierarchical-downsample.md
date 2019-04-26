@@ -32,6 +32,8 @@ All files are in /data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchi
 
 **atlas_downsample.py**
 
+```python
+
 import numpy as np
 import pandas as pd
 
@@ -186,3 +188,4 @@ import pickle
 filename='DSURQE_downsample_labels.pkl'
 with open(filename,'wb') as handle:
     pickle.dump(DSURQE_downsample_labels, handle)
+```
