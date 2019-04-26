@@ -63,7 +63,7 @@ In the Display:Menu, click "d" on your keyboard followed by another "d". This wi
 
 You should see a semi-transparent red mask displayed on a gray background average. Here is mine: 
 
-https://postimg.cc/TKYfLV3j/91d2d7e6
+![](https://i.postimg.cc/htVjYMFY/badmask.png)
 
 This mask is over segmented, meaning it's including a lot of non-brain voxels as brain. This is especially apparent at the ventral regions; check out those olfactory bulbs!
 If your mask lines up well, you're good to move on to the next section, but if it looks more like mine, don't worry! There's a fix!
@@ -82,7 +82,7 @@ To generate a better mask, we're going to use the `voxel_vote` command instead o
 
 Now you can display your new mask over your old average. Looks much better, eh? See an example below.
 
-https://postimg.cc/YLGQ5YxK
+![](https://i.postimg.cc/Vv44bFr6/goodmask.png)
  
 Go ahead and use your improved mask in your analysis!
 
