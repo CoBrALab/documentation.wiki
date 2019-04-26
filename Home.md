@@ -9,6 +9,6 @@ This wiki's purpose is to provide documentation about the use of software at the
 | [MAGeTbrain Morpho Analysis](https://github.com/CobraLab/documentation/wiki/MAGeT-Morph)                                                             | [Extracting Global Gray Matter, White Matter and CSF volumes from CIVET](https://github.com/CobraLab/documentation/wiki/Extracting-Grey-Matter,-White-Matter,-and-CSF-volume-measures-from-CIVET) |
 | [Generating MAGeTbrain QC Images](https://github.com/CobraLab/documentation/wiki/Generating-MAGeTbrain-Quality-Control-Images)                       | [ROI Analysis in CIVET](https://github.com/CobraLab/documentation/wiki/ROI-Analysis-in-CIVET)                                                                                                     |
 
-| Mouse Imaging | Misc |
+| Rodent Imaging | Misc |
 |---------------|---------------------|
 | [DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion) | [Finding an optimal mixed effects model](https://github.com/CobraLab/documentation/wiki/Finding-an-optimal-mixed-effects-model) |
