@@ -17,25 +17,20 @@ The first column contains paths to each scan (all timepoints included, the order
 Make a script for the run in the directory. Here is an example:
 
 ```sh
-module load anaconda/5.0.1-python3 minc-toolkit/1.9.15 minc-stuffs/0.1.21^minc-toolkit-1.9.15 qbatch/git pydpiper/2.0.10
+module load anaconda/5.0.1-python3 minc-toolkit/1.9.17 minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
 
 twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
---num-executors 150 \
---lsq6-simple \
---no-nuc \
---init-model /opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/100um/DSURQE.mnc \
---no-run-maget \
 --csv-file mnc-list.csv
 ```
-Twolevel_model_building.py is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. Verbose means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
+``twolevel_model_building.py`` is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. Verbose means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
 
 Name your pipeline. This one is called "whateveryouwant".
 
 You must specify the number of executors (processing units) to use.
 
-The lsq6 stage involves the initial major alignment by rotation. This script used the simple option, which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas. Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
+The lsq6 stage involves the initial major alignment by rotation. This script used the simple option, which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas (as done by [our preprocessing script](https://github.com/CobraLab/documentation/wiki/Mouse-Scan-Preprocessing). Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
 
-The "init-model" is where you tell the script which atlas to use. Do so.
+The ``--init-model`` is where you tell the script which atlas to use. Do so.
 
 Two pipeline has the option to run MAGeT in order to segment label volumes, however we choose not to as have found problems with the template library selection. If you are interested in running MAGeT you can do so separately, and refer to our wiki.
 
@@ -49,11 +44,11 @@ So your terminal seems to be accepting commands again, so your pipeline run fini
 
 Inside the folder where you conducted your 2-level run, there should now be a few more folders. You'll notice a first level folder (where each subject's different timepoints were registered together) and a second level folder (where each subject's average was then itself registered to other subjects in one final big average). There are also a ton of logs, notably a pipeline.log which you can open in a text editor if you'd like.
 
-Within the first level folder, you will find a "processed" directory for each subject. In each of these there will be various directories--two of these are the subject's lsq6 and lsq12 directory. In each of these directories should be lsq[6 12]_montage.png files. Use display (lowercase) to open the png. Three slices at different orientations for each scan appear. So if subject 1 has 3 timepoints, three scans (with 3 orientations each) show up plus, for the lsq12 you'll also see the final average (also 3 orientations). The average is the one on the bottom right. Check to make sure the orientations and sizes are similar and in the same place. If all scans look aligned in the same way you're good, but if one or multiple scans look to be oriented differently, registration failed. 
+Within the first level folder, you will find a "processed" directory for each subject. In each of these there will be various directories--two of these are the subject's lsq6 and lsq12 directory. In each of these directories should be ``lsq[6 12]_montage.jpg`` files. Use display (lowercase) to open the png. Three slices at different orientations for each scan appear. So if subject 1 has 3 timepoints, three scans (with 3 orientations each) show up plus, for the lsq12 you'll also see the final average (also 3 orientations). The average is the one on the bottom right. Check to make sure the orientations and sizes are similar and in the same place. If all scans look aligned in the same way you're good, but if one or multiple scans look to be oriented differently, registration failed. 
 
 You can use the display tool (part of "minc-toolkit" library) to visualize these images.  
 
-Now it's time to QC the second level registrations. In the second level _lsq12 folder, there will be an "LSQ12_montage.png" that you can use to see if your LSQ12 stage worked for you second level. 
+Now it's time to QC the second level registrations. In the second level _lsq12 folder, there will be an "LSQ12_montage.jpg" that you can use to see if your LSQ12 stage worked for you second level. 
 
 #Mask for nlin-3
 One more thing for you to check: how is the final mask that your two-level produced?
@@ -70,7 +65,7 @@ You should see a semi-transparent red mask displayed on a gray background averag
 
 https://postimg.cc/TKYfLV3j/91d2d7e6
 
-This mask is oversegmented, meaning it's including a lot of non-brain voxels as brain. This is especially apparent at the ventral regions; check out those olfactory bulbs!
+This mask is over segmented, meaning it's including a lot of non-brain voxels as brain. This is especially apparent at the ventral regions; check out those olfactory bulbs!
 If your mask lines up well, you're good to move on to the next section, but if it looks more like mine, don't worry! There's a fix!
 
 The problem is that our mask is using a very generous function for considering voxels part of the mask called max (voxel-wise maximum). Any voxel that is labelled as a mask in individual scans is considered part of the brain in the final average mask as well. A more conservative approach is voxel-voting, where a voxel must be part of multiple masks for it to end up in the final average.
