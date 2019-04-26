@@ -23,6 +23,9 @@ All files are in /data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchi
 * DSURQE_downsample.nii.gz - The atlas labels
 
 **Details on the process**
+
 1-Every DSURQE label was associated to its corresponding ABI label. Based on this association, every grey matter (GM) DSURQE label was given its corresponding ABI hierarchy. The ABI hierarchy of a given ABI label consists of a list of ABI label ids, separated by a '/' in the csv file, which describes the hierarchical path from the root (whole atlas) to the leaf (the given ABI label) of the hierarchical tree (e.g. /997/8/567/688/695/315/500/985/320/ for the label with the id 320). 
+
 2-For each ABI ROI selected, its corresponding id was identified, and all GM DSURQE labels were assigned the ROI which was part of their hierarchy. 
+
 3-Finally, for each ROI, its assigned DSURQE labels from the original atlas were merged and given a new id to create the downsampled atlas.
