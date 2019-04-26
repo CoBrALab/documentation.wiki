@@ -1,3 +1,10 @@
+# DEPRECATED
+
+This set of instructions in now deprecated in favour of https://github.com/CobraLab/twolevel_ants_dbm a streamlined automated tool which does all these steps for you.
+
+# Introduction
+
+
 This wiki page describes how to run the ANTs multivariate template construction tool (http://www.ncbi.nlm.nih.gov/pubmed/20851191) at the CIC.  Please read through the entire wiki page before attempting to run the script.  Then, go back and follow the individual steps.
 
 The ANTs multivariate template construction tool can be used to create a group average of your images, using 1 or more modalities to drive registration. If available in your dataset, using multiple modalities can improve pairwise registrations by providing complementary contrasts. The tool outputs a final group average image for each input modality. You can also request that the tool output the transformations from each input image to the resulting group average image, to allow warping of each image to a common space.
