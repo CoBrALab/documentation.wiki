@@ -1,3 +1,10 @@
+# DEPRECATED
+
+This document is now deprecated in favour of the AAL and DKT parcellations built into CIVET 1.1.12+
+
+
+# Introduction
+
 This tool uses the cortex labels defined by the lpba40 atlas and CIVET output files to calculate the mean cortical thickness, and total surface area at 26 regions of interest. You can find the tool and information here: https://github.com/CobraLab/lpba40-local-civet-measures
 
 ### How to use lpba40 on the CIC cluster
