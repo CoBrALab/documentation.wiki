@@ -1,34 +1,14 @@
-# Quality Control for MAGeT Brain
+After finishing MAGeT Brain, you can produce PNG/JPG images of each subject for QC. A script is available from [minc-toolkit-extras](https://github.com/CobraLab/minc-toolkit-extras) or `module load minc-toolkit-extras`
 
-After finishing MAGeT Brain, you can produce PNG images of each subject for QC.
-
-* You need several tools in the [MAGeT Docker](https://github.com/CobraLab/MAGeTDocker).
-
+From here, the format of the command is:
 ```
-$ git clone https://github.com/CobraLab/MAGeTDocker.git
+$ MAGeT-QC.sh <input subject file> <input label file> <output qc image>
 ```
-
-MAGeTDocker was intended to be run in a virtualized machine, be sure to fix the path to ``labels_colors.map``
-```
-#Fix the path to labels_colours.map
-$ nano MAGeTDocker/mincmontage
-```
-
-* Enter the main folder where you ran MAGeT Brain, create a `QC` folder and run the loop.
-
-```
-$ cd MyMagetfolder
-
-$ mkdir QC
-
-$ cp -v ~/MAGeTDocker/labels_colors.map .
-
-$ for file in input/subjects/brains/*.mnc; do /path/to/MAGeTDocker/mincmontage -isostep 1 -slices 16 $file output/fusion/majority_vote/$(basename $file .mnc)_labels.mnc QC/$(basename $file .mnc).png; done
-
-```
-
-* You should be able to see PNG files for each subject. Make sure the labels (in color) match the brain areas you are studying.
 
 Example:
+```
+$ MAGeT-QC.sh input/subjects/brains/subject1_t1.n4correct.cutneckapplyautocrop.lsq6.mnc output/fusion/majority_vote/subject1_t1.n4correct.cutneckapplyautocrop.lsq6_labels.mnc QC/subject1_t1.n4correct.cutneckapplyautocrop.lsq6.jpg
+```
 
-![](http://i65.tinypic.com/wtejhe.png) 
+And the result:
+![82007000_t1 n4correct cutneckapplyautocrop beastextract lsq6_labels](https://user-images.githubusercontent.com/3001850/56828492-6d6b2200-682f-11e9-9374-4e85c3a77277.jpg)
