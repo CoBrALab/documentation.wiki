@@ -6,7 +6,7 @@ Depending if you are using CIC or Scinet, follow the instructions.
 ### CIC
 
 At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to access a workstation (01-10).  Pick any machine you like.
-```shell
+```sh
 > ssh -Y cicusername@cicws01
 ```
 The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
@@ -38,13 +38,6 @@ module load CIVET-extras/1.0
 module list
 Currently Loaded Modulefiles:
   1) quarantine    2) anaconda/2.3      3) qbatch      4) CIVET/1.1.12       5) CIVET-extras/1.0
-```
-
-### Scinet
-
-```sh
-> module load CIVET/1.1.12
-> module load qbatch
 ```
 
 ### Niagara
@@ -98,7 +91,7 @@ rename 's/\.mnc$/_t1.mnc/' *mnc
 ### SciNet & CIC
 
 Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
-```shell
+```sh
 > civet_make_joblist [inputdir] [prefix] -- [options]
 ```
 If you do not specify options, CIVET will run using a default set of options.  The default set of options are:
@@ -110,7 +103,7 @@ If you do not specify options, CIVET will run using a default set of options.  T
   - thickness tlink 20
   - no-VBM
 ```
-```shell
+```sh
 > civet_make_joblist input/ ADNI > joblist
 ```
 
