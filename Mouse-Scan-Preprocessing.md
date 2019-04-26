@@ -25,7 +25,7 @@ This one script/new tool does the following in one step:
 - quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that)  
 - bias field calculation and correction (corrects intensity difference due to magnetic field inhomogeneities)
 
-For an example script /data/chamal/projects/dan/bin/prepro
+For an example:
 
 ```sh
 #!/bin/bash
