@@ -37,7 +37,7 @@ $source_mask = <prefix>_<id>_mask.mnc
 ```
 For example, my prefix is `ed`, so my files will be `ed_sub-001_t1.mnc, ed_sub-002_t1.mnc`. 
 
-If you ran the in-house [Minc Bpipe pipeline](https://github.com/CobraLab/minc-bpipe-library), your T1w images are the ones named `*.cutneckapplyautocrop.mnc` as CIVET prefers images with skull. 
+If you ran the in-house [minc-bpipe-library](https://github.com/CobraLab/minc-bpipe-library), your T1w images are the ones named `*.cutneckapplyautocrop.mnc` as CIVET prefers images with skull. 
 
 You can also add the brain mask if you already have it (not a necessity). In `bpipe-outputs`, they are named `*.cutneckapplyautocrop.beastmask.mnc`. Place them in the same input folder. 
 
