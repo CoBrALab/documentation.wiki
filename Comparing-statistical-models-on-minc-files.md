@@ -8,11 +8,11 @@ You will need to load the following libraries in R:
 > library(splines)
 > library(lme4)
 ```
-Once you've set up your data frames, you will run your first, most simple model. Here I am modelling a linear age term using nonlinear splines. When comparing models with different fixed effects, as we will in this example, you should set REML=FALSE. You would use REML=TRUE if you are comparing models with different random effects, or when performing your actual statistical analysis. 
+Once you've set up your data frames, you will run your first, most simple model. Here I am modelling a linear age term using nonlinear splines. When comparing models with different fixed effects, as we will in this example, you should set `REML=FALSE`. You would use `REML=TRUE` if you are comparing models with different random effects, or when performing your actual statistical analysis. 
 
 `mod_lin = mincLmer(abs_jac ~ ns(age,1) + (1|mouse_id), mask=mask, REML=FALSE)`
 
-Next, you will estimate your degrees of freedom, and perform a False Discover Rate (FDR) correction on your model:
+Next, you will estimate your degrees of freedom, and perform a False Discovery Rate (FDR) correction on your model:
 `fdr_mod_lin = mincFDR(mincLmerEstimateDF(mod_lin))`
 
 Next, you will run your more complex model. In this case, it I am fitting a quadratic age term followed by the degrees of freedom estimation and FDR correction:
