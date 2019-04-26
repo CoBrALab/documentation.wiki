@@ -44,7 +44,7 @@ Your background should now be grayscale!
 5. Click `T-File`
 6. Click `Y-Load UserDef ColC`
 7. A file GUI should open. Navigate to `/opt/quarantine/resources/Display-colormaps/`
-8. Select "RMINC_red.lut" -- this will be the colormap we use for our positive stats (areas of growth)
+8. Select `RMINC_red.lut` -- this will be the colormap we use for our positive stats (areas of growth)
 
 Let's suppose when you look at your FDR results for this column, you have significant t-scores at 1% FDR (4.67), and at 5% FDR your t-scores are 3.63. For Volume 2, your hot map, look at the bar on the left side of the screen. We will set the green line (your lower threshold) to the t-scores of 5% FDR (3.63). We will set the upper bound (blue line) at your t-scores for 1% FDR (4.67).
 ![Hot map](https://i.postimg.cc/mkkY9Tzh/Screenshot-from-2018-11-29-11-04-17.png)
@@ -58,7 +58,7 @@ Now you might notice something kind of weird about mine. Not only does it look p
 5. Click `T-File`
 6. Click `Y-Load UserDef ColC`
 7. A file GUI should open. Navigate to `/opt/quarantine/resources/Display-colormaps/`
-8. Select "RMINC_blue.lut"
+8. Select `RMINC_blue.lut`
 
 This time, since we're looking at negative change, we're going to put a negative sign in front of our t-scores. The blue line is still the "upper bound" but it should be more negative. In my case, set the blue line to -4.67 and the green line to -3.63. 
 
