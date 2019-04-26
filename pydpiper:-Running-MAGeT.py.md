@@ -28,10 +28,7 @@ Things to look out of are areas in which the scan was under segmented (the label
 
 Now you're ready to do statistics, so load:
 ```shell
-module load R
-module load rstudio
-module load minc-toolkit
-module load RMINC
+module load R rstudio  minc-toolkit RMINC
 ```
 In your R session, you'll want to load the following files as minc arrays or 3d volumes:
 ```R
