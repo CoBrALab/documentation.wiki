@@ -1,4 +1,4 @@
-Until there is a simpler solution, this is a good way of finding the best template brains for your sample. This tutorial was made from pieces of emails and chats with Matt Park, Raihaan Patel and Gabriel Devenyi. -- Eduardo Garza-Villarreal
+This is a set of steps for optimizing MAGeTbrain segmentations by choosing the best templates for a segmentation. This should only really be needed for populations where the subjects are a large distance from the atlases in terms of anatomy. This tutorial was made from pieces of emails and chats with Matt Park, Raihaan Patel and Gabriel Devenyi. -- Eduardo Garza-Villarreal
 
 A summary of the steps required:
 
@@ -10,21 +10,21 @@ A summary of the steps required:
 Now here it is step by step:
 
 ## STEP 1 > Atlas-to-template registrations
-
-Make sure you are in a node `$ gpcdev` and that you have loaded the scinet module `$ module load scinet`. 
-
 Create a new directory wherever you want. Let's call it `best_template`
 
-`mkdir best_template`
-
+```bash
+$ mkdir best_template
+```
 
 Create the MAGeT structure inside the folder `input` as if you were performing [MAGeTbrain](https://github.com/CobraLab/MAGeTbrain) or MAGeTmorph. Populate the `input/atlas` folder as usual.  Place 1 image in your `input/subjects/brains`, as opposed to your full dataset.  In `input/templates/brains`, place the 100-200 candidate templates which you want to assess.  The following steps will allow you to check the atlas-template registration for these files.
 
-Run MAGeTbrain as usual, using the `mb run` command.
+Run MAGeTbrain to only run the template stage:
 
-`$ mb run`
+```sh
+$ mb run register
+```
 
-This should submit jobs to perform all atlas-template registrations.  For the 1 subject in your `input/subjects/brains` folder, it should fail to submit the voting job.  There is a limit to the number of dependencies a job can have.  By default, voting jobs are dependant on atlas-template jobs.  In standard setup with 21 templates, this results in <30 dependencies for each voting job.  In this case, you have more than 21 templates, and >>30 dependencies for each voting job.  Likely, the number of dependencies for your single voting job is above the allowed limit, and so this job will fail to submit.  This is fine for selecting templates, as we are only interested in seeing the atlas-template registrations complete.
+This should submit jobs to perform all atlas-template registrations.
 
 This will create `output/registrations` folder, which will be populated with atlas-template transforms as your jobs run.
 
@@ -34,7 +34,9 @@ Check inside `output` that you have the folder `registrations` with one folder p
 
 In this step, you want to use the `xfm` files to warp each atlas label to each template.  You can do this using the `generate-template-label-jobs.sh` script inside your `MAGeTbrain/bin` folder.  Make sure you are in your project directory (ie in the parent directory of input and output) and run as follows:
 
-`$ generate-template-label-jobs.sh > joblist`
+```sh
+$ generate-template-label-jobs.sh > joblist
+```
 
 This will create a file `joblist`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
 
@@ -42,7 +44,7 @@ Run the jobs `qbatch joblist 100 2:00:00`
 
 ## STEP 3 > Check the QC of the images
 
-You will find the QC images in `/output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. Compare the original subject brain with the resulting label.
+You will find the QC images in `output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. Compare the original subject brain with the resulting label.
 
 Example:
 
@@ -75,19 +77,19 @@ These tips may help you decide which are the best templates. It is not a standar
 
 Here is a quote from Matt himself: 
 
-"I've found this approach works very well with datasets that don't match/register very well to our atlases & significantly improves overall segmentation accuracy. I don't even check the demographic/DX spread of the resulting template library, but in cases where there is significant degen. (i.e. large ventricles)- I try to choose "intermediate"-anatomy subjects (as in intermediate anatomy/ventricle size between our atlases & heavily degen. subjects) that pass template QC. This approach was especially effective for ADNI1/ADNI2GO- I specifically chose ~200 candidate subjects, that were either MCI or AD within ADNI1/ADNI2GO- only ~25-30 from the initial 200 passed all pairwise atlas-to-template QC (just out of pure chance, really). Chose the final 21 from these, and the final subject labels were freakin excellent, to the point that they almost did not need QC-ing for the hippocampus.
+> "I've found this approach works very well with datasets that don't match/register very well to our atlases & significantly improves overall segmentation accuracy. I don't even check the demographic/DX spread of the resulting template library, but in cases where there is significant degen. (i.e. large ventricles)- I try to choose "intermediate"-anatomy subjects (as in intermediate anatomy/ventricle size between our atlases & heavily degen. subjects) that pass template QC. This approach was especially effective for ADNI1/ADNI2GO- I specifically chose ~200 candidate subjects, that were either MCI or AD within ADNI1/ADNI2GO- only ~25-30 from the initial 200 passed all pairwise atlas-to-template QC (just out of pure chance, really). Chose the final 21 from these, and the final subject labels were freakin excellent, to the point that they almost did not need QC-ing for the hippocampus.
 
-For example, let's say (after template QC) you end up with the following template candidates:
+> For example, let's say (after template QC) you end up with the following template candidates:
 
-20 subjects with small ventricles: pass
-10 patients with medium-sized ventricles: pass
-3 patients (out of maybe ~20) with large ventricles: pas
+> 20 subjects with small ventricles: pass
+> 10 patients with medium-sized ventricles: pass
+> 3 patients (out of maybe ~20) with large ventricles: pas
 
-Here, I would try to choose subjects from the latter two (10 + 3) and 8 from the small ventricle group- that way, you get optimal "matching" between templates and subjects, pairwise amongst all "subtypes" of anatomy present in the dataset. It's difficult to do in small samples (limited N), but I find that even proceeding with simply controls (small ventricles) that pass QC still works reasonably well, as you're still minimizing error at the template stage & templates generally register quite well to subjects since they're usually from the same acquisition."
+> Here, I would try to choose subjects from the latter two (10 + 3) and 8 from the small ventricle group- that way, you get optimal "matching" between templates and subjects, pairwise amongst all "subtypes" of anatomy present in the dataset. It's difficult to do in small samples (limited N), but I find that even proceeding with simply controls (small ventricles) that pass QC still works reasonably well, as you're still minimizing error at the template stage & templates generally register quite well to subjects since they're usually from the same acquisition."
 
 Here is a quote from Raihaan:
 
-"One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likley be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have."
+> One thing to note is that these are labels produced from a single atlas registration, so the overall quality will be noticeably poorer than final maget output.  So your definition of 'good' will likely be more lenient than if you were qcing final maget output.  I usually find a distribution in quality when I do this, and I just try to take the nicest ones.  Sometimes the nicest ones are great, and sometimes the nicest ones are not so great but they are the best I have.
 
 ### Example of a bad registration:
 
