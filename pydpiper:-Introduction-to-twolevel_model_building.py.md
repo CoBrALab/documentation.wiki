@@ -8,7 +8,7 @@ Note: This volumetric assay is deformation based (it stretches and fits your bra
 
 Make a directory for your run.
 
-Make a csv file in this directory with a list of all the ABSOLUTE PATHS (the ``realpath`` command can be helpful here) of scans you want to include. E.g. /data/chamal/projects/chloe/chloe_preprocessed/structural_lsq6/mch_rca111_001_20171121_102212_131073_mri_lsq6.mnc. 
+Make a csv file in this directory with a list of all the ABSOLUTE PATHS (the ``realpath`` command can be helpful here) of scans you want to include. E.g. `/data/chamal/projects/chloe/chloe_preprocessed/structural_lsq6/mch_rca111_001_20171121_102212_131073_mri_lsq6.mnc.`
 
 ![](https://github.com/mousechloe/documentation/blob/master/Screenshot%20from%202018-03-29%2012_37_29.png)
 
