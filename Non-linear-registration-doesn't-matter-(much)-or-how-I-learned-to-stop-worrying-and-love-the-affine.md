@@ -45,3 +45,29 @@ The cerebellum in particular is the ‘odd man out’. While it has left-right s
 
 ## How much splitting is too much?
 So far, every argument for changing the way we setup registrations has suggested that we split the MAGeTbrain runs into smaller pieces, but how much is too much? The ultimate limit for splitting is label adjacency. Part of MAGeTbrain's success has been its ability to maintain the relative proportions and relationship of adjacent anatomy through the SyN Gaussian regularization in ANTs, if the subfields of the hippocampus were split up, there is no longer a guarantee in a given registration run that subfields would not cross into adjacent subfields. One could conceivably split each left/right anatomically coherent label into its own MAGeTbrain run, but only in the most extreme circumstances would that be needed.
+
+# So what should I do?
+What does this mean for running MAGeTbrain? Well, this depends on your population, but first, the general recommendations.
+
+Use extracted brains for all templates/subjects
+This is ``*beastextract.mnc`` from ``minc-bpipe-library``, which you should be using for your preprocessing
+``/project/m/mchakrav/atlases_from_git/{T1,T2}_extracted`` contain extracted atlases
+Use labelmasking for your MAGeT registration
+This is the default on the ``simplified-labelmask`` and ``morpho-labelmask``
+
+For populations which have neurodegeneration, or strong asymmetry, or both, split your MAGeTbrain runs into three seperate runs:
+1. Left
+     - Left hippocampus
+     - Left amygdala
+     - Left striatum
+     - Left globus paladus
+     - Left thalamus
+2. Right
+     - Right hippocampus
+     - Right amygdala
+     - Right striatum
+     - Right globus paladus
+     - Right thalamus
+3. Cerebellum
+
+You can find left/right split labels at /project/m/mchakrav/atlases-leftright/merged-5atlas-labels/labels
