@@ -12,6 +12,8 @@ Much ado is made about the relative performance of different non-linear registra
 # Skulls
 Consider the case of two subjects, one healthy young adult within their 20's (like the MAGeTbrain high-res atlases) and one with mild alzheimer's disease (AD) in their 70's. If we further postulate that these individuals are of the same sex, socioeconomic background, and ethnicity, we could, for argument’s sake, conceive that their skull shapes and size might be very comparable, or even nearly identical. Now, we have a case where the skull-based contrasts and information are identical between subjects, but we expect that the brain, particular the cortex of the aged AD subject, will be substantially degenerated, as well as likely having a corresponding increase in ventricular volume, rendering a cerebrospinal fluid (CSF) enlargement within the skull cavity. Given that an affine alignment only has a total of 12 parameters by which to achieve a minimization of the cost function, a low-error solution to this registration does not exist. Any registrations between these two brain scans as-is will necessitate a tradeoff in the affine alignment, between the skull, brain, and CSF cavities.
 
+![image](https://user-images.githubusercontent.com/3001850/58187322-89be7b00-7c84-11e9-87ac-d8b3e09b71af.png)
+
 **As such, it is best practice when using MAGeTbrain to supply skull-stripped scans for all inputs.**
 
 # Cortex and Ventricles
