@@ -12,10 +12,10 @@ This guide will help you rate your scans for the amount of motion present, and d
 
 Notes: 
 * Can give .5s (eg 1.5, 2.5) if not sure. 
-* I try to avoid this but it’s often hard to decide. Also it’s good to have a detailed account of the quality of each scan 
+* I try to avoid this but it’s often hard to decide - it can also be good to have a detailed account of the quality of each scan 
 * * eg. 1.5 is if it is almost perfect but not quite. 
-* The cut off you use is up to you; for a pretty strict cut off, I would recommend including anything in the analysis that is < 2 (ie. 1.5 or 1), or 2 and below if you are being a bit less strict.
-* If in doubt, a good thing to keep in mind: “would you be embarrassed to show this scan in your supplemental material?” 
-* (if yes, I usually go for at least 2.5 or 3) - I find this helps! 
+* The cut off you use is up to you; for a pretty strict cut off, I would recommend including anything in the analysis that is < 2 (ie. 1.5 or 1); or 2 and below if you are being a bit less strict.
+* If in doubt, a good question to keep in mind: “would you be embarrassed to show this scan in your supplemental material?” 
+**  (if yes, I usually go for at least 2.5 or 3) - I find this helps! 
 * It’s important (and helpful) to look at all views of the scan; often rings are easier to see in the coronal view; sometimes they will be barely visible in the sagittal but obvious in coronal view
 * Screenshot examples included below, but it is a bit hard to tell from the image, you need to scroll through all slices of the scan and look at different views.
