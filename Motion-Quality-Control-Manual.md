@@ -22,6 +22,7 @@ Notes:
 * Screenshot examples included below, but it is a bit hard to tell from the image, you need to scroll through all slices of the scan and look at different views.
 
 
+
 **Things to look out for:**
 
 Ringing
