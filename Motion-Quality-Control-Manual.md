@@ -26,7 +26,8 @@ Notes:
 
 Ringing
 Ex: 
-![MAX_MUN_51349_3](https://user-images.githubusercontent.com/17180924/58352260-098d4680-7e39-11e9-80db-146d7d5af08d.png)
+![MAX_MUN_51348_4](https://user-images.githubusercontent.com/17180924/58352281-20339d80-7e39-11e9-9918-5c7849fe21ae.png)
 
 Blurring
 Ex: 
+![MAX_MUN_51349_3](https://user-images.githubusercontent.com/17180924/58352260-098d4680-7e39-11e9-80db-146d7d5af08d.png)
