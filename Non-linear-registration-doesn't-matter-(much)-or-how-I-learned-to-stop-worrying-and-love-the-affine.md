@@ -1,3 +1,6 @@
+
+![](https://upload.wikimedia.org/wikipedia/commons/b/bb/Dr._Strangelove.png)
+
 # Introduction
 
 In this document, I want to go over the goals of a registration for MAGeTbrain vs brain-to-brain registration which is typically done with antsRegistration or ANIMAL. 
