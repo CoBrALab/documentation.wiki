@@ -73,4 +73,4 @@ For populations which have neurodegeneration, or strong asymmetry, or both, spli
      - Right thalamus
 3. Cerebellum
 
-You can find left/right split labels at /project/m/mchakrav/atlases-leftright/merged-5atlas-labels/labels
+You can find left/right split labels at ``/project/m/mchakrav/atlases-leftright/merged-5atlas-labels/labels``
