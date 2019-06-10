@@ -9,7 +9,7 @@ A summary of the steps required:
 
 Now here it is step by step:
 
-## STEP 1 > Atlas-to-template registrations
+## Atlas-to-template registrations
 Create a new directory wherever you want. Let's call it `best_template`
 
 ```bash
@@ -28,7 +28,7 @@ This should submit jobs to perform all atlas-template registrations.
 
 This will create `output/registrations` folder, which will be populated with atlas-template transforms as your jobs run.
 
-## STEP 2 > Warp the atlas labels to each template 
+##  Warp the atlas labels to each template 
 
 Check inside `output` that you have the folder `registrations` with one folder per atlas (i.e. brain1) and inside one folder per template (brain1/subject1, brain1/subject2, etc.). Inside each template folder you will find several `xfm` and `mnc` files.
 
@@ -42,15 +42,26 @@ This will create a file `joblist`. Check it with `nano` and make sure it is a se
 
 Run the jobs `qbatch joblist 100 2:00:00`
 
-## STEP 3 > Check the QC of the images
+## Vote the template labels
 
-You will find the QC images in `output/labels/brain1/template1/labels.mnc`. Download them and check them using `Display` or `Register`. Compare the original subject brain with the resulting label.
+You will find the QC images in `output/labels/brain1/template1/labels.mnc`. 
+
+We can now vote them so we only have one label per template:
+```
+> cd output/labels
+> mkdir voted
+> for file in brain1/*; do echo $file; voxel_vote brain{1..5}/$(basename $file) voted/$(basename $file)_labels.mnc; done 
+```
+
+## Check the QC of the images
+
+You will find the final QC labels in `output/labels/voted/template_name_labels.mnc`. Download them and check them using `Display` or `Register`. Compare the original subject brain with the resulting label.
 
 Example:
 
 `Display -gray subjects/brains/subject1_t1.mnc -label output/labels/brain1_t1/template1/template1.mnc`
 
-## STEP 4 > Choose the best templates
+## Choose the best templates
 
 Here is the tricky thing. The goal is to find images from your dataset that had good labels from each of the 5 brains, or as many as possible. The registrations are done only once so the quality will not be as good as the final segmentation. A good tip is to do a type of quality distribution of your data and use the best, even if they are not exactly registered. See the examples below.
 
