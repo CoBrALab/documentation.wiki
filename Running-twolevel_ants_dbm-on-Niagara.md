@@ -12,7 +12,7 @@ In order to use this pipeline on Niagara, run this one time:
 
 When running the pipeline, load appropriate modules:
 ```
-> module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 minc-toolkit-extras/1.9.16 gnu-parallel qbatch/2.1 ANTs/20180814 anaconda3
+> module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 minc-toolkit-extras/1.9.16 gnu-parallel qbatch ANTs/20180814 anaconda3
 ```
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add
