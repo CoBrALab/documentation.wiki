@@ -50,7 +50,7 @@ We can now vote them so we only have one label per template:
 ```
 > cd output/labels
 > mkdir voted
-> for file in brain1/*; do echo $file; voxel_vote brain{1..5}/$(basename $file) voted/$(basename $file)_labels.mnc; done 
+> for file in brain1/*; do echo $file; voxel_vote brain{1..5}/$(basename $file)/labels.mnc voted/$(basename $file)_labels.mnc; done 
 ```
 
 ## Check the QC of the images
