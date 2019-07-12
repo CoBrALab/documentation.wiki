@@ -66,8 +66,3 @@ For morpho:
 ```sh
 > mb run --surfaces --voronoi
 ```
-
-# Quality Control
-
-The easiest way to do it is to create a set of JPGs. For this you will need a script and a little loop.
-
