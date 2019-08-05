@@ -18,15 +18,15 @@ CIVET does its processing in MNI space. We need to transform the surface from MN
 > xfminvert path_to/CIVET/output/subject/transforms/linear/subject_t1_tal.xfm subject_t1_tal_invert.xfm
 ```
 
-# 3. To get the transform from the cosine direction correction:
-CIVET will set all cosine direction angles to be 90 degrees, which is equivalent to a transform, so we want the inverse of this transform as well. You will use the command ``dircos_to_xfm``, list the path to the t1 image you used as inputs for your CIVET run, followed by the name for the transform you are creating:
+# 3. To get the transform from the cosine direction correction (only CIVET 1.1.12):
+CIVET 1.1.12 will set all cosine direction angles to be 90 degrees, which is equivalent to a transform, so we want the inverse of this transform as well. Ignore this step if using CIVET 2.1.0.  You will use the command ``dircos_to_xfm``, list the path to the t1 image you used as inputs for your CIVET run, followed by the name for the transform you are creating:
 
 ```sh
 > dircos_to_xfm path_to/CIVET/input/subject_t1.mnc subject_dircos.xfm; done
 ```
 
-# 4. Combine the three transforms you just created in steps 1-3
-Now you will combine the two transforms you just created into one using the command ``xfmconcat``:
+# 4. Combine the transforms you just created in steps 1-3
+Now you will combine the transforms you just created into one using the command ``xfmconcat``.  The example below is for CIVET 1.1.12, if you used CIVET 2.1.0, you don't need the ``subject_dircos.xfm``:
 
 ```sh 
 > xfmconcat subject_t1_tal_invert.xfm subject_dircos.xfm transform_t1_to_otherscan.xfm subject_cobmined.xfm
