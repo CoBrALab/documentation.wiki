@@ -29,7 +29,7 @@ CIVET will set all cosine direction angles to be 90 degrees, which is equivalent
 Now you will combine the two transforms you just created into one using the command ``xfmconcat``:
 
 ```sh 
-> xfmconcat transform_t1_to_otherscan.xfm subject_t1_tal_invert.xfm subject_dircos.xfm subject_cobmined.xfm
+> xfmconcat subject_t1_tal_invert.xfm subject_dircos.xfm transform_t1_to_otherscan.xfm subject_cobmined.xfm
 ```
 
 # 5. Apply your transforms to the CIVET mid surface 
