@@ -11,6 +11,7 @@ module load minc-toolkit/1.9.17 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-t
 MBM.py --verbose --pipeline-name=whateveryoulike \
 --csv-file mbm_subjects.csv \
 --resolution 0.070 \
+```
 
 `MBM.py`: the pipeline that will run the registrations. Running `MBM.py --help` in your terminal will give you a list of all the pipeline options. 
 
@@ -26,11 +27,8 @@ Please note that as newer versions of the modules exist, they should be switched
 
 
 For information on QC and anaylsis, see:
-* "pydpiper: Running MBM.py without a target atlas" (https://github.com/CobraLab/documentation/wiki/pydpiper:-Running-MBM.py-without-a-target-atlas)
-* "pydpiper: Introduction to twolevel_model_building.py" https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py)
-
-
-
+* [pydpiper: Running MBM.py without a target atlas](https://github.com/CobraLab/documentation/wiki/pydpiper:-Running-MBM.py-without-a-target-atlas)
+* [pydpiper: Introduction to twolevel_model_building.py](https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py)
 
 
 
