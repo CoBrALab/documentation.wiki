@@ -50,7 +50,8 @@ You should now have a bash script to run the pipeline:
 
 module load intel/2018.2 gnu-parallel qbatch ANTs/20180814 anaconda3
 
-twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara-antsMultivariateTemplateConstruction2.sh --cluster=slurm [possibly other options] 1level input.csv
+twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara-antsMultivariateTemplateConstruction2.sh \
+	--cluster=slurm [possibly other options] 1level input.csv
 ```
 
 And run it:
