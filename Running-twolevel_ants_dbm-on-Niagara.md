@@ -13,7 +13,7 @@ This pipeline uses python and requires a few specific modules, as such you need 
 In order to use this pipeline on Niagara, run this **one time**:
 ```
 > module load anaconda3
-> pip --user install tqdm pathos
+> pip install --user tqdm pathos
 ```
 
 ## Running
