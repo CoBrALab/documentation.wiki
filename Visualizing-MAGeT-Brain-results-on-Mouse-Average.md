@@ -8,7 +8,7 @@ using an anatLM
 Below are two examples for visualizing MAGeT results from hanatLM and anatLM using the DSURQE atlas
 
 # 1.  Running hierarchical MAGeT
-Setting up the data:
+## Setting up the data:
 ```R
 data <- read.csv("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/maget-subjects-analyses.csv")
 data$label_file=paste("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/derivatives/MICe_build_model_take2/ASY20190409_processed/", data$file, "/", data$file,"_I_lsq6_voted.mnc", sep="")
@@ -17,7 +17,7 @@ data$vols = anatGetAll(data$label_file,
                             defs = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", 
                             method = "labels")
 ```
-Running the hanatLM model: 
+## Running the hanatLM model: 
 ```R
 abijson <- "/opt/quarantine/resources/Allen_Brain/Allen_hierarchy_definitions.json"
 defs <- "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv"
@@ -46,15 +46,27 @@ For other ways to visualize the data, please see: https://htmlpreview.github.io/
 
 # 2.  Running a non-hierarchical MAGeT
 
-This is done using anatLM:
+Setting up the data:
+```R
+data <- read.csv("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/maget-subjects-analyses.csv")
+data$label_file=paste("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/derivatives/MICe_build_model_take2/ASY20190409_processed/", data$file, "/", data$file,"_I_lsq6_voted.mnc", sep="")
+
+data$vols = anatGetAll(data$label_file,
+                            defs = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", 
+                            method = "labels")
+```
+
+Running the anatLM model:
 ```R
 LMmodel<-anatLm(~ group * sex, data = data, anat = data$vols)`
 FDR <- anatFDR(LMmodel)
 ```
 
+Visualizing the data:
+
 In order to visualize the results, need to create a 3D volume incorporating the tscores from the anatLM:
 
-Normally the command to do so is, anatCreateVolume, however there are several bugs in the code that prevent this and so while this is being fixed, use the function anatCreateVolume2 in the meantime.
+Normally the command to do so is, anatCreateVolume, however there are several bugs in the code that prevent this and so while it is being fixed, create and use the function anatCreateVolume2 in the meantime (see code).
 
 ```R
 #create new function that assigns a tscore  of a region from the anatLM to its corresponding label
