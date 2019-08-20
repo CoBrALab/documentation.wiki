@@ -7,6 +7,31 @@ using an anatLM
 
 Below are two examples for visualizing MAGeT results for the DSURQE atlas from hanatLM and anatLM 
 
+1.  Running hierarchical MAGeT
+
+```R
+abijson <- "/opt/quarantine/resources/Allen_Brain/Allen_hierarchy_definitions.json"
+defs <- "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv"
+hdefs <- makeMICeDefsHierachical(defs, abijson)
+vols <- addVolumesToHierarchy(hdefs, data$vols)
+
+model <- hanatLm(~group*sex, data, vols)
+FDR <- hanatFDR(model)
+thresholds(FDR)
+
+anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron.mnc"))
+labelVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron_labels.mnc"))
+stats <- hanatToVolume(model, labelVol, "tvalue.groupPFF")
+
+t20 = 7.024384
+#FDR20%sliceSeries(nrow = 6, ncol=6, begin=100, end=350) %>% 
+  anatomy(anatVol, low=700, high=1400) %>% 
+  overlay(stats, low=t20, high=8, symmetric = T) %>%
+  legend("t-statistics") %>%
+  draw()
+```
+For other ways to visualize the data, please see: https://htmlpreview.github.io/?https://github.com/Mouse-Imaging-Centre/MRIcrotome/blob/master/vignettes/figures.html
+
 
 2.  Running a non-hierarchical MAGeT
 
