@@ -1,13 +1,13 @@
 There are two ways to get MAGeT-Brain results for mouse data
-1. Runnning hierarchical MAGeT
+# 1. Runnning hierarchical MAGeT
 using an hanatLM
 
-2. Running a non-hierarchical MAGeT
+# 2. Running a non-hierarchical MAGeT
 using an anatLM
 
 Below are two examples for visualizing MAGeT results for the DSURQE atlas from hanatLM and anatLM 
 
-1.  Running hierarchical MAGeT
+# 1.  Running hierarchical MAGeT
 
 ```R
 abijson <- "/opt/quarantine/resources/Allen_Brain/Allen_hierarchy_definitions.json"
@@ -33,7 +33,7 @@ t20 = 7.024384
 For other ways to visualize the data, please see: https://htmlpreview.github.io/?https://github.com/Mouse-Imaging-Centre/MRIcrotome/blob/master/vignettes/figures.html
 
 
-2.  Running a non-hierarchical MAGeT
+# 2.  Running a non-hierarchical MAGeT
 
 This is done using anatLM:
 ```R
