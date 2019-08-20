@@ -102,7 +102,7 @@ attr(LMmodel,"atlas") <- "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullm
 Finally, create the 3D stats volume using this command:
 
 ```R
-stats2 <- anatCreateVolume2(LMmodel, '/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/DSURQE_labels_tscores_interaction.mnc', column='tvalue-groupPFF:sexM') 
+stats2 <- anatCreateVolume2(LMmodel, column='tvalue-groupPFF:sexM') 
 ```
 
 The next step is to visualize the tscores onto an average mouse brain (here we use the DSURQE ex-vivo MRI)
