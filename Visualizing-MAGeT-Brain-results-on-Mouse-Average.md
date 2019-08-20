@@ -1,8 +1,8 @@
 There are two ways to get MAGeT-Brain results for mouse data
-# 1. Runnning hierarchical MAGeT
+ 1. Runnning hierarchical MAGeT
 using an hanatLM
 
-# 2. Running a non-hierarchical MAGeT
+ 2. Running a non-hierarchical MAGeT
 using an anatLM
 
 Below are two examples for visualizing MAGeT results for the DSURQE atlas from hanatLM and anatLM 
