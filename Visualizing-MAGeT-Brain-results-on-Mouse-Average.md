@@ -28,7 +28,7 @@ model <- hanatLm(~group*sex, data, vols)
 FDR <- hanatFDR(model)
 thresholds(FDR)
 ```
-Visualizing the data:
+## Visualizing the data:
 ```R
 anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron.mnc"))
 labelVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron_labels.mnc"))
@@ -46,7 +46,7 @@ For other ways to visualize the data, please see: https://htmlpreview.github.io/
 
 # 2.  Running a non-hierarchical MAGeT
 
-Setting up the data:
+## Setting up the data:
 ```R
 data <- read.csv("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/maget-subjects-analyses.csv")
 data$label_file=paste("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/derivatives/MICe_build_model_take2/ASY20190409_processed/", data$file, "/", data$file,"_I_lsq6_voted.mnc", sep="")
@@ -56,13 +56,13 @@ data$vols = anatGetAll(data$label_file,
                             method = "labels")
 ```
 
-Running the anatLM model:
+## Running the anatLM model:
 ```R
 LMmodel<-anatLm(~ group * sex, data = data, anat = data$vols)`
 FDR <- anatFDR(LMmodel)
 ```
 
-Visualizing the data:
+## Visualizing the data:
 
 In order to visualize the results, need to create a 3D volume incorporating the tscores from the anatLM:
 
