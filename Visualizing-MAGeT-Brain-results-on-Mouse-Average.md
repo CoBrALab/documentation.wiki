@@ -5,7 +5,7 @@ using an hanatLM
  2. Running a non-hierarchical MAGeT
 using an anatLM
 
-Below are two examples for visualizing MAGeT results for the DSURQE atlas from hanatLM and anatLM 
+Below are two examples for visualizing MAGeT results from hanatLM and anatLM using the DSURQE atlas
 
 # 1.  Running hierarchical MAGeT
 Setting up the data:
