@@ -21,6 +21,7 @@ In order to visualize the results, need to create a 3D volume incorporating the 
 Normally the command to do so is, anatCreateVolume, however there are several bugs in the code that prevent this and so while this is being fixed, use the function anatCreateVolume2 in the meantime.
 
 ```R
+#create new function that assigns a tscore  of a region from the anatLM to its corresponding label
 anatCreateVolume2 <- function (anat, column = 1) 
 {
   labels <- read.csv(attr(anat, "definitions"))
@@ -56,17 +57,16 @@ Finally, create the 3D stats volume using this command:
 stats2 <- anatCreateVolume2(LMmodel, '/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/DSURQE_labels_tscores_interaction.mnc', column='tvalue-groupPFF:sexM') 
 ```
 
-The next step is to visualize the tscores onto an average mosue brain (here we use the DSURQE ex-vivo MRI)
+The next step is to visualize the tscores onto an average mouse brain (here we use the DSURQE ex-vivo MRI)
 
 ```R
+anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron.mnc"))
 
-
-hist(LMmodel[,"tvalue-groupPFF:sexM"])
-t20 = 2.2
+tFDR20 = 2.2
 tmax = 6
 sliceSeries(nrow = 5, ncol=5, begin=50, end=350) %>% 
   anatomy(anatVol, low=700, high=1400) %>% 
-  overlay(stats2, low=t10, high=tmax, symmetric = T) %>%
+  overlay(stats2, low=tFDR20, high=tmax, symmetric = T) %>%
   legend("t-statistics") %>%
   draw()`
 ```
