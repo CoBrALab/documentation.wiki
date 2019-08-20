@@ -8,7 +8,16 @@ using an anatLM
 Below are two examples for visualizing MAGeT results for the DSURQE atlas from hanatLM and anatLM 
 
 # 1.  Running hierarchical MAGeT
+Setting up the data:
+```R
+data <- read.csv("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/maget-subjects-analyses.csv")
+data$label_file=paste("/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/derivatives/MICe_build_model_take2/ASY20190409_processed/", data$file, "/", data$file,"_I_lsq6_voted.mnc", sep="")
 
+data$vols = anatGetAll(data$label_file,
+                            defs = "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv", 
+                            method = "labels")
+```
+Running the hanatLM model: 
 ```R
 abijson <- "/opt/quarantine/resources/Allen_Brain/Allen_hierarchy_definitions.json"
 defs <- "/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/mappings/DSURQE_40micron_R_mapping.csv"
@@ -18,15 +27,17 @@ vols <- addVolumesToHierarchy(hdefs, data$vols)
 model <- hanatLm(~group*sex, data, vols)
 FDR <- hanatFDR(model)
 thresholds(FDR)
-
+```
+Visualizing the data:
+```R
 anatVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron.mnc"))
 labelVol <- mincArray(mincGetVolume("/opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron/ex-vivo/DSURQE_40micron_labels.mnc"))
 stats <- hanatToVolume(model, labelVol, "tvalue.groupPFF")
 
-t20 = 7.024384
-#FDR20%sliceSeries(nrow = 6, ncol=6, begin=100, end=350) %>% 
+tFDR20 = 7.024384
+sliceSeries(nrow = 6, ncol=6, begin=100, end=350) %>% 
   anatomy(anatVol, low=700, high=1400) %>% 
-  overlay(stats, low=t20, high=8, symmetric = T) %>%
+  overlay(stats, low=tFDR20, high=8, symmetric = T) %>%
   legend("t-statistics") %>%
   draw()
 ```
