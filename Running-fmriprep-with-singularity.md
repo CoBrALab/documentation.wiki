@@ -19,3 +19,5 @@ Full run example:
 ```
 > singularity run --cleanenv -B path/to/save/outputs/and/working:/work -B path/to/my/raw/bids-data:/rawdata fmriprep-1.4.1.simg /rawdata /work participant --fs-license-file /work/license.txt -w /work
 ```
+
+fMRIprep mostly decides what to do based on the files present inside the BIDS directory. You should read https://fmriprep.readthedocs.io/en/stable/usage.html to determine if you may want to set addition options, for example ``--participant_label sub-01`` to limit the run to a single subject.
