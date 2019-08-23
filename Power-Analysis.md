@@ -20,7 +20,7 @@ First I will run a linear model for the test I want to do the power analysis for
 In this case, my independent variable is called PP9_MAX, and I am examining both the experimental condition (new_groups) and sex. Always run the power analysis for your most complicated model. 
 
 If you call the summary of the linear model, you should see something like this:
-![`result of: > ppi_lm`](https://ibb.co/b18DBZs)
+![Screenshot from 2019-08-23 08-47-24](https://user-images.githubusercontent.com/43609456/63596514-74116800-c589-11e9-84c9-1e075b4e2adf.png)
 
 Now we will use these stats to supply the degrees of freedom and estimated effect size to the power analysis.
 
@@ -37,10 +37,10 @@ You can choose your own significance and power levels. The former represents P(T
 
 So, if you call ppi_pwr, you should see something like this:
 
-![`result of: > ppi_pwr`](https://ibb.co/bXc5cJF)
+![Screenshot from 2019-08-23 08-58-23](https://user-images.githubusercontent.com/43609456/63596594-96a38100-c589-11e9-808d-fb5351735cd5.png)
 
 But how do you interpret the output? Well, u, f2, sig.level, and power are just reflecting your inputs, but v is the variable of interest! It represents the number of error degrees of freedom: v=n−u−1. We are trying to find n, or our population size, so we're not quite there yet.
-
+![`result of: > ppi_pwr`](https://ibb.co/bXc5cJF)
 We know that n=v+u+1, so let's implement this. 
 
 `ppi_n_fin <- ceiling(ppi_pwr$v + ppi_pwr$u + 1)`
