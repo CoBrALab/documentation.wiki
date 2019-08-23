@@ -20,7 +20,7 @@ First I will run a linear model for the test I want to do the power analysis for
 In this case, my independent variable is called PP9_MAX, and I am examining both the experimental condition (new_groups) and sex. Always run the power analysis for your most complicated model. 
 
 If you call the summary of the linear model, you should see something like this:
-![`> ppi_lm`](https://ibb.co/b18DBZs)
+![`result of: > ppi_lm`](https://ibb.co/b18DBZs)
 
 Now we will use these stats to supply the degrees of freedom and estimated effect size to the power analysis.
 
@@ -37,7 +37,7 @@ You can choose your own significance and power levels. The former represents P(T
 
 So, if you call ppi_pwr, you should see something like this:
 
-![`> ppi_pwr`](https://ibb.co/bXc5cJF)
+![`result of: > ppi_pwr`](https://ibb.co/bXc5cJF)
 
 But how do you interpret the output? Well, u, f2, sig.level, and power are just reflecting your inputs, but v is the variable of interest! It represents the number of error degrees of freedom: v=n−u−1. We are trying to find n, or our population size, so we're not quite there yet.
 
