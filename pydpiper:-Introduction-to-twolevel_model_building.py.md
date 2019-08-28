@@ -8,7 +8,7 @@ Note: This volumetric assay is deformation based (it stretches and fits your bra
 
 Make a directory for your run.
 
-Make a csv file in this directory with a list of all the ABSOLUTE PATHS (the ``realpath`` command can be helpful here) of scans you want to include. E.g. `/data/chamal/projects/chloe/chloe_preprocessed/structural_lsq6/mch_rca111_001_20171121_102212_131073_mri_lsq6.mnc.`
+Make a csv file (e.g.: "mnc-list.csv") in this directory with a list of all the ABSOLUTE PATHS (the ``realpath`` command can be helpful here) of scans you want to include. E.g. `/data/chamal/projects/chloe/chloe_preprocessed/structural_lsq6/mch_rca111_001_20171121_102212_131073_mri_lsq6.mnc.`
 
 ![](https://github.com/mousechloe/documentation/blob/master/Screenshot%20from%202018-03-29%2012_37_29.png)
 
@@ -22,11 +22,9 @@ module load anaconda/5.0.1-python3 minc-toolkit/1.9.17 minc-stuffs/0.1.24^minc-t
 twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
 --csv-file mnc-list.csv
 ```
-``twolevel_model_building.py`` is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. Verbose means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
+``twolevel_model_building.py`` is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. "Verbose" means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
 
-Name your pipeline. This one is called "whateveryouwant".
-
-You must specify the number of executors (processing units) to use.
+Name your pipeline. This one is called "whateveryouwant". You must specify the number of executors (processing units) to us (e.g.: 150). 
 
 The lsq6 stage involves the initial major alignment by rotation. This script used the simple option, which means the scans can be assumed to be in the same general orientation and native space as your initial model or atlas. This is generally NOT a safe assumption unless you've done some fancy preprocessing to your images and atlas (as done by [our preprocessing script](https://github.com/CobraLab/documentation/wiki/Mouse-Scan-Preprocessing). Most users should use ``--lsq6-large-rotations`` which tests a large amount of orientations before settling on a best fit.
 
