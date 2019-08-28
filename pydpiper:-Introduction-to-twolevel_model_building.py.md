@@ -17,7 +17,7 @@ The first column contains paths to each scan (all timepoints included, the order
 Make a script for the run in the directory. Here is an example:
 
 ```sh
-module load anaconda/5.0.1-python3 minc-toolkit/1.9.17 minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
+module load anaconda/5.1.0-python3 minc-toolkit/1.9.17 minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
 
 twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
 --csv-file mnc-list.csv
