@@ -20,7 +20,26 @@ First I will run a linear model for the test I want to do the power analysis for
 In this case, my independent variable is called PP9_MAX, and I am examining both the experimental condition (new_groups) and sex. Always run the power analysis for your most complicated model. 
 
 If you call the summary of the linear model, you should see something like this:
-![Screenshot from 2019-08-23 08-47-24](https://user-images.githubusercontent.com/43609456/63596514-74116800-c589-11e9-84c9-1e075b4e2adf.png)
+`> ppi_lm
+
+Call:
+lm(formula = PP9_MAX ~ new_groups + sex, data = ppi_adol_e)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-49.265 -10.467  -0.537  12.075  47.109 
+
+Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       41.777      5.568   7.502 3.78e-09 ***
+new_groupsPOL_E  -20.947      6.135  -3.414  0.00148 ** 
+sexmale           -2.900      6.135  -0.473  0.63899    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 19.81 on 40 degrees of freedom
+Multiple R-squared:  0.2258,	Adjusted R-squared:  0.187 
+F-statistic: 5.832 on 2 and 40 DF,  p-value: 0.005991`
 
 Now we will use these stats to supply the degrees of freedom and estimated effect size to the power analysis.
 
@@ -37,10 +56,16 @@ You can choose your own significance and power levels. The former represents P(T
 
 So, if you call ppi_pwr, you should see something like this:
 
-![Screenshot from 2019-08-23 08-58-23](https://user-images.githubusercontent.com/43609456/63596594-96a38100-c589-11e9-808d-fb5351735cd5.png)
+` Multiple regression power calculation `
+
+     `         u = 2`
+              `v = 33.21288`
+             `f2 = 0.2915869`
+      `sig.level = 0.05`
+          `power = 0.8`
 
 But how do you interpret the output? Well, u, f2, sig.level, and power are just reflecting your inputs, but v is the variable of interest! It represents the number of error degrees of freedom: v=n−u−1. We are trying to find n, or our population size, so we're not quite there yet.
-![`result of: > ppi_pwr`](https://ibb.co/bXc5cJF)
+
 We know that n=v+u+1, so let's implement this. 
 
 `ppi_n_fin <- ceiling(ppi_pwr$v + ppi_pwr$u + 1)`
