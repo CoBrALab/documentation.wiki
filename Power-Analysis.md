@@ -1,3 +1,5 @@
+###This is for conducting a power analysis for experimental design.
+
 So! You're probably here because you want to do a power analysis!
 
 No? You just found this page? Well, you should want to do a power analysis! 
