@@ -20,26 +20,26 @@ First I will run a linear model for the test I want to do the power analysis for
 In this case, my independent variable is called PP9_MAX, and I am examining both the experimental condition (new_groups) and sex. Always run the power analysis for your most complicated model. 
 
 If you call the summary of the linear model, you should see something like this:
-`> ppi_lm
+`> ppi_lm`
 
-Call:
-lm(formula = PP9_MAX ~ new_groups + sex, data = ppi_adol_e)
+`Call:`
+`lm(formula = PP9_MAX ~ new_groups + sex, data = ppi_adol_e)`
 
-Residuals:
-    Min      1Q  Median      3Q     Max 
--49.265 -10.467  -0.537  12.075  47.109 
+`Residuals:`
+    `Min      1Q  Median      3Q     Max `
+`-49.265 -10.467  -0.537  12.075  47.109 `
 
-Coefficients:
-                Estimate Std. Error t value Pr(>|t|)    
-(Intercept)       41.777      5.568   7.502 3.78e-09 ***
-new_groupsPOL_E  -20.947      6.135  -3.414  0.00148 ** 
-sexmale           -2.900      6.135  -0.473  0.63899    
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+`Coefficients:`
+                `Estimate Std. Error t value Pr(>|t|)    `
+`(Intercept)       41.777      5.568   7.502 3.78e-09 ***`
+`new_groupsPOL_E  -20.947      6.135  -3.414  0.00148 ** `
+`sexmale           -2.900      6.135  -0.473  0.63899    `
+`---`
+`Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1`
 
-Residual standard error: 19.81 on 40 degrees of freedom
-Multiple R-squared:  0.2258,	Adjusted R-squared:  0.187 
-F-statistic: 5.832 on 2 and 40 DF,  p-value: 0.005991`
+`Residual standard error: 19.81 on 40 degrees of freedom`
+`Multiple R-squared:  0.2258,	Adjusted R-squared:  0.187 `
+`F-statistic: 5.832 on 2 and 40 DF,  p-value: 0.005991`
 
 Now we will use these stats to supply the degrees of freedom and estimated effect size to the power analysis.
 
