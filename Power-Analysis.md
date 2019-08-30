@@ -1,4 +1,4 @@
-###This is for conducting a power analysis for experimental design.
+### This is for conducting a power analysis for experimental design.
 
 So! You're probably here because you want to do a power analysis!
 
