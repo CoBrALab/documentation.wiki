@@ -24,16 +24,15 @@ If you call the summary of the linear model, you should see something like this:
 
 `Call:`
 `lm(formula = PP9_MAX ~ new_groups + sex, data = ppi_adol_e)`
-
 `Residuals:`
-    `Min      1Q  Median      3Q     Max `
+  `Min      1Q  Median      3Q     Max `
 `-49.265 -10.467  -0.537  12.075  47.109 `
 
 `Coefficients:`
-                `Estimate Std. Error t value Pr(>|t|)    `
-`(Intercept)       41.777      5.568   7.502 3.78e-09 ***`
-`new_groupsPOL_E  -20.947      6.135  -3.414  0.00148 ** `
-`sexmale           -2.900      6.135  -0.473  0.63899    `
+                `Estimate Std.  Error  t value  Pr(>|t|)    `
+`(Intercept)       41.777      5.568   7.502    3.78e-09 ***`
+`new_groupsPOL_E  -20.947      6.135  -3.414    0.00148 ** `
+`sexmale           -2.900      6.135  -0.473    0.63899    `
 `---`
 `Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1`
 
