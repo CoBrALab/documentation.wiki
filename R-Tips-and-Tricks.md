@@ -490,3 +490,25 @@ for (i in 1:ncol(residualized_vertexwise_data)){
   write.table(txt,filename,sep="\t",row.names=FALSE, col.names =  FALSE)
 }
 ```
+
+# Dark mode for ggplots (black background and white titles)
+
+```R
+ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
+  geom_boxplot(aes(fill = group)) +      # colour code the groups
+  ylab("DAB cell per tissue area") + xlab ("Group") +
+  ggtitle("Right Striatum (p-aSyn)") + 
+  theme(text = element_text(size=20)) +  # set size   dark_theme_gray() +              # dark theme
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
+
+ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
+  geom_boxplot(aes(fill = group)) +
+  geom_signif(annotations = c(" p=0.018","p=0.01"),
+              y_position = c(3.05e-05, 3.25e-05), xmin=c(1.80,1.20), xmax=c(2.20,2.20), colour = "white")+
+  ylab("DAB cell per tissue area") + xlab ("Group") +
+  ggtitle("Right Striatum (p-aSyn)") + theme(plot.title = element_text(hjust = 0.5)) + #theme(legend.position = "none") + 
+  theme(text = element_text(size=20)) + dark_theme_gray() + 
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2),
+        panel.grid.minor = element_line(color = "grey30", size = 0.2))
+
+```
