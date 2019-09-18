@@ -491,24 +491,34 @@ for (i in 1:ncol(residualized_vertexwise_data)){
 }
 ```
 
-# Dark mode for ggplots (black background and white titles)
+# Dark mode for ggplots (black background and white titles) using dark_theme_gray
 
 ```R
 ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
-  geom_boxplot(aes(fill = group)) +      # colour code the groups
-  ylab("DAB cell per tissue area") + xlab ("Group") +
-  ggtitle("Right Striatum (p-aSyn)") + 
-  theme(text = element_text(size=20)) +  # set size   dark_theme_gray() +              # dark theme
-  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
+  geom_boxplot(aes(fill = group)) +                                     # create boxplots and colour code the groups
+  ylab("DAB cell per tissue area") + xlab ("Group") +                   # label axes
+  ggtitle("Right Striatum (p-aSyn)") +                                  # add title
+  theme(text = element_text(size=20)) +                                 # set size of text  
+  dark_theme_gray() +                                                   # dark theme
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
+        panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 
-ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
-  geom_boxplot(aes(fill = group)) +
-  geom_signif(annotations = c(" p=0.018","p=0.01"),
-              y_position = c(3.05e-05, 3.25e-05), xmin=c(1.80,1.20), xmax=c(2.20,2.20), colour = "white")+
-  ylab("DAB cell per tissue area") + xlab ("Group") +
-  ggtitle("Right Striatum (p-aSyn)") + theme(plot.title = element_text(hjust = 0.5)) + #theme(legend.position = "none") + 
-  theme(text = element_text(size=20)) + dark_theme_gray() + 
-  theme(panel.grid.major = element_line(color = "grey30", size = 0.2),
-        panel.grid.minor = element_line(color = "grey30", size = 0.2))
+```
 
+# Add significance notation to plot using geom_signif
+```R
+ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
+  geom_boxplot(aes(colour = group, fill = sex)) +                       # create boxplots for the different groups and split by sex
+  scale_colour_manual(values = c("black", "black")) +                   # set coloured outline for group
+  scale_fill_manual(values = c("#F8766D","#00BFC4")) +                  # set coloured fill for sex (red and blue)
+  geom_signif(annotations = c("p=0.018","p=0.01"),                      # add significance notation on plot (can add the p value or just the * notation) 
+              y_position = c(3.05e-05, 3.25e-05),                       # manually add position using x and y coordinates
+              xmin=c(1.80,1.20), xmax=c(2.20,2.20), 
+              colour = "white") + 
+  ylab("DAB cell per tissue area") + xlab ("Group") +                   # label axes
+  ggtitle("Right Striatum (p-aSyn)") +                                  # add title
+  theme(text = element_text(size=20)) +                                 # set size of text  
+  dark_theme_gray() +                                                   # dark theme
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
+        panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 ```
