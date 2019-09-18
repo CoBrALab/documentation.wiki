@@ -1,3 +1,9 @@
+**Making pretty figures using MRIcrotome to display results from DBM analysis**
+
+See wiki page: https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py for an explanation on how to perform the analyses
+
+Below is the R code to visualise the results of you DBM analyses
+
 ```R
 ### visualizing results of mincLM model####
 library(grid)
@@ -17,4 +23,6 @@ mincPlotSliceSeries(anatVol,
                     begin=25, end=-50,                              #slice sequence to display stats; starting at end (most anterior slice) and begin (most posterior slice)
                     legend="t-statistics")
 ```
+
+
 For other ways to visualize the data, please see: https://htmlpreview.github.io/?https://github.com/Mouse-Imaging-Centre/MRIcrotome/blob/master/vignettes/figures.html
