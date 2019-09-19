@@ -10,7 +10,10 @@ Here is a list of the modules that were loaded to run this code:
 ```R
 ### visualizing results of mincLM model####
 library(grid)
+library(tidyverse)
 library(MRIcrotome)
+library(RMINC)
+library(magrittr) #to be able to use "%>%"
 
 #use the [pipeline-name]-nlin-3.mnc output file from your MBM run to display the results
 anatVol <- mincArray(mincGetVolume("/data/chamal/projects/stephanie/Tau35-collab-Vernon/derivatives/mbm_20190910B/TAU20190910_nlin/TAU20190910-nlin-3.mnc"))
@@ -20,7 +23,7 @@ tmax = 5.8
 
 sliceSeries(nrow = 5, ncol=5, begin = 12, end = 152) %>%  #slice sequence to display stats
   anatomy(anatVol, low=700, high=1400) %>% 
-  overlay(mincArray(reljacint, "tvalue-genotypeWT"),     # specify which column of the mincLM model
+  overlay(mincArray(mincLM, "tvalue-genotypeWT"),     # specify which column of the mincLM model
           low=tFDR5, high=tmax, symmetric = T) %>%       # t score range; symmetric = T means show positive and negative t values
   legend("t-statistics") %>%
   draw()
