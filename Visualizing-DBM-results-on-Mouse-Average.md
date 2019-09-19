@@ -29,6 +29,16 @@ sliceSeries(nrow = 5, ncol=5, begin = 12, end = 152) %>%  #slice sequence to dis
   draw()
 
 ```
+Tip: to find the best begin and end slices to display your results, you can use the mincbbox command  on your mask minc file in your terminal to narrow down the slices that are likely to have results.
+
+` mincbbox -minccrop /data/chamal/projects/stephanie/Tau35-collab-Vernon/derivatives/mbm_20190910B/TAU20190910_nlin/TAU20190910-nlin-3_mask.mnc
+`
+
+output: -xlim 11 101 -ylim 12 152 -zlim 5 71
+
+Use the first number from ylim for your begin and the last number from ylim for your end
+
+
 
 For more information about the options for the mincPlotSliceSeries command: https://github.com/Mouse-Imaging-Centre/RMINC/blob/master/man/mincPlotSliceSeries.Rd
 
