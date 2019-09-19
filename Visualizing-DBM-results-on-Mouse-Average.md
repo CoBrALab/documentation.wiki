@@ -13,18 +13,18 @@ library(grid)
 library(MRIcrotome)
 
 #use the [pipeline-name]-nlin-3.mnc output file from your MBM run to display the results
-anatFile <- "/data/chamal/projects/stephanie/Tau35-collab-Vernon/derivatives/mbm_20190910/TAU20190910_nlin/TAU20190910-nlin-3.mnc"
-anatVol <- mincArray(mincGetVolume(anatFile))
+anatVol <- mincArray(mincGetVolume("/data/chamal/projects/stephanie/Tau35-collab-Vernon/derivatives/mbm_20190910B/TAU20190910_nlin/TAU20190910-nlin-3.mnc"))
 
 tFDR5 = 2.4
 tmax = 5.8
 
-mincPlotSliceSeries(anatVol,
-                    mincArray(mincLmModel, "tvalue-genotypeWT"),    # specify which column of the mincLM model you want to display
-                    anatLow=700, anatHigh=1400,                     # intensity threshold of anatomical volume that you will be displaying the results on
-                    low=tFDR5, high=tmax, symmetric = T,    # t score range; symmetric = T means show positive and negative t values
-                    begin=25, end=-50,                              #slice sequence to display stats; starting at end (most anterior slice) and begin (most posterior slice)
-                    legend="t-statistics")
+sliceSeries(nrow = 5, ncol=5, begin = 12, end = 152) %>%  #slice sequence to display stats
+  anatomy(anatVol, low=700, high=1400) %>% 
+  overlay(mincArray(reljacint, "tvalue-genotypeWT"),     # specify which column of the mincLM model
+          low=tFDR5, high=tmax, symmetric = T) %>%       # t score range; symmetric = T means show positive and negative t values
+  legend("t-statistics") %>%
+  draw()
+
 ```
 
 For more information about the options for the mincPlotSliceSeries command: https://github.com/Mouse-Imaging-Centre/RMINC/blob/master/man/mincPlotSliceSeries.Rd
