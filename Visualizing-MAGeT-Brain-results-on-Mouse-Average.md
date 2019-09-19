@@ -7,6 +7,15 @@ using an anatLM
 
 Below are two examples for visualizing MAGeT results from hanatLM and anatLM using the DSURQE atlas
 
+Before, need to load the following libraries in R
+```R
+library(grid)
+library(tidyverse)
+library(MRIcrotome)
+library(RMINC)
+library(magrittr) #to be able to use "%>%"
+```
+
 # 1.  Running hierarchical MAGeT
 ## Setting up the data:
 ```R
