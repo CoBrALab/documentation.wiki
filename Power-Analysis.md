@@ -6,84 +6,83 @@ No? You just found this page? Well, you should want to do a power analysis!
 
 A power analysis is important for good experimental design, as it allows you to estimate the sample size you will need to detect an effect of a given size. To read more about the justification, check out this page: https://www.statmethods.net/stats/power.html
 
-To do this power analysis, we will be using an R package called pwr. Your power analysis will depend on the type of test you intend to do. This page will conduct a power analysis for a linear model. This link provides additional information: https://cran.r-project.org/web/packages/pwr/vignettes/pwr-vignette.html
+To do this power analysis, we will be using an R package called simr. This page demonstrates how to use previous data, either from a pilot or from a similar study to assess your needs for your next experiment. Given the longitudinal design of much of our work, we will be analyzing our data with linear mixed effects models. To check out the original vignettes this work is based on, go here: https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.12504 OR https://humburg.github.io/Power-Analysis/simr_power_analysis.html 
 
-First load pwr:
+First, load these packages that we will be using:
+`library(lme4)
+library(simr)
+library(lmerTest)`
 
-`library(pwr)`
+lme4 and lmerTest are for making your lmers, and simr is for simulating the data.
 
-The best way to conduct a power analysis is with previous data from a similar experiment, or even some pilot data. This provides estimates of the effect size and distribution of the data. Once you've loaded your data you're ready to go!
+In this example, I will be looking at two things:
+1. the test-retest reliability of our study. If we have variance between two timepoints that we would not expect based on our experimental design, it may be the effect of the scanner, or our acquisition methodologies. That means any effect smaller than this cannot be reliably ascribed to the experiment (it may just be an artifact). We will use the effect size from the test-retest as a lower bound for effects we can reliably distinguish.
+2. an a priori effect size. For the sake of our lmers, I will be discussing effect size in standardized betas (the linear regression coefficients given for effect size). To perform this power analysis, you must have an idea of what size of an effect you are looking for.
 
-First I will run a linear model for the test I want to do the power analysis for in order to extract the stats I need.
+So, first I will calculate the test-retest reliability of our study. I will be using MRIs at 2 timepoints during the mouse adulthood (~post-natal day [pnd]  60, and ~pnd 90) for saline-treated mice. Please note, this study was not designed for a test-retest study, so it is possible that there is still some development between pnd 60 and 90 that may increase the effect size of time that we see. However, for now, it will serve as a stand in for a proper test-retest study. 
 
-`ppi_lm <- summary(lm(PP9_MAX~new_groups + sex, data = ppi_adol_e))`
+Having subset my dataset to only include adult mice and controls, I first run a lmer with sex and age as fixed effects and subject id as the random effect. 
 
+`retest_mod <- lmer(left_CA1Rad ~ sex + age + (1|mouse_id), data = sal_adults, REML = FALSE)`
 
-In this case, my independent variable is called PP9_MAX, and I am examining both the experimental condition (new_groups) and sex. Always run the power analysis for your most complicated model. 
+In this example, I am just looking at results for a single subfield of the hippocampus. In due time I would like to be able to perform the same analyses on all brain regions, but for the sake of this example we will focus on this area.
 
-If you call the summary of the linear model, you should see something like this:
-```shell
-> ppi_lm
+You can extract the coefficient representing the change between the timepoints like this:
 
-Call:
-lm(formula = PP9_MAX ~ new_groups + sex, data = ppi_adol_e)
+`fixef(retest_mod)["age"]
 
-Residuals:
-    Min      1Q  Median      3Q     Max 
--49.265 -10.467  -0.537  12.075  47.109 
+Now, we will look at all of our data for the power analysis itself. Create a lmer including all of your interactions of interest--this should be the most complex model that you will want to fit when you have your actual data.
 
-Coefficients:
-                Estimate Std. Error t value Pr(>|t|)    
-(Intercept)       41.777      5.568   7.502 3.78e-09 ***
-new_groupsPOL_E  -20.947      6.135  -3.414  0.00148 ** 
-sexmale           -2.900      6.135  -0.473  0.63899    
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+`fm1 <- lmer(left_CA1Rad ~ sex + condition * age + (1|mouse_id), data = my_data, REML = FALSE)
+summary(fm1)`
 
-Residual standard error: 19.81 on 40 degrees of freedom
-Multiple R-squared:  0.2258,	Adjusted R-squared:  0.187 
-F-statistic: 5.832 on 2 and 40 DF,  p-value: 0.005991
-```
+Great, so the coefficients from this model and the variance will serve to help create the simulation data. 
 
-Now we will use these stats to supply the degrees of freedom and estimated effect size to the power analysis.
+Right now, you can assess the effect size of condition, for example like this:
 
-`#create f2 and u based on those stats
-my_f2 <- ppi_lm$r.squared/(1-ppi_lm$r.squared)
-my_u <- ppi_lm$fstatistic[2]`
+`fixef(fm1)["conditionSAL"]`
 
-f2 represents the effect size, which is r^2/(1-r^2). Summary() of lm() gives us r^2, so we can simply plug this into the equation to generate f2. u is the numerator degrees of freedom, or the second entry for fstatistic in summary() of lm(). Now we have everything we need for the power analysis.
+For the simulation, choose the dimension along which you would like to expand your current data set. For me, I want to test how having a higher sample size will increase our power, so I'm going to extend along the variable "mouse_id".
 
-`#run power analysis
-ppi_pwr <- pwr.f2.test(u = my_u, f2 = my_f2, sig.level = 0.05, power = 0.8)`
+`model_ext_mice <- extend(fm1, along = "mouse_id", n = 200)`
+This increased my sample size to 200. 
+If you would like to make sure that your new data preserve the distribution and variance across conditions, sexes, etc. as your initial data, take the time to make some quick histograms.
 
-You can choose your own significance and power levels. The former represents P(Type I error) = probability of finding an effect that is not there, while the latter represents 1 - P(Type II error) = probability of finding an effect that is there. 0.05 and 0.8 are pretty standard. 
+This extracts your new data: 
+`newData <- getData(model_ext_mice)
+hist_orig <- hist(my_data$left_CA1Rad, main = "Volume of left CA1 Rad", xlab = "Volumes (mm)")
+hist_new <- hist(newData$left_CA1Rad, main = "Volume of left CA1 Rad (simulated)", xlab = "Volumes (mm)")`
 
-So, if you call ppi_pwr, you should see something like this:
+Now on to the fun stuff!
 
-```shell
-> ppi_pwr
+At the start, I like to assess my current power to detect an effect of a given size with the real sample size. Let's choose a smallish effect of 0.15. First, we set this to be our effect size.
 
-     Multiple regression power calculation 
+`fixef(fm1)["conditionSAL"] <- 0.15`
+IMPORTANT. Here, we actually changed the effect in our model!
 
-              u = 2
-              v = 33.21288
-             f2 = 0.2915869
-      sig.level = 0.05
-          power = 0.8
-```
+We can assess the power with this function:
 
-But how do you interpret the output? Well, u, f2, sig.level, and power are just reflecting your inputs, but v is the variable of interest! It represents the number of error degrees of freedom: v=n−u−1. We are trying to find n, or our population size, so we're not quite there yet.
+`powerSim(fm1, test = fixed("conditionSAL", "t"))`
 
-We know that n=v+u+1, so let's implement this. 
+This may take a minute, but then it outputs your given power. Mine is 73.20%. Not our 80% threshold. So, let's turn to the simulated data. 
 
-`ppi_n_fin <- ceiling(ppi_pwr$v + ppi_pwr$u + 1)`
+Here we are calculating a power curve with # of subjects on the x-axis and power on the y. This will tell us at what N we achieve 80% power. 
+`fixef(model_ext_mice)["conditionSAL"] <- 0.15`
+`set.seed(0)`
+`p_curve_cond <- powerCurve(model_ext_mice, test = fixed("conditionSAL", "t"), along = "mouse_id", breaks = seq(1, 100, 20), nsim = 100, alpha = 0.5, progress = TRUE)`
+`plot(p_curve_cond)`
 
-I used ceiling() because I want to round up so I include whole mice only. Moment of truth, what is ppi_n_fin?
+When the curved line crosses the horizontal 80% line, that is the size your total sample should be! For me, it's about 70 mice! divided by 4, that's 18 mice (rounding up). 
 
-For me it's 37! 
+If you're interested, you can also replace the effect size with the one derived from your test-retest lmer. 
 
-Remember, I have 4 groups (2 conditions, 2 sexes) so I'll divide this total population by 4 and round that up--I need 10 mice per group to detect an effect of this size, provided my populations have a similar distribution. 
+`fixef(model_ext_mice)["conditionSAL"] <- fixef(retest_mod)["age"]`
 
-Stay tuned for power analyses for linear mixed effects models!
+Then, you can calculate your curve again. If your effect size is miniscule, like mine (0.00087), then you'll have to boost your number of mice a lot. 
+`p_curve_retest <- powerCurve(model_ext_mice, test = fixed("conditionSAL", "t"), along = "mouse_id", breaks = seq(1, 200, 50), nsim = 500, alpha = 0.05, progress = TRUE)`
+`plot(p_curve_retest)`
+In this function, you can change the tested numbers with breaks (so you can plot a point every 10 mice, say, instead of 50). You can also change the number of simulations with nsim to tighten up your error bars (more is better, but more computationally intensive). alpha represents the significance levels. 
 
+Probably, like me, you will find that your model never reaches 80% power for such a tiny effect size. 
 
+Stay tuned for the same analysis on every brain structure!
