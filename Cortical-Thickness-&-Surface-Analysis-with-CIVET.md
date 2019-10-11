@@ -2,22 +2,12 @@
 
 Depending if you are using CIC or Scinet, follow the instructions.
 
-## Logging in to a workstation
-### CIC
-
-At the CIC, we run CIVET on our compute nodes, which you can submit jobs to using a CIC workstation  To log in, use the ssh command to access a workstation (01-10).  Pick any machine you like.
-```sh
-> ssh -Y cicusername@cicws01
-```
-The -Y option allows for graphics usage on the compute node (e.g. viewing a surface).  You will be asked to enter your password to access the compute server.  
-
 ### Niagara
 
-In Niagara, log in:
+For Niagara, log in:
 
 ```
 ssh username@niagara.computecanada.ca
-
 ```
 ## Loading modules from the quarantine
 ### CIC
@@ -31,13 +21,10 @@ Currently Loaded Modulefiles:
 
 This shows that only the quarantine module is loaded, which contains some basic software.  In order to run CIVET, you will need to load some additional modules using the following command:
 ```shell
-module load anaconda/2.3
-module load qbatch
-module load CIVET/1.1.12
-module load CIVET-extras/1.0
+module load CIVET/2.1.0
 module list
 Currently Loaded Modulefiles:
-  1) quarantine    2) anaconda/2.3      3) qbatch      4) CIVET/1.1.12       5) CIVET-extras/1.0
+  1) quarantine    2) CIVET/2.1.0
 ```
 
 ### Niagara
@@ -59,21 +46,23 @@ CIVET has a required folder structure and naming convention for your input files
 Your input folder is where you will place all your images.  Populate your input folder with the images you wish to process. _The following command only applies to individuals taking the CIC CIVET course.  In other cases, you are responsible for populating your input folder on your own._
 
 ```shell
-> cp /data/scratch/civet-course/complete/images/*mnc input/
+> cp -s /data/scratch/civet-course/complete/images/*mnc input/
 ```
 
 For now, your output folder is empty.
 
 CIVET requires that your files be named according to the following convention:
-``prefix_ID_t1.mnc``, where prefix is a string determined by you.  It is a good idea to use a prefix that is at least somewhat meaningful.  ID is an identifier, and should be unique for each input image, and should be the same as the subject ID used elsewhere in your study.  When performing your statistical analysis, you will find it very useful if the ID of each image is also found identical to the ID column of your demographic spreadsheet.  To get the correct naming convention, you may use standard bash commands, or you may use the ``civet_rename_inputs`` helper script:
+``ID_t1.mnc``.  ID is an identifier, and should be unique for each input image, and should be the same as the subject ID used elsewhere in your study.  When performing your statistical analysis, you will find it very useful if the ID of each image is also found identical to the ID column of your demographic spreadsheet.  The simplest method here is to just name your file with your ID, and then rename it with:
 ```shell
 > ls input/
 002_S_0559.mnc
 
-> civet_rename_inputs input/ ADNI
+> for file in *mnc; do mv $file $(basename $file .mnc)_t1.mnc); done
 > ls input/
-ADNI_002_S_0559_t1.mnc
+002_S_0559_t1.mnc
 ```
+
+It is also strongly recommended that you provide CIVET with a mask file for each subject to disable the masking feature inside CIVET. Experimentation has determined that masks generated from BeAST (say from inside minc-bpipe-library) and superior to those produced internally in CIVET. In this case the files must be named ``ID_mask.mnc``
 
 Some helpful bash commands:
 
@@ -87,48 +76,50 @@ Add characters to the end of the filename before the extension. Example: PING_P1
 rename 's/\.mnc$/_t1.mnc/' *mnc
 ```
 
-## Setting Options and Creating a job list
-### SciNet & CIC
+## Setting Options
 
-Now that your input images are correctly named and your folder structure is setup, it is time to run the CIVET processing pipeline.  This can be done using the ``civet_make_joblist`` script (part of the CIVET-extras module), which takes in your input directory, the prefix of your file names, and a set of options in order to make a list of "jobs" or commands which must be run in order to complete the pipeline.
+If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they affect output.
+
+The recommended default CIVET command for inputs which have been preprocessed by minc-bpipe-library is:
 ```sh
-> civet_make_joblist [inputdir] [prefix] -- [options]
-```
-If you do not specify options, CIVET will run using a default set of options.  The default set of options are:
-```
-  - N3-distance 200 
-  - lsq12
-  - resample-surfaces
-  - no-combine-surfaces
-  - thickness tlink 20
-  - no-VBM
-```
-```sh
-> civet_make_joblist input/ ADNI > joblist
+> CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -granular -run <list of IDS to run>
 ```
 
-If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they effect output.  One option which may commonly change is the N3-distance option.  CIVET's N3 is very sensitive to initial conditions, while help recommends "50 for 3T images and 200 for 1.5T images" this does not apply to preprocessed images, and the actual recommendation when the CIVET authors provide help is "try every 25 until CIVET works the way you want." We recommend you start with the smaller numbers.  A sample usage of the civet_make_joblist script for 3T images may be as follows:
-```shell
-> civet_make_joblist input/ ADNI -- -N3-distance 50 -lsq12 -resample-surfaces -thickness tlink 28.28 -no-combine-surfaces -area-fwhm 56.57 -volume-fwhm 56.57 > joblist
-```
+A quick overview of the options:
+- ``--lsq12`` perform a full affine alignment to the template model
+- ``-mean-curvature`` produce mean curvature maps
+- ``-mask-hippocampus`` exclude the hippocampus as part of cortex
+- ``-resample-surfaces`` produce surface resampled outputs for final statistical analysis
+- ``-N3-distance 0`` disable N3 correction since input files are already preprocessed
+- ``-correct-pve`` do iterative correction of partial volume estimates for wm/gm/csf
+- ``-surface-atlas AAL`` provide aggregate measures in AAL parcellation space (alternatively, use DKT for DKT space)
+- ``-interp sinc -template 0.50`` upsample brains in 0.5 mm MNI space during registration using high-quality sinc interpolation (reduces partial voluming)
+- ``-thickness tlaplace 0:30`` use laplace method for thickness estimates, provide 0 mm (for aggregate measures) and 30 mm (recommended default blur) for surface blurring outputs
+- ``-granular -run`` breakup jobs into smallest pieces, run pipeline
+- ``<list of IDS to run>`` here, we provide a list of ids, easy way to generate them ``$(for file in input/*t1.mnc; do echo -n "$(basename $file _t1.mnc) "; done)``
 
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
-http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET1112
+http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
 
 ## Submitting jobs to the compute nodes
+### CIC
 
-Up until this point, we have not yet started the pipeline.  We simply have a file called ``joblist`` which is a list of the commands to run CIVET on all of our inputs, using our defined options.  To run each job, we submit them using qbatch.  
-```shell
-qbatch -N [jobname] -w [walltime] [jobsfile]
+In the case of the CIC, CIVET integrates directly into the scheduler and so all one needs to do is run the CIVET command above.
+
+### Niagara
+
+For Niagara, CIVET does not integrate into the scheduler, so we need to generate a ``joblist`` suitable for ``qbatch`` to submit to the cluster. If we take the run command example from above, we make one small modification to generate one CIVET command per ID instead of running one CIVET command over all ids:
 ```
-qbatch is a type of scheduler which will spread out our jobs across the 240 CPUs we have at our disposal in an efficient manner.  As listed above, qbatch takes in a variety of inputs:
-  - ``jobname``: Decide on a name for this set of jobs.  Try for something meaningful that will help you distinguish these jobs from other processing which you may have running simultaneously.
-  - ``jobsfile``: A file containing a list of the commands you want to run, in this case joblist
-  - ``walltime``: An estimate of how much time your jobs require to complete, in hours:minutes:seconds
+> for file in input/*t1.mnc; do
+echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -granular -run $(basename $file _t1.mnc)
+done > joblist
+```
 
-As mentioned, you should decide on a name for your set of jobs.  Other than that, an appropriate use of qbatch for CIVET is:
+Now, we submit, the joblist to Niagara to process
 ```shell
-> qbatch -N ADNI_civet -w 8:00:00 joblist
+> qbatch -N CIVET -w 12:00:00 joblist
 ```
 
 ### Monitoring Jobs (CIC & Scinet)
@@ -140,18 +131,6 @@ Use the following command to search through the log files for any failures:
 ```
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
-### Using pre-computed brain masks in CIVET
-
-If you used Bpipe, you will get whole brain masks using BEAsT. BEAsT does a better job than 'mincbet' (CIVET) creating brain masks. If you wish to use them for CIVET, you can provide them as PREFIX_SUBJECT_mask.mnc inside the 'input' folder. For example:
-
-```
-> ls input/
-addimex_001_t1.mnc
-addimex_001_mask.mnc
-
-```
-
-They get used during registration and during some extraction phases. Make sure the 'ids' and 'joblist' files do not include the images, just the subjects' names.
 
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
