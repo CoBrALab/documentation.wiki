@@ -25,18 +25,18 @@ So, first I will calculate the test-retest reliability of our study. I will be u
 
 Having subset my dataset to only include adult mice and controls, I first run a lmer with sex and age as fixed effects and subject id as the random effect. 
 
-`retest_mod <- lmer(left_CA1Rad ~ sex + age + (1|mouse_id), data = sal_adults, REML = FALSE)`
+`retest_mod <- lmer(scale(left_CA1Rad) ~ sex + scale(age) + (1|mouse_id), data = sal_adults, REML = FALSE)`
 
 In this example, I am just looking at results for a single subfield of the hippocampus. In due time I would like to be able to perform the same analyses on all brain regions, but for the sake of this example we will focus on this area.
 
 You can extract the coefficient representing the change between the timepoints like this:
 
-`fixef(retest_mod)["age"]
+`fixef(retest_mod)["scale(age)"]
 
 Now, we will look at all of our data for the power analysis itself. Create a lmer including all of your interactions of interest--this should be the most complex model that you will want to fit when you have your actual data.
 
 ```R
-fm1 <- lmer(left_CA1Rad ~ sex + condition * age + (1|mouse_id), data = my_data, REML = FALSE)
+fm1 <- lmer(scale(left_CA1Rad) ~ sex + condition * scale(age) + (1|mouse_id), data = my_data, REML = FALSE)
 summary(fm1)
 ```
 
