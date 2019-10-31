@@ -30,7 +30,7 @@ Currently Loaded Modulefiles:
 ### Niagara
 
 ```
-module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel CIVET/2.1.0 qbatch
+module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel gnuplot qbatch CIVET/2.1.0
 ```
 
 ### Setting up your folders and files (same for CIC & Scinet)
