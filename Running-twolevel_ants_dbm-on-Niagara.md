@@ -48,7 +48,7 @@ You should now have a bash script to run the pipeline:
 ```bash
 #!/bin/bash
 
-module load intel/2018.2 gnu-parallel qbatch ANTs/20180814 anaconda3
+module load intel/2018.2 gnu-parallel qbatch ANTs/20180814 anaconda3/5.1.0
 
 twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara-antsMultivariateTemplateConstruction2.sh \
 	--cluster=slurm --local-threads 1 [possibly other options] 1level input.csv
