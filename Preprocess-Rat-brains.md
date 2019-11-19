@@ -1,11 +1,13 @@
 Your rat data may need preprocessing, therefore here are the preprocessing steps performed by the script mentioned here:
 
 * flip
-* reorder dimensions to standard "RMINC" mouse ordering
+* reorder dimensions to standard MINC ordering
 * center
 * N4 bias field correct everything
 * Otsu mask
 * re-bias field correct with otsu mask
+* register to rat template
+* bias field correction with template mask
 
 First, have your rat brains in MINC.
 
@@ -13,26 +15,43 @@ First, have your rat brains in MINC.
 
 ## Preprocessing
 
-Use the tool build by Gabriel (rat-preprocessing.sh) at the end of this page.
+Use the mouse preprocessing script from minc-toolkit-extras:
+https://github.com/CoBrALab/minc-toolkit-extras/blob/master/rat-preprocessing-v3.sh
 
-### NIAGARA instructions.
+### Niagara
 
 Load the modules:
 
-`module load intel/2018.2 openblas/0.2.20 gsl/2.4 minc-toolkit/1.9.16 python/3.6.4-anaconda5.1.0 minc-stuffs/0.1.21^minc-toolkit-1.9.16 mouse-thickness/0.1.1^minc-toolkit-1.9.16 gnu-parallel qbatch/git minc-toolkit-extras/1.9.16`
+```
+> module load cobralab
+> module load minc-toolkit ANTs
+```
+
+### CIC
+
+```
+> module load minc-toolkit ANTs qbatch
+```
 
 The ways to use the script are either by file:
 
-`rat-preprocessing.sh input output`
+`rat-preprocessing-v3.sh input output`
 
-Example: `rat-preprocessing.sh rat1_t1.mnc rat1_t1_preproc.mnc`
+Example: `rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
 
-Or, process in parallel.
+Its best to submit this to a cluster to do the prepcoressing, at the CIC:
 
-`for i in data/minc/*/*; do file=$(basename $i); echo rat-preprocessing.sh ${i} preproc/${file%.*}_pp.mnc; done > ratpreproc`
+```sh
+for file in /path/to/input/*mnc; do
+	echo rat-preprocessing-v3.sh $file /path/to/save/outputs/$(basename $file .mnc)_preproc.mnc
+done | qbatch --ppj 4 -N rat-preproc -
+```
 
-`qbatch -N fatrat_preproc --chunksize 1 --walltime=12:00:00 ratpreproc`
-
-Check the preprocessed files and that's it.
+On Niagara:
+```sh
+for file in /path/to/input/*mnc; do
+	echo rat-preprocessing-v3.sh $file /path/to/save/outputs/$(basename $file .mnc)_preproc.mnc
+done | qbatch -N rat-preproc -
+```
 
 ![PREPROC](https://i.imgur.com/Dljs39d.png)
