@@ -494,6 +494,8 @@ for (i in 1:ncol(residualized_vertexwise_data)){
 # Dark mode for ggplots (black background and white titles) using dark_theme_gray
 
 ```R
+library(ggdark)
+
 ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
   geom_boxplot(aes(fill = group)) +                                     # create boxplots and colour code the groups
   ylab("DAB cell per tissue area") + xlab ("Group") +                   # label axes
