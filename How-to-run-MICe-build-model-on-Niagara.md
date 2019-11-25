@@ -7,7 +7,7 @@ ssh username@niagara.computecanada.ca
 
 First, you will need upload your input files from you cic workstation into an input folder that you create on niagara.
 
-To do so, you might run something like the following: 
+To do so, you might run something like the following in a separate terminal: 
 ```
 rsync -avz *input_files.mnc username@niagara.computecanada.ca:/path/to/input_folder/
 ```
