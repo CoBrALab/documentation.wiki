@@ -20,7 +20,7 @@ Next, you will need to create a run script, for example `MBM_run_script.sh`, whi
 
 ```
 module load cobralab/2019b
-module load minc-toolkit/1.9.17 pyminc/0.51 minc2-simple/2.2.30 minc-stuffs/0.1.24 ANTs/20190904 pydpiper/2.0.13
+module load minc-toolkit/1.9.17 pyminc/0.51 minc2-simple/2.2.30 minc-stuffs/0.1.24 ANTs pydpiper/2.0.13
 
 export PYDPIPER_CONFIG_FILE=/path_to_config_file.cfg
 
