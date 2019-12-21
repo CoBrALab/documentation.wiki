@@ -46,7 +46,7 @@ Finally, you'll want to add a column to your dataframe with the absolute paths t
 ```R
 dataframe$label_file = paste0("path_to_voted.mnc")
 ```
-voted.mncs may be found within [name-of-pipeline]_processed/*lsq6/ . In this case, there is not a single file with all of the voted.mncs, so to get the absolute path, you may have to do something like this:
+voted.mncs may be found within [name-of-pipeline]_processed/*lsq6/ . In the more recent versions, there is a segmentation.csv that contains all relative paths to the segmentations from your run folder, which is quite easy to edit so as to have an ID column and the absolute paths instead. In older versions, to get the absolute paths, you had to do something like this:
 
 ```R
 dataframe$label_file=paste("path_to_pipeline", dataframe$scanid, "voted.mnc", sep="")
