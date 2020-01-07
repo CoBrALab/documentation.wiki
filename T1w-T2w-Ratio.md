@@ -5,7 +5,7 @@
 
      ``bestlinreg_g -nmi -lsq6 T2.mnc T1.mnc transform.xfm``
 
-     ``mincresample -like T1.mnc -sinc -short -unsigned -transform transform.xfm T2_lsq6.mnc``
+     ``mincresample -like T1.mnc -sinc -short -unsigned -transform transform.xfm T2.mnc T2_lsq6.mnc``
 
 2. Create T1w/T2w images
 
