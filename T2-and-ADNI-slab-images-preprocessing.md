@@ -43,7 +43,7 @@ Apply the script this way :
 
 3- A folder Beastmask/ contains :
 
-	SUBJECT1. n4correct.cutneckapplyautocrop.beastmask.mnc
+	SUBJECT1.n4correct.cutneckapplyautocrop.beastmask.mnc
 	SUBJECT2.n4correct.cutneckapplyautocrop.beastmask.mnc
 
 4- A folder T2-corrected/ contains :
