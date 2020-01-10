@@ -83,7 +83,7 @@ a_nndsvd<-h_nndsvd
 a_nndsvd[1,] = scale(a_nndsvd[1,])
 a_nndsvd[2,] = scale(a_nndsvd[2,])
 a_nndsvd[3,] = scale(a_nndsvd[3,])
-heatmaply(a_nndsvd_CT_DTI_SV_MRS, dendrogram="column", colorbar_len = 0.4, colorbar_yanchor = "bottom", k_col=4, 
+heatmaply(a_nndsvd, dendrogram="column", colorbar_len = 0.4, colorbar_yanchor = "bottom", k_col=4, 
           fontsize_row = 16,
           hclust_method = "ward.D2", 
           ColSideColors = dx_group,
