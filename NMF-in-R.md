@@ -71,7 +71,7 @@ estim.r.random <- nmf(V.random, 2:10, 'ns', nrun=100, seed='nndsvd')
 #can plot(estim.r, estim.r.random) to visualize
 #can decrease the number of nruns to 10 to speed this up
 ```
-In `estim.r.random[["measures"]][["rss"]]`, you will find the RSS, which can be used to calculate the RSS change between components. Graphing the RSS change with increasing components helps to select how many components to use for the actual NMF run.
+In `estim.r[["measures"]][["rss"]]`, you will find the RSS, which can be used to calculate the RSS change between components. Graphing the RSS change with increasing components helps to select how many components to use for the actual NMF run.
 
 # Visualization
 ```
