@@ -72,10 +72,11 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
      The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 
      in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate 
      these for all subjects.
+
      `head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
       for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
 
-### **2) Compute average T1w/T2w value for structure of interest**
+### **3) Compute average T1w/T2w value for structure of interest**
 	
 Create a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
 
@@ -100,7 +101,7 @@ Need to have the following module loaded: `module load FSL`
 
 You can reference the script /data/chamal/projects/stephanie/HA_subcortical/filtered-t1t2/get-t1t2-values.sh for more information.
 
-# **3) How to plot average T1w/T2w across age, where the size of the point denotes the variance (developed by Gabe), in R**
+# **4) How to plot average T1w/T2w across age, where the size of the point denotes the variance (developed by Gabe), in R**
 
 ```R
 library(metafor)
