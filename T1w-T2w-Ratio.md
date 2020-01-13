@@ -19,7 +19,7 @@
 > From Glasser & Van Essen, 2011: **Method for correcting aberrant T1w/T2w values**
 > _“Each vertex’s cortical thickness and T1w/T2w values were compared with the mean values of the neighbors within 10 steps across the surface. If the values of both the cortical thickness and the T1w/T2w exceeded 2 SDs from the mean, it was assumed that an error had occurred in surface reconstruction and thus the data were unreliable. These values were replaced by a Gaussian-weighted average of their neighbors using a geodesic distance weighting. Only vertices having cortical thickness values and T1w/T2w values <2 SDs from the mean were included in the Gaussian weighted average.”_
 
-#### Steps (developed by Rai; see /data/chamal/projects/raihaan/ha_stephanie/scripts/generic/filter_instructions for detailed instructions):
+#### Steps (developed by Rai; see /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/filter_instructions for detailed instructions):
 1. Create a subject folder for each subject
 2. Transfer the T1w/T2w ratio images into its corresponding subject folder
 3. Transfer the maget labels into its corresponding subject folder
@@ -29,17 +29,17 @@
 
      `mincreshape -normalize -unsigned -byte -image_range 0 255 -valid_range 0 255 labels.mnc labels_fix.mnc `
 
-5. Create a lookup .csv table with label number and structure name; see example: /data/chamal/projects/raihaan/ha_stephanie/data_updatedlables/labels_subcort.csv
+5. Create a lookup .csv table with label number and structure name; see example: /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv. The column names must be the same as those used in this example .csv
 6. Make a copy of Rai’s filtering script in your working directory
 
-     `cp /data/chamal/projects/raihaan/ha_stephanie/scripts/generic/generic_subcorticalfilter.py .`
-7. Run script generic_subcorticalfilter.py on each subject
+     `cp /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/generic_t1t2_filter.py .`
+7. Run script generic_t1t2_filter.py on each subject
 
      `module unload minc-toolkit`
 
      `module load anaconda qbatch`
 
-     `for subj in *HA*; do echo python generic_subcorticalfilter.py --resn 0.64 --lookup labels_subcort.csv --subjdir $subj --t1t2_stem ratio.nii.gz --label_stem labels.nii.gz; done > filterjobs`
+     `for subj in *HA*; do echo python generic_t1t2_filter.py --resn 0.64 --lookup labels_subcort.csv --subjdir $subj --t1t2_stem ratio.nii.gz --label_stem labels.nii.gz --left_gp_lb 2 --right_gp_lb 5; done > filterjobs`
 
 
           It assumes the files in a given folder pertain to 1 subject. Required inputs:
