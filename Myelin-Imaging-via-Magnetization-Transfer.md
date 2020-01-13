@@ -57,7 +57,7 @@ The ‘corrected_mtr_maps’ subfolder contains the mtr maps from the ‘mtr_map
 
 # **Preview of the outputs**
 
-Raw MT acquisition &nbsp;  Preprocessed &nbsp; &nbsp; &nbsp;&nbsp;&nbsp; Denoised  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Mask  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  MTR map &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Corrected MTR map B1 map (registered)
+Raw MT  &nbsp;  Preprocessed &nbsp; &nbsp; &nbsp; Denoised  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Mask  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  MTR map &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Corrected MTR map B1 map (registered)
 
 ![documentation_outputs](https://user-images.githubusercontent.com/47565996/72276873-e2b99580-35fe-11ea-9db1-813f34c64119.png)
 
