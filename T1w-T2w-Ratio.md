@@ -67,14 +67,17 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
      `qbatch -c 1 --ppj 2 -w 1:00:00 filterjobs`
 
      Please note: these settings that have worked when running about 100 Healthy Aging Subjects
+9. Get summary stats for all subjects
+
+     The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 
+     in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate 
+     these for all subjects.
+     `head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
+      for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
 
 ### **2) Compute average T1w/T2w value for structure of interest**
 	
 Create a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
-
-9. Get summary stats for all subjects
-
-     The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate these for all subjects
 
 #### Steps: 
 Need to have the following module loaded: `module load FSL`
