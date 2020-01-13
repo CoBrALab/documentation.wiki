@@ -28,10 +28,10 @@ _/data/chamal/projects/mila/2019_Magnetization_Transfer/scripts/mtr_processing_m
 
 ## Overview of script function:
 
-pre-processes and denoises the images, produces masks
-creates the MTR map by taking the voxel-wise ratio of the proton density-weighted acquisition and the MT-pulse acquisition
-Creates a B1 field map using the two EPI acquisitions (map of the pulse strength)
-Corrects the MTR map for the inhomogeneities in signal strength using the B1 field map to produce a final MTR map
+* pre-processes and denoises the images, produces masks
+* creates the MTR map by taking the voxel-wise ratio of the proton density-weighted acquisition and the MT-pulse acquisition
+* Creates a B1 field map using the two EPI acquisitions (map of the pulse strength)
+* Corrects the MTR map for the inhomogeneities in signal strength using the B1 field map to produce a final MTR map
 
 ## To run the script from a CIC computer:
 
