@@ -72,6 +72,10 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
 	
 Create a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
 
+9. Get summary stats for all subjects
+
+     The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate these for all subjects
+
 #### Steps: 
 Need to have the following module loaded: `module load FSL`
 1. Invert labels -- will get label 0 only for the striatum (for example)
