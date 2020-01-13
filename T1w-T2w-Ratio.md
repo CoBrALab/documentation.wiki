@@ -76,9 +76,9 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
      `head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
       for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
 
-### **3) Compute average T1w/T2w value for structure of interest**
+### **3) Create filtered ratio image**
 	
-Create a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
+If needed, reate a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
 
 #### Steps: 
 Need to have the following module loaded: `module load FSL`
@@ -93,13 +93,6 @@ Need to have the following module loaded: `module load FSL`
      Note: L_stri_filter.nii.gz  is the output of the generic_subcorticalfilter.py script (see above)
 
 3. Create mnc version of filtered ratio image using the nii2mnc command
-4. Compute average T1w/T2w value
-
-     `mincstats -mask labels.mnc -mask_binvalue 1 ratio-filter.nii.gz -mean`
-
-     You can also obtain the stdev of the T1w/T2w values and number of voxel for your region of interest using this command (by changing the -mean to -stddev or -count, respectively) - this values are useful for plotting T1w/T2w with a visual representation of the variance (as is detailed in the section below)
-
-You can reference the script /data/chamal/projects/stephanie/HA_subcortical/filtered-t1t2/get-t1t2-values.sh for more information.
 
 # **4) How to plot average T1w/T2w across age, where the size of the point denotes the variance (developed by Gabe), in R**
 
