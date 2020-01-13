@@ -53,6 +53,13 @@
           --t1t2_stem suffix of T1w/T2w image - so it knows which file in subjdir is the T1w/T2w image
 
           --label_stem suffix of label file - so it knows which file in subjdir is the label_file
+          
+          Optional Inputs:
+          --left_gp_lb the label value for the left gp, if included in label set
+          --right_gp_lb the label value for the right gp, if included in label set
+
+As noted in the optional inputs, if your label set includes the globus pallidus you must include the appropriate option to specify the label values for the left and right gp.  As the gp is a smaller structure, a slight modification to the smoothing parameters is required.  If your label set does not include these structures, do not use the --left_gp_lb or --right_gp_lb options.
+
 
 
 8. Submit jobs
