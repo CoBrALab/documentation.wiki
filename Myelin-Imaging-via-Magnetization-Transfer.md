@@ -47,13 +47,14 @@ _mtr_processing_main.sh output_folder coil_subjectid_mt_timepoint.mnc coil_subje
 
 * ‘preprocessed’ folder: orientation-corrected outputs for all inputs (mt, pd, b1_60 and b1_120)
 * ‘denoised’ folder: N4-bias field corrected outputs for all inputs. These outputs are used for subsequent registrations but not for analysis/ mtr map creation.
-* ‘masks’ folder: contains one whole-brain mask for each coil_subjectid. Created from the preprocessed pd image.
+* ‘masks’ folder: contains one whole-brain mask for each coil_subjectid. Created from the preprocessed pd image. Also contains a mask without csf regions, as well as tissue labels (WM/GM/CSF) registered to each coil_subjectid.
 * ‘B1_maps’ folder: contains one b1 map per coil_subjectid. 
 The ‘registered_b1_to_mtr’ subfolder contains affine and non-linear transforms from the b1 map to the mtr map, as well as the final b1 map that is registered to the mtr map. This registration will account for the difference in resolution between the b1 and mtr maps. 
 The ‘normalized_and_registered_b1’ subfolder contains the b1 maps from the ‘registered_b1_to_mtr’ subfolder, except they are normalized by dividing by 60 degrees.
 * ‘mtr_maps’ folder: contains one mtr maps per coil_subjectid.
 The ‘corrected_mtr_maps’ subfolder contains the mtr maps from the ‘mtr_maps’ folder, except they are corrected according to the b1 field using a linear calibration that depends on the coil type. 
 * ‘mtr_histograms’ folder: contains one .txt file per coil_subjectid. This file can be used to create a histogram of the MTR distribution in each corrected MTR map. The column ‘bin centres’ corresponds to the MTR value and the column ‘counts’ indicates the number of voxels in the MTR map with a value that falls in the bin centered at that MTR value. 
+
 
 # **Preview of the outputs**
 
