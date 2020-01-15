@@ -1,4 +1,4 @@
-
+```
 dt=1.0 #sampling space is 1.0 sec
 N=all_timeseries.shape[1] #number of data points
 t=np.arange(0,N)*dt #set a time axis
@@ -69,3 +69,4 @@ ax.set_xticklabels([0,100,200,300], fontsize=15)
 ax.set_ylabel("Frequency (Hz)", fontsize=20)
 ax.set_xlabel("Time (sec)", fontsize=20)
 plt.tight_layout()
+```
