@@ -1,3 +1,4 @@
+
 dt=1.0 #sampling space is 1.0 sec
 N=all_timeseries.shape[1] #number of data points
 t=np.arange(0,N)*dt #set a time axis
