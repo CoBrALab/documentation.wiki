@@ -61,7 +61,7 @@ for subject in $(ls -d output/* | grep -v References.txt | grep -v QC)
 do
     echo $(basename $subject)
     echo -n $(basename $subject), >> $output
-    for datatype in $subject/surfaces/*lobe_areas*dat $subject/surfaces/*lobe_thickness*dat $subject/surfaces/*lobe_volumes*dat
+    for datatype in $subject/surfaces/*lobe_areas_0mm*dat $subject/surfaces/*lobe_thickness*tlaplace_0mm*dat $subject/surfaces/*lobe_volumes_0mm*dat
     do
       tr -s ' ' < $datatype | tail -n +4 | cut -d " " -f3 | tr '\n' ','
     done | sed 's/,$//g' >> $output
