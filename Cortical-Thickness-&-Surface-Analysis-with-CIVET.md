@@ -83,7 +83,7 @@ If you wish to run CIVET with options different from the default settings, you m
 The recommended default CIVET command for inputs which have been preprocessed by minc-bpipe-library is:
 ```sh
 > CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -granular -run <list of IDS to run>
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -granular -run <list of IDS to run>
 ```
 
 A quick overview of the options:
@@ -113,7 +113,7 @@ For Niagara, CIVET does not integrate into the scheduler, so we need to generate
 ```
 > for file in input/*t1.mnc; do
 echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -granular -run $(basename $file _t1.mnc)
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -granular -run $(basename $file _t1.mnc)
 done > joblist
 ```
 
