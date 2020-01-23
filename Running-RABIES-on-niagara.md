@@ -1,4 +1,6 @@
-First log in on compute canada, and install the singularity image:
+First log in on to compute canada.
+module load singularity
+Install the singularity image:
  "singularity build rabies-0.1.2-dev.sif docker://gabdesgreg/rabies:0.1.2-dev"
 
 Then you can run the singularity container to execute RABIES by calling the newly created singularity image rabies-0.1.2-dev.sif.
