@@ -1,8 +1,11 @@
 First log in on compute canada, and install the singularity image:
-"singularity build rabies-0.1.2-dev.sif docker://gabdesgreg/rabies:0.1.2-dev"
+ "singularity build rabies-0.1.2-dev.sif docker://gabdesgreg/rabies:0.1.2-dev"
+
 Then you can run the singularity container to execute RABIES by calling the newly created singularity image rabies-0.1.2-dev.sif.
+
 The next step is to create a script which will execute rabies as a job on the compute niagara clusters.
 You use the following syntax to write a script (e.g. rabies_singularity_call.sh):
+
 "
 #!/bin/bash
 #SBATCH --time=10:00:00
@@ -15,6 +18,7 @@ singularity run -B /path_to_input_dataset:/nii_inputs:ro \
 --rabies_execution_specifications \
 -p MultiProc
 "
+
 The "-p MultiProc" will activate the option to run the pipeline using the multiple cores available on niagara clusters (80 cores per node, so up to 80 parallel processes). The option #SBATCH --nodes=1 will specify the number of nodes to request.
 You can display the --help message by simply typing "singularity run /path_to_singularity_image/rabies-0.1.2-dev.sif --help", to prepare your RABIES call.
 
