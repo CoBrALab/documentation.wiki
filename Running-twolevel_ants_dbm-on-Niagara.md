@@ -12,7 +12,7 @@ This pipeline uses python and requires a few specific modules, as such you need 
 
 In order to use this pipeline on Niagara, run this **one time**:
 ```
-> module load anaconda3/5.1.0
+> module load cobralab
 > pip install --user tqdm pathos
 ```
 
@@ -35,12 +35,12 @@ Run your mutliplexer:
 
 Load appropriate modules (or add them to a run script, even better!):
 ```sh
-> module load anaconda3/5.1.0 intel/2018.2 gnu-parallel qbatch ANTs/20180814 
+> module load cobralab && module load minc-toolkit ANTs
 ```
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add to your command
 ```
---modelbuild-command ${QUARNTINE_PATH}/twolevel_dbm/niagara-antsMulivariateTemplateConstruction2.sh --cluster=slurm
+--modelbuild-command ${QUARNTINE_PATH}/twolevel_dbm/niagara2-antsMulivariateTemplateConstruction2.sh --cluster=slurm
 ```
 This points the pipeline at the custom template builder and tells it to use SLURM.
 
@@ -48,10 +48,10 @@ You should now have a bash script to run the pipeline:
 ```bash
 #!/bin/bash
 
-module load intel/2018.2 gnu-parallel qbatch ANTs/20180814 anaconda3/5.1.0
+module load cobralab && module load minc-toolkit ANTs
 
-twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara-antsMultivariateTemplateConstruction2.sh \
-	--cluster=slurm --local-threads 1 [possibly other options] 1level input.csv
+twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh \
+	--cluster=slurm  [possibly other options] 1level input.csv
 ```
 
 And run it:
