@@ -40,7 +40,7 @@ Load appropriate modules (or add them to a run script, even better!):
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add to your command
 ```
---modelbuild-command ${QUARNTINE_PATH}/twolevel_dbm/niagara2-antsMulivariateTemplateConstruction2.sh --cluster=slurm
+--modelbuild-command ${QUARNTINE_PATH}/twolevel_dbm/niagara2-antsMulivariateTemplateConstruction2.sh --cluster-type=slurm
 ```
 This points the pipeline at the custom template builder and tells it to use SLURM.
 
@@ -51,7 +51,7 @@ You should now have a bash script to run the pipeline:
 module load cobralab && module load minc-toolkit ANTs
 
 twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh \
-	--cluster=slurm  [possibly other options] 1level input.csv
+	--cluster-type=slurm  [possibly other options] 1level input.csv
 ```
 
 And run it:
