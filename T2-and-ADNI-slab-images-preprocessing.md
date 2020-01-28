@@ -52,7 +52,7 @@ Apply the script this way :
 
 - Here is the loop corresponding to this example : 
 
-`for files in raw-T2/*.mnc ; do echo intrasubject-N4_extract.sh $files T1-n4correct-cutneck/"${files:7:8}".n4correct.cutneckapplyautocrop.mnc Beastmask/"${files:7:8}".n4correct.cutneckapplyautocrop.beastmask.mnc T2-corrected/"${files:7:8}"-T2-corrected.mnc ; done`
+`for files in raw-T2/*.mnc ; do echo data/chamal/projects/gabriel/src/minc-toolkit-extras/t2-slab-preprocess.sh $files T1-n4correct-cutneck/"${files:7:8}".n4correct.cutneckapplyautocrop.mnc Beastmask/"${files:7:8}".n4correct.cutneckapplyautocrop.beastmask.mnc T2-corrected/"${files:7:8}"-T2-corrected.mnc ; done`
 
 - "${files:7:8}"  means : take the characters of your files (defined as raw-T2/*.mnc) from character 7, and for a length of 8 characters, so for us : SUBJECT1 or SUBJECT2.
 
