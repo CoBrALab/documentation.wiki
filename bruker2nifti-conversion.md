@@ -5,4 +5,4 @@ Install bruker2nifti on conda environment from https://github.com/SebastianoF/br
 3. install dependencies: conda install setuptools numpy nibabel SimpleITK
 4. install bruker2nifti: pip install bruker2nifti==1.0.4
 
-Example command call: bruker2nifti -i raw_data/20190807_MCH_MFC_054.UE1 -o raw_nii -qform_code 1 -sform_code 2 -correct_slope -correct_offset -verbose 1
+Example command call: bruker2nifti -i raw_data/20190807_MCH_MFC_054.UE1 -o raw_nii -qform_code 1 -sform_code 1 -correct_slope -correct_offset -verbose 1
