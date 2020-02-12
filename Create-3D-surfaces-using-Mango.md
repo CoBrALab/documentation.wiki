@@ -37,6 +37,17 @@ mango
 ```
 ![](https://user-images.githubusercontent.com/7913859/74372009-debc9700-4da7-11ea-8a1f-080a2f8a5b80.png)
 
-4. Open the first of your label files using the Open tab
+4. Open the first of your label files using the Open tab:
+
+![](https://user-images.githubusercontent.com/7913859/74372381-8b971400-4da8-11ea-80e0-0e34388c420c.png)
+
+5. Under the Image tab, select build surface:
+![](https://user-images.githubusercontent.com/7913859/74372455-a7021f00-4da8-11ea-97e3-1faee794e689.png)
+
+![](https://user-images.githubusercontent.com/7913859/74372458-a8334c00-4da8-11ea-9ffd-f1af4b9ac31c.png)
+
+Click ok, and mango will build a surface.  This may take up to a minute.  After the surface is complete, a new window will pop up displaying the newly created surface.
+
+![](https://user-images.githubusercontent.com/7913859/74372524-c9943800-4da8-11ea-93c7-f74a672d0a97.png)
 
 
