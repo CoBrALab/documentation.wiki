@@ -50,4 +50,17 @@ Click ok, and mango will build a surface.  This may take up to a minute.  After 
 
 ![](https://user-images.githubusercontent.com/7913859/74372524-c9943800-4da8-11ea-93c7-f74a672d0a97.png)
 
+6. In the surface window, use the File tab to export the surface as a .vtk file:
+
+![](https://user-images.githubusercontent.com/7913859/74372662-09f3b600-4da9-11ea-8d62-bd71c9c637c6.png)
+
+7. After exporting, close the image window.  Then repeat steps 4-6 for each label value.  After creating a surface for your final label, build the surface and export to a .vtk file.  Instead of closing the surface and image windows, load in the other surfaces you created using the Shapes -> load from file tab:
+
+![](https://user-images.githubusercontent.com/7913859/74372698-15df7800-4da9-11ea-9ebc-82f1fad40dbe.png)
+
+You should then be able to view all of your newly created surfaces together.
+
+8. For visualization purposes, you can change the colour of each surface by using the 'Material' option:
+
+![](https://user-images.githubusercontent.com/7913859/74372704-17a93b80-4da9-11ea-9b91-9ffde3034619.png)
 
