@@ -3,6 +3,8 @@ Functional MRI (fMRI) is a technique used to study ongoing large-scale neural dy
 fMRI has been initially mainly used in task paradigms where participants undergo scanning while performing a task, and the contrast in BOLD signal during task compared to baseline is evaluated in every voxel through a general linear model (GLM) approach. Yet, in the last 20 years there has been an ever-increasing interest in studying BOLD dynamics during resting-state, termed resting-state fMRI (rs-fMRI). This interest stems largely from the observation that even during rest, distinct brain regions can display coordinated activity over time, termed functional connectivity (FC). Following the initial observation of this phenomenon in the bilateral primary motor cortices by Biswal and colleagues (Biswal et al., 1995), further investigations demonstrated that brain areas tend to group into various reproducible large-scale brain "networks" of coactivated regions (Beckmann et al., 2005; Greicius et al., 2003; Yeo et al., 2011). This observation is believed to reflect distributed integrative systems required for the regulation of complex brain functions(Yeo et al., 2011).
 rs-fMRI FC research is thus aimed at investigating how properties of large-scale brain dynamics inform us about the regulation of brain function, and how these measures of brain dynamics can be developed into phenotypic characterization of individuals’ brain function (Kelly et al., 2012).
 
+![](https://github.com/Gab-D-G/pics/blob/master/7_yeo_networks.png)
+
 ### Main assumptions for the rs-fMRI FC pursuit and its criticisms
 1. the BOLD signal is reflecting underlying neural activity -> it doesn’t always, and it is a constant challenge to distinguish neural from non-neural contributions (a good critical reading on this is (Logothetis 2008))
 2. the identified co-activation patterns across brain regions (i.e. functional connectivity) are reflective of ongoing information processing events relevant for brain function
@@ -22,15 +24,20 @@ After proper preprocessing of the EPI image, we can derive the intensity values 
 
   * Disadvantage: 1-not data-driven: the analysis is concentration only a the single anatomical region which was given a seed 2-’static’ measure of FC: the relationship of two regions is simplified into a single measure of connectivity (see dynamic FC for alternatives)
 
+![](https://github.com/Gab-D-G/pics/blob/master/DMN_Greicius.png)
 ![](https://github.com/Gab-D-G/pics/blob/master/seed_FC_QC.png)
 
 * Whole-brain FC matrix, or ‘connectome’: this technique is an extension of the seed-based FC approach, where instead the whole brain anatomy is parcellated into a set of ROIs, and the pairwise correlation coefficients of every ROIs’ timeseries is computed. This can also be conducted at the voxel timeseries level to obtain a voxelwise instead of a parcellated connectome. The correlations can be represented in a ROI-by-ROI matrix format to give a wholistic view of the brain connectivity (see image attached).
   * Advantages: 1-data-driven 2-wholistic representation of connectivity
   * Downside: 1-the sources of the correlations are hidden (e.g. can’t easily distinguish when confounds are driving the correlations, or can’t confirm whether there is sufficient BOLD signal to derive meaningful measures) 2-bias of the parcellation used 3-’static’ measure of FC: same as seed-based FC
 
+![](https://github.com/Gab-D-G/pics/blob/master/Honey_matrix.png)
+
 * spatial-Independent component analysis (ICA): this approach consists of using ICA, a dimensionality reduction technique, to decompose the variation in BOLD signal across the brain into distinct sources. This technique effectively identifies distinct spatial components that may correspond to neural as well as noise sources. The neural-related components will identified collections of regions that tend to be co-activated together, or ‘brain networks’. Noise-related components (usually >80% of the components) will display distinct characteristics related to motion or non-neural physiological sources (can read (Griffanti et al., 2017) (humans) or (Zerbi et al., 2015) (mice) for more details on the identification of components)
   * Advantages: 1-interpretability is straightforward (looking at spatial maps and their associated timeseries) 2-distinguishes neural sources from noise sources 3-completely data-driven
   * Downside: 1-somewhat ‘static’ measure of connectivity since it only identifies spatial relationships without regards for the temporal structure of the BOLD signal
+
+<img src="https://github.com/Gab-D-G/pics/blob/master/group-ICA_mouse.png" width="600" height="300" />
 
 ## Alternative analysis approaches:
 * co-activation patterns (CAPs) (Liu & Duyn, 2013; Liu et al., 2018) (a recently published toolbox https://www.sciencedirect.com/science/article/pii/S1053811920301087)
