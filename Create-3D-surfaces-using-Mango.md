@@ -64,3 +64,4 @@ You should then be able to view all of your newly created surfaces together.
 
 ![](https://user-images.githubusercontent.com/7913859/74372704-17a93b80-4da9-11ea-9b91-9ffde3034619.png)
 
+These steps describe creating a visual 3D representation of your label files.  Mango does appear to have many other powerful features, feel free to explore at http://ric.uthscsa.edu/mango/.  Also, be sure to credit Mango in any publications by referencing the website.
