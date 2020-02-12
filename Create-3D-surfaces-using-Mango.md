@@ -35,7 +35,7 @@ fsleyes left-hc_fix_1.nii.gz
 module load mango
 mango
 ```
-![](![open_mango](https://user-images.githubusercontent.com/7913859/74372009-debc9700-4da7-11ea-8a1f-080a2f8a5b80.png))
+![](https://user-images.githubusercontent.com/7913859/74372009-debc9700-4da7-11ea-8a1f-080a2f8a5b80.png)
 
 4. Open the first of your label files using the Open tab
 
