@@ -66,3 +66,18 @@ For morpho:
 ```sh
 > mb run --surfaces --voronoi
 ```
+
+# Collecting volumes
+
+``collect_volumes.sh`` is available inside MAGeT once you activate it:
+```sh
+usage: collect_volumes.sh [ label-mapping.csv ] input.mnc [ input2.mnc ... inputN.mnc ]
+```
+
+label mapping is an optional CSV to get names instead of numbers for the output, such as:
+``/project/m/mchakrav/atlases_from_git/hippocampus-subfields/label-names.csv``
+
+Example usage:
+```sh
+> collect_volumes.sh /gpfs/fs0/project/m/mchakrav/atlases_from_git/hippocampus-subfields/label-names.csv output/fusion/majority_vote/*mnc > volumes.csv
+```
