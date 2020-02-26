@@ -12,6 +12,12 @@ confound_regression.py --help
 ```
 The help message should show up with the instructions and options to apply a confound regression.
 <br/>
+You have to activate the RABIES python environment and load ANTs and FSL modules to run the software:
+```bash
+source activate rabies
+module load ANTs FSL
+```
+<br/>
 Example command syntax:
 ```bash
 confound_regression.py /rabies_outputs /output_directory/diagnosis_mot24_WM_CSF_VASC_highpass0.01 \
