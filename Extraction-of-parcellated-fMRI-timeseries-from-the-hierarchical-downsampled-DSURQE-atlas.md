@@ -100,4 +100,49 @@ def extract_timeseries(cleaned_file, atlas_path, out_name, label_filename='/data
         pickle.dump(data_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
     return data_dict
 ```
+Example code to derive a functional connectivity matrix from the parcellated timeseries:
 
+```python
+import numpy as np
+
+sub_timeseries = extract_timeseries('sub_cleaned_bold.nii.gz', 'sub_labels.nii.gz', 'sub_timeseries.pkl', label_filename='/data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchical_downsample/DSURQE_downsample_labels.pkl', ABI_info='/data/chamal/projects/Gabriel_DG/atlases/AllenBrain/structures.csv')
+
+roi_labels=sub_timeseries.keys()
+
+#creating a 2D numpy array of ROI by timeseries
+all_timeseries=[]
+for roi in roi_labels:
+    all_timeseries.append(sub_timeseries[roi])
+all_timeseries=np.asarray(all_timeseries)
+
+#derive the correlation matrix by calculating the pairwise correlation between every ROI timeseries
+FC_matrix=np.corrcoef(all_timeseries)
+
+#visualize the matrix
+import matplotlib.pyplot as plt
+plt.imshow(FC_matrix)
+```
+Using the python_FC_pkg (https://github.com/Gab-D-G/python_FC_pkg):
+
+```python
+from python_FC_pkg import fc_utils
+import numpy as np
+
+sub_timeseries = extract_timeseries('sub_cleaned_bold.nii.gz', 'sub_labels.nii.gz', 'sub_timeseries.pkl', label_filename='/data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchical_downsample/DSURQE_downsample_labels.pkl', ABI_info='/data/chamal/projects/Gabriel_DG/atlases/AllenBrain/structures.csv')
+
+roi_labels=sub_timeseries.keys()
+
+#creating a 2D numpy array of ROI by timeseries
+all_timeseries=[]
+for roi in roi_labels:
+    all_timeseries.append(sub_timeseries[roi])
+all_timeseries=np.asarray(all_timeseries)
+
+#derive the correlation matrix by calculating the pairwise correlation between every ROI timeseries
+FC_vector=fc_utils.get_FC_vector(all_timeseries.T, metric='r')
+FC_matrix=fc_utils.recover_matrix(FC_vector, len(roi_labels))
+
+#visualize the matrix
+import matplotlib.pyplot as plt
+plt.imshow(FC_matrix)
+```
