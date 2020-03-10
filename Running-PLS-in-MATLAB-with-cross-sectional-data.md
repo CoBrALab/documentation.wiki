@@ -2,17 +2,17 @@ For this example, I will be using cross-sectional DBM data (specifically the abs
 
 `for file in ../../../derivatives/MICe_build_model_take2/ASY20190409_processed/*/stats-volumes/*_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2.mnc; do  cp $file minc-orientation-fix/; done`
 
-Pre-MATLAB setup:
-Step 1: convert minc to nifti
+# Pre-MATLAB setup:
+## Step 1: convert minc to nifti
 
-Step 1a: fix orientation of mnc file before converting to nifti
+### Step 1a: fix orientation of mnc file before converting to nifti
 `for file in minc-orientation-fix/*; do minc_modify_header -dinsert "xspace:direction_cosines=1,0,0" $file; minc_modify_header -dinsert "yspace:direction_cosines=0,1,0" $file; minc_modify_header -dinsert "zspace:direction_cosines=0,0,1" $file; done`
 
-Step 1b: convert mnc to nii
+### Step 1b: convert mnc to nii
 
 `for file in minc-orientation-fix/*; do mnc2nii $file; done`
 
-MATLAB script:
+# MATLAB script:
 
 ```
 %% setting up
