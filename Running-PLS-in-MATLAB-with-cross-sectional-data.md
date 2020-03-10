@@ -16,13 +16,11 @@ For this example, I will be using cross-sectional DBM data (specifically the abs
 
 ```
 %% setting up
-% point to path to directory where you will run the PLS
-addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/
-% point to path to directory with PLS tools 
-addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/
-addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nii_tools/
-% point to path to directory where you have the niftis that you will run the PLS on 
-inpath = '/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nifti-jacobians';
+addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory where you will run the PLS
+addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory with PLS tools 
+addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nii_tools/ % point to path to directory with PLS tools 
+inpath = '/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nifti-jacobians' % point to path to directory where you have the niftis that you will run the PLS on 
+
 
 %% MANUALLY IMPORT DATA
 % make sure to import all the columns as 'text' (select 'apply to selection to do this for all the columns)
