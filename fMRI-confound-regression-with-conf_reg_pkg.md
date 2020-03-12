@@ -19,8 +19,10 @@ module load ANTs FSL
 ```
 <br/>
 Example command syntax:
+
 ```bash
 confound_regression.py /rabies_outputs /output_directory/diagnosis_mot24_WM_CSF_VASC_highpass0.01 \
 --commonspace_bold --conf_list WM_signal CSF_signal vascular_signal mot_24 --diagnosis_output --seed_list /seeds/left_retrosplenial.nii.gz /seeds/left_somatosensory.nii.gz --highpass 0.01 \
 -p Linear
+
 ```
