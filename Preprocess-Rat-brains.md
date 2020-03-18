@@ -38,7 +38,9 @@ The ways to use the script are either by file:
 `rat-preprocessing-v3.sh input output`
 
 Example: `rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
+
 Example: `bash rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
+
 Example: `./rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
 
 Its best to submit this to a cluster to do the preprocessing, at the CIC:
