@@ -41,7 +41,7 @@ Example: `rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
 Example: `bash rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
 Example: `./rat-preprocessing-v3.sh rat1_t1.mnc rat1_t1_preproc.mnc`
 
-Its best to submit this to a cluster to do the prepcoressing, at the CIC:
+Its best to submit this to a cluster to do the preprocessing, at the CIC:
 
 ```sh
 for file in /path/to/input/*mnc; do
