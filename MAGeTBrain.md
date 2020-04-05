@@ -47,7 +47,7 @@ input/atlases/labels
 input/atlases/brains
 ```
 
-Populate your ``subjects/brains/`` directory with subject MINC files. Choose a representative subset of ~21 subjects to **also** place in ``templates/brains/``. Representative is ideally over the range of anatomical variability, but can also be random, or stratified for age/sex/diagnosis. It is **strongly recommended** to use extracted brains as inputs. If segmenting the Cerebellum, be very careful that none of it is cut off by brain extraction.
+Populate your ``subjects/brains/`` directory with subject MINC files. Choose a representative subset of ~21 subjects to **also** place in ``templates/brains/``. Representative is ideally over the range of anatomical variability, but can also be random, or stratified for age/sex/diagnosis. It is **strongly recommended** to use extracted brains as inputs. If segmenting the Cerebellum, be very careful that none of it is cut off by brain extraction. The ``*.n4correct.cutneckapplyautocrop.beastextract.mnc`` files from ``minc-bpipe-library`` are the best choice for inputs.
 
 You will also need to supply atlases and labels, which are manually labelled brains used as the ground truth. CoBrALab provides a number of atlases available at https://github.com/cobralab/atlases, which are available locally at: ``/project/m/mchakrav/atlases_from_git``. Copy your atlas brains into ``atlases/brains/`` and your labels into ``atlases/labels/``. Naming for atlases must be of the form ``atlases/brains/<basename>.mnc`` with a paired ``atlases/labels/<basename>_labels.mnc``.
 
