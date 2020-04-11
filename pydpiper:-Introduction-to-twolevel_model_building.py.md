@@ -20,7 +20,7 @@ Make a script for the run in the directory. Here is an example:
 module load anaconda/5.1.0-python3 minc-toolkit/1.9.17 minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
 
 twolevel_model_building.py --verbose --pipeline-name=whateveryouwant \
---csv-file mnc-list.csv
+--csv-file mnc-list.csv --resolution 0.1
 ```
 ``twolevel_model_building.py`` is the program that runs the pipeline. Type ``twolevel_model_building.py --help`` to get options for the command. "Verbose" means the terminal will talk to you as the cluster crunches through the steps of the pipeline for instance.
 
