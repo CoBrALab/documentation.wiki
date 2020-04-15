@@ -12,7 +12,7 @@ To process multiple files, use a for-loop the run script itself over multiple fi
 
 ```sh
 for file in /path/to/converted/scans/*.mnc; do 
-mouse-preprocessing-v2.sh $file /path/to/save/preprocessed/$(basename $file)
+	echo mouse-preprocessing-v2.sh $file /path/to/save/preprocessed/$(basename $file) | qbatch --ppj 4 -
 done
 ```
 
@@ -24,41 +24,3 @@ This one script/new tool does the following in one step:
 - denoising
 - quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that)  
 - bias field calculation and correction (corrects intensity difference due to magnetic field inhomogeneities)
-
-For an example:
-
-```sh
-#!/bin/bash
-#For preprocessing
-#Run with /data/chamal/projects/dan/bin/prepro in folder where you want the conversion to happen
-
-#loads minc toolkit and necessary commands
-module load minc-toolkit
-module load minc-toolkit-extras
-
-
-#makes a directory for processed mncs
-mkdir processedmncs
-
-
-#for loop calling the omni mouse processing tool which switches two axes, 
-# flips left-right, strips coordinates, denoises, registers to atlas and using the mask to do bias-field correction
-
-for file in *.mnc; do mouse-preprocessing-v2.sh $file ./processedmncs/$(basename $file); done
-
-#make a directory for created masks
-mkdir masks
-
-
-#put all masks in the new mask folder (just to separate them from the actual scans)
-mv ./processedmncs/*mask.mnc ./masks
-
-
-#make a directory to stuff the old/unprocessed mncs into
-mkdir unprocessedmncs
-
-
-#move the unprocessed mncs into this folder for clean-up
-mv ./*.mnc ./unprocessedmncs
-
-```
