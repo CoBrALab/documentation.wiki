@@ -2,7 +2,7 @@ So you've got some scans from the Bruker 7T magnet here at the CIC and want to u
 
 It is good practice to make separate copies of your raw data in a different conversion/preprocessing directory before beginning. Don’t work with the only copies of scans you have as you may lose/alter them irreversibly.
 
-This new flow replaces the old derp (Dan’s elegant and rapid preprocessing) script. Conversion to minc and the rest of the preprocessing are now separate tools. This page is only for conversion to DICOM, see "Mouse Scan Preprocessing" for the rest of the preprocessing steps.
+Conversion to minc and the rest of the preprocessing are now separate tools. This page is only for conversion to DICOM, see "Mouse Scan Preprocessing" for the rest of the preprocessing steps.
 
 DICOMs can be converted easily into mincs by using the `dcm2mnc` command. It requires the modules `minc-toolkit` and `minc-toolkit-extras` pre-loaded into your terminal. Here's the command general format
 
@@ -13,10 +13,10 @@ For example:
 `dcm2mnc -usecoordinates -dname '' -fname '%N' ./* .`
 
 * usecoordinates option should always be on for us, something to do with DICOM format having wrong spatial information in our setup
-* “./*” looks for any folders that look like DICOMs at the current location
-* “.” says dump the mnc files here
-* -dname ‘’ gets rid of the default output of putting each minc file in it’s own directory (super annoying)
-* -fname ‘%N’ makes the converter name each output mnc file with just the patient name, instead of super long default naming pattern. I give a different patient name for each timepoint, so I can afford to cut down the info this much.
+* ``./*`` looks for any folders that look like DICOMs at the current location
+* ``.`` says dump the mnc files here
+* ``-dname ''`` gets rid of the default output of putting each minc file in it’s own directory (super annoying)
+* ``-fname '%N'`` makes the converter name each output mnc file with just the patient name, instead of super long default naming pattern. I give a different patient name for each time point, so I can afford to cut down the info this much.
 
 Notes: 
 * dcm2mnc can also take full/absolute directory paths
