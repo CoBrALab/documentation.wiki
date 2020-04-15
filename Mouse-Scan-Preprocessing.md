@@ -6,7 +6,7 @@ You have minc files from scans acquired here at the CIC, and have already genera
 ## `mouse-preprocessing-v2.sh`
 Having the modules `minc-toolkit` and `minc-toolkit-extras` loaded is required to start.
 
-`mouse-preprocessing-v2.sh <filename to preprocess> <filename to save preprocessed minc>
+`mouse-preprocessing-v2.sh <filename to preprocess> <filename to save preprocessed minc>`
 
 To process multiple files, use a for-loop the run script itself over multiple files. For example:
 
