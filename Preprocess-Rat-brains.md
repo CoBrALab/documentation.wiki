@@ -15,22 +15,19 @@ First, have your rat brains in MINC.
 
 ## Preprocessing
 
-Use the mouse preprocessing script from minc-toolkit-extras:
-https://github.com/CoBrALab/minc-toolkit-extras/blob/master/rat-preprocessing-v3.sh
-
 ### Niagara
 
 Load the modules:
 
 ```
 > module load cobralab
-> module load minc-toolkit ANTs
+> module load minc-toolkit ANTs minc-toolkit-extras
 ```
 
 ### CIC
 
 ```
-> module load minc-toolkit ANTs qbatch
+> module load minc-toolkit minc-toolkit-extras ANTs qbatch
 ```
 
 The ways to use the script are either by file:
