@@ -16,37 +16,37 @@ Here is the command:
 
 `antsRegistrationSyN.sh -d 3 -f <template> -m <model> -o model_to_template -j 1 -p f`
 
--d 3 signifies the images are 3 dimensional
+`-d 3 signifies the images are 3 dimensional`
 
--f means your template is the fixed image
+`-f means your template is the fixed image`
 
--m means your model is the moving image
+`-m means your model is the moving image`
 
 --Bonus mini-lesson: In my case, the model is much higher resolution than my template (40microns vs 70microns). By using the lower resolution image as the fixed image, we are conserving computation time, which should be fine for a mask. In theory you could also reverse the fixed and model images and then apply the inverse of the transform in Step 2, but for simplicity and to avoid waste, we will do it this way.--
 
--o means the outputs will have the prefix "model_to_template"
+`-o means the outputs will have the prefix "model_to_template"`
 
--j means the registration will use histogram matching
+`-j means the registration will use histogram matching`
 
--p means the precision will be a float
+`-p means the precision will be a float`
 
 Step 2: Apply the transformations garnered from Step 1 to the mask so it is fits the template
 Command:
 
 `ansApplyTransforms -d 3 -i <mask> -o mask_on_template.nii -t model_to_template1Warp.nii.gz -t model_to_template0GenericAffine.mat -n GenericLabel --verbose -r <template>`
 
--d signifies the images are 3 dimensional
+`-d signifies the images are 3 dimensional`
 
--i is the input mask
+`-i is the input mask`
 
 -o is the name of the output file, which will be the mask on the template.
 
--t are your transform files
+`-t are your transform files`
 
--n the interpolator used will be Generic Label, which is the best interpolator for discrete data (added by the venerable Gabriel A. Devenyi) 
+`-n the interpolator used will be Generic Label, which is the best interpolator for discrete data (added by the venerable Gabriel A. Devenyi) `
 
---verbose provides terminal outputs
+`--verbose provides terminal outputs`
 
--r is your reference image.
+`-r is your reference image.`
 
 Once you have run both of these you can use convert the output, mask_on_template.nii, to a mnc with nii2mnc and use this in your statistical analyses.
