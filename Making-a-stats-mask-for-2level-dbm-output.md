@@ -39,7 +39,7 @@ Command:
 
 `-i is the input mask`
 
--o is the name of the output file, which will be the mask on the template.
+`-o is the name of the output file, which will be the mask on the template.`
 
 `-t are your transform files`
 
