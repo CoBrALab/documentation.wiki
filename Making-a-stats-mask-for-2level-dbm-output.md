@@ -15,6 +15,7 @@ Step 1: Register your model to your template.
 Here is the command:
 
 `antsRegistrationSyN.sh -d 3 -f <template> -m <model> -o model_to_template -j 1 -p f`
+
 -d 3 signifies the images are 3 dimensional
 -f means your template is the fixed image
 -m means your model is the moving image
@@ -27,6 +28,7 @@ Step 2: Apply the transformations garnered from Step 1 to the mask so it is fits
 Command:
 
 `ansApplyTransforms -d 3 -i <mask> -o mask_on_template.nii -t model_to_template1Warp.nii.gz -t model_to_template0GenericAffine.mat -n GenericLabel --verbose -r <template>`
+
 -d signifies the images are 3 dimensional
 -i is the input mask
 -o is the name of the output file, which will be the mask on the template.
