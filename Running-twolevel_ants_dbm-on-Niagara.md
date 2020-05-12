@@ -38,7 +38,9 @@ Load appropriate modules (or add them to a run script, even better!):
 > module load cobralab && module load minc-toolkit ANTs
 ```
 Get a copy of the twolevel GitHub directory 
-```git clone https://github.com/CoBrALab/twolevel_ants_dbm.git```
+```sh
+> git clone https://github.com/CoBrALab/twolevel_ants_dbm.git
+```
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add to your command
 ```
