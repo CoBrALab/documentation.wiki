@@ -37,6 +37,8 @@ Load appropriate modules (or add them to a run script, even better!):
 ```sh
 > module load cobralab && module load minc-toolkit ANTs
 ```
+Get a copy of the twolevel GitHub directory 
+```git clone https://github.com/CoBrALab/twolevel_ants_dbm.git```
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add to your command
 ```
@@ -59,3 +61,4 @@ And run it:
 > bash my-dbm-run-script.sh
 ```
 
+Note: when creating the csv file to run the 2level, each row is a subject and each column is the timepoint, such that each cell is the nifti filename for that subject at that timepoint.
