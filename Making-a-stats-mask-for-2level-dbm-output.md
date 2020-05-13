@@ -35,7 +35,7 @@ Here is the command:
 Step 2: Apply the transformations garnered from Step 1 to the mask so it is fits the template
 Command:
 
-`ansApplyTransforms -d 3 -i <mask> -o mask_on_template.nii -t model_to_template1Warp.nii.gz -t model_to_template0GenericAffine.mat -n GenericLabel --verbose -r <template>`
+`antsApplyTransforms -d 3 -i <mask> -o mask_on_template.nii -t model_to_template1Warp.nii.gz -t model_to_template0GenericAffine.mat -n GenericLabel --verbose -r <template>`
 
 `-d` signifies the images are 3 dimensional
 
