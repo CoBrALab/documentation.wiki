@@ -1,6 +1,61 @@
 After processing your MRI data you may be wondering to yourself, what is the most appropriate statistical model to explain the variance in my data?
 
-Here I will go through the steps necessary to compare models based on best fit of the data. For example, if you have longitudinal data and are unsure how to fit the effect of time, you may want to compare a linear to a quadratic fit.  
+Here I will go through the steps necessary to compare models based on best fit of the data. For example, if you have longitudinal data and are unsure how to fit the effect of time, you may want to compare a linear to a quadratic fit (old example). Alternatively, you could compare two models with varying complexity, as in the first example. The preferred method implements the AIC as described first, but the older method is included at the bottom as well. 
+
+### AIC 
+Here we compare one model that interacts timepoint (age) and treatment including sex as a covariate with a second model that interacts age, sex, and treatment.  
+
+You will need to load the following libraries in R:
+```R
+> library(RMINC)
+> library(lme4)
+```
+
+First define a function to calculate AIC: 
+
+```R
+AIC_summary <-
+  function(mmod)
+    c(RMINC:::fixef_summary(mmod), AIC = extractAIC(mmod)[2])
+```
+
+Then, run both of the models you are interested in comparing. 
+
+```R
+mlm <-
+  mincLmer(jacobians ~ Treatment * age + Sex + (1|ID)
+          , data = data
+          , summary_type = AIC_summary)
+mlm2 <-
+  mincLmer(jacobians ~ Treatment * age * Sex + (1|ID)
+          , data = data
+          , summary_type = AIC_summary)
+```
+
+When they have run completely, write the AIC columns to minc files thus:
+
+```R
+mincWriteVolume(mlm, “model1_AIC.mnc”, column = ‘AIC’)
+mincWriteVolume(mlm2, “model2_AIC.mnc”, column = ‘AIC’)
+```
+
+Then, open a terminal and load minc-toolkit
+
+In your terminal, type: 
+
+```minccalc -expression 'A[0]<A[1]?1:2' model1_AIC.mnc model2_AIC.mnc winnermap.mnc```
+
+In this expression, A[0] is the first .mnc file you enter (model1_AIC.mnc). A[1] is the second (model2_AIC.mnc). This expression will compare A[0] to A[1] at each voxel and create an output mnc (winnermap.mnc) showing at each voxel which model is better. For AIC, a smaller value indicates a better model. If A[0] is less (better) than A[1], that voxel receives a value of 1. If not, that voxel receives a value of 2. Then, we can Display winnermap. 
+
+```Display winnermap.mnc```
+
+![winnermap](https://user-images.githubusercontent.com/43609456/82259149-1b5cd900-9929-11ea-8517-efb98f5d0ba3.png)
+
+Areas that are black indicate model1 is a better fit. Areas that are white indicate model2 is a better fit.
+
+ In some cases it may be obvious which model is better, but in this example both maps account for a fairly equal amount of the image. Two things can help you decide which model to end up using. First: pay attention to areas that may be subject to motion artefacts, for example dorsal, posterior areas. Second: check if one model is more symmetrical. In this case, I chose model 1. 
+
+### Old Comparison method (still valid)
 
 You will need to load the following libraries in R:
 ```R
