@@ -5,6 +5,7 @@ Niagara has an extensive [library of software](https://docs.computecanada.ca/wik
 The CoBrA lab has its own set of software you can use through the same "modules" system. Here's how you can get access to it: 
 
 1. ``cp /project/m/mchakrav/bashrc-template ~/.bashrc``
+You may get a warning that you are overwriting a file, this is okay and expected, select yes.
 2. ``source ~/.bashrc``
 3. ``ln -s $SCRATCH ~/scratch``
 
