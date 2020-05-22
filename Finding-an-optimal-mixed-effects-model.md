@@ -57,6 +57,45 @@ Areas that are black indicate model1 is a better fit. Areas that are white indic
 
  In some cases it may be obvious which model is better, but in this example both maps account for a fairly equal amount of the image. Two things can help you decide which model to end up using. First: pay attention to areas that may be subject to motion artefacts, for example dorsal, posterior areas. Second: check if one model is more symmetrical. In this case, I chose model 1. 
 
+### Running AIC on linear models
+
+If you are simply working with a linear model, and not a linear mixed effects model, you can do the following:
+First run your two models and store them as model1 and model 2:
+```
+model1 = mincLm(rel_jac_overall ~ new_groups*sex,filtered.data, mask=votedmask)
+model2 = mincLm(rel_jac_overall ~ new_groups+sex,filtered.data, mask=votedmask)
+```
+Then you can run `compare_models` to compare the two models using AIC:
+
+`model_comparison = compare_models(model1, model2, metric=AICc)`
+The output looks as follows, where the first column is the AIC for the first model (for each voxel), and the second column corresponds to the second model:
+
+```
+model_comparison
+model_comparison matrix, showing  6  of  24749075  rows, and  2  of  2 columns
+print more by supplying n and width to the print function
+showing models:
+showing models:
+1: rel_jac_overall ~ new_groups * sex
+2: rel_jac_overall ~ new_groups + sex
+         [,1]     [,2]
+[1,] 6.189573 8.285714
+[2,] 6.189573 8.285714
+[3,] 6.189573 8.285714
+[4,] 6.189573 8.285714
+[5,] 6.189573 8.285714
+[6,] 6.189573 8.285714
+```
+If you want the AIC map for each model you can store model_comparison[,1] or model_comparison[,2] as minc files:
+`mincWriteVolume(buffer=model_comp[,1], output.filename = "AIC_model1.mnc", like.filename = "your_nlin3_average.mnc")`
+
+Alternatively, if you want a map as the one described for the lmer method, you can run the following line:
+
+`winner = apply(compare_models(model1,model2), 1, which.min)`
+
+As above, areas in black will be best explained by model 1, and areas in white are best explained by model 2.
+
+
 ### Old Comparison method (still valid)
 
 You will need to load the following libraries in R:
@@ -100,3 +139,5 @@ Finally, you will use Display to overlay your model_comp_lin_vs_quad.mnc file ov
 <a href="https://ibb.co/gTzqj7"><img src="https://preview.ibb.co/fofKcS/cohort4.png" alt="cohort4" border="0"></a>
 
 Here I have set my q-value threshold to 0.05. Areas in white/color are areas in which the more complex model (i.e. quadratic) better fits the data. 
+
+
