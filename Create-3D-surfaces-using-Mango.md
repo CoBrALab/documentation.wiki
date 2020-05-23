@@ -65,3 +65,37 @@ You should then be able to view all of your newly created surfaces together.
 ![](https://user-images.githubusercontent.com/7913859/74372704-17a93b80-4da9-11ea-9b91-9ffde3034619.png)
 
 These steps describe creating a visual 3D representation of your label files.  Mango does appear to have many other powerful features, feel free to explore at http://ric.uthscsa.edu/mango/.  Also, be sure to credit Mango in any publications by referencing the website.
+
+## Using the command line to create surfaces
+(Mango v3.5 and above)
+
+1. Open Mango (step 3 - previous section)
+
+2. Go to **options** -> select **install utilities**.    
+   Click **install**. Once installed, click OK.
+
+3. Go to options -> script manager.
+ 
+![Screen Shot 2020-05-23 at 7 10 22 PM](https://user-images.githubusercontent.com/54685871/82742248-b38fff00-9d29-11ea-8cd8-2816f204aca4.png)
+
+4. Include the following code. 
+
+    `m_SurfMan_result = m_VolMan_manager.buildSurface(`
+    `50,True,True,False,True,2.0,3,1.0,1.0,1.0,True,0.2,44.0,1)`
+
+    `m_VolMan_manager.surfaceManager.exportTo(`
+    `m_VolMan_manager.makeFilename(".vtk"),"VTK",None,`
+    `"Allow line breaks=false,Include normals=false")`
+   
+   Note: the output file type in this case is .vtk. You may use other formats such as .surf.gii
+
+5. Name your script (e.g. make_surface) and click save.
+
+![Screen Shot 2020-05-23 at 6 44 17 PM](https://user-images.githubusercontent.com/54685871/82742258-d3272780-9d29-11ea-8120-208439da2499.png)
+
+6. In the command line, enter:
+    `mango-script "make_surface" input.nii`
+   This should give a .vtk file as the output.
+
+   For example: `mango-script "make_surface" HAD0064_labels.nii` would give the output file `HAD0064_labels.vtk`
+
