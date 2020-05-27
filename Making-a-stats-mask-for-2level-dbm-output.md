@@ -52,3 +52,24 @@ Command:
 `-r` is your reference image.
 
 Once you have run both of these you can use convert the output, mask_on_template.nii, to a mnc with nii2mnc and use this in your statistical analyses.
+
+## Checking your mask
+
+View your mask on your template average.
+
+`Display <template.mnc> -label mask_on_template.mnc`
+
+Switch the background image to greyscale. 
+
+If your mask seems to fall over the edge a bit, like the example, you may need to erode it. 
+
+![image](https://user-images.githubusercontent.com/43609456/83078981-d29fd100-a048-11ea-8bd9-ff3b6217240c.png)
+
+In the terminal, type:
+`mincmorph -erosion mask_on_template.mnc eroded_mask.mnc`
+
+This will perform a single erosion on the mask and output the file eroded_mask.mnc. 
+
+You can then display this the same way and visually compare the results!
+
+![image](https://user-images.githubusercontent.com/43609456/83079190-4c37bf00-a049-11ea-8927-74ae47f3785a.png)
