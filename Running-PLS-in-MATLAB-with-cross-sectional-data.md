@@ -1,4 +1,4 @@
-For this example, I will be using cross-sectional DBM data (specifically the absolute Jacobian mnc file)
+For this example, I will be using cross-sectional DBM data (ie: the overall, as opposed to the resampled, Jacobian), specifically the absolute Jacobian mnc file (as opposed to the relative one).
 
 `for file in ../../../derivatives/MICe_build_model_take2/ASY20190409_processed/*/stats-volumes/*_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2.mnc; do  cp $file minc-orientation-fix/; done`
 
