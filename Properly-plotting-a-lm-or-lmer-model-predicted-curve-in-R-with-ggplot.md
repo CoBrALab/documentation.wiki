@@ -40,3 +40,5 @@ ggplot(data = data, aes(y=gmvolume,x=age, color=sex, group=sex, fill=sex)) +
 ```
 
 While this example is done for a lmer call, the lm method is exactly the same.
+
+![gm-age-sex](https://user-images.githubusercontent.com/3001850/86493360-4071a380-bd3f-11ea-8667-da98a06fdfc0.png)
