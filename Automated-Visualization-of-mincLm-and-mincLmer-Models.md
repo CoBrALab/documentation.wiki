@@ -42,6 +42,7 @@ for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
   upperthreshold = round(ifelse(is.na(thresholds["0.01",predictor]), max(c(max(mincArray(model, predictor)),abs(min(mincArray(model, predictor))))), thresholds["0.01",predictor]),digits=2)
   # Here is the plotting code, we do all three slice directions in one figure. This was optimized for a human brain, you may need to
   # adjust the nrow and ncol to get exactly the figure you want
+  # You will also need to adjust the anatVol low and high values to correspond to good thresholds for your template
   sliceSeries(nrow = 5, ncol = 2, dimension = 2, begin = dim2_begin, end = dim2_end) %>%  
     anatomy(anatVol, low=1, high=5.9) %>%
     addtitle("Coronal") %>%
