@@ -76,4 +76,49 @@ for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
   #dev.off()
 }
 ```
-Example output
+
+## Multiple figures
+
+Here, we adjust the code to generate three figures, one for each view:
+```R
+
+for (predictor in dimnames(thresholds)[[2]][-1]) {
+
+  #We use a tryCatch here to keep going if there's some kind of error in a an individual plot
+  tryCatch({
+  #Here, we extract the thresholds from the code, and clip them to 2 digits, otherwise the plotting doesn't look good
+  lowerthreshold = round(thresholds["0.05",predictor],digits=2)
+  #Sometimes, there isn't an 0.01 threshold, when thats the case, we use the max instead, be careful to read the threshold array printed above
+  upperthreshold = round(ifelse(is.na(thresholds["0.01",predictor]), max(c(max(mincArray(model, predictor)),abs(min(mincArray(model, predictor))))), thresholds["0.01",predictor]),digits=2)
+  #svg(paste0("results/",jacobian,"_",predictor,"_coronal.svg"), height = 3.1, width = 4)
+  sliceSeries(nrow = 5, ncol= 6, begin = dim2_begin, end = dim2_end, dimension = 2) %>%  #slice sequence to display stats
+    anatomy(anatVol, low=1, high=5.9) %>%
+    overlay(mincArray(model, predictor),     # specify which column of the mincLM model
+            low=lowerthreshold, high=upperthreshold, symmetric = T, alpha=0.6) %>%       # t score range; symmetric = T means show positive and negative t values
+    legend(predictor) %>%
+    contourSliceIndicator(anatVol, c(1.8, 2), slice=125) %>%
+    draw()
+  #dev.off()
+
+  #svg(paste0("results/",jacobian,"_",predictor,"_sagittal.svg"), height = 3.1, width = 4)
+  sliceSeries(nrow = 5, ncol= 5, begin = dim1_begin, end = dim1_end, dimension = 1) %>%  #slice sequence to display stats
+    anatomy(anatVol, low=1, high=5.9) %>%
+    overlay(mincArray(model, predictor),     # specify which column of the mincLM model
+            low=lowerthreshold, high=upperthreshold, symmetric = T, alpha=0.6) %>%       # t score range; symmetric = T means show positive and negative t values
+    contourSliceIndicator(anatVol, c(1.8, 2), slice=125) %>%
+    legend(predictor) %>%
+    draw()
+  #dev.off()
+
+  #svg(paste0("results/",jacobian,"_",predictor,"_axial.svg"), height = 3.1, width = 4)
+  sliceSeries(nrow = 4, ncol= 6, begin = dim3_begin, end = dim3_end, dimension = 3) %>%  #slice sequence to display stats
+    anatomy(anatVol, low=1, high=5.9) %>%
+    overlay(mincArray(model, predictor),     # specify which column of the mincLM model
+            low=lowerthreshold, high=upperthreshold, symmetric = T, alpha=0.6) %>%       # t score range; symmetric = T means show positive and negative t values
+    legend(predictor) %>%
+    contourSliceIndicator(anatVol, c(1.8, 2), slice=125) %>%
+    draw()
+  #dev.off()
+     }, error=function(e){cat("ERROR :",conditionMessage(e), "\n")})
+}
+```
