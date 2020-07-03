@@ -30,6 +30,9 @@ dim2_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim2"])
 dim3_begin <- min(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
 dim3_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
 
+# If your model is instead a mincLm, you need to use this loop command
+# #for (predictor in dimnames(thresholds)[[2]][c(-1,-2)]) {
+
 for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
  
   #If you want to save this to a file, uncomment next line
