@@ -1,0 +1,72 @@
+Here you can find some example code which produces automatic figures from a model:
+
+Here, we assume you have a dataframe `data` which contains all your information
+
+```R
+library(grid)
+library(tidyverse)
+library(MRIcrotome)
+library(RMINC)
+library(magrittr) #to be able to use "%>%"
+
+## HERE GOES CODE TO SETUP DATAFRAME ETC ##
+
+anatVol <- mincArray(mincGetVolume("template.mnc"))
+averagemask <- mincArray(mincGetVolume("ask.mnc"))
+
+model = mincLmer(relative ~ ns(age,2)*sex + (1|subject) + (1|dataset), data = data, mask = "mask.mnc", parallel = c("local",20))
+model = mincLmerEstimateDF(model)
+thresholds = attr(mincFDR(model), "thresholds")
+print(thresholds)
+
+#Here we figure out the extent of the mask, so we can use it to limit
+# the FOV
+# You may want to adjust these slighty buy adding/subtracting, so you don't
+# quite go to the edge of the mask
+dim1_begin <- min(which(averagemask == 1, arr.ind=TRUE)[,"dim1"])
+dim1_end <-max(which(averagemask == 1, arr.ind=TRUE)[,"dim1"])
+dim2_begin <- min(which(averagemask == 1, arr.ind=TRUE)[,"dim2"])
+dim2_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim2"])
+dim3_begin <- min(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
+dim3_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
+
+for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
+ 
+  #If you want to save this to a file, uncomment next line
+  #svg(paste0("results/human_",jacobian,"_",predictor,".svg"), height = 3.1, width = 4)
+  #We use a tryCatch here to keep going if there's some kind of error in a an individual plot
+  tryCatch({
+  #Here, we extract the thresholds from the code, and clip them to 2 digits, otherwise the plotting doesn't look good
+  lowerthreshold = round(thresholds["0.05",predictor],digits=2)
+  #Sometimes, there isn't an 0.01 threshold, when thats the case, we use the max instead, be careful to read the threshold array printed above
+  upperthreshold = round(ifelse(is.na(thresholds["0.01",predictor]), max(c(max(mincArray(model, predictor)),abs(min(mincArray(model, predictor))))), thresholds["0.01",predictor]),digits=2)
+  # Here is the plotting code, we do all three slice directions in one figure. This was optimized for a human brain, you may need to
+  # adjust the nrow and ncol to get exactly the figure you want
+  sliceSeries(nrow = 5, ncol = 2, dimension = 2, begin = dim2_begin, end = dim2_end) %>%  
+    anatomy(anatVol, low=1, high=5.9) %>%
+    addtitle("Coronal") %>%
+    overlay(mincArray(model, predictor),
+      low=lowerthreshold, 
+      high=upperthreshold, 
+      symmetric = T, alpha=0.6) %>%
+    sliceSeries(nrow = 6, ncol= 2, dimension = 1, begin = dim1_begin, end = dim1_end) %>%  
+    anatomy(anatVol, low=1, high=5.9) %>%
+    addtitle("Sagittal") %>%
+    overlay(mincArray(model, predictor),   
+      low=lowerthreshold,
+      high=upperthreshold,
+      symmetric = T, alpha=0.6) %>%
+    sliceSeries(nrow = 5, ncol= 2, dimension = 3, begin = dim3_begin, end = dim3_end) %>% 
+    anatomy(anatVol, low=1, high=5.9) %>%
+    addtitle("Axial") %>%
+    overlay(mincArray(model, predictor),
+      low=lowerthreshold,
+      high=upperthreshold,
+      symmetric = T, alpha=0.6) %>%
+    legend(predictor) %>%
+    draw()}, error=function(e){cat("ERROR :",conditionMessage(e), "\n")})
+  #If you are saving to file, also uncomment this
+  #dev.off()
+}
+
+```
