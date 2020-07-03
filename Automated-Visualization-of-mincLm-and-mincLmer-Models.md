@@ -1,6 +1,9 @@
-Here you can find some example code which produces automatic figures from a model:
+Here you can find some example code which produces automatic figures from a model, in the below example, the code will produce a unified
+figure for each predictor, showing a triplanar view:
 
-Here, we assume you have a dataframe `data` which contains all your information
+![human_relative_tvalue-age](https://user-images.githubusercontent.com/3001850/86491964-69dc0080-bd3a-11ea-9260-c691532a20fe.png)
+
+Here, we assume you have a dataframe `data` which contains all your information.
 
 ```R
 library(grid)
@@ -72,5 +75,5 @@ for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
   #If you are saving to file, also uncomment this
   #dev.off()
 }
-
 ```
+Example output
