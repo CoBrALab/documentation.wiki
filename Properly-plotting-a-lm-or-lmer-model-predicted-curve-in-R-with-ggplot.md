@@ -15,7 +15,9 @@ of the population.
 In the below example, we run a model for total GM volume of subject brains, with a spline age effect
 a sex effect, a covariate of total brain volume, and random effects of field strength and subject.
 When generating an Effects output, we stratify for sex, and generate an age prediction every 1 year
-(the default sampling is too sparse)
+(the default sampling is too sparse). The resulting prediction curve will be for the mean brain volume
+of the population subject, since it is not included in the `Effect` stratification call, similarly for
+random effects.
 
 The `Effect` output contains the confidence interval for the prediction, so we can plot proper bounds.
 
