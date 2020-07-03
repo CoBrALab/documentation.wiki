@@ -33,6 +33,8 @@ dim2_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim2"])
 dim3_begin <- min(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
 dim3_end <- max(which(averagemask == 1, arr.ind=TRUE)[,"dim3"])
 
+jacobian="relative"
+
 # If your model is instead a mincLm, you need to use this loop command
 # #for (predictor in dimnames(thresholds)[[2]][c(-1,-2)]) {
 
@@ -81,6 +83,7 @@ for (predictor in dimnames(thresholds)[[2]][c(-1)]) {
 
 Here, we adjust the code to generate three figures, one for each view:
 ```R
+jacobian="relative"
 
 for (predictor in dimnames(thresholds)[[2]][-1]) {
 
@@ -122,3 +125,7 @@ for (predictor in dimnames(thresholds)[[2]][-1]) {
      }, error=function(e){cat("ERROR :",conditionMessage(e), "\n")})
 }
 ```
+
+![rel_jacobian_tvalue-sex_cherylF_sagittal](https://user-images.githubusercontent.com/3001850/86492160-3352b580-bd3b-11ea-9f29-d284ab105e08.png)
+![rel_jacobian_tvalue-sex_cherylF_coronal](https://user-images.githubusercontent.com/3001850/86492161-33eb4c00-bd3b-11ea-9ee3-5f01be8edf59.png)
+![rel_jacobian_tvalue-sex_cherylF_axial](https://user-images.githubusercontent.com/3001850/86492162-33eb4c00-bd3b-11ea-8437-8273bc6b201f.png)
