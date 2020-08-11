@@ -17,7 +17,9 @@ See the following MT manual for a more detailed explanation of the principles be
 
 The total acquisition time is ~30 minutes. It may be possible to replace the proton-density acquisition with a T2-weighted acquisition. Mice can be anesthetized according to standard protocol. Acquisitions can be performed using the room-temperature coil or CryoProbe - if using the CryoProbe, there will be signal drop-off in the ventral regions of the brain so the two EPI acquisitions are absolutely necessary in order to partially correct for this. If the room-temperature coil is used, there are minor variations in field strength (10% change in MTR) so the EPI acquisitions are still recommended.
 
-The necessary sequences for the above acquisitions are all developed and present on the animal facility scanner (sequence names will be added soon). To perform the B1 field mapping using a 120 degree flip angle, simply use the same sequence as for the 60 degrees and adjust the flip angle by manually setting the attenuation.
+The necessary sequences for the above acquisitions are all developed and present on the animal facility scanner. The PV5 sequences are in the folder MCH_mouse. The MT pulse sequence is called MTw-flash, this one uses the optimized cryocoil parameters. The sequence MTw-flash-nrmcoil uses the original room-temp coil parameters. The proton density sequence is called Pdw-flash. The B1 sequence is called B1map_SE_EPI(60flip).  
+
+To perform the B1 field mapping using a 120 degree flip angle, clone the 60 degree acquisition then adjust the flip angle by manually setting the attenuation (usually requires decreasing the attenuation by ~6dB), finally run the acquisition using GOP instead if the traffic light. Note that cloning the 60 degree scan is necessary, don't create a new scan!! 
 
 # **Image Processing**
 
