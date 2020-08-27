@@ -4,7 +4,7 @@ Here I will go through the steps necessary to compare models based on best fit o
 
 ### AIC 
 
-Here we compare one model that interacts timepoint (age) and treatment including sex as a covariate with a second model that interacts age, sex, and treatment.  
+Here we compare one model that interacts timepoint (age) and treatment including sex as a covariate with a second model that interacts age, sex, and treatment. While this example is written for ``mincLmer``, it applies mostly the same for ``vertexLmer`` or ``anatLmer``.
 
 You will need to load the following libraries in R:
 ```R
