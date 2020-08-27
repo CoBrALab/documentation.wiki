@@ -3,7 +3,6 @@ After processing your MRI data you may be wondering to yourself, what is the mos
 Here I will go through the steps necessary to compare models based on best fit of the data. For example, if you have longitudinal data and are unsure how to fit the effect of time, you may want to compare a linear to a quadratic fit (old example). Alternatively, you could compare two models with varying complexity, as in the first example. The preferred method implements the AIC as described first, but the older method is included at the bottom as well. 
 
 ### AIC 
---Please note, for now this can only be implemented for mincLMERs--
 
 Here we compare one model that interacts timepoint (age) and treatment including sex as a covariate with a second model that interacts age, sex, and treatment.  
 
@@ -27,10 +26,12 @@ Then, run both of the models you are interested in comparing.
 mlm <-
   mincLmer(jacobians ~ Treatment * age + Sex + (1|ID)
           , data = data
+          , REML=FALSE
           , summary_type = AIC_summary)
 mlm2 <-
   mincLmer(jacobians ~ Treatment * age * Sex + (1|ID)
           , data = data
+          , REML=FALSE
           , summary_type = AIC_summary)
 ```
 
