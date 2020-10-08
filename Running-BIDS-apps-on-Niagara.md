@@ -9,7 +9,8 @@ First I made the images in my PC using the docker2singularity container. [Instru
 ### Load modules
 
 ```
-module load qbatch singularity
+#Singulariry is now available without a module
+module load qbatch
 ```
 
 ### Create the joblist file

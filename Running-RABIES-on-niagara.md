@@ -1,6 +1,5 @@
 First log in on to compute canada and install the singularity image:
 ```bash
-module load singularity
 singularity build rabies.sif docker://gabdesgreg/rabies:tag
 ```
 The "tag" should be one of the available versions on docker hub https://hub.docker.com/r/gabdesgreg/rabies/tags .

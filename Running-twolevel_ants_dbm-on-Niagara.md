@@ -12,7 +12,7 @@ This pipeline uses python and requires a few specific modules, as such you need 
 
 In order to use this pipeline on Niagara, run this **one time**:
 ```
-> module load cobralab
+> module load cobralab/2019b
 > pip install --user tqdm pathos
 ```
 
@@ -35,7 +35,7 @@ Run your mutliplexer:
 
 Load appropriate modules (or add them to a run script, even better!):
 ```sh
-> module load cobralab && module load minc-toolkit ANTs
+> module load cobralab/2019b
 ```
 Get a copy of the twolevel GitHub directory 
 ```sh
@@ -52,7 +52,7 @@ You should now have a bash script to run the pipeline:
 ```bash
 #!/bin/bash
 
-module load cobralab && module load minc-toolkit ANTs
+module load cobralab/2019b
 
 twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh \
 	--cluster-type=slurm  [possibly other options] 1level input.csv
