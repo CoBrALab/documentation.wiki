@@ -1,0 +1,74 @@
+Goal: Create a nifti that represents the difference between two scans (usually different timepoints)
+
+For this, I used files on Niagara. 
+Create a script, for example named within_subject_difference.sh. The files used here are outputs from Gabe's two-level dbm.
+
+Currently, the parts of the script below only relevant for absolute jacobians are commented out. 
+```
+module load cobralab
+
+for file in /home/m/mchakrav/lanicupo/scratch/dbm_20200807/output/subject*; do subject=$(basename $file);
+
+if [ -s ./output/$subject/subject*mri_2_lsq611Warp.nii.gz ]; then
+#First create jacobian between the two timepoints
+        #Merge two warps to create one between the timepoints
+#	antsApplyTransforms --verbose -d 3 -r ./output/$subject/*_template0.nii.gz \
+#	-t ./output/$subject/subject*mri_1_lsq601InverseWarp.nii.gz \
+#	-t ./output/$subject/subject*mri_2_lsq611Warp.nii.gz \
+#	-o [ warp_2_to_1.nii.gz,1 ] --verbose
+#	mv warp_2_to_1.nii.gz ./output/$subject/
+#	echo "Moving warp_2_to_1.nii.gz to subject folder"
+
+#	#Create a jacobian from the merged warps
+#	echo $subject
+#	CreateJacobianDeterminantImage 3 ./output/$subject/warp_2_to_1.nii.gz \
+#	./output/$subject/jacobian_1_to_2.nii.gz 1 1
+
+#Second create jacobian of either nlin+affine (absolutes) or just nlin (relative)
+        #FOR ABSOLUTES
+        #subtract the affines of time one and two
+        #echo ./output/jacobians/groupwise/$subject*_mri_2_lsq6_affine.nii.gz
+        #ImageMath 3 ./output/$subject/affine_jacobian_1_to_2.nii.gz - \
+        #./output/jacobians/groupwise/$subject*_mri_2_lsq6_affine.nii.gz \
+        #./output/jacobians/groupwise/$subject*_mri_1_lsq6_affine.nii.gz
+
+        #FOR RELATIVES
+        #Get ants transform from deformation field
+        ANTSUseDeformationFieldToGetAffineTransform ./output/$subject/warp_2_to_1.nii.gz 0.25 \
+                affine ./output/$subject/delin_subject.mat \
+                ./output/$subject/*_otsumask.nii.gz
+
+        #Create composite warp
+        #output from step above is transform
+        antsApplyTransforms -d 3 --verbose \
+                -t [./output/$subject/delin_subject.mat,1] \
+                -r ./output/$subject/${subject}_template0.nii.gz \
+                -o [./output/$subject/delin_subject.nii.gz,1]
+
+        #Create a jacobian determinant of composite warp (output from step above)
+        CreateJacobianDeterminantImage 3 ./output/$subject/delin_subject.nii.gz \
+                ./output/$subject/delin_jacobian.nii.gz 1 1
+
+#Third combine the two jacobians created above
+        #For the ABSOLUTES, combine the jacobians and the affines
+      #combine the affines between time 1 and 2 and the jacobians between 1 and 2
+        #ImageMath 3 ./output/$subject/absolute_jacobian_1_to_2.nii.gz + ./output/$subject/jacobian_1_to_2.nii.gz ./output/$subject/affine_jacobian_1_to_2.nii.gz
+
+        #for the RELATIVES, combine the jacobians and the nlin
+        ImageMath 3 ./output/$subject/relative_jacobian_1_to_2.nii.gz + ./output/$subject/jacobian_1_to_2.nii.gz ./output/$subject/delin_jacobian.nii.gz
+
+#Fourth put them in common space
+        antsApplyTransforms -d 3 -i ./output/$subject/relative_jacobian_1_to_2.nii.gz \
+        -t ./output/secondlevel/secondlevel_*${subject}*_template*1Warp.nii.gz \
+        -t ./output/secondlevel/secondlevel_*${subject}*_template*GenericAffine.mat \
+        -o ./output/$subject/relative_1_to_2_jacobian_in_common_space.nii.gz -r ./output/secondlevel/secondlevel_template0.nii.gz
+
+#Fifth blur them
+        SmoothImage 3 ./output/$subject/relative_1_to_2_jacobian_in_common_space.nii.gz 0.08492569002 ./output/$subject/relative_common_smooth.nii.gz 1 0
+        else
+	echo "$subject has only one scan"
+
+        fi
+done
+
+```
