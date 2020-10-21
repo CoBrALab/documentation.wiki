@@ -1,4 +1,4 @@
-Goal: Create a nifti that represents the difference between two scans (usually different timepoints)
+Goal: Create a nifti that represents the difference between two scans (usually different timepoints). One reason you may want to do this if you want to use a multivariate technique such as non-negative matrix factorization to examine variation and don't have a longitudinal approach, but want to capture change between two time points. To create a single image per subject representing this change, the following script warps two images together and creates a single output per subject.  
 
 For this, I used files on Niagara. 
 Create a script, for example named within_subject_difference.sh. The files used here are outputs from Gabe's two-level dbm.
