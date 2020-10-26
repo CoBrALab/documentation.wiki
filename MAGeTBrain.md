@@ -53,7 +53,7 @@ You will also need to supply atlases and labels, which are manually labelled bra
 
 ## Morpho mode
 
-If using morpho, you will additionally need to populate the ``model`` directory with a model brain, transforms between the model brain and the atlas brains, and object files for surface analysis. Model resources are located in ``/project/m/mchakrav/atlases-morpho/morpho_models``. You can copy the entire ``model`` directory to your ``inputs``. Be sure to select whether you're using an extracted or non-extracted brain by renaming the appropriate file in ``model/brains`` to ``model.mnc``. Delete the remaining files.
+If using morpho, you will additionally need to populate the ``model`` directory with a model brain, transforms between the model brain and the atlas brains, and object files for surface analysis. Model resources are located in ``/project/m/mchakrav/atlases-morpho/morpho_models``. You can copy the entire ``model`` directory to your ``inputs``. Be sure to select whether you're using an extracted or non-extracted brain by renaming the appropriate file in ``model/brains`` to ``model.mnc``. Delete the remaining files. To enable masking during the model registration, rename the appropriate file corresponding to your labels in ``masks`` to ``mask.mnc``.
 
 # Running
 
