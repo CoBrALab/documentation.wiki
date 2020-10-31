@@ -57,7 +57,7 @@ CIVET requires that your files be named according to the following convention:
 > ls input/
 002_S_0559.mnc
 
-> for file in *mnc; do mv $file $(basename $file .mnc)_t1.mnc); done
+> for file in *mnc; do mv $file $(basename $file .mnc)_t1.mnc; done
 > ls input/
 002_S_0559_t1.mnc
 ```
