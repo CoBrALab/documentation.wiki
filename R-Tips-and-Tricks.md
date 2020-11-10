@@ -509,6 +509,8 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
 
 # Add significance notation to plot using geom_signif
 ```R
+library(ggsignif)
+
 ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
   geom_boxplot(aes(colour = group, fill = sex)) +                       # create boxplots for the different groups and split by sex
   scale_colour_manual(values = c("black", "black")) +                   # set coloured outline for group
