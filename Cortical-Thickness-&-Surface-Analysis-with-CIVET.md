@@ -21,8 +21,8 @@ Currently Loaded Modulefiles:
 
 This shows that only the quarantine module is loaded, which contains some basic software.  In order to run CIVET, you will need to load some additional modules using the following command:
 ```shell
-module load CIVET/2.1.0
-module list
+> module load CIVET/2.1.0
+> module list
 Currently Loaded Modulefiles:
   1) quarantine    2) CIVET/2.1.0
 ```
@@ -30,7 +30,7 @@ Currently Loaded Modulefiles:
 ### Niagara
 
 ```
-module load gcc/7.3.0 boost/1.66.0 hdf5/1.8.20 gnu-parallel gnuplot qbatch CIVET/2.1.0
+module load cobralab/2019b CIVET/2.1.1
 ```
 
 ### Setting up your folders and files (same for CIC & Scinet)
@@ -71,11 +71,15 @@ PING_P1693_389572_34712.mnc becomes PING_P1693.mnc, where {10} will preserve the
 ```
 rename 's/^(.{10}).*(\..*)$/$1$2/' *
 ```
-Add characters to the end of the filename before the extension. Example: PING_P1693.mnc becomes PING_P1693_t1.mnc.
+Add characters to the end of the filename before the extension. Example: PING_P1693.mnc becomes PING_P1693_t1.mnc. \
+In the CIC, this can be done using the Perl version of the ``rename`` function:
 ```
 rename 's/\.mnc$/_t1.mnc/' *mnc
 ```
-
+In Niagara:
+```
+rename .mnc _t1.mnc *mnc
+```
 ## Setting Options
 
 If you wish to run CIVET with options different from the default settings, you must specify them.  Please note that even if you are using the default settings, you should know what options you are putting into the pipeline, as well as have some idea of how they affect output.
@@ -144,11 +148,11 @@ $ cp -v output/*/verify/*verify.png QC/
 
 Example of the verify:
 
-![](http://i67.tinypic.com/2d00w0.png)
+![PNC_verify_example](https://user-images.githubusercontent.com/65699389/98867373-6d943800-243c-11eb-8a8f-afa0df777327.png)
 
 Make sure the last row, which is showing the borders of the cortex, doesn't show big errors.
 
-###Compute the average surfaces for your output
+### Compute the average surfaces for your output
 
 After you have your output, you can compute the average surfaces of each hemisphere using the `average_surface` command.  
 ```shell
