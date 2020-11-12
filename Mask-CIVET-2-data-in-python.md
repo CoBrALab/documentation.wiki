@@ -24,7 +24,7 @@ print(np.shape(left_ct_valid)) #should be (38561,)
 ##do stuff. pls, nmf etc, where you perform some analysis on your valid vertex data
 #say you get out vertex_results from this, which should still have dimensions (38561,) or similar 
 #number of columns can be different if you concatenated multiple subjects data together at somepoint, but num_vertices should be same
-vertex_results = left_ct_valid
+#vertex_results = vertex-wise results from your analysis
 
 
 ##now map back to original dimensions and write out
