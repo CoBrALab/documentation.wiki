@@ -2,7 +2,7 @@ Vertex-wise CIVET outputs contain data at 40962 vertices for each hemisphere. A 
 
 This requires python, and numpy. The below is written for python 3. It should work in python 2 as well, just edit or remove the print statements. The code below is not a straight plug and play. Edit it to point to your files. The code below is operating on only 1 subjects data (only loads one .txt file). If you are operating with multiple subjects, you may be concatenating each subjects data together and your dimensions will be slightly different (eg instead of (1,n_vertex), you'll have (n_subjects,n_vertex) perhaps). But the below should be adjustable for most cases.
 
-```
+```python
 import numpy as np
 
 ##Load data, mask
