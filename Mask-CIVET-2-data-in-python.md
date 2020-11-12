@@ -13,7 +13,7 @@ print(np.shape(left_ct)) #should be (40962,)
 
 #load in the CIVET2 left hemisphere mask
 #this file has is 0 in the masked area of civet (midline), and 1 elsewhere
-left_mask = np.loadtxt('CIVET_2.0_mask_left_short.txt')
+left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt') #this is at the CIC
 left_valid = np.where(left_mask==1) # list of valid indices in civet .txt file
 left_invalid = np.where(left_mask==0) #list of invalid indices in civet .txt file
 print(np.shape(left_valid)) #should be (1, 38561)
