@@ -106,6 +106,23 @@ A quick overview of the options:
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
 http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
 
+###Using more than one surface atlas
+CIVET is smart enough to not redo work, which means you can re-run the CIVET command with different `-surface-atlas` options to generate the other surface parcellations.
+
+Example:
+```
+CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run subject1 &&
+CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas DKT -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run subject1 &&
+CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas lobes -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run subject1
+```
+
+Will run the full CIVET pipeline for the first command, then run it again with a different surface option twice, to generate the extra parcellations. If submitting a job like this these extra parcellations
+take essentially zero time, so no need to adjust the job submission walltime.
+
+
 ## Submitting jobs to the compute nodes
 ### CIC
 
