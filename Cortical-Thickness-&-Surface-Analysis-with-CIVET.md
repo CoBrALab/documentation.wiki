@@ -30,7 +30,7 @@ Currently Loaded Modulefiles:
 ### Niagara
 
 ```
-module load cobralab/2019b CIVET/2.1.1
+module load cobralab/2019b
 ```
 
 ### Setting up your folders and files (same for CIC & Scinet)
@@ -97,9 +97,9 @@ A quick overview of the options:
 - ``-resample-surfaces`` produce surface resampled outputs for final statistical analysis
 - ``-N3-distance 0`` disable N3 correction since input files are already preprocessed
 - ``-correct-pve`` do iterative correction of partial volume estimates for wm/gm/csf
-- ``-surface-atlas AAL`` provide aggregate measures in AAL parcellation space (alternatively, use DKT for DKT space)
+- ``-surface-atlas AAL`` provide aggregate measures in AAL parcellation space (alternatively, use DKT)
 - ``-interp sinc -template 0.50`` upsample brains in 0.5 mm MNI space during registration using high-quality sinc interpolation (reduces partial voluming)
-- ``-thickness tlaplace 0:30`` use laplace method for thickness estimates, provide 0 mm (for aggregate measures) and 30 mm (recommended default blur) for surface blurring outputs
+- ``-thickness tlaplace 30:0`` use laplace method for thickness estimates, provide 30 mm (recommended default blur) and 0 mm (for aggregate measures) for surface blurring outputs
 - ``-granular -run`` breakup jobs into smallest pieces, run pipeline
 - ``<list of IDS to run>`` here, we provide a list of ids, easy way to generate them ``$(for file in input/*t1.mnc; do echo -n "$(basename $file _t1.mnc) "; done)``
 
