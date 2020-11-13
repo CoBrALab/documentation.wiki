@@ -91,7 +91,7 @@ The recommended default CIVET command for inputs which have been preprocessed by
 ```
 
 A quick overview of the options:
-- ``--lsq12`` perform a full affine alignment to the template model
+- ``-lsq12`` perform a full affine alignment to the template model
 - ``-mean-curvature`` produce mean curvature maps
 - ``-mask-hippocampus`` exclude the hippocampus as part of cortex
 - ``-resample-surfaces`` produce surface resampled outputs for final statistical analysis
