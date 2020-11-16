@@ -385,7 +385,7 @@ Taken together, the customized create.civet command:
 > create_civet_image.sh l_average.obj Age_left.txt 2.06,2.68 r_average.obj Age_right.txt 2.07,2.60 1 CT_Age.png
 ```
 would create a .png file like this:
-![first](https://user-images.githubusercontent.com/60011970/99319825-3e186d80-2838-11eb-9427-b038e1750147.png)
+![first](https://user-images.githubusercontent.com/60011970/99320064-c3038700-2838-11eb-9db7-dc609d085cc5.png)
 
 If the column name is inserted instead of column number (which in this example is “1”), the name of the variable will appear at the top of the .png file instead.
 Please note that t-values that do not pass significant FDR thresholds (“ns” in the FDR table) are best visualized with brain-view2.
