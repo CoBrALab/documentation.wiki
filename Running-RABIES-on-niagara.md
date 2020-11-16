@@ -11,14 +11,18 @@ You use the following syntax to write a script (e.g. rabies_singularity_call.sh)
 
 ```bash
 #!/bin/bash
-#SBATCH --time=10:00:00
+#SBATCH --time=24:00:00
 #SBATCH --nodes=1
 #SBATCH --account=rrg-mchakrav-ab
 module load singularity
-singularity run -B /path_to_input_dataset:/nii_inputs:ro \
--B /path_to_output_directory:/rabies_out \
-/path_to_singularity_image/rabies-0.2.0.sif -p MultiProc preprocess /nii_inputs /rabies_out \
---rabies_execution_specifications
+singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/nii_inputs:/nii_inputs:ro \
+-B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out:/rabies_out \
+/home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies.sif -p MultiProc preprocess /nii_inputs /rabies_out \
+--disable_anat_preproc \
+--anatomical_resampling 0.15x0.15x0.15 \
+--autoreg
+
+
 ```
 
 The "-p MultiProc" will activate the option to run the pipeline using the multiple cores available on niagara clusters (80 cores per node, so up to 80 parallel processes). The option #SBATCH --nodes=1 will specify the number of nodes to request.
