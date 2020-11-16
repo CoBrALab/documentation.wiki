@@ -153,6 +153,29 @@ Use the following command to search through the log files for any failures:
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
 
+# Get civet to process "poorer quality data"
+
+It is inevitable for errors to arise when preprocessing poorer quality scans, especially with sensitive pipelines such as CIVET. This section outlines some troubleshooting strategies that may help increase the proportion of scans that pass through successfully.
+Please note that many of the suggestions provided here are drawn from the [McConnell Brain Imaging Centre site](https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET)
+
+After the run is complete, it is useful to review the “logs/” directory of each participant, which contains an execution log and status file for all stages of the pipeline. Files that did not complete a particular stage will contain a “failed” status file (as opposed to “finished”). Reading the related execution log will provide more information about the root cause of the failed status. It may also be useful to visualize the input and processed brain scans in Display to identify the location and nature of the error. 
+For example, if white matter surface extraction failed, the t1_tal.mnc file in the “final/” folder and the .obj surfaces file in the “surfaces/” folder can be viewed. Note that the errors may not always be visually apparent.
+
+1) A common error relates to failed interpolation of the marching-cubes surface causing self-intersections and errors in surface extraction. 
+In this case, it is worth reviewing the scans to check for the presence of blood vessels which can appear as white spots in the T1-w scans, abnormal colouring, or surface-surface intersections. For visual examples, follow this link https://www.bic.mni.mcgill.ca/ServicesSoftware/BloodVesselFailure
+Then, CIVET can be rerun with the “-mask-blood-vessels” command.
+ 
+2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects, but if the quality of the original scan has some issues (lower quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
+Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  “-interp sinc -template 0.5”  from the syntax.
+
+```shell
+> for file in input/*t1.mnc; do
+echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run $(basename $file _t1.mnc)
+
+```
+
+
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
