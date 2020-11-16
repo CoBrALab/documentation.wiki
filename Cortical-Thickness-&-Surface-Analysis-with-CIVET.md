@@ -162,8 +162,8 @@ After the run is complete, it is useful to review the “logs/” directory of e
 For example, if white matter surface extraction failed, the t1_tal.mnc file in the “final/” folder and the .obj surfaces file in the “surfaces/” folder can be viewed. Note that the errors may not always be visually apparent.
 
 1) A common error relates to failed interpolation of the marching-cubes surface causing self-intersections and errors in surface extraction. 
-In this case, it is worth reviewing the scans to check for the presence of blood vessels which can appear as white spots in the T1-w scans, abnormal colouring, or surface-surface intersections. For visual examples, follow this link https://www.bic.mni.mcgill.ca/ServicesSoftware/BloodVesselFailure
-Then, CIVET can be rerun with the “-mask-blood-vessels” command.
+In this case, it is worth reviewing the scans to check for the presence of blood vessels which can appear as white spots in the T1-w scans, abnormal colouring, or surface-surface intersections. For visual examples, please check [BloodVesselFailure](https://www.bic.mni.mcgill.ca/ServicesSoftware/BloodVesselFailure)
+Then, CIVET can be rerun with the ```“-mask-blood-vessels” ```   command. 
  
 2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects, but if the quality of the original scan has some issues (lower quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
 Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  “-interp sinc -template 0.5”  from the syntax.
@@ -175,7 +175,10 @@ echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-c
 
 ```
 
-
+Please see below for more information about other CIVET errors.
+[Failure due to motion artifacts](https://www.bic.mni.mcgill.ca/ServicesSoftware/MotionArtifactFailure)
+[Failure due to inversion error](https://www.bic.mni.mcgill.ca/ServicesSoftware/InversionFailure)
+[Failure due to gray surface under-expansion](https://www.bic.mni.mcgill.ca/ServicesSoftware/GraySurfaceExpansionFailure)
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
