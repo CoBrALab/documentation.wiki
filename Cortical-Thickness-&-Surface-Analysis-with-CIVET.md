@@ -386,7 +386,6 @@ Taken together, the customized create.civet command:
 ```
 would create a .png file like this:
 ![first](https://user-images.githubusercontent.com/60011970/99319825-3e186d80-2838-11eb-9427-b038e1750147.png)
-![create_civet_image.sh_example](https://user-images.githubusercontent.com/60011970/99318727-48396c80-2836-11eb-9462-9510c4145a87.png)
 
 If the column name is inserted instead of column number (which in this example is “1”), the name of the variable will appear at the top of the .png file instead.
 Please note that t-values that do not pass significant FDR thresholds (“ns” in the FDR table) are best visualized with brain-view2.
