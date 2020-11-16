@@ -40,7 +40,7 @@ $ generate-template-label-jobs.sh > joblist
 
 This will create a file `joblist`. Check it with `nano` and make sure it is a set of mincresample jobs on your data. 
 
-Run the jobs `qbatch joblist 100 2:00:00`
+Run the jobs `qbatch -c 100 -w 2:00:00 joblist`
 
 ## Vote the template labels
 
