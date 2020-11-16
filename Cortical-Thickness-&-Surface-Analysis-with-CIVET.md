@@ -372,11 +372,12 @@ You can output these files from RMINC using write.table (for .txt format statmap
 e.g. ”5” for column 5, or “tvalue-Age” for column name.
 
 This FDR table represents cortical thickness measures as a function of Age and Sex in the left hemisphere.
-If you would like to map the Age variable, the corresponding FDR values for left_FDR5,left_FDR1
+If you would like to map the Age variable, the corresponding FDR values for 
+left_FDR5,left_FDR1
 are as follows:
 2.06,2.68
 
-![FDR_example](<img width="427" alt="FDR" src="https://user-images.githubusercontent.com/60011970/99319212-22609780-2837-11eb-8c75-fe0b2a8ec8b0.png">)
+![FDR_example](https://user-images.githubusercontent.com/60011970/99319212-22609780-2837-11eb-8c75-fe0b2a8ec8b0.png)
 
 Combined with the FDR values for the right hemisphere, this script will output a .png file with lateral, medial, superior, and inferior views of our results, only showing those that pass the thresholds specified.
  
