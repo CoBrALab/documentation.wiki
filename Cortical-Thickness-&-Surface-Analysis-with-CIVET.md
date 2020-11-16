@@ -327,6 +327,68 @@ Use brain-view2, the .obj file you created using the surfaces, and your output s
 
 Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
 
+
+# Visualizing results using civet_create_image.sh script
+
+Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .txt files containing vertex-wise cortical thickness values for each hemisphere. 
+These data will now be projected onto a brain map to visualize the spatial distribution of your statistics.
+
+Modules to load on CIC:
+```shell
+> module load minc-toolkit && module load minc-toolkit-extras
+```
+
+Module to load on Niagara:
+```shell
+> module load cobralab/2019b
+```
+
+If you run the script without any inputs like so:
+```shell
+> create_civet_image.sh
+```
+
+you will see a description of its usage and a template of inputs to fill in:
+```shell
+> create_civet_image.sh left.obj left_statmap left_FDR5,left_FDR1 right.obj right_statmap right_FDR5,right_FDR1 column_name|column_number output.png
+```
+
+To build the image, you will need to customize the template with information specific to your data by specifying:
+
+1) The average surface files of both hemispheres: Replacing “left.obj” and “right.obj”
+with the file names of the left and right average surface files, respectively. 
+These were generated using the average_surface command outlined above.
+ 
+2) Statmap files for both hemispheres: Replacing “left_statmap” and “right_statmap” 
+with the names of the left and right cortical thickness files (i.e., statmaps), respectively. 
+Note that the statmaps should be in columnar or .csv data form.
+You can output these files from RMINC using write.table (for .txt format statmap) or write.csv (for .csv format statmap) commands. 
+
+
+3) T-values of the variable of interest: Replacing “left_FDR5”, “left_FDR1”, “right_FDR5”, “right FDR1” with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
+
+
+4) Name OR number of the column you would like to map: Replacing “Column_name|column_number” as appropriate.
+e.g. ”5” for column 5, or “tvalue-Age” for column name.
+
+This FDR table represents cortical thickness measures as a function of Age and Sex in the left hemisphere.
+If you would like to map the Age variable, the corresponding FDR values for left_FDR5,left_FDR1
+are as follows:
+2.06,2.68
+
+![FDR_example](<img width="427" alt="FDR" src="https://user-images.githubusercontent.com/60011970/99319212-22609780-2837-11eb-8c75-fe0b2a8ec8b0.png">)
+
+Combined with the FDR values for the right hemisphere, this script will output a .png file with lateral, medial, superior, and inferior views of our results, only showing those that pass the thresholds specified.
+ 
+Taken together, the customized create.civet command:
+```shell
+> create_civet_image.sh l_average.obj Age_left.txt 2.06,2.68 r_average.obj Age_right.txt 2.07,2.60 1 CT_Age.png
+```
+would create a .png file like this:
+
+![create_civet_image.sh_example](https://user-images.githubusercontent.com/60011970/99318727-48396c80-2836-11eb-9462-9510c4145a87.png)
+
+
 # Using CIVET-1.1.12
 
 CIVET-1.1.12 has a known bug where the FWHM of blurring kernels is off by sqrt(2). Thankfully, this can be compensated for by adjusting the command-line parameters so that after the error the values are correct. From a post to minc-users mailing list:
