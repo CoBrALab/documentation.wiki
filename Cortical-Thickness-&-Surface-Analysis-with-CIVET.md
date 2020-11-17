@@ -153,7 +153,7 @@ Use the following command to search through the log files for any failures:
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
 
-## Get civet to process "poorer quality data"
+## Troubleshooting poorer quality data
 
 It is inevitable for errors to arise when preprocessing poorer quality scans, especially with sensitive pipelines such as CIVET. This section outlines some troubleshooting strategies that may help increase the proportion of scans that pass through successfully.
 Please note that many of the suggestions provided here are drawn from the [McConnell Brain Imaging Centre site](https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET)
@@ -166,9 +166,7 @@ In this case, it is worth reviewing the scans to check for the presence of blood
 
 Then, CIVET can be rerun with the ```“-mask-blood-vessels” ```   command. 
  
-2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects; however, if the quality of the original scan has some issues (poorer quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
-Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  ```“-interp sinc -template 0.5” ```  from the syntax.
-
+2) The “-interp sinc -template 0.5” in the syntax upsamples brains during registration using the sinc interpolation method to reduce partial voluming effects. However, if the quality of the original scan has some issues (e.g., lower quality, older dataset, etc. which often results in white matter surface extraction failure error) the default “-interp linear -template 1.00” setting will increase partial voluming and lightly blur everything upon resampling which seems to hide some defects.
 ```shell
 > for file in input/*t1.mnc; do
 echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
