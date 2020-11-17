@@ -153,7 +153,7 @@ Use the following command to search through the log files for any failures:
 If this returns nothing, then the pipeline ran to completion for each of your inputs.  
 
 
-# Get civet to process "poorer quality data"
+## Get civet to process "poorer quality data"
 
 It is inevitable for errors to arise when preprocessing poorer quality scans, especially with sensitive pipelines such as CIVET. This section outlines some troubleshooting strategies that may help increase the proportion of scans that pass through successfully.
 Please note that many of the suggestions provided here are drawn from the [McConnell Brain Imaging Centre site](https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET)
@@ -166,7 +166,7 @@ In this case, it is worth reviewing the scans to check for the presence of blood
 Then, CIVET can be rerun with the ```“-mask-blood-vessels” ```   command. 
  
 2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects, but if the quality of the original scan has some issues (lower quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
-Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  “-interp sinc -template 0.5”  from the syntax.
+Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  ```“-interp sinc -template 0.5” ```  from the syntax.
 
 ```shell
 > for file in input/*t1.mnc; do
@@ -354,7 +354,7 @@ Use brain-view2, the .obj file you created using the surfaces, and your output s
 Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
 
 
-# Visualizing results using civet_create_image.sh script
+## Visualizing results using civet_create_image.sh script
 
 Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .txt files containing vertex-wise cortical thickness values for each hemisphere. 
 These data will now be projected onto a brain map to visualize the spatial distribution of your statistics.
@@ -381,7 +381,7 @@ you will see a description of its usage and a template of inputs to fill in:
 
 To build the image, you will need to customize the template with information specific to your data by specifying:
 
-1) The average surface files of both hemispheres: Replacing “left.obj” and “right.obj”
+1) The average surface files of both hemispheres: Replacing ``` “left.obj” ``` and ```“right.obj” ```
 with the file names of the left and right average surface files, respectively. 
 These were generated using the average_surface command outlined above.
  
