@@ -392,7 +392,7 @@ Note that the statmaps should be in columnar or .csv data form.
 You can output these files from RMINC using write.table (for .txt format statmap) or write.csv (for .csv format statmap) commands. 
 
 
-3) T-values of the variable of interest: Replacing ```“left_FDR5,left_FDR1”``` and ```“right_FDR5,right FDR1”``` with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
+3) T-values of the variable of interest: Replacing ```“left_FDR5,left_FDR1”``` and ```“right_FDR5,right_FDR1”``` with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
 
 
 4) Name OR number of the column you would like to map: Replacing ```“Column_name|column_number”``` as appropriate.
