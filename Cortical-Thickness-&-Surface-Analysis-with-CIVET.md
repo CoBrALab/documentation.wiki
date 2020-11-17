@@ -163,10 +163,11 @@ For example, if white matter surface extraction failed, the t1_tal.mnc file in t
 
 1) A common error relates to failed interpolation of the marching-cubes surface causing self-intersections and errors in surface extraction. 
 In this case, it is worth reviewing the scans to check for the presence of blood vessels which can appear as white spots in the T1-w scans, abnormal colouring, or surface-surface intersections. For visual examples, please check [BloodVesselFailure](https://www.bic.mni.mcgill.ca/ServicesSoftware/BloodVesselFailure).
-
 Then, CIVET can be rerun with the ```“-mask-blood-vessels” ```   command. 
  
-2) The “-interp sinc -template 0.5” in the syntax upsamples brains during registration using the sinc interpolation method to reduce partial voluming effects. However, if the quality of the original scan has some issues (e.g., lower quality, older dataset, etc. which often results in white matter surface extraction failure error) the default “-interp linear -template 1.00” setting will increase partial voluming and lightly blur everything upon resampling which seems to hide some defects.
+2) The ``` “-interp sinc -template 0.5” ``` in the syntax upsamples brains during registration using the sinc interpolation method to reduce partial voluming effects. However, if the quality of the original scan has some issues (e.g., lower quality, older dataset, etc. which often results in white matter surface extraction failure error) the default “-interp linear -template 1.00” setting will increase partial voluming and lightly blur everything upon resampling which seems to hide some defects. 
+In these cases, CIVET can be rerun by removing ``` “-interp sinc -template 0.5” ``` command from the syntax to switch to its default interpolation.
+
 ```shell
 > for file in input/*t1.mnc; do
 echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
