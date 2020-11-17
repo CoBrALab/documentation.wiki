@@ -156,7 +156,7 @@ If this returns nothing, then the pipeline ran to completion for each of your in
 ## Troubleshooting poorer quality data
 
 It is inevitable for errors to arise when preprocessing poorer quality scans, especially with sensitive pipelines such as CIVET. This section outlines some troubleshooting strategies that may help increase the proportion of scans that pass through successfully.
-Please note that many of the suggestions provided here are drawn from the [McConnell Brain Imaging Centre site](https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET)
+Please note that many of the suggestions provided here are drawn from the [McConnell Brain Imaging Centre site](https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET).
 
 After the run is complete, it is useful to review the “logs/” directory of each participant, which contains an execution log and status file for all stages of the pipeline. Files that did not complete a particular stage will contain a “failed” status file (as opposed to “finished”). Reading the related execution log will provide more information about the root cause of the failed status. It may also be useful to visualize the input and processed brain scans in Display to identify the location and nature of the error. 
 For example, if white matter surface extraction failed, the t1_tal.mnc file in the “final/” folder and the .obj surfaces file in the “surfaces/” folder can be viewed. Note that the errors may not always be visually apparent.
