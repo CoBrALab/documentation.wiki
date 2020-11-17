@@ -166,7 +166,7 @@ In this case, it is worth reviewing the scans to check for the presence of blood
 
 Then, CIVET can be rerun with the ```“-mask-blood-vessels” ```   command. 
  
-2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects, but if the quality of the original scan has some issues (lower quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
+2) The "-interpolation sinc -template 0.5" in the syntax is an upsampling during transform to 0.5 mm isotropic, using the most accurate interpolation method to reduce as much as possible partial voluming effects; however, if the quality of the original scan has some issues (poorer quality, old datasets,..), the default "-interp linear -template 1.00" setting will increase partial voluming and lightly blur everything on resampling which seems to hide some defects on some datasets.
 Therefore, another option is to change the 0.5 mm sinc interpolation to CIVET’s default (1mm) by removing  ```“-interp sinc -template 0.5” ```  from the syntax.
 
 ```shell
