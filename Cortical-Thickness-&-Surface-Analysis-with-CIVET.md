@@ -382,7 +382,7 @@ you will see a description of its usage and a template of inputs to fill in:
 > create_civet_image.sh left.obj left_statmap left_FDR5,left_FDR1 right.obj right_statmap right_FDR5,right_FDR1 column_name|column_number output.png
 ```
 
-To build the image, you will need to customize the template with information specific to your data by specifying:
+To build the image, you will need to customize the template with information from your data by specifying:
 
 1) The average surface files of both hemispheres: Replacing ``` “left.obj” ``` and ```“right.obj” ```
 with the file names of the left and right average surface files, respectively. 
