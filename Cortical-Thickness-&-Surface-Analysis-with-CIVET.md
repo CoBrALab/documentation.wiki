@@ -176,9 +176,10 @@ echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-c
 ```
 
 Please see below for more information about other CIVET errors.
-[Failure due to motion artifacts](https://www.bic.mni.mcgill.ca/ServicesSoftware/MotionArtifactFailure)
-[Failure due to inversion error](https://www.bic.mni.mcgill.ca/ServicesSoftware/InversionFailure)
+[Failure due to motion artifacts](https://www.bic.mni.mcgill.ca/ServicesSoftware/MotionArtifactFailure) , 
+[Failure due to inversion error](https://www.bic.mni.mcgill.ca/ServicesSoftware/InversionFailure) , 
 [Failure due to gray surface under-expansion](https://www.bic.mni.mcgill.ca/ServicesSoftware/GraySurfaceExpansionFailure)
+
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
@@ -385,16 +386,16 @@ To build the image, you will need to customize the template with information spe
 with the file names of the left and right average surface files, respectively. 
 These were generated using the average_surface command outlined above.
  
-2) Statmap files for both hemispheres: Replacing “left_statmap” and “right_statmap” 
+2) Statmap files for both hemispheres: Replacing ``` “left_statmap” ``` and ```“right_statmap” ```
 with the names of the left and right cortical thickness files (i.e., statmaps), respectively. 
 Note that the statmaps should be in columnar or .csv data form.
 You can output these files from RMINC using write.table (for .txt format statmap) or write.csv (for .csv format statmap) commands. 
 
 
-3) T-values of the variable of interest: Replacing “left_FDR5”, “left_FDR1”, “right_FDR5”, “right FDR1” with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
+3) T-values of the variable of interest: Replacing ```“left_FDR5,left_FDR1”``` and ```“right_FDR5,right FDR1”``` with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
 
 
-4) Name OR number of the column you would like to map: Replacing “Column_name|column_number” as appropriate.
+4) Name OR number of the column you would like to map: Replacing ```“Column_name|column_number”``` as appropriate.
 e.g. ”5” for column 5, or “tvalue-Age” for column name.
 
 This FDR table represents cortical thickness measures as a function of Age and Sex in the left hemisphere.
