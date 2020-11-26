@@ -11,6 +11,7 @@ In its current form (November 2020) RABIES comprises three separate steps: prepr
 Before you begin preprocessing, it is essential that your data are formatted according to BIDS, as described in the RABIES github. It is not only vital to have the correct folder structure/hierarchy, but also to mimic the names. For me, a structural scan initially named mch_mia_111_21_20190916_112219_327681_mri_1.nii must become sub-11121_ses-1_T1w.nii. You will note, while the subject number (11121) and the session number are preserved, I removed the underscore in the subject number. This is true of the subject-specific folder in bids structure (sub-11121). Investing the time to initially rename and restructure your scans will save you work and effort downstream. 
 
 **Preprocessing**
+<br/>
 The first step is to create a script which will execute rabies as a job on the compute niagara clusters. You can choose to either provide raw anatomical and functional scans, or if you have lsq6 outputs from a two-level model build, you can provide them and disable the anatomical preprocessing steps. In the example script below, that is the case. A thorough description of other options and flags can be found on the RABIES github page. 
 
 You use the following syntax to write a script (e.g. rabies_singularity_call.sh):
@@ -60,6 +61,7 @@ singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out:
 Here we give the nickname to rabies_out (which will be the input here), nii_inputs (from before) and conreg_out (our new output folder). As before, create conreg_out before running the script. This step takes significantly less time, so you can allocate less than 24:00:00 as needed!
 
 **Analysis**
+
 The final step in RABIES takes the output from confound regression as input and performs the analytical steps you specify. 
 
 Set up your script as follows (rabies_analysis_call.sh):
