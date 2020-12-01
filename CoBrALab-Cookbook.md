@@ -2,8 +2,8 @@
 ## Last Updated: 202012XX
 ### This cookbook has been created to share delicious recipes despite the distancing demanded by the 2020 holiday season.
 
-**Name of contributor: **
-**Name of Recipe: **
+**Name of contributor:**
+**Name of Recipe:**
 > Recipe
 
 **Lani Cupo**
