@@ -2,7 +2,7 @@
 ## Last Updated: 202012XX
 ### This cookbook has been created to share delicious recipes despite the distancing demanded by the 2020 holiday season.
 
-**Name of contributor:**
+**Name of contributor:** <br/>
 **Name of Recipe:**
 > Recipe
 
