@@ -79,3 +79,16 @@ singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/conreg_out:
 --group_ICA
 ```
 As before, make sure you create analysis_out before running the script. Again, this step is shorter, so probably won't require an allocation of 24 hours.
+
+**RABIES QC**
+
+The github for RABIES provides instructions for QC, however some examples follow below. 
+
+One potential issue that can arise is with the EPI and anatomical registration. This can be seen in the QC_report/sub*_EPI2Anat.png files. In the image below, the EPI is displayed on the top row and the anatomical on the bottom row. The cortex is outlined in red in the anatomical image, but if you look at the dorsal part of the brain in the EPI, the space between the two red lines falls outside of the image, and there is no cortex inside these lines, indicating the registration is unoptimal. 
+
+![sub-11121_ses-1_bold_EPI2Anat](https://user-images.githubusercontent.com/43609456/101204138-c7ea7800-3639-11eb-9e78-54c35497d906.png)
+
+The image below is a slight improvement (but I don't have a perfect one to show at this point). 
+
+![sub-11312_ses-2_bold_EPI2Anat](https://user-images.githubusercontent.com/43609456/101204566-6a0a6000-363a-11eb-8877-c029fec35030.png)
+
