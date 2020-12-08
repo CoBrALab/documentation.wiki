@@ -24,24 +24,24 @@ Best practice as of now is using brkraw. https://brkraw.github.io/ Directions fo
 
 Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
 
-For example, create an environment named brkraw with python installed:
+For example, create an environment named brkraw with python installed:<br/>
 ```conda create -n brkraw python```
 
-Activate your environments:
+Activate your environments:<br/>
 ```conda activate brkraw```
 
-Install brkraw:
+Install brkraw:<br/>
 ```pip install git+https://github.com/brkraw/bruker```
 
-Then you can read information about your files as follows:
+Then you can read information about your files as follows:<br/>
 
 ```brkraw info 20201202_MCH_NEO_DEV_003.5q1/```
 
-You can convert all scans in one folder as follows:
+You can convert all scans in one folder as follows:<br/>
 
 ```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/```
 
-If you know your FLASH is the 4th scan, for example, and only want to convert that, you can do as follows:
+If you know your FLASH is the 4th scan, for example, and only want to convert that, you can do as follows:<br/>
 
 ```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
 
