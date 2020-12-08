@@ -17,7 +17,7 @@ Further corrections on the bruker2nifti outputs are recommended, as the left-rig
 python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py functional_image.nii.gz anatomical_image.nii.gz output_folder
 ```
 
-#Alternative method
+### Alternative method <br/>
 Updated 20201208
 
 Best practice as of now is using brkraw. https://brkraw.github.io/ Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
