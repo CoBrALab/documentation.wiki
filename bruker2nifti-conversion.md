@@ -16,3 +16,34 @@ Further corrections on the bruker2nifti outputs are recommended, as the left-rig
 ```bash
 python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py functional_image.nii.gz anatomical_image.nii.gz output_folder
 ```
+
+#Alternative method
+Updated 20201208
+
+Best practice as of now is using brkraw. https://brkraw.github.io/ Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
+
+Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
+
+For example, create an environment named brkraw with python installed:
+```conda create -n brkraw python```
+
+Activate your environments:
+```conda activate brkraw```
+
+Install brkraw:
+```pip install git+https://github.com/brkraw/bruker```
+
+Then you can read information about your files as follows:
+
+```brkraw info 20201202_MCH_NEO_DEV_003.5q1/```
+
+You can convert all scans in one folder as follows:
+
+```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/```
+
+If you know your FLASH is the 4th scan, for example, and only want to convert that, you can do as follows:
+
+```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
+
+
+
