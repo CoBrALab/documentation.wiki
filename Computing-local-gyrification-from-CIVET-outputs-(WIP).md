@@ -59,7 +59,7 @@ Once you have your gyrification_joblist, you can submit it to Niagara:
 Once your jobs are finished, you should have 4 new files in each of output/*/surfaces/: `gyrification_left.txt`, `gyrification_right.txt`, `gyrification_rsl_left.txt`, `gyrification_rsl_right.txt`. These contain vertex-wise gyrification measurements, where rsl denotes measurements resampled on the surface model (what we're usually interested in). 
 
 ## Computing regional averages
-Run the following Bash script in the directory containing your CIVET output folder to compute an average local gyrification for each ROI in the DKT or AAL atlases from vertex-wise values.
+If you're interested in ROIs rather than vertices, run the following Bash script in the directory containing your CIVET output folder to compute an average local gyrification for each ROI in the DKT or AAL atlases from vertex-wise values from `make-gyrification.sh`.
  
 Requirements:
 * `get_regional_gyrif.py`
@@ -74,8 +74,8 @@ Requirements:
 dkt_left=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_left_short.txt # change if using a different atlas
 dkt_right=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_right_short.txt
 subject_dir=/path/to/my_civet_directory/output
-feature_left="DKT_gyrification_rsl_left"
-feature_right="DKT_gyrification_rsl_right"
+feature_left=DKT_gyrification_rsl_left
+feature_right=DKT_gyrification_rsl_right
 
 for subject in $subject_dir/dataset_*; do # replace "dataset" with the prefix of your subject files - PNC, ADNI, etc.
   subID=$(echo $subject | rev | cut -d"/" -f 2 | rev)
