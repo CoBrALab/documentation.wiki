@@ -10,7 +10,7 @@ Below is the script that will generate a `gyrification_joblist`, which you can t
 ## Working directory structure
 `make-gyrification.sh` should be run from the directory containing your CIVET output folder. As well, the script needs access to the icbm reference left/right hemisphere surfaces used in CIVET. On Niagara, these two surfaces can be found in:
 * `$QUARANTINE_PATH/CIVET/2.1.0/src/Linux-x86_64/SRC/civet-2.1.0/models/icbm/` (for CIVET 2.1)
-* `$QUARANTINE/resources/CIVET/` (for CIVET 2.0)
+* `$QUARANTINE_PATH/resources/CIVET/` (for CIVET 2.0)
 
 The reference surfaces will be .obj files with "icbm_avg_mid_sym_mc_{left,right}" in the name - copy these to your local directory containing `make-gyrification.sh` and your CIVET output folder. The script is not optimized for hires outputs from CIVET (163,842 vertices/hemi), so ensure that you do not copy the _hires surfaces.
 
@@ -56,6 +56,74 @@ Once you have your gyrification_joblist, you can submit it to Niagara:
 ```
 
 ## Outputs
-Once your jobs are finished, you should have 4 new additional files in each of output/*/surfaces/: `gyrification_left.txt`, `gyrification_right.txt`, `gyrification_rsl_left.txt`, `gyrification_rsl_right.txt`
+Once your jobs are finished, you should have 4 new files in each of output/*/surfaces/: `gyrification_left.txt`, `gyrification_right.txt`, `gyrification_rsl_left.txt`, `gyrification_rsl_right.txt`. These contain vertex-wise gyrification measurements, where rsl denotes measurements resampled on the surface model (what we're usually interested in). 
+
+## Computing regional averages
+Run the following Bash script in the directory containing your CIVET output folder to compute an average local gyrification for each ROI in the DKT or AAL atlases from vertex-wise values.
+ 
+Requirements:
+* `get_regional_gyrif.py`
+* local copies of the left/right hemisphere atlas files (DKT/AAL) containing a region number for each vertex, also found in `$QUARANTINE_PATH/resources/CIVET/` (use the _short versions for 40,962 vertices/hemi)
+
+```shell
+#!/bin/bash
+
+# Desc: Runs get_regional_gyrif.py on ROI-labelled gyrification files of each subject, per hemisphere. Output files are moved into subjects' surfaces/.
+
+## Add column to vertex-wise gyrification text files (from make-gyrification.sh) containing DKT region label associated with each vertex
+dkt_left=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_left_short.txt # change if using a different atlas
+dkt_right=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_right_short.txt
+subject_dir=/path/to/my_civet_directory/output
+feature_left="DKT_gyrification_rsl_left"
+feature_right="DKT_gyrification_rsl_right"
+
+for subject in $subject_dir/dataset_*; do # replace "dataset" with the prefix of your subject files - PNC, ADNI, etc.
+  subID=$(echo $subject | rev | cut -d"/" -f 2 | rev)
+
+  paste $dkt_left $subject/surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_left}.txt
+  paste $dkt_right $subject/surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_right}.txt
+done
 
 
+## Run get_regional_gyrif.py
+for subject in $subject_dir/dataset_*; do
+  subID=$(echo $subject | rev | cut -d"/" -f 2 | rev)
+
+  # left hemi
+  lh_gyrif=$subject/surfaces/${subID}_{feature_left}.txt
+  lh_filename=${subID}_${feature_left}
+  # echo $lh_filename
+  python3 get_regional_gyrif.py $lh_gyrif $lh_filename
+
+  # right hemi
+  rh_gyrif=$subject/surfaces/${subID}_${feature_right}.txt
+  rh_filename=${subID}_${feature_right}
+  # echo $rh_filename
+  python3 get_regional_gyrif.py $rh_gyrif $rh_filename
+
+  mv /scratch/m/mchakrav/daialy/civet/${lh_filename}.dat $subject/surfaces/
+  mv /scratch/m/mchakrav/daialy/civet/${rh_filename}.dat $subject/surfaces/
+done
+```
+
+
+```Python
+# get_regional_gyrification.py
+
+# Desc: Computes average local gyrification for each region of a specified atlas.
+# Output is a .dat file with first column representing the region label, and second column representing the ROI value.
+
+import sys
+import pandas as pd
+
+filepath = sys.argv[1]
+filename = sys.argv[2]
+
+with open(filepath, 'r') as file:
+    vert_gyrif = pd.read_csv(file, sep='\t', names=['Label', 'ROI value'])
+
+    roi_gyrif = vert_gyrif.groupby('Label')['ROI value'].mean().reset_index()
+    roi_gyrif = roi_gyrif.round(4) #
+
+    roi_gyrif.to_csv(filename + '.dat', sep='\t', index=False, header=False)
+```
