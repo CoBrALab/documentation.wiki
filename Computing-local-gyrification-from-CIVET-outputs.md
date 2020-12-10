@@ -68,6 +68,7 @@ Requirements:
 ```shell
 #!/bin/bash
 
+# make_regional_gyrif.sh
 # Desc: Runs get_regional_gyrif.py on ROI-labelled gyrification files of each subject, per hemisphere. Output files are moved into subjects' surfaces/.
 
 ## Add column to vertex-wise gyrification text files (from make-gyrification.sh) containing DKT region label associated with each vertex
@@ -101,8 +102,8 @@ for subject in $subject_dir/dataset_*; do
   # echo $rh_filename
   python3 get_regional_gyrif.py $rh_gyrif $rh_filename
 
-  mv /scratch/m/mchakrav/daialy/civet/${lh_filename}.dat $subject/surfaces/
-  mv /scratch/m/mchakrav/daialy/civet/${rh_filename}.dat $subject/surfaces/
+  mv /path/to/my_civet_directory/${lh_filename}.dat $subject/surfaces/
+  mv /path/to/my_civet_directory/${rh_filename}.dat $subject/surfaces/
 done
 ```
 
