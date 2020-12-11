@@ -78,8 +78,8 @@ subject_dir=/path/to/my_civet_directory/output
 feature_left=DKT_gyrification_rsl_left
 feature_right=DKT_gyrification_rsl_right
 
-for subject in $subject_dir/dataset_*; do # replace "dataset" with the prefix of your subject files - PNC, ADNI, etc.
-  subID=$(echo $subject | rev | cut -d"/" -f 2 | rev)
+for subject in $subject_dir/*/; do # replace "dataset" with the prefix of your subject files - PNC, ADNI, etc.
+  subID=$(basename $subject)
 
   paste $dkt_left $subject/surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_left}.txt
   paste $dkt_right $subject/surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_right}.txt
@@ -87,8 +87,8 @@ done
 
 
 ## Run get_regional_gyrif.py
-for subject in $subject_dir/dataset_*; do
-  subID=$(echo $subject | rev | cut -d"/" -f 2 | rev)
+for subject in $subject_dir/*/; do
+  subID=$(basename $subject)
 
   # left hemi
   lh_gyrif=$subject/surfaces/${subID}_{feature_left}.txt
@@ -124,7 +124,7 @@ with open(filepath, 'r') as file:
     vert_gyrif = pd.read_csv(file, sep='\t', names=['Label', 'ROI value'])
 
     roi_gyrif = vert_gyrif.groupby('Label')['ROI value'].mean().reset_index()
-    roi_gyrif = roi_gyrif.round(4) #
+    roi_gyrif = roi_gyrif.round(4)
 
     roi_gyrif.to_csv(filename + '.dat', sep='\t', index=False, header=False)
 ```
