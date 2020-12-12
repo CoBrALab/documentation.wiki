@@ -64,6 +64,8 @@ If you're interested in ROIs rather than vertices, run the following Bash script
 Requirements:
 * `get_regional_gyrif.py`
 * local copies of the left/right hemisphere atlas files (DKT/AAL) containing a region number for each vertex, also found in `$QUARANTINE_PATH/resources/CIVET/` (use the _short versions for 40,962 vertices/hemi)
+* local copy of the atlas region number-to-name mapping, found in `$QUARANTINE_PATH/CIVET/2.1.0/install/CIVET-2.1.0/models/icbm/DKT/DKTatlas40.labels` for the DKT atlas, and `$QUARANTINE_PATH/resources/CIVET/CIVET_2.0_AAL_labels.txt` for the AAL atlas
+* `cobralab/2019b` module
 
 ```shell
 #!/bin/bash
@@ -72,17 +74,19 @@ Requirements:
 # Desc: Runs get_regional_gyrif.py on ROI-labelled gyrification files of each subject, per hemisphere. Output files are moved into subjects' surfaces/.
 
 ## Add column to vertex-wise gyrification text files (from make-gyrification.sh) containing DKT region label associated with each vertex
-dkt_left=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_left_short.txt # change if using a different atlas
-dkt_right=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_right_short.txt
+# Modify below variables for your data path/selected atlas
+atlas_left=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_left_short.txt
+atlas_right=/path/to/my_civet_directory/DKT/CIVET_2.1.0_dkt_right_short.txt
+atlas_names=/path/to/my_civet_directory/DKT/DKTatlas40.labels
 subject_dir=/path/to/my_civet_directory/output
-feature_left=DKT_gyrification_rsl_left
+feature_left=DKT_gyrification_rsl_left # feature name
 feature_right=DKT_gyrification_rsl_right
 
-for subject in $subject_dir/*/; do # replace "dataset" with the prefix of your subject files - PNC, ADNI, etc.
+for subject in $subject_dir/*/;
   subID=$(basename $subject)
 
-  paste $dkt_left $subject/surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_left}.txt
-  paste $dkt_right $subject/surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_right}.txt
+  paste $atlas_left ${subject}surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_left}.txt
+  paste $atlas_right ${subject}/surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_right}.txt
 done
 
 
@@ -91,19 +95,20 @@ for subject in $subject_dir/*/; do
   subID=$(basename $subject)
 
   # left hemi
-  lh_gyrif=$subject/surfaces/${subID}_{feature_left}.txt
+  lh_gyrif=${subject}surfaces/${subID}_${feature_left}.txt
   lh_filename=${subID}_${feature_left}
   # echo $lh_filename
-  python3 get_regional_gyrif.py $lh_gyrif $lh_filename
+  python3 get_regional_gyrif.py $lh_gyrif $lh_filename $atlas_names
 
   # right hemi
-  rh_gyrif=$subject/surfaces/${subID}_${feature_right}.txt
+  rh_gyrif=${subject}surfaces/${subID}_${feature_right}.txt
   rh_filename=${subID}_${feature_right}
   # echo $rh_filename
-  python3 get_regional_gyrif.py $rh_gyrif $rh_filename
+  python3 get_regional_gyrif.py $rh_gyrif $rh_filename $atlas_names
 
-  mv /path/to/my_civet_directory/${lh_filename}.dat $subject/surfaces/
-  mv /path/to/my_civet_directory/${rh_filename}.dat $subject/surfaces/
+  # modify for your file path
+  mv /path/to/my_civet_directory/${lh_filename}.csv $subject/surfaces/
+  mv /path/to/my_civet_directory/${rh_filename}.csv $subject/surfaces/
 done
 ```
 
@@ -112,13 +117,14 @@ done
 # get_regional_gyrification.py
 
 # Desc: Computes average local gyrification for each region of a specified atlas.
-# Output is a .dat file with first column representing the region label, and second column representing the ROI value.
+# Output: csv file with first column - region number, second column - region name, third column - ROI average gyrification value.
 
 import sys
 import pandas as pd
 
 filepath = sys.argv[1]
 filename = sys.argv[2]
+atlasnamespath = sys.argv[3]
 
 with open(filepath, 'r') as file:
     vert_gyrif = pd.read_csv(file, sep='\t', names=['Label', 'ROI value'])
@@ -126,5 +132,10 @@ with open(filepath, 'r') as file:
     roi_gyrif = vert_gyrif.groupby('Label')['ROI value'].mean().reset_index()
     roi_gyrif = roi_gyrif.round(4)
 
-    roi_gyrif.to_csv(filename + '.dat', sep='\t', index=False, header=False)
+with open(atlasnamespath, 'r') as file:
+    roi_names = pd.read_csv(file, sep=' ', names=['Label', 'ROI name'])
+    roi_names_gyrif = pd.merge(roi_names, roi_gyrif, on = 'Label', how = 'right')
+
+    roi_names_gyrif.to_csv(filename + '.csv', sep=',', index=False, header=False)
+
 ```
