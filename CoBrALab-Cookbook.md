@@ -42,7 +42,7 @@
 
 > Bake for 25 minutes.
 <br/>
-<br/>
+
 **Alyssa Dai** \
 **The only chewy chocolate chip cookie recipe you'll ever need - no mixer required!** \
 Gluten free? No. Vegan? No.
