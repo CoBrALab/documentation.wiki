@@ -46,7 +46,7 @@
 **Alyssa Dai** \
 **The only chewy chocolate chip cookie recipe you'll ever need - no mixer required!** \
 Gluten free? No. Vegan? No.
-> Credit: This recipe comes from [this blog](https://www.layersofhappiness.com/best-chewy-chocolate-chip-cookies/) but has been tested many a time by yours truly (it's the best one I've come across so far). Can attest that this is a REAL crowd pleaser. 
+> Credit: This recipe comes from [this blog](https://www.layersofhappiness.com/best-chewy-chocolate-chip-cookies/) but has been tested many a time by yours truly (it's the best one I've come across so far), minor suggestions below. Can attest that this is a REAL crowd pleaser. 
 
 Yield: 15-20ish cookies, depending on how big you want them. Bigger cookies = chewier (better) texture. \
 Prep time: 25-30 min. Cook time: 10-14 min.
