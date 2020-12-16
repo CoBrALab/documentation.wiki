@@ -82,6 +82,13 @@ subject_dir=/path/to/my_civet_directory/output
 feature_left=DKT_gyrification_rsl_left # feature name
 feature_right=DKT_gyrification_rsl_right
 
+# The DKT and AAL region number-to-name files are formatted differently. The below code cleans up the AAL region names file to match the DKT file if AAL is used
+if echo "$atlas_names" | grep -q "AAL"; then
+  is_aal=true
+  cat $atlas_names | tr -s "[:blank:]" " " | cut -d" " -f 1,2 | tr -d "'" | tail -n +2 > temp_atlas_names.txt
+  $atlas_names=temp_atlas_names.txt
+fi
+
 for subject in $subject_dir/*/;
   subID=$(basename $subject)
 
@@ -110,6 +117,11 @@ for subject in $subject_dir/*/; do
   mv /path/to/my_civet_directory/${lh_filename}.csv $subject/surfaces/
   mv /path/to/my_civet_directory/${rh_filename}.csv $subject/surfaces/
 done
+
+# delete temporary file generated if AAL atlas is chosen
+if [ "$is_aal" = true ]; then
+  rm temp_atlas_names.txt
+fi
 ```
 
 
