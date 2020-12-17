@@ -98,3 +98,30 @@ Prep ~15 mins, Cook ~20 mins. Makes ~15 bhajias. best served hot. they keep ok b
 
 > Using a tablespoon/similarly sized spoon, add a spoonful of oil to mix. Fry until golden brown on both sides, remove and drain in a colander or elsewhere. Repeat until all mix is gone. Sprinkle with some flaky salt as they come out of the oil if you fancy.
 Note: if they don't hold the shape well in the oil or sort of fray into many pieces, mix is too runny. Add some extra chickpea flour to thicken if you want. Tastes good either way.
+
+**Elisa** \
+**Tiramisu Classico** \
+A classic creamy Italian dessert. Gluten free? No. Vegetarian? Yes.
+Prep ~30 mins plus at least 3 hours of rest to let flavours set and coffee to infuse the cookies. Fills 2 9x9 dishes.
+* 6 eggs (as fresh as possible)
+* 100g of sugar
+* 500g of mascarpone
+* 400g of savoiardi (ladyfingers)
+* 4-5 shots of espresso
+* Cocoa powder or shaved chocolate for serving (probably best to use both ;) )
+
+> Separate egg white and yolks
+
+> Add 50g of sugar to egg whites and 50g to egg yolks
+
+> Whisk egg whites and sugar into stiff peaks
+
+> Whisk egg yolks and sugar until mixture is pale yellow and fluffy
+
+> Mix mascarpone into egg yolk mixture and then gently fold in egg whites being careful not to deflate them
+
+> Lightly dip the savoiardi in espresso on both sides and create a layer at the bottom of your dish. Add a layer of your mascarpone cream, then another layer of savoiardi, and another layer of cream (keep going as high as your dish allows).
+
+> Cover and chill in the fridge for at least 3 hours, but preferably overnight. Dust with cocoa powder or chocolate shavings upon servings.
+
+> A few modifications if you're feeling funky: mix cocoa powder into the cream to make your chocaholic loved ones happy. You can also make these as individual portions by layering the espresso dipped cookies and mascarpone cream into little jars or bowls. Buon appetito :)
