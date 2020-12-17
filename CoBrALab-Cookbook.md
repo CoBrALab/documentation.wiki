@@ -70,3 +70,31 @@ Directions
 5. Preheat oven to 375°F.
 6. Use 1/4 cup (measurement doesn't have to be exact, I usually don't fill it up all the way) to scoop out cookie dough balls/blobs of roughly equal size. Place on parchment paper-lined baking sheet, ~2-3 in apart (I usually do 6 per baking sheet) and refrigerate for ~15 min while oven preheats.
 7. Bake cookies for 10-14 min (I usually do 12), until the edges are set and the cookie is beginning to turn golden brown. Remove from the oven and let cookies cool on the sheet for ~2 min before transferring to a rack/plate to cool completely (5-10 min). They taste best fresh, but if not devouring immediately, store in an airtight container to preserve cookie chewiness.
+
+**Rai** \
+**Bhajias** \
+Like an onion/cilantro flavoured fritter. Gluten free? No. Vegetarian? Yes.
+Prep ~15 mins, Cook ~20 mins. Makes ~15 bhajias. best served hot. they keep ok but just eat them all.
+* 1 cup chickpea flour
+* 1 tbsp. AP flour
+* 1 tsp salt
+* 1 tsp baking powder
+* 1 tsp cumin 
+* 2 tsp ground coriander
+* 1 tsp chilli powder/a few ground chillies/some smallish amount of your fav spicy addition
+* 1 onion, chopped fine
+* 1 potato, grated
+* 1 bunch (or more) cilantro chopped fine
+* 1 shallot, chopped fine
+* Veg oil for frying
+
+> Add dry ingredients (flour, salt, bp, spices) to bowl. Mix well.
+
+> Add onion, potato, cilantro, shallot, and ~1/3 cup of water. Mix until its like a pancake batter consistency. Add water slowly to avoid mix getting too runny.
+
+> Add oil to pot until its ~1.5 inches high. Can do less if you like, or use frying pan. I just find it easier to add more and use a pot.
+
+> Heat oil to 350F/until its hot enough that when you drop a bit of the mix in it fries nicely.
+
+> Using a tablespoon/similarly sized spoon, add a spoonful of oil to mix. Fry until golden brown on both sides, remove and drain in a colander or elsewhere. Repeat until all mix is gone. Sprinkle with some flaky salt as they come out of the oil if you fancy.
+Note: if they don't hold the shape well in the oil or sort of fray into many pieces, mix is too runny. Add some extra chickpea flour to thicken if you want. Tastes good either way.
