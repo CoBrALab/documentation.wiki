@@ -1,3 +1,4 @@
+**Create RABIES image on Niagara**
 First log in on to compute canada and install the singularity image:
 ```bash
 singularity build rabies.sif docker://gabdesgreg/rabies:tag
@@ -8,6 +9,7 @@ Then you can run the singularity container to execute RABIES by calling the newl
 
 In its current form (November 2020) RABIES comprises three separate steps: preprocessing, confound regression, and analysis, which must be run in sequence. 
 
+**Details on BIDS input data format**
 Before you begin preprocessing, it is essential that your data are formatted according to Brain Imaging Data Structure (BIDS) data format, as described in the RABIES github and here https://bids.neuroimaging.io/. You must follow the same syntactic rules for both folder hierarchy and file naming as described in these resources, more specifically, there must first be a folder for each subject named 'sub-{subject_name}' (where the {} are replaced by the subject name), and within each subject folder, there must be the session number folders ('ses-{session_name}') if relevant, then folders 'anat/' and 'func/' for the anatomical and functional images, and finally the corresponding anatomical and functional files must have the following syntax: sub-{subject_name}_ses-{session_name}_run-{run_number} _{file_type}.nii.gz. File_type is 'bold' of 'cbv' for the functional image, and 'T1w' or 'T2w' for the anatomical image. The 'run-' specification is optional, and only relevant for the functional images if multiple runs were acquired. For example, a structural scan initially named mch_mia_111_21_20190916_112219_327681_mri_1.nii was changed to sub-11121/ses-1/anat/sub-11121_ses-1_T1w.nii, and the corresponding functional image was sub-11121/ses-1/func/sub-11121_ses-1_bold.nii.
 Note that you must not include ' _ ' in naming of file/folder specifications, as this will create errors in the parsing of the file information. Investing the time to initially rename and restructure your scans will save you work and effort downstream. 
 
@@ -34,7 +36,7 @@ singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/nii_inputs:
 ```
 
 The "-p MultiProc" will activate the option to run the pipeline using the multiple cores available on niagara clusters (80 cores per node, so up to 80 parallel processes). The option #SBATCH --nodes=1 will specify the number of nodes to request.
-You can display the --help message by simply typing "singularity run /path_to_singularity_image/rabies-0.2.0.sif --help", to prepare your RABIES call.
+You can display the --help message by simply typing ```singularity run /path_to_singularity_image/rabies-0.2.0.sif --help```, to prepare your RABIES call.
 <br/>
 Note the syntax involving -B and the paths. In a sense, we give those paths certain nicknames, so in this script when we refer to /rabies_out it is directed to the path /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out. **Before running the script, create a file rabies_out to deposit your outputs.**
 
