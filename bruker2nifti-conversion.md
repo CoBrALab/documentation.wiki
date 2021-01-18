@@ -25,7 +25,7 @@ Best practice as of now is using brkraw. https://brkraw.github.io/ Directions fo
 Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
 
 For example, create an environment named brkraw with python installed:<br/>
-```conda create -n brkraw python```
+```conda create -n brkraw python=3.7.9```
 
 Activate your environments:<br/>
 ```conda activate brkraw```
