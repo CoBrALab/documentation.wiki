@@ -18,6 +18,7 @@ python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py
 ```
 
 ### Alternative method <br/>
+For those of you converting fMRI data, this is the method! For structural, still use the above. 
 Updated 20201208
 
 Best practice as of now is using brkraw. https://brkraw.github.io/ Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
