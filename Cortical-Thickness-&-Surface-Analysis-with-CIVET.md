@@ -43,8 +43,8 @@ CIVET has a required folder structure and naming convention for your input files
 > mkdir output
 ```
 
-Your input folder is where you will place all your images.  Populate your input folder with the images you wish to process. Your input images should be **non-extracted**, so if you are using bpipe outputs, you should use *.n4correct.cutneckapplyautocrop.mnc scans and **not** *.n4correct.cutneckapplyautocrop.beastextract.mnc . 
-It is also strongly recommended that you provide CIVET with a mask file for each subject to disable the masking feature inside CIVET. Experimentation has determined that masks generated from BeAST (say from inside minc-bpipe-library) and superior to those produced internally in CIVET. In this case the input masks must be *.n4correct.cutneckapplyautocrop.beastmask.mnc and the files must be named ``ID_mask.mnc``
+Your input folder is where you will place all your images.  Populate your input folder with the images you wish to process. Your input images should be **non-extracted**, so if you are using bpipe outputs, you should use `*cutneckapplyautocrop.mnc` scans and **not** `*cutneckapplyautocrop.beastextract.mnc`. 
+It is also strongly recommended that you provide CIVET with a mask file for each subject to disable the masking feature inside CIVET. Experimentation has determined that masks generated from BeAST (say from inside minc-bpipe-library) and superior to those produced internally in CIVET. In this case the input masks must be `*.cutneckapplyautocrop.beastmask.mnc` and the files must be named ``ID_mask.mnc``
 
 _The following command only applies to individuals taking the CIC CIVET course.  In other cases, you are responsible for populating your input folder on your own._
 
