@@ -390,7 +390,7 @@ These were generated using the average_surface command outlined above.
  
 2) Statmap files for both hemispheres: Replacing ``` “left_statmap” ``` and ```“right_statmap” ```
 with the names of the left and right cortical thickness files (i.e., statmaps), respectively. 
-Note that the statmaps should be in columnar or .csv data form.
+Note that the statmaps should be in .txt form for single-column data or .csv data form for multiple columns.
 You can output these files from RMINC using write.table (for .txt format statmap) or write.csv (for .csv format statmap) commands. 
 
 
