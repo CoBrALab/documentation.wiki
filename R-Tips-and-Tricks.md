@@ -529,11 +529,6 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
 
 
 # Chord Diagram in R
-Some references:
-https://www.r-graph-gallery.com/309-intro-to-hierarchical-edge-bundling.html
-https://kmlawson.github.io/dh-tutorials/network.html
-https://rstudio-pubs-static.s3.amazonaws.com/341807_7b9d1a4e787146d492115f90ad75cd2d.html
-
 A chord diagram can be useful displaying relational/network type data in which you want to show how different data points relate to each other. For example, you may have regions as data points and connectivity type metrics for different pairs of regions, and you want to visualize connectivity for each pair of regions. Your data points/nodes/regions are arranged in a circle, and edges are drawn between regions according to the connectivity value. You can colour code both nodes and edges according to any grouping of interest.
 
 You’ll require the `tidygraph` and `ggraph` libraries. You’ll need to .csv files - one listing your nodes and their attributes and another listing you edges/connections and their attributes. Attributes refer to any grouping information that you want encoded into the graph. For example if you want nodes to have certain colours, that needs to be included in the nodes spreadsheet.
@@ -619,3 +614,7 @@ tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
 
 In the above, `scale_edge_color_manual()` is used to manually colour code the 5 levels of the component variable. You could replace this with predefined colours if appropriate, more like what is done for the node colours. Note that `guide=FALSE` does not show up in `scale_edge_colour_manual()` so that the legend shows this info. 
 
+This describes how to make a basic chord diagram, but tidygraph and ggraph have a huge array of different layouts to choose from for network/relational data. Some references for more info and options:
+https://www.r-graph-gallery.com/309-intro-to-hierarchical-edge-bundling.html
+https://kmlawson.github.io/dh-tutorials/network.html
+https://rstudio-pubs-static.s3.amazonaws.com/341807_7b9d1a4e787146d492115f90ad75cd2d.html
