@@ -526,3 +526,96 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
   theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 ```
+
+
+# Chord Diagram in R
+Some references:
+https://www.r-graph-gallery.com/309-intro-to-hierarchical-edge-bundling.html
+https://kmlawson.github.io/dh-tutorials/network.html
+https://rstudio-pubs-static.s3.amazonaws.com/341807_7b9d1a4e787146d492115f90ad75cd2d.html
+
+A chord diagram can be useful displaying relational/network type data in which you want to show how different data points relate to each other. For example, you may have regions as data points and connectivity type metrics for different pairs of regions, and you want to visualize connectivity for each pair of regions. Your data points/nodes/regions are arranged in a circle, and edges are drawn between regions according to the connectivity value. You can colour code both nodes and edges according to any grouping of interest.
+
+You’ll require the tidygraph and ggraph libraries. You’ll need to .csv files - one listing your nodes and their attributes and another listing you edges/connections and their attributes. Attributes refer to any grouping information that you want encoded into the graph. For example if you want nodes to have certain colours, that needs to be included in the nodes spreadsheet.
+
+At the most basic level, your nodes data needs to contain the name or identifier of each node. You can also include colour or size variables to specify in the graph:
+```R
+library(tidygraph)
+library(ggraph)
+
+my_nodes<-read.csv('nodes.csv')
+my_nodes[1:3,]
+#      name               network_name network_num R G   B
+#1 R_V3_ROI 2_Early_Visual_Cortex__ROI           2 0 0 255
+#2 R_V4_ROI 2_Early_Visual_Cortex__ROI           2 0 0 255
+#3 R_V2_ROI 2_Early_Visual_Cortex__ROI           2 0 0 255
+
+my_edges<-read.csv('edges.csv')
+my_edges[1:3,]
+#      from        to     weight component
+#1 R_V4_ROI  R_V2_ROI 0.03273383         4
+#2 R_V3_ROI  R_V2_ROI 0.03266655         4
+#3 R_V3_ROI R_MST_ROI 0.03261715         4
+```
+
+Using the tbl_graph function, you can make a basic diagram as follows:
+
+```R
+my_nodes<-read.csv('nodes.csv')
+my_edges<-read.csv('edges.csv')
+
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
+  ggraph(layout = 'linear', circular = TRUE) + 
+  geom_edge_arc() + 
+  geom_node_point(size = 7) + 
+  theme_graph() + 
+  theme(legend.position = "none")
+
+```
+There are a variety of different layout options. See ?ggraph for more. You can also instead specify geom_edge_link instead of geom_edge_arc to have straight lines instead of smooth arcs as edges. A note of caution on the legend - it is hidden in the above code. If you have many nodes each with unique names, turning on the legend will show a symbol for each node. Probably not ideal if you have say 100 nodes. Later examples show how to select what to show in the legend.
+
+You can colour code the nodes so long as you have some colour info for them in your nodes spreadsheet. In this example I have rgb codes which first need to be converted to hex codes.
+```R
+my_nodes<-read.csv('nodes.csv')
+my_edges<-read.csv('edges.csv')
+
+my_nodes$R<-my_nodes$R/255
+my_nodes$G<-my_nodes$G/255
+my_nodes$B<-my_nodes$B/255
+
+node_colours<-vector(mode='character')
+
+for (x in seq(1,length(my_nodes$name))) {
+  node_colours<-append(node_colours, rgb(my_nodes[x,'R'], my_nodes[x,'G'], my_nodes[x,'B']))
+}
+my_nodes$node_colour<-node_colours
+names(node_colours)<-my_nodes$network_name #makes it a named vector. Seems to be required
+
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
+  ggraph(layout = 'linear', circular = TRUE) + 
+  geom_edge_arc() + 
+  geom_node_point(aes(colour = network_name), size = 7) + 
+  scale_color_manual(values = node_colours, guide=FALSE) +
+  theme_graph() + 
+  theme(legend.position = "none")
+```
+As shown above, colour coding requires specifying the aes(color=) in the geom specification, but also using the scale_color set of functions. Here, the guide=FALSE is specifying we don’t want this colour coding to show up in the legend. Adjust if applicable.
+
+Similarly, you can colour code edges by modifying the aes setting of geom_edge_arc:
+```R
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
+  ggraph(layout = 'linear', circular = TRUE) + 
+  geom_edge_arc(aes(edge_colour = as.factor(component))) + 
+  geom_node_point(aes(colour = network_name), size = 7) + 
+  scale_color_manual(values = node_colours, guide=FALSE) +
+  scale_edge_colour_manual(values=c("#883d0c",
+                                    "#036eec",
+                                    "#f3be5b",
+                                    "#eb5bdb",
+                                    "#01c6ac"),name='Component') +
+  theme_graph() + 
+  theme(legend.position = "right", legend.text = element_text(size=20))
+```
+
+In the above, scale_edge_color_manual is used to manually colour code the 5 levels of the component variable. You could replace this with predefined colours if appropriate, more like what is done for the node colours. Note that guide=FALSE does not show up in scale_edge_colour_manual so that the legend shows this info. 
+
