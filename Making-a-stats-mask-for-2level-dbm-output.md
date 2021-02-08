@@ -19,7 +19,7 @@ Here is the command:
 Step 2: Apply the transformations garnered from Step 1 to the mask so it is fits the template
 Command:
 
-`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0GenericAffine.mat,1} -t template_to_model1InverseWarp.nii.gz -o mask.nii.gz -r <template> --verbose -n GenericLabel`
+`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0GenericAffine.mat,1 ] -t template_to_model1InverseWarp.nii.gz -o mask.nii.gz -r <template> --verbose -n GenericLabel`
 
 `-d` signifies the images are 3 dimensional
 
@@ -39,7 +39,7 @@ Once you have run both of these you can use convert the output, mask.nii, to a m
 
 If you prefer to run use minc files you can do so. Step 1 will be the same, and Step 2 will be the following:
 
-`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0_GenericAffine.xfm,1} -t template_to_model1_inverse_NL.xfm -o mask.nii.gz -r <template> --verbose -n GenericLabel`
+`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0_GenericAffine.xfm,1 ] -t template_to_model1_inverse_NL.xfm -o mask.nii.gz -r <template> --verbose -n GenericLabel`
 
 ## Checking your mask
 
