@@ -1,41 +1,25 @@
 This page covers the basics of creating a stats mask for the 2level dbm outputs obtained after following this wiki: https://github.com/CoBrALab/documentation/wiki/Running-twolevel_ants_dbm-on-Niagara for this pipeline: https://github.com/cobralab/twolevel_ants_dbm
 
-These steps cannot be completed on Niagara, so do them on the CIC. 
-
-You may have noticed in your outputs from the twolevel_ants_dbm that the mask provided is an otsu mask, not appropriate for use in your model. Here we will walk through the process of registering a mask to the template produced by your dbm. As an example, I will be using mouse brains, but the procedure is the same for humans.
+You may have noticed in your outputs from the twolevel_ants_dbm that the mask provided is an otsu mask, not appropriate for use in your model. Here we will walk through the process of registering a mask to the template produced by your DBM. As an example, I will be using mouse brains, but the procedure is the same for humans.
 
 What you need:
-1. a model average, such as the DSURQE_40micron_average, henceforth referred to as "model"
+1. a model average, such as the DSURQE_40micron_average, henceforth referred to as "model" (you may use a higher resolution, resample average here if you created one for your ANTs DBM run)
 2. a mask associated with the model, such as the DSURQE_40micron_mask, henceforth referred to as "mask"
 3. the template produced from your dbm run, which can be found within your run directory at ./output/secondlevel/secondlevel_template0.nii.gz henceforth referred to as "template"
 
 All files must be niftis.
 
-module load minc-toolkit
+module load `minc-toolkit` `minc-toolkit-extras` `ANTs`
 
-Step 1: Register your model to your template.
+Step 1: Register your template to your model.
 Here is the command:
 
-`antsRegistrationSyN.sh -d 3 -f <template> -m <model> -o model_to_template -j 1 -p f`
-
-`-d 3` signifies the images are 3 dimensional
-
-`-f` means your template is the fixed image
-
-`-m` means your model is the moving image
-
---Bonus mini-lesson: In my case, the model is much higher resolution than my template (40microns vs 70microns). By using the lower resolution image as the fixed image, we are conserving computation time, which should be fine for a mask. In theory you could also reverse the fixed and model images and then apply the inverse of the transform in Step 2, but for simplicity and to avoid waste, we will do it this way.--
-
-`-o` means the outputs will have the prefix "model_to_template"
-
-`-j` means the registration will use histogram matching
-
-`-p` means the precision will be a float
+`antsRegistration_affine_SyN.sh --fixed-mask <mask> <template> <model> template_to_model`
 
 Step 2: Apply the transformations garnered from Step 1 to the mask so it is fits the template
 Command:
 
-`antsApplyTransforms -d 3 -i <mask> -o mask_on_template.nii -t model_to_template1Warp.nii.gz -t model_to_template0GenericAffine.mat -n GenericLabel --verbose -r <template>`
+`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0GenericAffine.mat,1} -t template_to_model1InverseWarp.nii.gz -o mask.nii.gz -r <template> --verbose -n GenericLabel`
 
 `-d` signifies the images are 3 dimensional
 
@@ -45,13 +29,17 @@ Command:
 
 `-t` are your transform files
 
+`-r` is your reference image.
+
 `-n` the interpolator used will be Generic Label, which is the best interpolator for discrete data (added by the venerable Gabriel A. Devenyi) 
 
 `--verbose` provides terminal outputs
 
-`-r` is your reference image.
+Once you have run both of these you can use convert the output, mask.nii, to a mnc with nii2mnc and use this in your statistical analyses.
 
-Once you have run both of these you can use convert the output, mask_on_template.nii, to a mnc with nii2mnc and use this in your statistical analyses.
+If you prefer to run use minc files you can do so. Step 1 will be the same, and Step 2 will be the following:
+
+`antsApplyTransforms -d 3 -i <mask>  -t [ template_to_model0_GenericAffine.xfm,1} -t template_to_model1_inverse_NL.xfm -o mask.nii.gz -r <template> --verbose -n GenericLabel`
 
 ## Checking your mask
 
