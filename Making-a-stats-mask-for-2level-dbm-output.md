@@ -45,7 +45,7 @@ If you prefer to run use minc files you can do so. Step 1 will be the same, and 
 
 View your mask on your template average.
 
-`Display <template.mnc> -label mask_on_template.mnc`
+`Display <template.mnc> -label mask.mnc`
 
 Switch the background image to greyscale. 
 
@@ -54,7 +54,7 @@ If your mask seems to fall over the edge a bit, like the example, you may need t
 ![image](https://user-images.githubusercontent.com/43609456/83078981-d29fd100-a048-11ea-8bd9-ff3b6217240c.png)
 
 In the terminal, type:
-`mincmorph -erosion mask_on_template.mnc eroded_mask.mnc`
+`mincmorph -erosion mask.mnc eroded_mask.mnc`
 
 This will perform a single erosion on the mask and output the file eroded_mask.mnc. 
 
