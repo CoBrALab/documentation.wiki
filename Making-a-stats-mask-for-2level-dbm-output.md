@@ -4,9 +4,9 @@ You may have noticed in your outputs from the twolevel_ants_dbm that the mask pr
 
 What you need:
 
-1. a model average, such as the `DSURQE_40micron_average`, henceforth referred to as "model" (you may use a higher resolution, resample average here if you created one for your ANTs DBM run)
-2. a mask associated with the model, such as the `DSURQE_40micron_mask`, henceforth referred to as "mask"
-3. the template produced from your dbm run, which can be found within your run directory at `./output/secondlevel/secondlevel_template0.nii.gz` henceforth referred to as "template"
+1. a model average, such as the `DSURQE_40micron_average`, henceforth referred to as <model> (you may use a higher resolution, resample average here if you created one for your ANTs DBM run)
+2. a mask associated with the model, such as the `DSURQE_40micron_mask`, henceforth referred to as <mask>
+3. the template produced from your dbm run, which can be found within your run directory at `./output/secondlevel/secondlevel_template0.nii.gz` henceforth referred to as <template>
 
 All files must be niftis.
 
