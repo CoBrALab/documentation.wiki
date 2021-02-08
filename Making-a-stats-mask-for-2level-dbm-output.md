@@ -3,9 +3,9 @@ This page covers the basics of creating a stats mask for the 2level dbm outputs 
 You may have noticed in your outputs from the twolevel_ants_dbm that the mask provided is an otsu mask, not appropriate for use in your model. Here we will walk through the process of registering a mask to the template produced by your DBM. As an example, I will be using mouse brains, but the procedure is the same for humans.
 
 What you need:
-1. a model average, such as the DSURQE_40micron_average, henceforth referred to as "model" (you may use a higher resolution, resample average here if you created one for your ANTs DBM run)
-2. a mask associated with the model, such as the DSURQE_40micron_mask, henceforth referred to as "mask"
-3. the template produced from your dbm run, which can be found within your run directory at ./output/secondlevel/secondlevel_template0.nii.gz henceforth referred to as "template"
+1. a model average, such as the `DSURQE_40micron_average`, henceforth referred to as "model" (you may use a higher resolution, resample average here if you created one for your ANTs DBM run)
+2. a mask associated with the model, such as the `DSURQE_40micron_mask`, henceforth referred to as "mask"
+3. the template produced from your dbm run, which can be found within your run directory at `./output/secondlevel/secondlevel_template0.nii.gz` henceforth referred to as "template"
 
 All files must be niftis.
 
