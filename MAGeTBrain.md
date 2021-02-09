@@ -87,7 +87,14 @@ usage: collect_volumes.sh [ label-mapping.csv ] input.mnc [ input2.mnc ... input
 label mapping is an optional CSV to get names instead of numbers for the output, such as:
 ``/project/m/mchakrav/atlases_from_git/hippocampus-subfields/label-names.csv``
 
+Label name files are found in each directory of:
+```
+/project/m/mchakrav/atlases_from_git/
+```
+on Niagara, or at https://github.com/cobralab/atlases
+
+
 Example usage:
 ```sh
-> collect_volumes.sh /gpfs/fs0/project/m/mchakrav/atlases_from_git/hippocampus-subfields/label-names.csv output/fusion/majority_vote/*mnc > volumes.csv
+> collect_volumes.sh < appropriate label-name.csv> output/fusion/majority_vote/*mnc > volumes.csv
 ```
