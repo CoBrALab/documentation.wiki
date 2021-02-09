@@ -7,7 +7,17 @@ Given a set of labelled MR images (atlases) and unlabelled images (subjects), MA
 It is recommended to read over this entire document before going through any of the steps so that you have a high level understanding of the steps involved.
 
 MAGeT brain is configured to run on Niagara, a super computing cluster.  To run MAGeT brain you will need a Niagara account.
-  
+
+# Before you Start
+
+The instructions listed here have several assumpted embedded in them, in particular:
+- Your brains are 1x1x1 mm isotropic
+- Your brains are in RAS orientation
+- Your brains are preprocessed and skull-stripped (extracted)
+
+Violating these assumptions can cause failures, particularly when it comes to the default time assigned to submitted jobs. If you run into timeout issues, please check ``mb run --help`` for options to change the walltime requested for jobs.
+
+
 # Setting up Software
 
 MAGeTbrain requires specific software to do its processing. To enable that software in your current running Niagara login:
