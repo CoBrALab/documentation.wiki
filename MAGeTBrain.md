@@ -94,7 +94,7 @@ Label name files are found in each directory of:
 on Niagara, or at https://github.com/cobralab/atlases
 
 
-Example usage:
+Example usage for hippocampal-subfields:
 ```sh
-> collect_volumes.sh < appropriate label-name.csv> output/fusion/majority_vote/*mnc > volumes.csv
+> collect_volumes.sh /project/m/mchakrav/atlases_from_git/hippocampus-subfields/label-names.csv output/fusion/majority_vote/*mnc > volumes.csv
 ```
