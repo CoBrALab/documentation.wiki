@@ -10,7 +10,7 @@ MAGeT brain is configured to run on Niagara, a super computing cluster.  To run 
 
 # Before you Start
 
-The instructions listed here have several assumpted embedded in them, in particular:
+The instructions listed here have several assumptions embedded in them, in particular:
 - Your brains are 1x1x1 mm isotropic
 - Your brains are in RAS orientation
 - Your brains are preprocessed and skull-stripped (extracted)
