@@ -19,11 +19,15 @@ load your demographics data:
 demographics = read.csv('demographics.csv')
 ```
 
-load in your usv data. this should be a .csv file with a column for subject id and a column for call duration (i.e. each call has an entry)
-<usv_data = read.csv("allcalls.csv")>
+load in your usv data. this should be a `.csv` file with a column for subject id and a column for call duration (i.e. each call has an entry)
+```
+usv_data = read.csv("allcalls.csv")
+```
 
 Merge your data frames:
-<data=merge(demographics, usv_data, by="subject_id",all.y=TRUE)>
+```
+data=merge(demographics, usv_data, by="subject_id",all.y=TRUE)
+```
 
 Do any releveling or setting of reference groups if you have both sexes or a treatment:
 ```
