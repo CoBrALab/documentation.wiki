@@ -3,29 +3,24 @@
 Magnetization Transfer (MT) is an MRI technique that allows for an estimation of myelin content. 
 The Magnetization Transfer Ratio (MTR) in particular is a semi-quantitative measure of myelin concentration, meaning that it indicates the relative myelin content but doesn’t have a direct biological interpretation. 
 
-Although there exist other MRI techniques for imaging myelin, MT is the most specific to actual myelin content and the least likely to be affected by other factors. 
-
-See the following MT manual for a more detailed explanation of the principles behind MT and a comparison with other myelin imaging techniques: https://docs.google.com/document/d/16bT-A00APWKfXdhxgsvaOp3tUZg0c5pye5-0F6lR1BE/edit?usp=sharing (in progress) . 
+Although there exist other MRI techniques for imaging myelin, MTR has previously shown a reasonable tradeoff between specificity to myelin and a straightforward implementation, requiring only a simple calculation of the ratio between two images, one with a MT saturation pulse and one without. 
 
 # **Performing MTI on mice at the CIC**
 
 ## MRI acquisitions:
 * Proton-density weighted acquisition (~10 min)
 * Acquisition preceded by MT-pulse (~10 min)
-* B1 field mapping via EPI with 60 degree flip angle (~2 min)
-* B1 field mapping via EPI with 120 degree flip angle (~2 min)
+* B1 field mapping with the double angle method (DAM): 2 EPI acquisitions, one with a 60 degree flip angle (~2 min) and one with a 120 degree flip angle (~2 min)
 
-The total acquisition time is ~30 minutes. It may be possible to replace the proton-density acquisition with a T2-weighted acquisition. Mice can be anesthetized according to standard protocol. Acquisitions can be performed using the room-temperature coil or CryoProbe - if using the CryoProbe, there will be signal drop-off in the ventral regions of the brain so the two EPI acquisitions are absolutely necessary in order to partially correct for this. If the room-temperature coil is used, there are minor variations in field strength (10% change in MTR) so the EPI acquisitions are still recommended.
+The total acquisition time is ~30 minutes. Mice can be anesthetized according to standard protocol. Acquisitions can be performed using the room-temperature coil or CryoProbe - if using the CryoProbe, there will be signal drop-off in the ventral regions of the brain so the two EPI acquisitions are absolutely necessary in order to partially correct for this. If the room-temperature coil is used, there are minor variations in field strength (10% change in MTR) so the EPI acquisitions are still recommended.
 
-The necessary sequences for the above acquisitions are all developed and present on the animal facility scanner. The PV5 sequences are in the folder MCH_mouse. The MT pulse sequence is called MTw-flash, this one uses the optimized cryocoil parameters. The sequence MTw-flash-nrmcoil uses the original room-temp coil parameters. The proton density sequence is called Pdw-flash. The B1 sequence is called B1map_SE_EPI(60flip).  
-
-To perform the B1 field mapping using a 120 degree flip angle, clone the 60 degree acquisition then adjust the flip angle by manually setting the attenuation (usually requires decreasing the attenuation by ~6dB), finally run the acquisition using GOP instead if the traffic light. Note that cloning the 60 degree scan is necessary, don't create a new scan!! 
+The necessary sequences for the above acquisitions are all developed and present on the CIC animal scanner (PV5). To perform the B1 field mapping using a 120 degree flip angle, simply use the same sequence as for the 60 degrees and adjust the flip angle by manually setting the attenuation.
 
 # **Image Processing**
 
 The mtr_processing_main.sh script performs all necessary preprocessing and mtr-related processing on raw minc inputs. 
 
-## Path to script:
+## Path to script on CIC:
 _/data/chamal/projects/mila/2019_Magnetization_Transfer/scripts/mtr_processing_main.sh_
 
 ## Overview of script function:
@@ -35,11 +30,16 @@ _/data/chamal/projects/mila/2019_Magnetization_Transfer/scripts/mtr_processing_m
 * Creates a B1 field map using the two EPI acquisitions (map of the pulse strength)
 * Corrects the MTR map for the inhomogeneities in signal strength using the B1 field map to produce a final MTR map
 
-* _mt stands for MT-pulse acquisition, pd stands for proton-density acquisition, b1_60 is 60 degree EPI, and b1_120 stands for the 120 degree EPI acquisition._
-
+* _mt stands for MT-pulse acquisition, pd stands for proton-density acquisition, b1_60 is 60 degree EPI, and b1_120 stands for the 120 degree EPI acquisition.
 ![MTR_pipeline_workflow](https://user-images.githubusercontent.com/47565996/88414447-3decf180-cdb3-11ea-90aa-c6bd84fa32a6.png)
 
 ## To run the script from a CIC computer:
+
+1. Create the necessary environment using the provided .yml file. This will provide all the necessary python packages.
+
+*conda env create -f mtr_processing_env.yml*
+
+2. Run the script (the environment is activated within the script).
 
 _mtr_processing_main.sh output_folder coil_subjectid_mt_timepoint.mnc coil_subjectid_pd_timepoint.mnc coil_subjectid_b1_60_timepoint.mnc coil_subjectid_b1_120_timepoint.mnc_
 
@@ -63,7 +63,7 @@ The ‘corrected_mtr_maps’ subfolder contains the mtr maps from the ‘mtr_map
 
 # **Preview of the outputs**
 
-Raw MT  &nbsp; &nbsp; &nbsp;  Preprocessed &nbsp; &nbsp; &nbsp; Denoised  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   Mask  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  MTR map &nbsp;&nbsp; Corrected MTR &nbsp; B1 map 
+Raw MT Acquisition &nbsp; &nbsp; &nbsp;  Preprocessed &nbsp; &nbsp; &nbsp; Denoised  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;   Mask  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  MTR map &nbsp; &nbsp; &nbsp; &nbsp; Corrected MTR &nbsp; &nbsp; &nbsp; B1 map 
 
 ![documentation_outputs](https://user-images.githubusercontent.com/47565996/72276873-e2b99580-35fe-11ea-9db1-813f34c64119.png)
 
@@ -75,7 +75,5 @@ Voxels with a higher MTR value have a higher concentration of myelin than voxels
 
 The reason why more myelin means a higher MTR is because when the MT-pulse is applied, protons in the myelin will become saturated and will have a smaller signal during a subsequent pulse; thus the MT-pulse suppresses the signal in myelinated regions. Since the MTR is calculated by subtracting the MT-pulse acquisition from the proton-density weighted acquisition, myelinated regions will have a higher MTR value.
 
-# **Link to scripts**
-https://github.com/milaurose/MTR_processing
 
 ***
