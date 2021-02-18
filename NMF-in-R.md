@@ -9,7 +9,7 @@ The citation is:
 `Gaujoux, R., Seoighe, C. A flexible R package for nonnegative matrix factorization. BMC Bioinformatics 11, 367 (2010) doi:10.1186/1471-2105-11-367`
 
 # Preparing your data for NMF run
-```
+```R
 #load library
 library(NMF)
 
@@ -25,7 +25,7 @@ transposed_data<-t(data)
 Importantly, if your matrix has negative values, you need to add by the lowest negative value. For example, if `min(transposed_data)` outputs -3.1, I add 3.100001 to the matrix. On that note, instead of z-scoring, which will result in negative values, you can: 1) use the natural log or 2) divide by standard deviation.
 
 # NMF run
-```
+```R
 #NMF
 nmf_nndsvd <- nmf(transposed_data, 3, 'nsNMF', nrun=500, seed='nndsvd', .options='t')
 #note: 3 here is number of components (k). One method to select k is described below. 
@@ -58,7 +58,7 @@ dim(h_nndsvd)
 ```
 
 # Finding component number (k) to use
-```
+```R
 #run NMF for k=2:10
 estim.r <- nmf(transposed_data, 2:10, 'ns', nrun=100, seed='nndsvd')
 plot(estim.r)
@@ -74,7 +74,7 @@ estim.r.random <- nmf(V.random, 2:10, 'ns', nrun=100, seed='nndsvd')
 In `estim.r[["measures"]][["rss"]]`, you will find the RSS, which can be used to calculate the RSS change between components. Graphing the RSS change with increasing components helps to select how many components to use for the actual NMF run.
 
 # Visualization
-```
+```R
 library(heatmaply)
 
 #z-score the h matrix and cluster using Ward's method
@@ -99,7 +99,7 @@ b_nndsvd[,3] = scale(b_nndsvd[,3])
 heatmaply(b_nndsvd, dendrogram="row", hclust_method = "ward.D2", cexRow = 0.5, cexCol = 3)
 ```
 # Extra stuff
-```
+```R
 #comparing algorithms
 res.multi.method <-nmf(transposed_data, 3, list('brunet', 'lee', 'ns'), seed='nndsvd', .options='t')
 compare(res.multi.method)
