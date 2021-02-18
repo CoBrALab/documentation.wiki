@@ -2,7 +2,7 @@ Rodent communication can be measured by recording calls made in the ultrasonic r
 
 load your packages:
 
-```
+```R
 suppressPackageStartupMessages({
   library(ggplot2)  
   library(lme4)
@@ -15,34 +15,34 @@ suppressPackageStartupMessages({
 })
 ```
 load your demographics data:
-```
+```R
 demographics = read.csv('demographics.csv')
 ```
 
 load in your usv data. this should be a `.csv` file with a column for subject id and a column for call duration (i.e. each call has an entry)
-```
+```R
 usv_data = read.csv("allcalls.csv")
 ```
 
 Merge your data frames:
-```
+```R
 data=merge(demographics, usv_data, by="subject_id",all.y=TRUE)
 ```
 
 Do any releveling or setting of reference groups if you have both sexes or a treatment:
-```
+```R
 data$new_groups= relevel(data$new_groups, ref = "SAL") 
 data$Sex= relevel(data$Sex, ref = "Male") 
 data$Cohort= as.factor(data$Cohort)
 ```
 Filter calls below 300 ms in duration, anything above that is typically considered noise (see Scattoni et al., 2008: https://europepmc.org/article/med/18771687)
  
-```
+```R
 filtered.data=subset(data, data$duration <300)
 ```
 
 Divide your calls into declies using the following loop, and write out the result as a .csv. The reason for choosing deciles is based on the distribution analyses we want to do later (highlighted in the wiki linnked above):
-```
+```R
 special_histogram_counts <- function(x) {
   list(hist(x, breaks = c(0,30,60,90,120,150,180,210,240,370,300))$counts)
 }
@@ -67,12 +67,12 @@ filtered.data$tx=interaction(filtered.data$new_group)
 filtered.data.tibble <- as_tibble(filtered.data)
 ```
 Set the comparisons you want to make. In my case, I had 3 groups, SAL, POL E, and POL L:
-```
+```R
 sf <- shifthd_pbci(data = filtered.data.tibble, formula = duration ~ tx, todo = list(c("SAL","POL_E"),c("SAL","POL_L"),c("POL_L","POL_E")))
 sf
 ```
 Plot your results based on deciles of distribution:
-```
+```R
 plot_sf(sf)
 p = plot_sf(sf)
 p = add_sf_lab(p, sf=sf)
