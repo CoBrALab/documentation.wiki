@@ -37,7 +37,9 @@ data$Cohort= as.factor(data$Cohort)
 ```
 Filter calls below 300 ms in duration, anything above that is typically considered noise (see Scattoni et al., 2008: https://europepmc.org/article/med/18771687)
  
-<filtered.data=subset(data, data$duration <300) >              
+```
+filtered.data=subset(data, data$duration <300)
+```
 
 Divide your calls into declies using the following loop, and write out the result as a .csv. The reason for choosing deciles is based on the distribution analyses we want to do later (highlighted in the wiki linnked above):
 ```
