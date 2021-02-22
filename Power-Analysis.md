@@ -8,7 +8,7 @@ A power analysis is important for good experimental design, as it allows you to 
 
 To do this power analysis, we will be using an R package called simr. This page demonstrates how to use previous data, either from a pilot or from a similar study to assess your needs for your next experiment. Given the longitudinal design of much of our work, we will be analyzing our data with linear mixed effects models. To check out the original vignettes this work is based on, go here: https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.12504 OR https://humburg.github.io/Power-Analysis/simr_power_analysis.html 
 
-Use R version 3.5.1
+Use R version 3.5.1, simR version 1.0.4
 
 First, load these packages that we will be using:
 ```R
