@@ -259,6 +259,9 @@ end
 Of note, as above, 'run_simPressShaped_siemens_fast.m' (a .m file made by altering 'run_simPress_Shaped_fast.m') should be edited accordingly. Particularly, the 'refocWaveform' needs to be a correct .pta file. 
 
 # Making a basis set using LCModel
+The first time you want to use LCModel you must copy the directory from another one, for example: 
+```rsync -avz /home/cic/cuplan/.lcmodel [YOUR HOME DIRECTORY]
+
 By now, you have simulated all of your metabolites, which exist as .RAW files in your working directory. Now it is time to turn them into a basis set to be used for analysis. For this, you can use LCModel's makebasis function. At the CIC, to utilize LCModel, you need access from Dr. Near and to be on ciccs10.  
 
 An example of the .in file you need to perform this task can be found at /data/chamal/projects/eric/erics_mrs_scripts/makebasis.in. Adjust $seqpar and $nmall to your data. Of note, the dwell time (deltat) should match the dwell time of the simulated metabolites in MATLAB, not that of your data. Also, edit all of the 'filraw' lines in $nmeach and add/remove any stimulated metabolites that you have or do not have. 
