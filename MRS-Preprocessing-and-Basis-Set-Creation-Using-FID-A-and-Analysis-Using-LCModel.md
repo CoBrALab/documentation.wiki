@@ -3,6 +3,8 @@ The following page describes how to:
 2. Preprocess SIEMENS SPECIAL data using FID-A
 3. Simulate basis sets for GE and SIEMENS data using FID-A
 4. Perform analyses using LCModel
+5. Alternative method for preprocessing data with FID-A and analysing it with LCModel (Lani)
+   Demonstrated on Bruker PRESS
 
 The FID Appliance (FID-A) is an open-source software package developed by Dr. Jamie Near. FID-A can be used to simulate MRS experiments, design and analyze radiofrequency pulses, and process MRS data. The citation for FID-A is: 
 
@@ -287,3 +289,36 @@ The values of your analyzed spectra can be extracted from .table files. To do so
 for f in $(ls -d TRT*); do echo ${f}; for Se in $(ls -d ${f}/lcm_out); do Exam=$(cat ${Se}/*table|grep Exam); FWHM=$(cat ${Se}/*table|grep FWHM); Glu=$(cat ${Se}/*table|grep Glu); Gln=$(cat ${Se}/*table|grep Gln); GABA=$(cat ${Se}/*table|grep GABA); GSH=$(cat ${Se}/*table|grep GSH); Ins=$(cat ${Se}/*table|grep Ins); NAA=$(cat ${Se}/*table|grep NAA); GPCPCh=$(cat ${Se}/*table|grep GPC+PCh); CrPCr=$(cat ${Se}/*table|grep Cr+PCr); echo ${f} ${Exam} ${FWHM} ${Glu} ${Gln} ${GABA} ${GSH} ${Ins} ${NAA} ${GPCPCh} ${CrPCr}>>./TRTMRS; >>./TRTMRS; done; done
 ```
 Now you can organize your data in a .csv, perform whatever quality control cutoffs you wish (e.g. %SD, SNR, FWHM), and do statistical tests on your data!
+
+5. The following section describes an alternative process with slight differences to Eric's protocols as used on Bruker PRESS data
+First, get your data from the Bruker
+```rsync -avz /data/chamal/Bruker_7T_animal_scans/nmr/[SCANS] [your directory]```
+Within each of these you will have a folder corresponding with the water unsupressed acquisition and one corresponding with the water supressed acquisition. You must know the order of scans during acquisition. If you do not know which is which, check the method files within the folders.
+Change the name of the water-supressed folder to "press" and the name of the water unsupressed to "press_w".
+
+Next, open matlab version R2012a
+```module load matlab/R2012a
+matlab```
+
+Start a new script, adding the paths as follows (instructions for downloading FID-A at the top)
+Matlab:
+```
+%Add the paths to fid-a and data
+addpath(genpath([FID-A]));
+addpath(genpath([WD of your data])
+%if you cd to one of the data folders you copied, the following script will preprocess the bruker data (PRESS sequence)
+[out, out_w]=run_pressproc_brukAuto('press', 'press_w');
+%You can visualize out and out_w as spectra as follows:
+op_plotspec(out,0.2,4.2,'Frequency','Signal Amplitude');
+op_plotspec(out_w,3.5,5.5,'Frequency','Signal Amplitude');
+%this returns the linewidth
+[FWHM]=op_getLW(out);
+%this returns the SNR
+[SNR] = op_getSNR(out);
+%Now we will write the spectra out for LCModel format:
+%Make sure you know your TE (mine is 8.5)
+[RF] = io_writelcm(out,'press_lcm',8.5);
+[RF_w] = io_writelcm(out_w, 'press_w_lcm', 8.5);
+```
+You can combine all of the steps into a script in order to process multiple subjects at once, as seen below.
+(WORK IN PROGRESS, LANI TO UPDATE 20210305)
