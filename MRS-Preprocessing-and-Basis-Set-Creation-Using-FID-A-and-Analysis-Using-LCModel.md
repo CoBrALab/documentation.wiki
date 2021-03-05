@@ -261,6 +261,7 @@ end
 Of note, as above, 'run_simPressShaped_siemens_fast.m' (a .m file made by altering 'run_simPress_Shaped_fast.m') should be edited accordingly. Particularly, the 'refocWaveform' needs to be a correct .pta file. 
 
 # Making a basis set using LCModel
+Important note for first-time users!
 The first time you want to use LCModel you must copy the directory from another one, for example: 
 ```rsync -avz /home/cic/cuplan/.lcmodel [YOUR HOME DIRECTORY]
 
@@ -304,23 +305,29 @@ Next, open matlab version R2012a
 
 Start a new script, adding the paths as follows (instructions for downloading FID-A at the top)
 Matlab:
+```Matlab
+%Add the paths to fid-a and data
+addpath(genpath([FID-A]));
+addpath(genpath([WD of your data])
+%if you cd to one of the data folders you copied, the following script will preprocess the bruker data (PRESS sequence)```
+[out, out_w]=run_pressproc_brukAuto('press', 'press_w');
+%You can visualize out and out_w as spectra as follows:
+op_plotspec(out,0.2,4.2,'Frequency','Signal Amplitude');
+op_plotspec(out_w,3.5,5.5,'Frequency','Signal Amplitude');
+%this returns the linewidth
+[FWHM]=op_getLW(out);
+%this returns the SNR
+[SNR] = op_getSNR(out);
+%Now we will write the spectra out for LCModel format:
+%Make sure you know your TE (mine is 8.5)
+[RF] = io_writelcm(out,'press_lcm',8.5);
+[RF_w] = io_writelcm(out_w, 'press_w_lcm', 8.5);
+```
 
-`%Add the paths to fid-a and data`
-`addpath(genpath([FID-A]));`
-`addpath(genpath([WD of your data])`
-`%if you cd to one of the data folders you copied, the following script will preprocess the bruker data (PRESS sequence)`
-`[out, out_w]=run_pressproc_brukAuto('press', 'press_w');`
-`%You can visualize out and out_w as spectra as follows:`
-`op_plotspec(out,0.2,4.2,'Frequency','Signal Amplitude');`
-`op_plotspec(out_w,3.5,5.5,'Frequency','Signal Amplitude');`
-`%this returns the linewidth`
-`[FWHM]=op_getLW(out);`
-`%this returns the SNR`
-`[SNR] = op_getSNR(out);`
-`%Now we will write the spectra out for LCModel format:`
-`%Make sure you know your TE (mine is 8.5)`
-`[RF] = io_writelcm(out,'press_lcm',8.5);`
-`[RF_w] = io_writelcm(out_w, 'press_w_lcm', 8.5);`
+You can combine all of the steps into a script in order to process multiple subjects at once, as can be seen in the example script
+located at: /data/chamal/projects/lani/MIA_lani/mrs/preprocessing/mrs_preprocessing.m
 
-You can combine all of the steps into a script in order to process multiple subjects at once, as seen below.
+For my mouse data and for other rodent data collected at the CIC, it turns out processing may not always benefit the spectra. This is in part because they (compared to human data) can be so noisy that in attempting to align averages, the algorithm ends up aligning noise instead. To test if this is the case, Jamie has written a script that outputs both the processed and unprocessed spectra, then computes the Peak height/FWHM for both spectra, where a higher ratio indicates a better scan. Whichever scan has the higher ratio is written out to LCModel format to be analyzed. The script can be found here: /data/chamal/projects/lani/MIA_lani/mrs/preprocessing/run_pressproc_brukAuto_threshold.m
+
+
 (WORK IN PROGRESS, LANI TO UPDATE 20210305)
