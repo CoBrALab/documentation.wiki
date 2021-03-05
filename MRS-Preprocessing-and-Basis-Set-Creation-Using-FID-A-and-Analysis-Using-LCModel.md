@@ -287,10 +287,10 @@ This generates .ps and .table outputs, the former of which is used to visualize 
 The values of your analyzed spectra can be extracted from .table files. To do so, the following can be edited accordingly depending on the information you want to extract:
 ```
 for f in $(ls -d TRT*); do echo ${f}; for Se in $(ls -d ${f}/lcm_out); do Exam=$(cat ${Se}/*table|grep Exam); FWHM=$(cat ${Se}/*table|grep FWHM); Glu=$(cat ${Se}/*table|grep Glu); Gln=$(cat ${Se}/*table|grep Gln); GABA=$(cat ${Se}/*table|grep GABA); GSH=$(cat ${Se}/*table|grep GSH); Ins=$(cat ${Se}/*table|grep Ins); NAA=$(cat ${Se}/*table|grep NAA); GPCPCh=$(cat ${Se}/*table|grep GPC+PCh); CrPCr=$(cat ${Se}/*table|grep Cr+PCr); echo ${f} ${Exam} ${FWHM} ${Glu} ${Gln} ${GABA} ${GSH} ${Ins} ${NAA} ${GPCPCh} ${CrPCr}>>./TRTMRS; >>./TRTMRS; done; done
-```
+
 Now you can organize your data in a .csv, perform whatever quality control cutoffs you wish (e.g. %SD, SNR, FWHM), and do statistical tests on your data!
 
-###5. The following section describes an alternative process with slight differences to Eric's protocols as used on Bruker PRESS data
+### # 5. The following section describes an alternative process with slight differences to Eric's protocols as used on Bruker PRESS data
 First, get your data from the Bruker
 
 `rsync -avz /data/chamal/Bruker_7T_animal_scans/nmr/[SCANS] [your directory]`
