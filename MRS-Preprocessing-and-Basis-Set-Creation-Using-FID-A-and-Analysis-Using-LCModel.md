@@ -297,28 +297,28 @@ Within each of these you will have a folder corresponding with the water unsupre
 Change the name of the water-supressed folder to "press" and the name of the water unsupressed to "press_w".
 
 Next, open matlab version R2012a
-```module load matlab/R2012a
-matlab```
+`module load matlab/R2012a`
+`matlab`
 
 Start a new script, adding the paths as follows (instructions for downloading FID-A at the top)
 Matlab:
-```
-%Add the paths to fid-a and data
-addpath(genpath([FID-A]));
-addpath(genpath([WD of your data])
-%if you cd to one of the data folders you copied, the following script will preprocess the bruker data (PRESS sequence)
-[out, out_w]=run_pressproc_brukAuto('press', 'press_w');
-%You can visualize out and out_w as spectra as follows:
-op_plotspec(out,0.2,4.2,'Frequency','Signal Amplitude');
-op_plotspec(out_w,3.5,5.5,'Frequency','Signal Amplitude');
-%this returns the linewidth
-[FWHM]=op_getLW(out);
-%this returns the SNR
-[SNR] = op_getSNR(out);
-%Now we will write the spectra out for LCModel format:
-%Make sure you know your TE (mine is 8.5)
-[RF] = io_writelcm(out,'press_lcm',8.5);
-[RF_w] = io_writelcm(out_w, 'press_w_lcm', 8.5);
-```
+
+`%Add the paths to fid-a and data`
+`addpath(genpath([FID-A]));`
+`addpath(genpath([WD of your data])`
+`%if you cd to one of the data folders you copied, the following script will preprocess the bruker data (PRESS sequence)`
+`[out, out_w]=run_pressproc_brukAuto('press', 'press_w');`
+`%You can visualize out and out_w as spectra as follows:`
+`op_plotspec(out,0.2,4.2,'Frequency','Signal Amplitude');`
+`op_plotspec(out_w,3.5,5.5,'Frequency','Signal Amplitude');`
+`%this returns the linewidth`
+`[FWHM]=op_getLW(out);`
+`%this returns the SNR`
+`[SNR] = op_getSNR(out);`
+`%Now we will write the spectra out for LCModel format:`
+`%Make sure you know your TE (mine is 8.5)`
+`[RF] = io_writelcm(out,'press_lcm',8.5);`
+`[RF_w] = io_writelcm(out_w, 'press_w_lcm', 8.5);`
+
 You can combine all of the steps into a script in order to process multiple subjects at once, as seen below.
 (WORK IN PROGRESS, LANI TO UPDATE 20210305)
