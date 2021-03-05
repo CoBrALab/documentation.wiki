@@ -290,9 +290,9 @@ for f in $(ls -d TRT*); do echo ${f}; for Se in $(ls -d ${f}/lcm_out); do Exam=$
 ```
 Now you can organize your data in a .csv, perform whatever quality control cutoffs you wish (e.g. %SD, SNR, FWHM), and do statistical tests on your data!
 
-5. The following section describes an alternative process with slight differences to Eric's protocols as used on Bruker PRESS data
+###5. The following section describes an alternative process with slight differences to Eric's protocols as used on Bruker PRESS data
 First, get your data from the Bruker
-```rsync -avz /data/chamal/Bruker_7T_animal_scans/nmr/[SCANS] [your directory]```
+`rsync -avz /data/chamal/Bruker_7T_animal_scans/nmr/[SCANS] [your directory]`
 Within each of these you will have a folder corresponding with the water unsupressed acquisition and one corresponding with the water supressed acquisition. You must know the order of scans during acquisition. If you do not know which is which, check the method files within the folders.
 Change the name of the water-supressed folder to "press" and the name of the water unsupressed to "press_w".
 
