@@ -6,9 +6,10 @@ The overall goal of QC'ing CIVET outputs is to ensure that the processed scans h
 
 In the CIVET output folder of each subject, you will find these images in .png format. They can be copied to a new QC folder for visual inspection. E.g.:
    
-
-`> mkdir QC` <br />
-`> cp -v output/*/verify/*verify.png QC/`
+```shell
+> mkdir QC
+> cp -v output/*/verify/*verify.png QC/
+```
 
 <h3> Verify images </h3> 
 <p> Can be found in (output/*/verify/*verify.png). They provide information about the registration of the brain scans. Each row of the image offers a snapshot of the scan at various stages of the pipeline. For our purposes, we will mostly be referencing the fourth row which shows the quality of the cortical surfaces extraction. These images can be examined to evaluate the accuracy of the tissue boundaries, sulci outlines, and brain/non-brain tissue classification. The first row, which shows the linearly registered subject and the second row, which shows the non-linearly transformed subject to the stereotaxic model, may also be referenced to assess the quality of the brain mask (seen as a red outline). Ideally, the brain should fit inside the outline of the mask. The third row shows the tissue classification and can also be referenced in addition to the surface outline images. </p>
@@ -25,21 +26,26 @@ PyQC is a useful tool for efficiently viewing QC images, scoring them, and stori
 
 If using X2Go or at the CIC:
 
-`> module load PyQC` <br />
-`> PyQC.py *png`
+```shell
+> module load PyQC
+> PyQC.py *png
+```
 
 Use keyboard numbers (1=1; 2=0.5; 3=0) <br />
 When finished, File → Save as;  save as .csv 
 
 If using on your own computer (the easiest way to do it remotely):
 
-`> wget https://github.com/CoBrALab/PyQC.git` # ensure dependencies are also installed according to GitHub page <br />
-`> python PyQC.py *png` # must be run from directory containing PyQC
+```shell
+> wget https://github.com/CoBrALab/PyQC.git # ensure dependencies are also installed according to GitHub page
+> python PyQC.py *png # must be run from directory containing PyQC
+```
 
 Note that scrolling through the processed version of the scan in Display may be useful. An alternative way to visualize CIVET outputs is to open the final scans in Display with the extracted surfaces overlaid. This can be done with the following code: 
 
-`Display final/*tal.mnc surfaces/*{gray,white}_surface_{left,right}*obj` 
-
+```shell
+> Display final/*tal.mnc surfaces/*{gray,white}_surface_{left,right}*obj 
+```
 (requires `module load minc-toolkit minc-toolkit-extras` on the CIC)
 
 
