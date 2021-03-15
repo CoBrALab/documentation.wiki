@@ -2,10 +2,7 @@ For this example, I will be using cross-sectional DBM data (ie: the overall, as 
 
 To run this code, you will need tools originally from: https://www.rotman-baycrest.on.ca/index.php?section=84
 
-If you're working at the CIC, you can copy the directory from someone else's folder like:
-```Unix
-rsync -avz /data/chamal/projects/lani/MIA_lani/smri/derivatives/pls/plscmd YOUR/PLS/DIRECTORY
-```
+If you're working at the CIC,PLS is available as a module that you can load, which will load the tools on matlab start up.
 
 `for file in ../../../derivatives/MICe_build_model_take2/ASY20190409_processed/*/stats-volumes/*_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2.mnc; do  cp $file minc-orientation-fix/; done`
 
@@ -25,7 +22,9 @@ rsync -avz /data/chamal/projects/lani/MIA_lani/smri/derivatives/pls/plscmd YOUR/
 %% setting up
 addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory where you will run the PLS
 addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory with PLS tools 
-addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nii_tools/ % point to path to directory with PLS tools 
+% point to path to directory with PLS tools
+% unnecesary now, if you module load PLS at the CIC.
+% addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nii_tools/
 inpath = '/data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/nifti-jacobians' % point to path to directory where you have the niftis that you will run the PLS on 
 
 
