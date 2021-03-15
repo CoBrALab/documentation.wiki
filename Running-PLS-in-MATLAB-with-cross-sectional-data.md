@@ -1,5 +1,12 @@
 For this example, I will be using cross-sectional DBM data (ie: the overall, as opposed to the resampled, Jacobian), specifically the absolute Jacobian mnc file (as opposed to the relative one).
 
+To run this code, you will need tools originally from: https://www.rotman-baycrest.on.ca/index.php?section=84
+
+If you're working at the CIC, you can copy the directory from someone else's folder like:
+```Unix
+rsync -avz /data/chamal/projects/lani/MIA_lani/smri/derivatives/pls/plscmd YOUR/PLS/DIRECTORY
+```
+
 `for file in ../../../derivatives/MICe_build_model_take2/ASY20190409_processed/*/stats-volumes/*_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2.mnc; do  cp $file minc-orientation-fix/; done`
 
 # Pre-MATLAB setup:
