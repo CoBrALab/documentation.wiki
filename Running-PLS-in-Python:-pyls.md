@@ -1,0 +1,97 @@
+# Background and motivation.
+Partial least squares (PLS) analysis is a technique that allows you to relate two sets of variables to each other. If you have data about B brain variables (ex: vertex-wise surface area of the striatum, often referred to as the set X) and J behavioural variables (ex: results from your subjects performing cognitive tasks, often referred to as the set Y) in S subjects, your PLS will allow you to figure out which linear combinations of behavioural variable measures have the strongest impact on which linear combinations of brain variables. Mathematically, you are performing a singular value decomposition of the covariance matrix between two sets of features (X and Y). See references below for a more in-depth understanding of the theoretical framework of a PLS analysis.
+
+Ross Markello built a package that allows you to run a partial least squares correlation (PLSC) or regression (PLSR) in Python (instead of Matlab): pyls (https://github.com/rmarkello/pyls). In the following document, we will run you through (1) the creation of a virtual environment in which to run your analysis; (2) tips on how to preprocess your data; (3) how to run the PLS analysis using Ross Markello’s package; (4) how to understand the package outputs; (5) tips and tricks for visualizing your data. You can read about this package’s Installation, Setup, Purpose and Usage on his repository: https://github.com/rmarkello/pyls. It also has a very complete User Guide: https://pyls.readthedocs.io/en/latest/usage.html.
+
+When preparing your analysis, it is critical to figure out whether or not you should be running a PLSC or a PLSR. One important distinction is that, as its name implies, a PLSR assumes that there is a directionality to your variables: indeed, as in any regression analysis, you are trying to predict linear combinations of your dependent variables (from the set Y) from linear combinations of your independent variables (from the set X). From a neuroscience perspective, this would entail making a design choice as to whether or not your brain variables cause changes in your behavioural variables, or vice-versa. A PLSC assumes no such directionality. Mathematically, PLSC performs one single SVD on your covariance matrix between X and Y. PLSR, on the other hand, performs as many recursive SVDs on your recursively residualized covariance matrix as you have components (Krishnan et al. 2011).
+
+Note on PLSR: According to Ross Markello, it uses the SIMPLS algorithm, as opposed to the NIPALS algorithm. The SIMPLS algorithm is the one used by Matlab so the results obtained here should be identical (or nearly identical) to the ones obtained by running the same algorithm in Matlab.
+# 1. Setting Up Your Virtual Environment
+When you remotely connect to a server and load Python, you have access to whatever software packages are available to the default version of your server’s Python. A virtual environment allows you to set up something that you interact with as though it were another computer, hosted on your original server. A virtual environment is a directory that you populate with all of the Python software packages that you need in order to be able to run a specific analysis. When you “activate” your virtual environment, you are making all of the software packages in it available to you (but you do not have access to the default packages of your host server). When you “deactivate” your virtual environment, you only have access to the default Python packages of your host server. This allows you to preserve the correct versions of the packages that you used when writing your data analysis scripts, and it also ensures that you have access to all of these packages’ dependencies.
+Why run this remotely on Niagara when you can just use your laptop? Depending on the size of your dataset and the number of features under examination, runtimes can become increasingly long.
+
+## On Niagara:
+**1.** Load python (intel speeds up matrix operations):
+```
+module load NiaEnv/2019b intelpython3
+```
+**2.** Make a directory in which you will be storing all of your virtual environments (you can name it anything; we are naming it virtualenvs in this example): 
+```
+mkdir ~/.virtualenvs
+``` 
+**3.** Go into that directory:
+```
+cd ~/.virtualenvs
+```
+**4.** Initialize your new virtual environment (you can name it anything; we are naming it PLS_env in this example); note that the --system-site-packages option allows you to get all of the optimized Python packages that are already on Niagara and allows you to avoid most of the pip installations that can fill up your $HOME:
+```
+virtualenv --system-site-packages ~/.virtualenvs/PLS_venv
+```
+**5.** Screen is a very useful tool: it allows you to open a new terminal session, start running something, and “detach” the screen such that your script keeps running even if you decide to log off the remote server. Open a new screen:\
+```
+screen
+# to detach your screen, press: ctrl+A+D; to exit screen, type exit + enter
+# to enter a previously opened screen, type “screen -list”, then “screen -r screen_of_interest_ID”
+```
+**6.** Activate your virtual environment (note that to deactivate your venv, you just need to type “deactivate” into your command line):\
+```
+source ~/.virtualenvs/PLS_venv/bin/activate
+```
+**7.** Install the packages that you need (the instructions on how to install the Ross Markello’s PYLS package come from here: https://github.com/rmarkello/pyls)
+```
+cd PLS_venv/lib/python3.6/site-packages/
+git clone https://github.com/rmarkello/pyls.git
+cd pyls
+python setup.py install
+```
+**8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
+```
+python PLS_script.py
+```
+**9.** your commands to run the PLS analysis\
+```
+screen # if you currently do not have a screen open already
+source ~/.virtualenvs/PLS_venv/bin/activate
+module load gnu-parallel qbatch
+qbatch -c1 --walltime=4:00:00 joblist.txt # the walltime can be changed; the shorter it is, the quicker Niagara will submit your job as they boost short jobs in the cues; max walltime is 24:00:00
+```
+## ON CIC
+**1.** The steps are pretty similar, but you use the conda instead of pip (CIC does not have virtual environment package; conda environments has many advantages over virtual environments anyway)
+```
+module load anaconda/miniconda3 
+conda info --envs # take a look at what virtual environments you already have, and where they are located
+conda create --name PLS_venv  python=3.8.3 # once again, PLV_env is just an arbitrary name choice
+source activate PLS_venv
+```
+**2.** One disadvantage is that you have to install all of the packages you will need from scratch. Thus, any packages that you are importing in your python script should be installed via conda:
+```
+conda install numpy
+conda install pandas
+conda install scipy
+```
+**3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s PYLS package come from here: https://github.com/rmarkello/pyls):
+```
+conda info --envs # obtain the /path/to/PLS_venv
+cd /path/to/PLS_venv/lib/python3.8/site-packages
+git clone https://github.com/rmarkello/pyls.git
+cd pyls
+python setup.py install
+```
+**4.** Running PLS: once you have prepared your PLS script (see step 2 below), run the following:
+```
+python PLS_script.py
+```
+## Taking command-line inputs in Python
+It may be useful for you to learn how to modify your Python script to take command-line inputs. For instance, if ever you want to run through a few iterations of the same PLS script (PLS_script.py), with one parameter modified for each iteration (ex: num_boot; see below), you can adapt your Python script to take command line inputs:
+```
+import sys
+num_boot =  str(sys.argv[1])
+```
+This would allow you to create a joblist (joblist.txt, see above) to submit to Niagara where each line can take command-line inputs. For instance, if your joblist.txt went as follows:
+```
+python PLS_script.py 5`
+python PLS_script.py 1000`
+python PLS_script.py 5000`
+python PLS_script.py 10000
+```
+This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash (ex: output_dir = f"/path/to/directory/where/you/save/PLS/outputs_{num_boot}” instead of output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
