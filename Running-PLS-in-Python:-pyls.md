@@ -151,3 +151,87 @@ Make sure that your final X and Y matrices that would will be using for your PLS
 
 ## Bootstrap resampling (n_boot) and permutation testing (n_perm)
 The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 times to compute the BSR, and it gets permuted 5000 times to compute a p-value). When testing your script to see whether or not it works, it is advised to set n_boot=1 and n_perm=1 so that it runs faster and you make sure nothing is crashing. Then, we recommend either using n_boot=5000 and n_perm=5000 or n_boot=100000 and n_perm=10000.
+
+# 3. RUNNING PYLS
+
+In order to run PLS, the following script should be executed from within the pyls directory.
+
+## For PLSC:
+```
+from pyls import behavioural_pls
+import numpy as np
+import os
+
+# Import the two matrices
+X = numpy_array_with_matrix_X
+Y = numpy_array_with_matrix_Y
+
+# Create a directory in which to save the outputs
+# note that if output_dir already exists, your run will stop here. 
+output_dir = “/path/to/directory/where/you/save/PLS/outputs”
+os.mkdir(f“{output_dir}")
+
+# Run PLSC
+bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
+# n_proc can be set to ‘max’
+
+# Save all outputs
+np.savetxt(f“{output_dir}/x_weights.csv", bpls['x_weights'], delimiter=',')
+np.savetxt(f“{output_dir}/y_weights.csv", bpls['y_weights'], delimiter=',')
+np.savetxt(f“{output_dir}/x_scores.csv", bpls['x_scores'], delimiter=',')
+np.savetxt(f“{output_dir}/y_scores.csv", bpls['y_scores'], delimiter=',')
+np.savetxt(f“{output_dir}/y_loadings.csv", bpls['y_loadings'], delimiter=',')
+np.savetxt(f“{output_dir}/singvals.csv", bpls['singvals'], delimiter=',')
+np.savetxt(f“{output_dir}/varexp.csv", bpls['varexp'], delimiter=',')
+np.savetxt(f“{output_dir}/permres_pvals.csv", bpls['permres']['pvals'], delimiter=',')
+np.savetxt(f“{output_dir}/permres_permsamples.csv", bpls['permres']['permsamples'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_x_weights_normed.csv", bpls['bootres']['x_weights_normed'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_x_weights_stderr.csv", bpls['bootres']['x_weights_stderr'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_bootsamples.csv", bpls['bootres']['bootsamples'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_y_loadings.csv", bpls['bootres']['y_loadings'], delimiter=',')
+np.savetxt(f“{output_dir}/input_x.csv", bpls['inputs']['groups'], delimiter=',')
+np.savetxt(f“{output_dir}/input_y.csv", bpls['inputs']['groups'], delimiter=',')
+os.mkdir(f“{output_dir}/y_loadings_ci/")
+for i in range(bpls['bootres']['y_loadings_ci'].shape[0]):
+     np.savetxt(f“{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', bpls['bootres']['y_loadings_ci'][i], delimiter=',')
+```
+
+## For PLSR:
+```
+from pyls import pls_regression
+import numpy as np
+import os
+
+# Import the two matrices
+X = numpy_array_with_matrix_X
+Y = numpy_array_with_matrix_Y
+
+# Create a directory in which to save the outputs
+# note that if output_dir already exists, your run will stop here. 
+output_dir = “/path/to/directory/where/you/save/PLS/outputs”
+os.mkdir(f“{output_dir}")
+
+# Run plsr
+plsr = pls_regression(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
+# n_proc can be set to ‘max’ on niagara
+
+# Save all outputs
+np.savetxt(f“{output_dir}/x_weights.csv", plsr['x_weights'], delimiter=',')
+np.savetxt(f“{output_dir}/x_scores.csv", plsr['x_scores'], delimiter=',')
+np.savetxt(f“{output_dir}/y_scores.csv", plsr['y_scores'], delimiter=',')
+np.savetxt(f“{output_dir}/y_loadings.csv", plsr['y_loadings'], delimiter=',')
+np.savetxt(f“{output_dir}/varexp.csv", plsr['varexp'], delimiter=',')
+np.savetxt(f“{output_dir}/permres_pvals.csv", plsr['permres']['pvals'], delimiter=',')
+np.savetxt(f“{output_dir}/permres_permsamples.csv", plsr['permres']['permsamples'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_x_weights_normed.csv", plsr['bootres']['x_weights_normed'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_x_weights_stderr.csv", plsr['bootres']['x_weights_stderr'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_bootsamples.csv", plsr['bootres']['bootsamples'], delimiter=',')
+np.savetxt(f“{output_dir}/bootres_y_loadings.csv", plsr['bootres']['y_loadings'], delimiter=',')
+np.savetxt(f“{output_dir}/input_x.csv", plsr['inputs']['groups'], delimiter=',')
+np.savetxt(f“{output_dir}/input_y.csv", plsr['inputs']['groups'], delimiter=',')
+np.savetxt(f“{output_dir}/cvres_pearson_r.csv', plsr['cvres']['pearson_r'], delimiter=',')
+np.savetxt(f“{output_dir}/cvres_r_squared.csv', plsr['cvres']['r_squared'], delimiter=',') 
+os.mkdir(f“{output_dir}/y_loadings_ci/")
+for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
+     np.savetxt(f“{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', plsr['bootres']['y_loadings_ci'][i], delimiter=',')
+```
