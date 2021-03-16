@@ -154,7 +154,7 @@ The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 time
 
 # 3. RUNNING PYLS
 
-In order to run PLS, the following script should be executed from within the pyls directory. Note that we wrote our script such that it saved all of the `pyls` object outputs. However, we later found out that the package already does this:\
+In order to run PLS, the following script should be executed from within the pyls directory. Note that we wrote our script such that it saved all of the `pyls` object outputs. However, we later found out that the package already does this. This means that you could either use our script below or read the following documentation:
 * Saving the object: https://pyls.readthedocs.io/en/latest/generated/pyls.save_results.html#pyls.save_results
 * Loading the object: https://pyls.readthedocs.io/en/latest/generated/pyls.load_results.html#pyls.load_results
 
