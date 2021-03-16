@@ -147,14 +147,16 @@ Y = Y.loc[:, Y.std() > threshold]
 ```
 
 ## Numpy vs. pandas.
-Make sure that your final X and Y matrices that would will be using for your PLS are numpy arrays (as opposed to pandas dataframes)
+Make sure that your final X and Y matrices that you will be using for your PLS are numpy arrays (as opposed to pandas dataframes). Although the `pyls` should be able to accept both numpy arrays and panda data frames, numpy arrays are a lot less computationally demanding and this may save you a lot of processing time.
 
 ## Bootstrap resampling (n_boot) and permutation testing (n_perm)
 The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 times to compute the BSR, and it gets permuted 5000 times to compute a p-value). When testing your script to see whether or not it works, it is advised to set n_boot=1 and n_perm=1 so that it runs faster and you make sure nothing is crashing. Then, we recommend either using n_boot=5000 and n_perm=5000 or n_boot=100000 and n_perm=10000.
 
 # 3. RUNNING PYLS
 
-In order to run PLS, the following script should be executed from within the pyls directory.
+In order to run PLS, the following script should be executed from within the pyls directory. Note that we wrote our script such that it saved all of the `pyls` object outputs. However, we later found out that the package already does this:\
+* Saving the object: https://pyls.readthedocs.io/en/latest/generated/pyls.save_results.html#pyls.save_results
+* Loading the object: https://pyls.readthedocs.io/en/latest/generated/pyls.load_results.html#pyls.load_results
 
 ## For PLSC:
 ```
