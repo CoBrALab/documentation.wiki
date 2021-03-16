@@ -26,12 +26,10 @@ Then, run both of the models you are interested in comparing.
 mlm <-
   mincLmer(jacobians ~ Treatment * age + Sex + (1|ID)
           , data = data
-          , REML=FALSE
           , summary_type = AIC_summary)
 mlm2 <-
   mincLmer(jacobians ~ Treatment * age * Sex + (1|ID)
           , data = data
-          , REML=FALSE
           , summary_type = AIC_summary)
 ```
 
