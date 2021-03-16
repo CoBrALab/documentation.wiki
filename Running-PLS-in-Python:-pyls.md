@@ -94,4 +94,60 @@ python PLS_script.py 1000`
 python PLS_script.py 5000`
 python PLS_script.py 10000
 ```
-This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash (ex: output_dir = f"/path/to/directory/where/you/save/PLS/outputs_{num_boot}” instead of output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
+This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash:
+```
+output_dir = f"/path/to/directory/where/you/save/PLS/outputs_{num_boot} 
+NOT: output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
+```
+
+# 2. PREPARING THE INPUTS
+It is important to be aware that this portion of your analysis will be specific to your data. We are just including several tricks that helped us.\
+## The two input matrices.
+The inputs to pyls consist of two matrices:
+* Matrix X: Rows correspond to participants, columns correspond to morphometric measures at specific vertices;
+* Matrix Y: Rows correspond to participants, columns correspond to behavioural variables of interest.\
+Note that although the ordering of your X and Y variables does not matter in the context of a PLSC, it is highly recommended to make sure that matrix X is your set that contains the most variables (usually, the set of brain variables) due to the way that the package computes the bootstrapped ratios and bootstrapped confidence intervals.\
+Neither the column or the row names in either matrix need to be labeled.
+
+## Handling NaN and Inf values.
+Every value in the matrix should be numerical: INF and NaN values cannot be handled. Here is an example of how you can drop columns with two many NaN values (up to you to determine a “threshold” above which you discard a whole column), in dataframe Y:
+```
+remove_cols=[]
+for i in range(len(Y.columns)):
+     if (Y.iloc[:,i].isnull().sum() > threshold):
+          remove_cols.append(Y.columns[i])
+     Y = Y.drop(columns=remove_cols)
+```
+Here is an example of how you can replace your NaN values with the median value of the column they are in:
+```
+for col in Y.columns:
+     Y[col].fillna(Y[col].median(), inplace = True)
+```
+Here is an example of how you can replace all of your positive and negative inf values with NaN, before handling the NaN values as shown above:
+```
+Y = Y.replace([np.inf, -np.inf], np.nan)
+```
+
+## Data types.
+Be careful with strings representing numbers, they must be converted either into an int or a float. Here are a couple examples of how to do that in the Y data frame:
+```
+Y = Y.replace('0',0)
+Y = Y.replace(True,1)
+```
+Here is how to make sure all of your data is numerical:
+```
+for col in Y.columns:
+Y[col] = Y[col].astype(float)’
+```
+
+## Variance of your data.
+Note that for pyls to run, there needs to be a minimum amount of variance within the values of a variable. You can also remove your columns with 0 or very little standard deviation (up to you to set a threshold):
+```
+Y = Y.loc[:, Y.std() > threshold]
+```
+
+## Numpy vs. pandas.
+Make sure that your final X and Y matrices that would will be using for your PLS are numpy arrays (as opposed to pandas dataframes)
+
+## Bootstrap resampling (n_boot) and permutation testing (n_perm)
+The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 times to compute the BSR, and it gets permuted 5000 times to compute a p-value). When testing your script to see whether or not it works, it is advised to set n_boot=1 and n_perm=1 so that it runs faster and you make sure nothing is crashing. Then, we recommend either using n_boot=5000 and n_perm=5000 or n_boot=100000 and n_perm=10000.
