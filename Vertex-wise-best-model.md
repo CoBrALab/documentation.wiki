@@ -11,7 +11,6 @@ library(ggplot2)
 library(effects)
 library(lmerTest)
 ```
-
 ## Load csv files
 
 ```
@@ -192,3 +191,8 @@ ggplot(data = dataok, aes(y=dataok[,360],x=Age)) +
         axis.title.y = element_text(color = "grey20", size = 15, angle = 90, hjust = .5, vjust = .5, face = "bold"))+
   theme(plot.margin = margin(0.2,.2,.2,.2, "cm"))
 ```
+# 9- Example of results
+
+![AIC_example](https://user-images.githubusercontent.com/52976275/111390496-356e6180-8689-11eb-8f8a-6e9027c36d0d.png)
+
+_Figure 3: A) SA vertex-wise best fit age-relationship models as determined by AIC; purple for linear, cyan for second order and yellow for third order relationships with age; S: superior view; I: inferior view.  B) Representation of significant age effects using the best model at each vertex (only higher order predictor shown) and the location of 6 significant peak vertices. t-value maps correspond to significant p-values (corrected at FDR 5%). C) Using the best model at each vertex, representation of the age for which SA was at its maximum or minimum. D) Plots of the SA of 6 peak vertices with age._ 
