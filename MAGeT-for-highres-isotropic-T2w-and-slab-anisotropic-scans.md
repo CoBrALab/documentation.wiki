@@ -6,7 +6,7 @@ The MAGeT folders must be initiated similarly as in standard MAGeT (https://gith
 
 Only few minor changes need to be done in order to run MAGeT on highres isotropic T2w images
 * Use the T2 extracted atlas brains found in /project/m/mchakrav/atlases_from_git/T2_extracted/ (do not take the *_flip.mnc) to populate the MAGeT folder input/atlases/brains/
-* Rename these brains such as : mv brain1_t2.mnc brain1.mnc
+* Rename these brains such as : `mv brain1_t2.mnc brain1.mnc`
 * And then to run MAGeT, we used : `mb run --stage-voting-procs 1 --stage-voting-walltime 24:00:00` , since the highres scans necessitate more time to run.
 * And if it is still running out of time, the best approach would be to just try to rerun with the same command (`mb run --stage-voting-procs 1 --stage-voting-walltime 24:00:00`) without deleting any output files.
 
