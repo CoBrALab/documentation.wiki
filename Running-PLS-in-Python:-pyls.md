@@ -301,7 +301,7 @@ One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out
 
 # 6. Data visualization
 
-There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. You are more than welcome to share figures your own PLS visualizations in section 6.7. 
+There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. Feel free to share figures of your own visualizations in section 6.7. 
 
 ## 6.1 Reading PYLS output dfs 
 ```
@@ -523,7 +523,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 
-## 6.7 Other PLS data visualization ideas
+## 6.7 Brainstorming PLS visualization ideas
 
 # 7. References
 
