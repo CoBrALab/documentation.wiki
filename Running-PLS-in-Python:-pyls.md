@@ -101,7 +101,7 @@ NOT: output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
 ```
 
 # 2. PREPARING THE INPUTS
-It is important to be aware that this portion of your analysis will be specific to your data. We are just including several tricks that helped us.\
+It is important to be aware that this portion of your analysis will be specific to your data. We are just including several tricks that helped us.
 ## The two input matrices.
 The inputs to pyls consist of two matrices:
 * Matrix X: Rows correspond to participants, columns correspond to morphometric measures at specific vertices;
