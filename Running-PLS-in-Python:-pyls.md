@@ -297,9 +297,11 @@ In a PLS analysis, one needs to carefully think about how to handle sex and age 
 
 Should you then residualize all of your brain (X) and behaviour (Y) variables for sex and age, before running your PLS analysis? Although linear models are pretty robust with regard to treating sex and age variables, you may want to touch your data as little as possible before running it through a PLS. 
 
-One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out of your analysis, then see how sex and age correlate with your subject-specific brain scores and behaviour scores.
+One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out of your analysis, then see how sex and age correlate with your subject-specific brain scores and behaviour scores (see sections 6.5 and 6.6 below).
 
 # 6. Data visualization
+
+There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. You are more than welcome to share figures your own PLS visualizations in section 6.7. 
 
 ## 6.1 Reading PYLS output dfs 
 ```
@@ -520,6 +522,8 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
         f.write(f"Pearson R between age and LV {i+1} behav score: {cc.iloc[0,1]}\n")
 f.close()
 ```
+
+## 6.7 Other PLS data visualization ideas
 
 # 7. References
 
