@@ -89,9 +89,9 @@ num_boot =  str(sys.argv[1])
 ```
 This would allow you to create a joblist (joblist.txt, see above) to submit to Niagara where each line can take command-line inputs. For instance, if your joblist.txt went as follows:
 ```
-python PLS_script.py 5`
-python PLS_script.py 1000`
-python PLS_script.py 5000`
+python PLS_script.py 5
+python PLS_script.py 1000
+python PLS_script.py 5000
 python PLS_script.py 10000
 ```
 This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash:
