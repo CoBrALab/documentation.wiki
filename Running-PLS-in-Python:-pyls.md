@@ -291,17 +291,235 @@ for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
 * **y_weights.csv** (J x L): actual values of the right singular vectors from the singular value decomposition, not available in PLSR
   * Rows = behavioural variable, Columns = LVs 
 
-# 5. Data visualization
-
-See Jupyter Notebook
-
-# 6. The burning question: what do you do about sex and age?
+# 5. The burning question: what do you do about sex and age?
 
 In a PLS analysis, one needs to carefully think about how to handle sex and age variables; if you simply include them in your set of behavioural variables, sex and age may become the main variables driving your components. As a result, your analysis does not give you much more information about how the rest of your behavioural variables relate to your brain variables.
 
 Should you then residualize all of your brain (X) and behaviour (Y) variables for sex and age, before running your PLS analysis? Although linear models are pretty robust with regard to treating sex and age variables, you may want to touch your data as little as possible before running it through a PLS. 
 
 One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out of your analysis, then see how sex and age correlate with your subject-specific brain scores and behaviour scores.
+
+# 6. Data visualization
+
+## 6.1 Reading PYLS output dfs 
+```
+import pandas as pd
+import numpy as np
+input_dir=/path/to/PLS/outputs # directory in which your PLS outputs have been saved
+output_dir=/path/to/visualization # directory in which you will be saving your PLS visualizations
+df = pd.read_csv(/path/to/behavioural_data.csv) # data frame where each row is a subject, each column is a behavioural variable
+inputs_X = pd.read_csv(f"{input_dir}/inputs_X.csv", header=None)
+inputs_Y = pd.read_csv(f"{input_dir}/inputs_Y.csv", header=None)
+print("inputs_X shape: ",inputs_X.shape)
+print("inputs_Y shape: ",inputs_Y.shape)
+x_scores = pd.read_csv(f"{input_dir}/x_scores.csv", header=None)
+y_scores = pd.read_csv(f"{input_dir}/y_scores.csv", header=None)
+print("x_scores shape: ",x_scores.shape)
+print("y_scores shape: ",y_scores.shape)
+bootres_bootsamples = pd.read_csv(f"{input_dir}/bootres_bootsamples.csv", header=None)
+print("bootres_bootsamples shape: ",bootres_bootsamples.shape)
+bootres_x_weights_normed = pd.read_csv(f"{input_dir}/bootres_x_weights_normed.csv", header=None)
+print("bootres_x_weights_normed shape: ",bootres_x_weights_normed.shape)
+bootres_x_weights_stderr = pd.read_csv(f"{input_dir}/bootres_x_weights_stderr.csv", header=None)
+print("bootres_x_weights_stderr shape: ",bootres_x_weights_stderr.shape)
+permres_permsamples = pd.read_csv(f"{input_dir}/permres_permsamples.csv", header=None)
+print("permres_permsamples shape: ",permres_permsamples.shape)
+permres_pvals= pd.read_csv(f"{input_dir}/permres_pvals.csv", header=None)
+print("permres_pvals shape: ",permres_pvals.shape)
+varexp = pd.read_csv(f"{input_dir}/varexp.csv", header=None)
+print("varexp shape: ",varexp.shape)
+x_weights= pd.read_csv(f"{input_dir}/x_weights.csv", header=None)
+print("x_weights shape: ",x_weights.shape)
+y_loadings= pd.read_csv(f"{input_dir}/y_loadings.csv", header=None)
+print("y_loadings shape: ",y_loadings.shape)
+```
+Select the p-value threshold above which you do not keep a LV:
+```
+pval=0.05
+```
+Create the directory in which you will store all of the analysis outputs:
+```
+import os
+os.mkdir(f'{output_dir}')
+```
+## 6.2 Saving the BSR of your significant LVs
+This will make the downstream visualization of the BSR on 3D brain surfaces **a lot** easier.\
+\
+**About the example below:** This example is built to allow you to understand how to interpret your BSR outputs when you have included several brain structures in one single analysis. You will need to adapt this part of the script to whether or not you used more than one brain structure and to the number of brain variables you have. Here, we are using the vertex-wise surface area values of the striatum, thalamus and globs pallidus.
+- We know that the striatum surface has 13000 vertices, the thalamus surface has 6500 and the globus pallidus surface has 3000 vertices. 
+- We know that the inputs_X matrix rows were ordered in the following way: left striatum, right striatum, left thalamus, right thalamus, left globus pallidus and right globus pallidus.
+- Therefore, rows 0 to 12 999 (inclusively) of the inputs_X martix are vertices of the left striatum, rows 13000 to 25 999 of inputs_X matrix are vertices from the right striatum, etc. 
+- Since for bootres_x_weights_normed, each row is a vertex and each column is a LV, we use the same principle here: 
+  - rows 0 to 12 999 (inclusively) of the bootres_x_weights_normed matrix are part of the left striatum; 
+  - rows 13000 to 25999 (inclusively) of the bootres_x_weights_normed matrix are part of the right striatum; 
+  - rows 26000 to 32499 (inclusively) of the bootres_x_weights_normed matrix are part of the left thalamus; 
+  - rows 32500 to 38999 (inclusively) of the bootres_x_weights_normed matrix are part of the right thalamus; 
+  - rows 39000 to 41999 (inclusively) of the bootres_x_weights_normed matrix are part of the left globus pallidus; 
+  - rows 42000 to 44999 (inclusively) of the bootres_x_weights_normed matrix are part of the right globus pallidus.
+
+```
+os.mkdir(f'{output_dir}/brain_loadings/')
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):
+        os.mkdir(f'{output_dir}/brain_loadings/LV_{i+1}')
+        f=open(f'{output_dir}/info_LV_{i+1}.txt','w')
+
+        # num rows: inclusive
+        str_left = bootres_x_weights_normed.loc[0:12999,i]
+        str_right = bootres_x_weights_normed.loc[13000:25999,i]
+        thal_left = bootres_x_weights_normed.loc[26000:32499,i]
+        thal_right = bootres_x_weights_normed.loc[32500:38999,i]
+        gp_left = bootres_x_weights_normed.loc[39000:41999,i]
+        gp_right = bootres_x_weights_normed.loc[42000:44999,i]  
+
+        str_left.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/str_left.csv',header=['BSR_ratio']) 
+        str_right.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/str_right.csv',header=['BSR_ratio'])              
+        thal_left.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/thal_left.csv',header=['BSR_ratio']) 
+        thal_right.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/thal_right.csv',header=['BSR_ratio'])             
+        gp_left.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/gp_left.csv',header=['BSR_ratio']) 
+        gp_right.to_csv(f'{output_dir}/brain_loadings/LV_{i+1}/gp_right.csv',header=['BSR_ratio'])  
+
+        f.write(f'LV {i+1} varexp = {varexp.loc[i,0]}\n')
+        f.write(f'LV {i+1} pval = {permres_pvals.loc[i,0]}\n')
+        f.close()
+```
+
+## 6.3 Visualizing behavioural variable loadings onto significant LVs
+```
+import math
+import matplotlib.pyplot as plt
+os.mkdir(f"{output_dir}/behavioural_loadings/")
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):  
+        y_load = y_loadings_2[:,i]
+        x_error = []
+        for j in range(len(behav)):
+            y_loadings_ci = np.loadtxt(f"{input_dir}/y_loadings_ci/bootres_y_loadings_ci_behaviour_{j}.csv",delimiter=",")
+            pair = y_loadings_ci[i]
+            entry = [math.fabs(float((y_load[j]-pair[0]))),math.fabs(float((y_load[j]-pair[1])))]
+            x_error.append(entry)
+        x_error = np.array(x_error)
+        x_error = x_error.T
+        fig, ax = plt.subplots(figsize=(15, 10),dpi=300)
+        ax.barh(y_pos, y_load,xerr=x_error, align='center')
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(behav)
+        ax.invert_yaxis()
+        ax.set_xlabel('Loadings')
+        ax.set_title(f"LV{i+1} Behavioural Loadings")
+        plt.tight_layout()
+        plt.savefig(f"{output_dir}/behavioural_loadings/LV_{i+1}",dpi=300)
+        plt.show()
+```
+
+## 6.4 p-value by % covariance explained
+```
+fig, ax1 = plt.subplots()
+LV = list(range(1,df.shape[1]+1))
+
+color = 'tab:red'
+ax1.set_xlabel('latent variable')
+
+ax1.set_ylabel('% covariance', color=color)
+ax1.scatter(LV, varexp, color=color)
+ax1.tick_params(axis='y', labelcolor=color)
+ax1.tick_params()
+
+ax2 = ax1.twinx()  # instantiate a second axes that shares the same x-axis
+
+color = 'tab:blue'
+ax2.set_ylabel('p-value', color=color)  # we already handled the x-label with ax1
+ax2.scatter(LV, permres_pvals, color=color)
+ax2.tick_params(axis='y', labelcolor=color)
+
+fig.tight_layout()  # otherwise the right y-label is slightly clipped
+
+ax1.set_title("p-value and covariance explained by each latent variable")
+
+fig.savefig(f"{output_dir}/pval_by_covexp_per_LV.png",bbox_inches = "tight", dpi=1000)
+```
+
+## 6.5 Relationship between subject scores and sex
+```
+import statsmodels.api as sm # import statsmodels 
+import pandas as pd
+X = df["Sex"] # or however else the sex variable is called in your df
+os.mkdir(f"{output_dir}/lm_X_sex")
+```
+Brain scores:
+```
+f=open(f'{output_dir}/lm_X_sex/pearson_r_brain.txt','w')
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):
+        behavioural[f"LV_brain_{i+1}"] = x_scores[i]
+        y = behavioural[f"LV_brain_{i+1}"]
+        model = sm.OLS(y, X).fit() ## sm.OLS(output, input) #(y, X)
+        a = model.summary()
+        b = a.as_csv()
+        text_file = open(f"{output_dir}/lm_X_sex/lm_ybrain_Xsex_LV{i+1}.csv", "wt")
+        n = text_file.write(b)
+        text_file.close()
+        cc = behavioural[["Gender",f"LV_brain_{i+1}"]].corr()
+        f.write(f"Pearson R between sex and LV {i+1} brain score: {cc.iloc[0,1]}\n")
+f.close()
+```
+Behaviour scores:
+```
+f=open(f'{output_dir}/lm_X_sex/pearson_r_behav.txt','w')
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):
+        behavioural[f"LV_behav_{i+1}"] = y_scores[i]
+        y = behavioural[f"LV_behav_{i+1}"]
+        model = sm.OLS(y, X).fit() ## sm.OLS(output, input) #(y, X)
+        a = model.summary()
+        b = a.as_csv()
+        text_file = open(f"{output_dir}/lm_X_sex/lm_ybehav_Xsex_LV{i+1}.csv", "wt")
+        n = text_file.write(b)
+        text_file.close()
+        cc = behavioural[["Gender",f"LV_behav_{i+1}"]].corr()
+        f.write(f"Pearson R between sex and LV {i+1} behav score: {cc.iloc[0,1]}\n")
+f.close()
+```
+
+## 6.6 Relationship between subject scores and age
+```
+X = df["age"] # or however else the age variable is called in your df
+os.mkdir(f"{output_dir}/lm_X_age")
+```
+Brain scores:
+```
+f=open(f'{output_dir}/lm_X_age/pearson_r_brain.txt','w')
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):
+        behavioural[f"LV_brain_{i+1}"] = x_scores[i]
+        y = behavioural[f"LV_brain_{i+1}"]
+        model = sm.OLS(y, X).fit() ## sm.OLS(output, input) #(y, X)
+        a = model.summary()
+        b = a.as_csv()
+        text_file = open(f"{output_dir}/lm_X_age/lm_ybrain_Xage_LV{i+1}.csv", "wt")
+        n = text_file.write(b)
+        text_file.close()
+        cc = behavioural[["Age_in_Yrs",f"LV_brain_{i+1}"]].corr()
+        f.write(f"Pearson R between age and LV {i+1} brain score: {cc.iloc[0,1]}\n")
+f.close()
+```
+Behaviour scores:
+```
+f=open(f'{output_dir}/lm_X_age/pearson_r_behav.txt','w')
+for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
+    if (permres_pvals.loc[i][0] <= pval):
+        behavioural[f"LV_behav_{i+1}"] = y_scores[i]
+        y = behavioural[f"LV_behav_{i+1}"]
+        model = sm.OLS(y, X).fit() ## sm.OLS(output, input) #(y, X)
+        a = model.summary()
+        b = a.as_csv()
+        text_file = open(f"{output_dir}/lm_X_age/lm_ybehav_Xage_LV{i+1}.csv", "wt")
+        n = text_file.write(b)
+        text_file.close()
+        cc = behavioural[["Age_in_Yrs",f"LV_behav_{i+1}"]].corr()
+        f.write(f"Pearson R between age and LV {i+1} behav score: {cc.iloc[0,1]}\n")
+f.close()
+```
 
 # 7. References
 
