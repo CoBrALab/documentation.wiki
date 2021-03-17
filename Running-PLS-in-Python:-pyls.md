@@ -237,3 +237,76 @@ os.mkdir(f“{output_dir}/y_loadings_ci/")
 for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
      np.savetxt(f“{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', plsr['bootres']['y_loadings_ci'][i], delimiter=',')
 ```
+
+# 4. UNDERSTANDING PYLS OUTPUTS
+
+## Notation:
+* a x b = a rows, b columns
+* S: number of subjects
+* L: number of components 
+* J: number of behavioural features (T?)
+* B: number of brain features
+* boot: number of bootstraps
+* perm: number of permutations
+
+## Outputs
+* **bootres_bootsamples.csv** (S x boot): how to reorder the rows of inputs_X.csv and inputs_Y.csv, in order to conduct bootstrap resampling
+> *  Rows = subject (each subject is assigned a “number”), columns = new ordering of the subjects for the “permuted” inputs_X.csv and  inputs_Y.csv matrices
+* **bootres_x_weights_normed.csv** (B x L): Bootstrap ratio. PLSR: bootres_x_weights_normed= x_weights/bootres_x_weights_stderr. PLSC: bootres_x_weights_normed= (x_weights * singvals)/bootres_x_weights_stderr
+> * Rows = vertices, columns = LVs
+> * This is the file that should be used in create_civet_image.sh or create_morpho_image.sh
+* **bootres_x_weights_stderr.csv** (B x L): Allows for computation of the BSR
+> * Rows = vertices, Columns = LVs
+* **plsr[bootres][y_loadings_boot][ci]** (J x L x boot):
+> * Each .csv file is a behavioural variable
+> * In each .csv file, each row = LV, col 1 = lower bound of CI, col 2 = upper bound of CI
+> * Use this to add the error bars to the plot with y_loadings
+* **plsr[bootres][y_loadings_boot]** (J x L x boot):
+> * Each .csv file is a behavioural variable
+> * In each .csv file, each row = LV, each col = boot (ie value of the component found at that instance of the bootstrap resampling)
+* **cvres_pearson_r.csv** (J/L x 100):Results of cross-validation testing
+> * Cross-validation procedure: assuming (1) S subjects, (2) J behaviours, (3) a S x J Y-matrix, and (4) that you keep the default values (ie test_size = 0.25, test_split = 100), you rerun your PLS on 75% of the data, then use the obtained weightings to predict the behavioural variables [Y matrix] of the test data points (the 25% of your data that was left out). You then look at the Pearson correlation and r_squared values between each column (i.e. behaviour) of Y_predicted and Y_observed. You repeat this 100 times. 
+* **cvres_r_squared.csv** (J/L x 100): Results of cross-validation testing
+> * See above
+* **inputs_X.csv** (S x B): Copy of the input matrix X
+> * Rows =  subjects, Columns = vertices
+* **inputs_Y.csv** (S x J): Copy of the input matrix X
+> * Rows = subjects, Columns = behavioural variables
+* **permres_permsamples.csv** (S x perm): how to reorder the rows of inputs_X.csv, in order to conduct the permutation test that will yield a p-value for each LV
+> * Rows = subject (each subject is assigned a “number”), columns = new ordering of the subjects for the “permuted” inputs_X.csv matrix, leaving Y unchanged (see Krishan et al. 2011)
+* **permres_pvals.csv** (i x 1): p-value for each latent variable
+> * Rows =  LVs
+* **singvals.csv** (L x 1): Singular values used for to calculate the BSR in PLSC and for significance testing, not available in PLSR
+> * Rows =  LVs
+* **varexp.csv** (L x 1): variance explained by each latent variable
+> * Rows =  LVs
+* **x_scores.csv** (S x L): Projection of brain pattern onto individual data (“brain scores”)
+> * Rows = subject, columns = LVs
+* **y_scores.csv** (S x L): Projection of behaviour pattern onto individual data (“behaviour scores”)
+> * Rows = subject, columns = LVs
+* **x_weights.csv** (B x L): Used to compute the BSR
+> * Rows = vertices, columns = LVs
+* **y_loadings.csv** (J x L): Contribution of each behavioural variable to each latent variable (sometimes referred to as “cross-loadings”), what you are going to be looking at when visualizing the contribution of each behavioural variable to each LV.
+> * Rows = behavioural variable, Columns = LVs 
+* **y_weights.csv** (J x L): actual values of the right singular vectors from the singular value decomposition, not available in PLSR
+> * Rows = behavioural variable, Columns = LVs 
+
+# 5. Data visualization
+
+See Jupyter Notebook
+
+# 6. The burning question: what do you do about sex and age?
+
+In a PLS analysis, one needs to carefully think about how to handle sex and age variables; if you simply include them in your set of behavioural variables, sex and age may become the main variables driving your components. As a result, your analysis does not give you much more information about how the rest of your behavioural variables relate to your brain variables.
+
+Should you then residualize all of your brain (X) and behaviour (Y) variables for sex and age, before running your PLS analysis? Although linear models are pretty robust with regard to treating sex and age variables, you may want to touch your data as little as possible before running it through a PLS. 
+
+One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out of your analysis, then see how sex and age correlate with your subject-specific brain scores and behaviour scores.
+
+# 7. References
+
+Krishnan, A., Williams, L. J., McIntosh, A. R., & Abdi, H. (2011). Partial Least Squares (PLS) methods for neuroimaging: a tutorial and review. NeuroImage, 56(2), 455–475.
+
+McIntosh, A. R., & Lobaugh, N. J. (2004). Partial least squares analysis of neuroimaging data: applications and advances. NeuroImage, 23 Suppl 1, S250–S263.
+
+Zeighami, Y., Fereshtehnejad, S.-M., Dadar, M., Collins, D. L., Postuma, R. B., Mišić, B., & Dagher, A. (2019). A clinical-anatomical signature of Parkinson’s disease identified with partial least squares and magnetic resonance imaging. NeuroImage, 190, 69–78.
