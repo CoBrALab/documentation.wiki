@@ -51,18 +51,21 @@ Note that scrolling through the processed brain volume in Display (i.e., slice b
 3 point scale: 0 - 0.5 - 1
 
 <h4> 0: Fail </h4>
-* Significant errors involving one or many of the following: parts of cortex missing, under-segmentation or over-segmentation of GM/WM,  misclassification of GM/WM or brain/non-brain tissue (e.g. meninges, skull, neck muscles, optic nerve classified as brain). A failed rating may also be given to scans with several less obvious yet decently-sized errors or numerous small errors spread across many slices. <br />
-* Obvious pathologies <br />
+
+* Significant errors involving one or many of the following: parts of cortex missing, under-segmentation or over-segmentation of GM/WM,  misclassification of GM/WM or brain/non-brain tissue (e.g. meninges, skull, neck muscles, optic nerve classified as brain). A failed rating may also be given to scans with several less obvious yet decently-sized errors or numerous small errors spread across many slices.
+* Obvious pathologies
 * Many GM/WM boundary intersections
 
 <h4> 0.5: Minor errors </h4>
-* Small parts of GM/WM missed, over- or under-segmented, and/or misclassified <br />
-* Ideally minimal and localized to one or few parts of the cortex <br />
+
+* Small parts of GM/WM missed, over- or under-segmented, and/or misclassified
+* Ideally minimal and localized to one or few parts of the cortex
 * These might be quite common depending on your dataset
 
 <h4> 1: Perfect (or near-perfect) outputs </h4>
-* Accurate extraction of GM and WM surfaces (red and blue lines nicely follow anatomical boundaries), no missing parts of cortex <br />
-* Brain fits nicely inside the mask (good registration) <br />
+
+* Accurate extraction of GM and WM surfaces (red and blue lines nicely follow anatomical boundaries), no missing parts of cortex
+* Brain fits nicely inside the mask (good registration)
 * No major errors in the clasp surfaces or cortical thickness maps 
 
 Typically, scans with a rating of 1 or 0.5 (1 or 2 in PyQC) are considered "passes".
