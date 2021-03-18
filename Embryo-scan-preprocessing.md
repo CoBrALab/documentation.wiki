@@ -1,0 +1,101 @@
+This set of instructions is aimed at preprocessing embryo scans in minc format (acquired at MICe) in order to analyze differences in brain volume.
+
+**Step 1: Orient your scans**
+
+Flip the raw data in the `yz` direction to re-orient it in the same direction as the E18 atlas, which can be found here `/opt/quarantine/resources/c57_E18_atlas/E18.0.mnc`.
+
+You can do so with the following command:
+
+```
+for file in ../raw_data/*.mnc; do volmash -swap yz $file $(basename $file .mnc)_swapped.mnc; done
+```
+**Step 2: Preprocess the scans**
+
+Save the following scrip, written by Dr. Gabriel A Devenyi, as, for example, `embryo-preprocessing.sh`:
+
+```
+#!/bin/bash
+
+set -euo pipefail
+set -x
+
+tmpdir=$(mktemp -d)
+
+input=$1
+output=$2
+
+mincmath -clamp -const2 0 $(mincstats -max -quiet ${input}) ${input} ${tmpdir}/clamp.mnc
+
+volcentre -com ${tmpdir}/clamp.mnc ${tmpdir}/centered.mnc
+minc_anlm --rician --mt $(nproc) ${tmpdir}/centered.mnc ${tmpdir}/centered.denoise.mnc
+mv -f ${tmpdir}/centered.denoise.mnc ${tmpdir}/centered.mnc
+
+ThresholdImage 3 ${tmpdir}/centered.mnc ${tmpdir}/thresholdmask.mnc Otsu 1
+ImageMath 3 ${tmpdir}/thresholdmask.mnc GetLargestComponent ${tmpdir}/thresholdmask.mnc
+ImageMath 3 ${tmpdir}/thresholdmask.mnc FillHoles ${tmpdir}/thresholdmask.mnc 2
+minccalc -unsigned -byte -expression '1' ${tmpdir}/centered.mnc ${tmpdir}/fullmask.mnc
+
+N4BiasFieldCorrection -d 3 -s 8 -i ${tmpdir}/centered.mnc -b [20] -c [300x300x300x300,1e-6] \
+  -w ${tmpdir}/thresholdmask.mnc -x ${tmpdir}/fullmask.mnc -o ${tmpdir}/N4.mnc --verbose
+
+ThresholdImage 3 ${tmpdir}/N4.mnc ${tmpdir}/thresholdmask.mnc Otsu 1
+ImageMath 3 ${tmpdir}/thresholdmask.mnc GetLargestComponent ${tmpdir}/thresholdmask.mnc
+ImageMath 3 ${tmpdir}/thresholdmask.mnc FillHoles ${tmpdir}/thresholdmask.mnc 2
+
+N4BiasFieldCorrection -d 3 -s 4 -i ${tmpdir}/centered.mnc -b [20] -c [300x300x300x300,1e-6] \
+  -w ${tmpdir}/thresholdmask.mnc -x ${tmpdir}/fullmask.mnc -o ${tmpdir}/N4.mnc --verbose
+
+ThresholdImage 3 ${tmpdir}/N4.mnc ${tmpdir}/thresholdmask.mnc Otsu 1
+ImageMath 3 ${tmpdir}/thresholdmask.mnc GetLargestComponent ${tmpdir}/thresholdmask.mnc
+ImageMath 3 ${tmpdir}/thresholdmask.mnc FillHoles ${tmpdir}/thresholdmask.mnc 2
+
+ImageMath 3 ${tmpdir}/N4.mnc TruncateImageIntensity ${tmpdir}/N4.mnc 0.001 0.9995 2048 ${tmpdir}/thresholdmask.mnc
+ImageMath 3 ${tmpdir}/N4.mnc RescaleImage ${tmpdir}/N4.mnc 0 65535
+ImageMath 3 ${tmpdir}/N4.mnc PadImage ${tmpdir}/N4.mnc 50
+
+antsApplyTransforms -d 3 -i ${tmpdir}/thresholdmask.mnc -o ${tmpdir}/thresholdmask.mnc -r ${tmpdir}/N4.mnc -n GenericLabel
+iMath 3 ${tmpdir}/thresholdmask.mnc MD ${tmpdir}/thresholdmask.mnc 4 1 ball 1
+ImageMath 3 ${tmpdir}/N4.mnc m ${tmpdir}/N4.mnc ${tmpdir}/thresholdmask.mnc
+
+
+ExtractRegionFromImageByMask 3 ${tmpdir}/N4.mnc ${output} ${tmpdir}/thresholdmask.mnc 1 20
+
+rm -rf ${tmpdir}
+```
+
+You can then run it with the following line:
+```
+for file in *.mnc; do echo ./embryo-preprocessing2.sh $file N4/$(basename $file swapped.mnc)preproc.mnc; done > joblist2
+```
+
+To run it:
+```
+qbatch --ppj 8 joblist2
+```
+
+**Step 3: Crop images to include just the brain**
+
+Now that you have your beautiful N4 corrected images, we will create an average of them so that we can crop out just the brain.
+
+```
+AverageImages 3 bulkaverage.mnc 1 *mnc 
+```
+
+Next, you need to open this in register and create 8 tags to make a cube around the brain. Save these tags as a .tag file.
+Then you want to convert your .tag file to .mnc file with the following command (this will convert your .tag file to .mnc file, like the bulkaverage.mnc file):
+
+```
+tagtominc bulkaverage.mnc crop_box.tag tags.mnc
+```
+
+Now you can use this minc file to crop your average with the command below. This will apply the box that you created (tags.mnc) to crop the bulkaverage (input), and give you your croppedaverage.mnc (output) file.
+
+```
+autocrop -bbox tags.mnc bulkaverage.mnc croppedaverage.mnc
+```
+
+In my case, some of the scans were cut off with that box, so I ran the command below. the `-extend` option allows you to expand your bounding box to include ore of the scan. You can then run you joblist (as described above).  
+
+```
+for file in *preproc.mnc; do echo autocrop -bbox tags.mnc $file ../cropped_inputs/$(basename $file .mnc)_cropped.mnc -extend 0v,20v 0v,0v 30v,30v -clobber; done > joblist_crop
+```
