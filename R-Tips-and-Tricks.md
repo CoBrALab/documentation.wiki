@@ -618,3 +618,16 @@ This describes how to make a basic chord diagram, but tidygraph and ggraph have 
 https://www.r-graph-gallery.com/309-intro-to-hierarchical-edge-bundling.html
 https://kmlawson.github.io/dh-tutorials/network.html
 https://rstudio-pubs-static.s3.amazonaws.com/341807_7b9d1a4e787146d492115f90ad75cd2d.html
+
+# Extract subject specific intercepts and coefficients
+
+When running a mixed effect model looking at a measure in relation to time in R, you can use the `coef` function in R to extract an intercept and coefficient for each subject which describes their modelled baseline and change over time. This can be useful for looking at how each person declines over time, for example.
+```
+library(lme4)
+
+#run your mixed effects model
+results<-lmer(volume~time + (1+time|subjectID), data=data)
+#extract the subject specific coefficients
+subj_coef <- coef(results)$subjectID
+```
+`subj_coef` is now a dataframe with 1 row for every subject, a column for their intercept, and a column for the coefficient of the `time` variable, which describes the effect of time in each individual. If you have more covariates in your model, `coef` will return a coefficient for each of them.
