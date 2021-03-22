@@ -237,7 +237,7 @@ np.savetxt(f“{output_dir}/cvres_pearson_r.csv', plsr['cvres']['pearson_r'], de
 np.savetxt(f“{output_dir}/cvres_r_squared.csv', plsr['cvres']['r_squared'], delimiter=',') 
 os.mkdir(f“{output_dir}/y_loadings_ci/")
 for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
-     np.savetxt(f“{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', plsr['bootres']['y_loadings_ci'][i], delimiter=',')
+     np.savetxt(f'{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', plsr['bootres']['y_loadings_ci'][i], delimiter=',')
 ```
 
 # 4. UNDERSTANDING PYLS OUTPUTS
