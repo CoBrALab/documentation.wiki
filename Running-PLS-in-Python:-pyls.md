@@ -198,6 +198,11 @@ np.savetxt(f“{output_dir}/input_y.csv", bpls['inputs']['groups'], delimiter=',
 os.mkdir(f“{output_dir}/y_loadings_ci/")
 for i in range(bpls['bootres']['y_loadings_ci'].shape[0]):
      np.savetxt(f“{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', bpls['bootres']['y_loadings_ci'][i], delimiter=',')
+
+# to save your bootstrapped samples (for the very, very cautious)
+os.mkdir(f“{output_dir}/y_loadings_boot")
+for i in range(bpls['bootres']['y_loadings_boot'].shape[0]):
+    np.savetxt(f“{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv", bpls['bootres']['y_loadings_boot'][i], delimiter=',')
 ```
 
 ## For PLSR:
@@ -238,6 +243,11 @@ np.savetxt(f“{output_dir}/cvres_r_squared.csv', plsr['cvres']['r_squared'], de
 os.mkdir(f“{output_dir}/y_loadings_ci/")
 for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
      np.savetxt(f'{output_dir}/y_loadings_ci/bootres_y_loadings_ci_{i}.csv', plsr['bootres']['y_loadings_ci'][i], delimiter=',')
+
+# to save your bootstrapped samples (for the very, very cautious)
+os.mkdir(f“{output_dir}/y_loadings_boot")
+for i in range(plsr['bootres']['y_loadings_boot'].shape[0]):
+    np.savetxt(f“{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv", plsr['bootres']['y_loadings_boot'][i], delimiter=',')
 ```
 
 # 4. UNDERSTANDING PYLS OUTPUTS
