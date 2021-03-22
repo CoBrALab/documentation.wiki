@@ -68,6 +68,8 @@ source activate PLS_venv
 conda install numpy
 conda install pandas
 conda install scipy
+conda install matplotlib
+conda install statsmodels
 ```
 **3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s PYLS package come from here: https://github.com/rmarkello/pyls):
 ```
