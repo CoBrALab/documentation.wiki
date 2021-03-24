@@ -631,3 +631,5 @@ results<-lmer(volume~time + (1+time|subjectID), data=data)
 subj_coef <- coef(results)$subjectID
 ```
 `subj_coef` is now a dataframe with 1 row for every subject, a column for their intercept, and a column for the coefficient of the `time` variable, which describes the effect of time in each individual. If you have more covariates in your model, `coef` will return a coefficient for each of them.
+
+Note: depending on the package you are using to run mixed effects model, the output of `coef` may be slightly different, and you may not have to append `$subjectID` to the call. Run a test of `coef(results)` to see what the output format for your specific package 
