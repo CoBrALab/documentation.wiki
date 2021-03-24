@@ -38,3 +38,10 @@ computes the time series correlation between each pair of parcels (or brainordin
 If you instead have two separate time series files and want the correlation of time series between two files, instead of within a single file
 
 ```wb_command -cifti-correlation -mem-limit N $tseries1.ptseries.nii $tseries2.ptseries.nii $tseries1_corr_tseries2.ptseries.nii```
+
+### Convert text file to cifti file
+If you have a text file that you want to convert to a cifti you can use
+
+```wb_command -cifti-convert -from-text $input.txt $template.pscalar.nii $outputcifti.pscalar.nii```
+
+The above would create `outputcifti.pscalar.nii` which has same dimensions as `template.pscalar.nii` but contains the values in `input.txt`. This can be adapted for other cifti file types, so long as the dimensions are appropriate (eg. using a `pconn` as the template file would required your input file to have matrix like dimensions)
