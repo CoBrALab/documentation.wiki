@@ -2,6 +2,8 @@
 
 This set of instructions in now deprecated in favour of https://github.com/CobraLab/twolevel_ants_dbm a streamlined automated tool which does all these steps for you.
 
+See https://github.com/CoBrALab/documentation/wiki/Running-twolevel_ants_dbm-on-Niagara
+
 # Introduction
 
 
