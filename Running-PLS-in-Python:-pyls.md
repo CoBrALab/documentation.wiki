@@ -190,8 +190,8 @@ np.savetxt(f'{output_dir}/cvres_pearson_r.csv', bpls['cvres']['pearson_r'], deli
 np.savetxt(f'{output_dir}/cvres_r_squared.csv', bpls['cvres']['r_squared'], delimiter=',')
 
 # Saving your input information (makes the code longer, but quite valuable when trouble shooting, or if you've done several runs and want to keep track of the parameters of each):
-np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',') # n x p
-np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') # n x m
+np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',')
+np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',')
 f=open(f'{output_dir}/input_info.txt','w')
 f.write(f"Groups: {bpls['inputs']['groups']}\n") # [n]
 f.write(f"Num of conditions: {bpls['inputs']['n_cond']}\n") # 1
@@ -250,8 +250,8 @@ for i in range(plsr['bootres']['y_loadings_boot'].shape[0]):
     np.savetxt(f“{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv", plsr['bootres']['y_loadings_boot'][i], delimiter=',')
 
 # Saving your input information:
-np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',') # n x p
-np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') # n x m
+np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',')
+np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') 
 f=open(f'{output_dir}/input_info.txt','w')
 f.write(f"Groups: {bpls['inputs']['groups']}\n") # [n]
 f.write(f"Num of conditions: {bpls['inputs']['n_cond']}\n") # 1
