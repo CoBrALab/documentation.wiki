@@ -162,29 +162,15 @@ In order to run PLS, the following script should be executed from within the pyl
 
 ## For PLSC:
 ```
-### weights (<class 'numpy.ndarray'>): ###
 np.savetxt(f'{output_dir}/x_weights.csv', bpls['x_weights'], delimiter=',') # p x m
 np.savetxt(f'{output_dir}/y_weights.csv', bpls['y_weights'], delimiter=',') # m x m
-### scores  (<class 'numpy.ndarray'>): ###
 np.savetxt(f'{output_dir}/x_scores.csv', bpls['x_scores'], delimiter=',') # n x m
 np.savetxt(f'{output_dir}/y_scores.csv', bpls['y_scores'], delimiter=',') # n x m
-### y_loadings  (<class 'numpy.ndarray'>): ###
 np.savetxt(f'{output_dir}/y_loadings.csv', bpls['y_loadings'], delimiter=',') # m x m 
-### singular values  (<class 'numpy.ndarray'>): ###
 np.savetxt(f'{output_dir}/sinvals.csv', bpls['singvals'], delimiter=',') # (m,)
-### variance explained  (<class 'numpy.ndarray'>): ###
 np.savetxt(f'{output_dir}/varexp.csv', bpls['varexp'], delimiter=',') # (m,)
-
-### permres  : ###
-# <class 'pyls.structures.PLSPermResults'>
-# bpls['permres'] = PLSPermResults(pvals, permsamples) 
-# where both bpls['permres']['permsamples'] and bpls['permres']['pvals'] are numpy.ndarray
 np.savetxt(f'{output_dir}/permres_pvals.csv', bpls['permres']['pvals'], delimiter=',') # shape: (m,)
 np.savetxt(f'{output_dir}/permres_permsamples.csv', bpls['permres']['permsamples'], delimiter=',') 
-
-### bootres  : ###
-# <class 'pyls.structures.PLSBootResults'>
-# bpls['bootres'] outputs PLSBootResults(x_weights_normed, x_weights_stderr, bootsamples, y_loadings, y_loadings_boot, y_loadings_ci)
 np.savetxt(f'{output_dir}/bootres_x_weights_normed.csv', bpls['bootres']['x_weights_normed'], delimiter=',') 
 np.savetxt(f'{output_dir}/bootres_x_weights_stderr.csv', bpls['bootres']['x_weights_stderr'], delimiter=',')
 np.savetxt(f'{output_dir}/bootres_bootsamples.csv', bpls['bootres']['bootsamples'], delimiter=',')
@@ -193,15 +179,17 @@ np.savetxt(f'{output_dir}/bootres_y_loadings.csv', bpls['bootres']['y_loadings']
 # to save your bootstrapped samples (for the very, very cautious)
 os.mkdir(f'{output_dir}/y_loadings_boot')
 for i in range(bpls['bootres']['y_loadings_boot'].shape[0]):
-    np.savetxt(f'{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv', bpls['bootres']['y_loadings_boot'][i], delimiter=',') # (boot,)
+    np.savetxt(f'{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv', bpls['bootres']['y_loadings_boot'][i], delimiter=',')
 
 # saving your confidence intervals 
 os.mkdir(f'{output_dir}/y_loadings_ci')
 for i in range(bpls['bootres']['y_loadings_ci'].shape[0]):
-    np.savetxt(f'{output_dir}/y_loadings_ci/bootres_y_loadings_ci_behaviour_{i}.csv', bpls['bootres']['y_loadings_ci'][i], delimiter=',') # shape:
+    np.savetxt(f'{output_dir}/y_loadings_ci/bootres_y_loadings_ci_behaviour_{i}.csv', bpls['bootres']['y_loadings_ci'][i], delimiter=',')
 
-### inputs  : ###
-# <class 'pyls.structures.PLSInputs'>
+np.savetxt(f'{output_dir}/cvres_pearson_r.csv', bpls['cvres']['pearson_r'], delimiter=',') 
+np.savetxt(f'{output_dir}/cvres_r_squared.csv', bpls['cvres']['r_squared'], delimiter=',')
+
+# Saving your input information:
 np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',') # n x p
 np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') # n x m
 f=open(f'{output_dir}/input_info.txt','w')
@@ -209,17 +197,14 @@ f.write(f"Groups: {bpls['inputs']['groups']}\n") # [n]
 f.write(f"Num of conditions: {bpls['inputs']['n_cond']}\n") # 1
 f.write(f"Num of permutations: {bpls['inputs']['n_perm']}\n") # perm
 f.write(f"Bootstrapping: {bpls['inputs']['n_boot']}\n") # boot
-f.write(f"Bootstrapping: {bpls['inputs']['test_split']}\n") # 100
-f.write(f"Bootstrapping: {bpls['inputs']['test_size']}\n") # 0.25
-f.write(f"Bootstrapping: {bpls['inputs']['covariance']}\n") # False
+f.write(f"Bootstrapping: {bpls['inputs']['test_split']}\n") # default=100
+f.write(f"Bootstrapping: {bpls['inputs']['test_size']}\n") # default=0.25
+f.write(f"Bootstrapping: {bpls['inputs']['covariance']}\n") # default=False
 f.write(f"Rotations: {bpls['inputs']['rotate']}\n") # True
-f.write(f"Confidence Intervals: {bpls['inputs']['ci']}\n") # 95
+f.write(f"Confidence Intervals: {bpls['inputs']['ci']}\n") # default=95
 f.write(f"Verbose: {bpls['inputs']['verbose']}\n") # True
 f.close()
 
-### bpls['cvres']: PLSCrossValidationResults(pearson_r, r_squared) ###
-np.savetxt(f'{output_dir}/cvres_pearson_r.csv', bpls['cvres']['pearson_r'], delimiter=',') 
-np.savetxt(f'{output_dir}/cvres_r_squared.csv', bpls['cvres']['r_squared'], delimiter=',')
 ```
 
 ## For PLSR:
@@ -253,8 +238,6 @@ np.savetxt(f“{output_dir}/bootres_x_weights_normed.csv", plsr['bootres']['x_we
 np.savetxt(f“{output_dir}/bootres_x_weights_stderr.csv", plsr['bootres']['x_weights_stderr'], delimiter=',')
 np.savetxt(f“{output_dir}/bootres_bootsamples.csv", plsr['bootres']['bootsamples'], delimiter=',')
 np.savetxt(f“{output_dir}/bootres_y_loadings.csv", plsr['bootres']['y_loadings'], delimiter=',')
-np.savetxt(f“{output_dir}/input_x.csv", plsr['inputs']['X'], delimiter=',')
-np.savetxt(f“{output_dir}/input_y.csv", plsr['inputs']['Y'], delimiter=',')
 np.savetxt(f“{output_dir}/cvres_pearson_r.csv', plsr['cvres']['pearson_r'], delimiter=',')
 np.savetxt(f“{output_dir}/cvres_r_squared.csv', plsr['cvres']['r_squared'], delimiter=',') 
 os.mkdir(f“{output_dir}/y_loadings_ci/")
@@ -265,6 +248,23 @@ for i in range(plsr['bootres']['y_loadings_ci'].shape[0]):
 os.mkdir(f“{output_dir}/y_loadings_boot")
 for i in range(plsr['bootres']['y_loadings_boot'].shape[0]):
     np.savetxt(f“{output_dir}/y_loadings_boot/bootres_y_loadings_boot_{i}.csv", plsr['bootres']['y_loadings_boot'][i], delimiter=',')
+
+# Saving your input information:
+np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',') # n x p
+np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') # n x m
+f=open(f'{output_dir}/input_info.txt','w')
+f.write(f"Groups: {bpls['inputs']['groups']}\n") # [n]
+f.write(f"Num of conditions: {bpls['inputs']['n_cond']}\n") # 1
+f.write(f"Num of permutations: {bpls['inputs']['n_perm']}\n") # perm
+f.write(f"Bootstrapping: {bpls['inputs']['n_boot']}\n") # boot
+f.write(f"Bootstrapping: {bpls['inputs']['test_split']}\n") # default=100
+f.write(f"Bootstrapping: {bpls['inputs']['test_size']}\n") # default=0.25
+f.write(f"Bootstrapping: {bpls['inputs']['covariance']}\n") # default=False
+f.write(f"Rotations: {bpls['inputs']['rotate']}\n") # True
+f.write(f"Confidence Intervals: {bpls['inputs']['ci']}\n") # default=95
+f.write(f"Verbose: {bpls['inputs']['verbose']}\n") # True
+f.close()
+
 ```
 
 # 4. UNDERSTANDING PYLS OUTPUTS
