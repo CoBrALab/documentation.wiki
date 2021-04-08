@@ -189,7 +189,7 @@ for i in range(bpls['bootres']['y_loadings_ci'].shape[0]):
 np.savetxt(f'{output_dir}/cvres_pearson_r.csv', bpls['cvres']['pearson_r'], delimiter=',') 
 np.savetxt(f'{output_dir}/cvres_r_squared.csv', bpls['cvres']['r_squared'], delimiter=',')
 
-# Saving your input information:
+# Saving your input information (makes the code longer, but quite valuable when trouble shooting, or if you've done several runs and want to keep track of the parameters of each):
 np.savetxt(f'{output_dir}/inputs_X.csv', bpls['inputs']['X'], delimiter=',') # n x p
 np.savetxt(f'{output_dir}/inputs_Y.csv', bpls['inputs']['Y'], delimiter=',') # n x m
 f=open(f'{output_dir}/input_info.txt','w')
