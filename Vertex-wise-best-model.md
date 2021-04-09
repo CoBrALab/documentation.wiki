@@ -1,6 +1,6 @@
 This wiki is to select and statistically test **vertex wise** models. In this example, the code was used to test the age relationship of the surface area (SA) at the vertex level. Therefore, `poly(age,1)` was used to model a linear relationship, `poly(age,2)` was used to model a second order relationship and `poly(age,3)` for a third order relationship. 
 
-`ns` stands for _natural splines_ which generates a spline basis function for age across the entire age range. It is functionally similar to a polynomial prediction (df=1 age, df=2 quadratic age+age^2, df=3 cubic age + age^2 + age^3) but has better mathematical properties for linear modelling and is therefore becoming widely used in the lab to properly model age.
+`poly` stands for orthogonal polynomials which generates a polynomial basis function for age across the entire age range.
 
 ## Load necessary packages
 ```
@@ -116,7 +116,7 @@ for (j in 1:1215) {
 }
 matrixtvalue[is.na(matrixtvalue)] <- 0
 
-write.table(matrixtvalue, file='../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/RSA-vertexfdr-splines.csv',col.names=F, row.names=F, sep=",")
+write.table(matrixtvalue, file='../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/RSA-vertexfdr-poly.csv',col.names=F, row.names=F, sep=",")
 ```
 # 7- Min and Max prediction
 ```
