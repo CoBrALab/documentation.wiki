@@ -17,7 +17,7 @@ library(magrittr) #to be able to use "%>%"
 anatVol <- mincArray(mincGetVolume("template.mnc"))
 averagemask <- mincArray(mincGetVolume("ask.mnc"))
 
-model = mincLmer(relative ~ ns(age,2)*sex + (1|subject) + (1|dataset), data = data, mask = "mask.mnc", parallel = c("local",20))
+model = mincLmer(relative ~ poly(age,2)*sex + (1|subject) + (1|dataset), data = data, mask = "mask.mnc", parallel = c("local",20))
 model = mincLmerEstimateDF(model)
 thresholds = attr(mincFDR(model), "thresholds")
 print(thresholds)
