@@ -1,4 +1,4 @@
-This wiki is to select and statistically test **vertex wise** models. In this example, the code was used to test the age relationship of the surface area (SA) at the vertex level. Therefore, `ns(age,1)` was used to model a linear relationship, `ns(age,2)` was used to model a second order relationship and `ns(age,3)` for a third order relationship. 
+This wiki is to select and statistically test **vertex wise** models. In this example, the code was used to test the age relationship of the surface area (SA) at the vertex level. Therefore, `poly(age,1)` was used to model a linear relationship, `poly(age,2)` was used to model a second order relationship and `poly(age,3)` for a third order relationship. 
 
 `ns` stands for _natural splines_ which generates a spline basis function for age across the entire age range. It is functionally similar to a polynomial prediction (df=1 age, df=2 quadratic age+age^2, df=3 cubic age + age^2 + age^3) but has better mathematical properties for linear modelling and is therefore becoming widely used in the lab to properly model age.
 
@@ -27,13 +27,13 @@ AIC_summary <-
     c(RMINC:::fixef_summary(mmod), AIC = extractAIC(mmod)[2])
 
 vlm1 <-
-  vertexLm(right_SA ~ ns(Age,1)+ Sex , data = sf)
+  vertexLm(right_SA ~ poly(Age,1)+ Sex , data = sf)
 
 vlm2 <-
-  vertexLm(right_SA ~ ns(Age,2)+ Sex , data = sf)
+  vertexLm(right_SA ~ poly(Age,2)+ Sex , data = sf)
 
 vlm3 <-
-  vertexLm(right_SA ~ ns(Age,3)+ Sex , data = sf)
+  vertexLm(right_SA ~ poly(Age,3)+ Sex , data = sf)
 
 vlm<-cbind(vlm1,vlm2,vlm3)
 ```
@@ -69,7 +69,7 @@ p.value = dt(tvalue, df=length(tvalue) - 1)
 
 p.value_best<-data.frame(matrix(ncol = 5, nrow = 1215))
 
-colnames(p.value_best) <- c( "AIC","pvalue-ns(Age, 1)", "pvalue-ns(Age, 2)", "pvalue-ns(Age, 3)", "pvalue-Sex")
+colnames(p.value_best) <- c( "AIC","pvalue-poly(Age, 1)", "pvalue-poly(Age, 2)", "pvalue-poly(Age, 3)", "pvalue-Sex")
 ```
 # 4- Gather pvalue's best model in one simplified dataframe
 ```
@@ -89,7 +89,7 @@ for (j in 1:1215) {
 ```
 # 5- Run FDR correction on p.valuebest
 ```
-newmydata<-stack(p.value_best, select=c("pvalue-ns(Age, 1)", "pvalue-ns(Age, 2)", "pvalue-ns(Age, 3)", "pvalue-Sex"))
+newmydata<-stack(p.value_best, select=c("pvalue-poly(Age, 1)", "pvalue-poly(Age, 2)", "pvalue-poly(Age, 3)", "pvalue-Sex"))
 datafdr<-newmydata[1]
 datafdrr<-as.numeric(unlist(datafdr))
 datacorrected<-p.adjust(datafdrr,method = "fdr")
@@ -102,7 +102,7 @@ pvalueTRUE_FALSE<-pvaluecorrected<=0.05
 ```
 matrixtvalue<-data.frame(matrix(ncol = 7, nrow = 1215))
 
-colnames(matrixtvalue) <- c( "tvalue-ns(Age, 1)1", "tvalue-ns(Age, 2)1", "tvalue-ns(Age, 3)1","tvalue-ns(Age, 2)2", "tvalue-ns(Age, 3)2","tvalue-ns(Age, 3)3", "tvalue-Sex")
+colnames(matrixtvalue) <- c( "tvalue-poly(Age, 1)1", "tvalue-poly(Age, 2)1", "tvalue-poly(Age, 3)1","tvalue-poly(Age, 2)2", "tvalue-poly(Age, 3)2","tvalue-poly(Age, 3)3", "tvalue-Sex")
 
 for (j in 1:1215) {
   if (pvalueTRUE_FALSE[j,1]=="TRUE" && p.value_best[j,1]==1 ) {matrixtvalue[j,1]<-vlm[j,7]}
@@ -133,9 +133,9 @@ colnames(minmax) <- c("AIC", "min","max")
 
 for (i in 1:1215) {
   
-  gmvolume_model1 = lm(dataok[,i] ~ ns(Age, 1) + Sex   , data = dataok)
-  gmvolume_model2 = lm(dataok[,i] ~ ns(Age, 2) + Sex   , data = dataok)
-  gmvolume_model3 = lm(dataok[,i] ~ ns(Age, 3) + Sex  , data = dataok)
+  gmvolume_model1 = lm(dataok[,i] ~ poly(Age, 1) + Sex   , data = dataok)
+  gmvolume_model2 = lm(dataok[,i] ~ poly(Age, 2) + Sex   , data = dataok)
+  gmvolume_model3 = lm(dataok[,i] ~ poly(Age, 3) + Sex  , data = dataok)
   
   fitdata_1 = as.data.frame(Effect(c( "Age"),gmvolume_model1, xlevels=list(Age=seq(18,81,1))))
   fitdata_2 = as.data.frame(Effect(c( "Age"),gmvolume_model2, xlevels=list(Age=seq(18,81,1))))
@@ -172,7 +172,7 @@ write.csv(minmax, '../../../../../data/chamal/projects/aurelie/Camcan/Replicatio
 
 # 8- Plot one peak voxel
 ```
-gmvolume_model3 = lm(dataok[,360] ~ ns(Age, 1) + Sex  , data = dataok)
+gmvolume_model3 = lm(dataok[,360] ~ poly(Age, 1) + Sex  , data = dataok)
 fitdata_gmvolume3 = as.data.frame(Effect(c( "Age"),gmvolume_model3, xlevels=list(Age=seq(18,81,1))))
 
 ggplot(data = dataok, aes(y=dataok[,360],x=Age)) +
@@ -180,7 +180,7 @@ ggplot(data = dataok, aes(y=dataok[,360],x=Age)) +
   geom_line(data = fitdata_gmvolume3, aes(y=fit), color="darkorchid4",lwd=2) +
   geom_ribbon(data = fitdata_gmvolume3, aes(y=fit, ymin=lower, ymax=upper), color="darkorchid4", fill="darkorchid4", alpha=0.4) +
   geom_point(color="darkorchid4", lwd=2) + theme_bw()+
-  ggtitle("ns(Age,1)") +  
+  ggtitle("poly(Age,1)") +  
   ylab("SA") +
   ylim(c(0.5,1.5))+
   theme(plot.title = element_text(hjust = 0.5))+
