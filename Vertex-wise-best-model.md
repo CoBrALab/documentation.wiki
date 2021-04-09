@@ -5,7 +5,6 @@ This wiki is to select and statistically test **vertex wise** models. In this ex
 ## Load necessary packages
 ```
 library(RMINC)
-library(splines)
 library(lme4)
 library(ggplot2)
 library(effects)
