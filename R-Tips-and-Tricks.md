@@ -632,4 +632,22 @@ subj_coef <- coef(results)$subjectID
 ```
 `subj_coef` is now a dataframe with 1 row for every subject, a column for their intercept, and a column for the coefficient of the `time` variable, which describes the effect of time in each individual. If you have more covariates in your model, `coef` will return a coefficient for each of them.
 
+You can access both the fixed (global) effects and random (subject deviations from global) effects in R. `coef` gives you the global + subject specific effects, while `fixef` and `ranef` can be used to extract only the fixed or random effects.
+
+```
+> fixef(results) #global effect
+(Intercept)     time 
+18.14759513 -0.09014879 
+> ranef(results)$subjectID[1:3,] #estimated deviation per subj. the indexing is just to show first 3 subjects
+   (Intercept)      time
+13    1.149758 -0.006270924
+15   -4.810939  0.076446363
+18   -9.569530 -0.007058805
+> coef(results)$subjectID[1:3,] #global + subj deviation
+   (Intercept)     time
+13   19.297354 -0.09641971
+15   13.336657 -0.01370242
+18    8.578066 -0.09720759
+```
+
 Note: depending on the package you are using to run mixed effects model, the output format  of `coef` may be slightly different, and you may not have to append `$subjectID` to the call. Run a test of `coef(results)` to see what the output format for your specific package 
