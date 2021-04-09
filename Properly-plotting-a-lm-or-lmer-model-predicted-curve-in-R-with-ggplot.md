@@ -12,7 +12,7 @@ model effects for hypothetical subjects using the `Effect` function. For any pre
 not specified in the `Effect` options to stratify, the prediction will be made for the mean
 of the population.
 
-In the below example, we run a model for total GM volume of subject brains, with a spline age effect
+In the below example, we run a model for total GM volume of subject brains, with a poly age effect
 a sex effect, a covariate of total brain volume, and random effects of field strength and subject.
 When generating an Effects output, we stratify for sex, and generate an age prediction every 1 year
 (the default sampling is too sparse). The resulting prediction curve will be for the mean brain volume
@@ -29,7 +29,7 @@ library(lmerTest)
 
 #Load data and such here ##
 
-gmvolume_model = lmer(gmvolume ~ ns(age, 2) + sex + brainvolume + (1|DICOM_field_strength) + (1|subject), data = data)
+gmvolume_model = lmer(gmvolume ~ poly(age, 2) + sex + brainvolume + (1|DICOM_field_strength) + (1|subject), data = data)
 fitdata_gmvolume = as.data.frame(Effect(c("sex", "age"),gmvolume_model, xlevels=list(age=seq(6,53,1))))
 
 ggplot(data = data, aes(y=gmvolume,x=age, color=sex, group=sex, fill=sex)) +
