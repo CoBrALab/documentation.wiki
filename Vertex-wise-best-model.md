@@ -3,7 +3,7 @@ This wiki is to select and statistically test **vertex wise** models. In this ex
 `poly` stands for orthogonal polynomials which generates a polynomial basis function for age across the entire age range.
 
 ## Load necessary packages
-```
+```R
 library(RMINC)
 library(lme4)
 library(ggplot2)
@@ -12,14 +12,14 @@ library(lmerTest)
 ```
 ## Load csv files
 
-```
+```R
 sf <- read.csv('../../../../../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/Camcan-MAGeT_morph_good_QC.csv', header = T) #Load demographic files
 sf$right_SA <- paste0("../../../../../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/SA/Right/",sf$Subjects,"_T1w.mnc.n4correct.cutneckapplyautocrop.beastextract_vorn_SA_5mm_blur.txt", sep="") #load vertex-wise data, here RSA
 ```
 
 
 ## 1- Create your models and run AIC
-```
+```R
 # Create AIC_summary to obtain AIC for vertexLmer
 AIC_summary <-
   function(mmod)
@@ -37,7 +37,7 @@ vlm3 <-
 vlm<-cbind(vlm1,vlm2,vlm3)
 ```
 # 2- Select best model with AIC
-```
+```R
 matrix<-data.frame(matrix(ncol = 5, nrow = 1215))
 
 colnames(matrix) <- c("AIC1","AIC2", "AIC3", "minAIC","AIC")
@@ -59,7 +59,7 @@ for (i in voxels) {
 write.table(matrix, file='../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/SA/RSA_bestAIC.csv',col.names=F, row.names=F, sep=",")
 ```
 # 3- Gather and tranform the t-value in p-value
-```
+```R
 tvalue<-cbind(vlm[,7:8],vlm[,17:19],vlm[,29:32])
 
 #transform tvalue in pvalue
@@ -71,7 +71,7 @@ p.value_best<-data.frame(matrix(ncol = 5, nrow = 1215))
 colnames(p.value_best) <- c( "AIC","pvalue-poly(Age, 1)", "pvalue-poly(Age, 2)", "pvalue-poly(Age, 3)", "pvalue-Sex")
 ```
 # 4- Gather pvalue's best model in one simplified dataframe
-```
+```R
 for (j in 1:1215) {
   p.value_best[j,1]<-matrix[j,5]
   if (p.value_best[j,1]==1) {p.value_best[j,2]<-p.value[j,1]}
@@ -87,7 +87,7 @@ for (j in 1:1215) {
 }
 ```
 # 5- Run FDR correction on p.valuebest
-```
+```R
 newmydata<-stack(p.value_best, select=c("pvalue-poly(Age, 1)", "pvalue-poly(Age, 2)", "pvalue-poly(Age, 3)", "pvalue-Sex"))
 datafdr<-newmydata[1]
 datafdrr<-as.numeric(unlist(datafdr))
@@ -98,7 +98,7 @@ pvaluecorrected<-unstack(Unstack)
 pvalueTRUE_FALSE<-pvaluecorrected<=0.05
 ```
 # 6- Select t-value corresponding to significant pvalue
-```
+```R
 matrixtvalue<-data.frame(matrix(ncol = 7, nrow = 1215))
 
 colnames(matrixtvalue) <- c( "tvalue-poly(Age, 1)1", "tvalue-poly(Age, 2)1", "tvalue-poly(Age, 3)1","tvalue-poly(Age, 2)2", "tvalue-poly(Age, 3)2","tvalue-poly(Age, 3)3", "tvalue-Sex")
@@ -119,7 +119,7 @@ matrixtvalue[is.na(matrixtvalue)] <- 0
 write.table(matrixtvalue, file='../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/RSA-vertexfdr-poly.csv',col.names=F, row.names=F, sep=",")
 ```
 # 7- Min and Max prediction
-```
+```R
 dataSA_voxels <- read.csv('../../../../../../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/RSA_Camcan.csv', header=T) # Load csv where each column = SA for one participant
 datademographic<-read.csv('../../../../../../../../data/chamal/projects/aurelie/Camcan/Replication_morph/Camcan-MAGeT_morph_good_QC.csv', header = T) #Load demographic files
 
@@ -170,7 +170,7 @@ write.csv(minmax, '../../../../../data/chamal/projects/aurelie/Camcan/Replicatio
 ```
 
 # 8- Plot one peak voxel
-```
+```R
 gmvolume_model3 = lm(dataok[,360] ~ poly(Age, 1) + Sex  , data = dataok)
 fitdata_gmvolume3 = as.data.frame(Effect(c( "Age"),gmvolume_model3, xlevels=list(Age=seq(18,81,1))))
 
