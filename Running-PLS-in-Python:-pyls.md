@@ -162,7 +162,7 @@ In order to run PLS, the following script should be executed from within the pyl
 
 ## For PLSC:
 ```
-from pyls import behavioural_pls
+from pyls import behavioral_pls
 import numpy as np
 import os
 
@@ -176,7 +176,7 @@ output_dir = “/path/to/directory/where/you/save/PLS/outputs”
 os.mkdir(f“{output_dir}")
 
 # Run plsc
-bpls = behavioural_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
+bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
 # n_proc can be set to ‘max’ on niagara
 
 np.savetxt(f'{output_dir}/x_weights.csv', bpls['x_weights'], delimiter=',') # p x m
