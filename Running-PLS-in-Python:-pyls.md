@@ -162,6 +162,23 @@ In order to run PLS, the following script should be executed from within the pyl
 
 ## For PLSC:
 ```
+from pyls import behavioural_pls
+import numpy as np
+import os
+
+# Import the two matrices
+X = numpy_array_with_matrix_X
+Y = numpy_array_with_matrix_Y
+
+# Create a directory in which to save the outputs
+# note that if output_dir already exists, your run will stop here. 
+output_dir = “/path/to/directory/where/you/save/PLS/outputs”
+os.mkdir(f“{output_dir}")
+
+# Run plsc
+bpls = behavioural_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
+# n_proc can be set to ‘max’ on niagara
+
 np.savetxt(f'{output_dir}/x_weights.csv', bpls['x_weights'], delimiter=',') # p x m
 np.savetxt(f'{output_dir}/y_weights.csv', bpls['y_weights'], delimiter=',') # m x m
 np.savetxt(f'{output_dir}/x_scores.csv', bpls['x_scores'], delimiter=',') # n x m
