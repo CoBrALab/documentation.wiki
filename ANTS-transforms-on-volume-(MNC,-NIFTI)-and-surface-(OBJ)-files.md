@@ -6,7 +6,7 @@ MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., &
 
 # RAS file orientation: register MRI.{mnc,nii.gz}
 
-<img width="700" src="https://user-images.githubusercontent.com/33006815/115250936-0c157b00-a0f8-11eb-8357-0786f3cbb194.png">
+<img width="600" src="https://user-images.githubusercontent.com/33006815/115250936-0c157b00-a0f8-11eb-8357-0786f3cbb194.png">
 
 MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
 
@@ -44,9 +44,9 @@ ImageMath 3 sphere_volume.mnc PadImage sphere_volume.mnc 10
 mnc2nii sphere_volume.mnc 
 gzip sphere_volume.nii 
 ```
-<img width="798" alt="vol_surf" src="https://user-images.githubusercontent.com/33006815/115251448-9231c180-a0f8-11eb-8010-f703bb880215.png">
+<img width="700" alt="vol_surf" src="https://user-images.githubusercontent.com/33006815/115251448-9231c180-a0f8-11eb-8010-f703bb880215.png">
 
-Figure: $ Display sphere_volume.mnc sphere.obj 
+Figure: sphere surface (green) and volume (white) (`Display sphere_volume.mnc sphere.obj`)
 
 # Transform Files on MNC Volume
 ## Scaling along the x-axis
