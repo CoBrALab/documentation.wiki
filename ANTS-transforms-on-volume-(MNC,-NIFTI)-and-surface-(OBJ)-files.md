@@ -38,14 +38,14 @@ scan_object_to_volume <referenceMRI>.mnc sphere.obj sphere_volume.mnc
 ImageMath 3 sphere_volume.mnc FillHoles sphere_volume.mnc 2
 ExtractRegionFromImage 3 sphere_volume.mnc sphere_volume.mnc 1
 ImageMath 3 sphere_volume.mnc PadImage sphere_volume.mnc 10
-```
-## Convert to NIFTI 
-```
+
+# convert fo NIFTI
 mnc2nii sphere_volume.mnc 
 gzip sphere_volume.nii 
 ```
+<img width="798" alt="vol_surf" src="https://user-images.githubusercontent.com/33006815/115251448-9231c180-a0f8-11eb-8010-f703bb880215.png">
 
-Figure 2: $ Display sphere_volume.mnc sphere.obj 
+Figure: $ Display sphere_volume.mnc sphere.obj 
 
 # Transform Files on MNC Volume
 ## Scaling along the x-axis
@@ -61,7 +61,9 @@ antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t scale.mnc 
 ```
 Both the XFM transform and MNC transform perform the inverse operation on the MNC file: they shrink the sphere by a factor of 2, along the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
 
-Figure 3: $ register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc
+<img width="600" alt="scale_x_MNC" src="https://user-images.githubusercontent.com/33006815/115252020-171cdb00-a0f9-11eb-97bd-3b929af6223c.png">
+
+Figure: scale along the x-axis (`register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc`)
 
 ## Translation along the x-axis
 ```
