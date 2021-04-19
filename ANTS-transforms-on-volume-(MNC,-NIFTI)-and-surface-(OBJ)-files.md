@@ -49,7 +49,7 @@ gzip sphere_volume.nii
 **Figure:** sphere surface (green) and volume (white) (`Display sphere_volume.mnc sphere.obj`)
 
 # Transform Files on MNC Volume
-## Scaling along the x-axis
+## Scale along the x-axis
 ```
 param2xfm -scale 2 1 1 scale.xfm
 antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.mnc -o [scale.mnc,1] --verbose 
@@ -66,9 +66,9 @@ Both the XFM transform and MNC transform perform the inverse operation on the MN
 
 **Figure:** scale along the x-axis (`register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc`)
 
-## Translation along the x-axis
+## Translations along the x-, y- and z- axes
 ```
-param2xfm -translation 2 0 0 translation.xfm
+param2xfm -translation 2 0 0 translation.xfm # along the x axis
 antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.mnc -o [translation.mnc,1] --verbose 
 
 # XFM Transform on MNC Volume:
@@ -95,7 +95,7 @@ Just as is the case with scaling, translations perform the inverse operation on 
 **Figure:** inferior translation along the z-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 1 2`)
 
 # Transform Files on NII.GZ Volume
-## Scaling along the x-axis
+## Scale along the x-axis
 ```
 param2xfm -scale 2 1 1 scale.xfm
 antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.nii.gz -o [scale.nii.gz,1] --verbose
@@ -108,11 +108,13 @@ antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t scal
 ```
 Both the XFM transform and NII.GZ transform perform the inverse operation on the NII.GZ file: they shrink the sphere by a factor of 2, along the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
 
-Figure 4: $ register sphere_volume.nii.gz  sphere_volume_scaleXFM.nii.gz sphere_volume_scaleNIIGZ.nii.gz
+<img width="700" alt="scale_x_NIIGZ" src="https://user-images.githubusercontent.com/33006815/115254786-b04cf100-a0fb-11eb-97b8-afb9fe830de6.png">
 
-## Translation along the x-axis
+**Figure:** scale along the x-axis (`register sphere_volume.nii.gz  sphere_volume_scaleXFM.nii.gz sphere_volume_scaleNIIGZ.nii.gz`)
+
+## Translation along the x-, y- and z- axes
 ```
-param2xfm -translation 2 0 0 translation.xfm
+param2xfm -translation 2 0 0 translation.xfm # x-axis
 antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.nii.gz -o [translation.nii.gz,1] --verbose
 
 # XFM Transform on NII.GZ Volume:
@@ -122,6 +124,19 @@ antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t tran
 antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t translation.nii.gz -o sphere_volume_translationNIIGZ.nii.gz
 ```
 Unlike the case with scaling, translations perform the forward operation on NII.GZ files along the x- and y-axes. Translations in the +x direction move the sphere to the right; translations in the +y direction move the sphere to the anterior direction; translations along the +z move the sphere to the inferior direction.
+
+<img width="700" alt="translation_x_NIIGZ" src="https://user-images.githubusercontent.com/33006815/115255030-e4281680-a0fb-11eb-87c4-52da8741b18c.png">
+
+**Figure:** right translation along the x-axis (`register sphere_volume.nii.gz  sphere_volume_translationXFM.nii.gz sphere_volume_translationNIIGZ.nii.gz`)
+
+<img width="700" alt="translation_y_NIIGZ" src="https://user-images.githubusercontent.com/33006815/115255114-f43ff600-a0fb-11eb-916c-74d7ca91a895.png">
+
+**Figure:** anterior translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 2 1`)
+
+<img width="700" alt="translation_z_NIIGZ" src="https://user-images.githubusercontent.com/33006815/115255173-002bb800-a0fc-11eb-91da-bc1e5fe5c0a4.png">
+
+**Figure:** inferior translation along the z-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 1 2`)
+
 
 
 # Transform Files on OBJ surface
