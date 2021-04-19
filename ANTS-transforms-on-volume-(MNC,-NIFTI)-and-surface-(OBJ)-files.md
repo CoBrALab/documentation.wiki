@@ -1,11 +1,12 @@
 # RAS file orientation: Display MRI.{mnc,nii.gz}
-![RAS_Display](https://user-images.githubusercontent.com/33006815/115250738-dcff0980-a0f7-11eb-8e09-59beba392165.png)
-<img width="600" src="https://user-images.githubusercontent.com/33006815/115250738-dcff0980-a0f7-11eb-8e09-59beba392165.png">
+
+<img width="700" src="https://user-images.githubusercontent.com/33006815/115250738-dcff0980-a0f7-11eb-8e09-59beba392165.png">
+
 MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
 
 # RAS file orientation: register MRI.{mnc,nii.gz}
 
-![RAS_register](https://user-images.githubusercontent.com/33006815/115250936-0c157b00-a0f8-11eb-8357-0786f3cbb194.png)
+<img width="700" src="https://user-images.githubusercontent.com/33006815/115250936-0c157b00-a0f8-11eb-8357-0786f3cbb194.png">
 
 MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
 
