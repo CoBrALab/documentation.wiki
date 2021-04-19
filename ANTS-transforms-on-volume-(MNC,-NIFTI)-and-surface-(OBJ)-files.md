@@ -82,17 +82,17 @@ Just as is the case with scaling, translations perform the inverse operation on 
 
 <img width="700" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253899-d7ef8980-a0fa-11eb-9f14-025a3d0186dd.png">
 
-**Figure:** _left_ translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
+**Figure:** left translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
 
 
 <img width="700" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253945-e342b500-a0fa-11eb-8513-80055a3de93e.png">
 
-**Figure:** _posterior_ translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 2 1`)
+**Figure:** posterior translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 2 1`)
 
 
 <img width="700" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115254065-fd7c9300-a0fa-11eb-8e01-1d9f46fa861d.png">
 
-**Figure:** _posterior_ translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 1 2`)
+**Figure:** inferior translation along the z-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 1 2`)
 
 # Transform Files on NII.GZ Volume
 ## Scaling along the x-axis
