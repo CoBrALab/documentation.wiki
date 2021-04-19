@@ -62,7 +62,7 @@ antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t scale.mnc 
 ```
 Both the XFM transform and MNC transform perform the inverse operation on the MNC file: they shrink the sphere by a factor of 2, along the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
 
-<img width="600" alt="scale_x_MNC" src="https://user-images.githubusercontent.com/33006815/115252020-171cdb00-a0f9-11eb-97bd-3b929af6223c.png">
+<img width="700" alt="scale_x_MNC" src="https://user-images.githubusercontent.com/33006815/115252020-171cdb00-a0f9-11eb-97bd-3b929af6223c.png">
 
 **Figure:** scale along the x-axis (`register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc`)
 
@@ -79,14 +79,20 @@ antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translatio
 ```
 Just as is the case with scaling, translations perform the inverse operation on MNC files. Translations in the +x direction move the sphere to the left; translations in the +y direction move the sphere to the posterior direction; translations along the +z move the sphere to the inferior direction.
 
-<img width="600" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253064-06209980-a0fa-11eb-8f55-5bde06ae8440.png">
-**Figure:** translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
 
-<img width="600" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253261-349e7480-a0fa-11eb-8ed0-42f92b2d985c.png">
-**Figure:** translation along the y-axis
+<img width="700" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253064-06209980-a0fa-11eb-8f55-5bde06ae8440.png">
 
-<img width="600" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115253316-4253fa00-a0fa-11eb-9306-4836a63b34c4.png">
-**Figure:** translation along the z-axis
+**Figure:** _left_ translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
+
+
+<img width="700" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253261-349e7480-a0fa-11eb-8ed0-42f92b2d985c.png">
+
+**Figure:** _posterior_ translation along the y-axis
+
+
+<img width="700" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115253316-4253fa00-a0fa-11eb-9306-4836a63b34c4.png">
+
+**Figure:** _inferior_ translation along the z-axis
 
 # Transform Files on NII.GZ Volume
 ## Scaling along the x-axis
