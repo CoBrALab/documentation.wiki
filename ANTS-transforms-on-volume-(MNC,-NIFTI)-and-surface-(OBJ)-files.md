@@ -1,0 +1,129 @@
+# NIFTI/MNC file orientation
+
+
+Figure 1: RAS orientation
+INCLUDE REF REGISTER & DISPLAY
+
+# Transform Files: MAT, XFM and MNC
+
+* .mat and .xfm files store information in the form of matrices and therefore only contain information on linear transformations
+* .mnc or .nii.gz transform files store information in the form of vector fields, and therefore can encode either linear or nonlinear transformations
+
+## Extracting the vector field from a .mat file (ie going from .mat to .mnc):
+```
+$ antsApplyTransforms -d 3 -t transform.xfm -r reference_MRI.mnc -o [transform..mnc,1] --verbose 
+	# -i : this does not take an input
+	# -r: template space where voxels are defined (how big they are and how they are oriented in space) 
+	# -o [ output.mnc,1 ]: outputs a composite warp field (combination of several warp fields)
+```
+
+# Create sphere volume and surface files
+The sphere volume (MNC format) and surface files (OBJ) will be used for downstream testing. Note that <referenceMRI>.mnc is needed to define the voxels (size and direction) of the spherical volume.
+
+## Create surface file
+1. create a sphere in Meshlab, save as .stl
+2. convert .stl to .obj:
+```
+python vtk_meshconvert.py -i sphere.stl -a -o sphere.obj
+```
+
+## Create volume files (the following functions are MNC-specific)
+```
+scan_object_to_volume <referenceMRI>.mnc sphere.obj sphere_volume.mnc
+ImageMath 3 sphere_volume.mnc FillHoles sphere_volume.mnc 2
+ExtractRegionFromImage 3 sphere_volume.mnc sphere_volume.mnc 1
+ImageMath 3 sphere_volume.mnc PadImage sphere_volume.mnc 10
+```
+## Convert to NIFTI 
+```
+mnc2nii sphere_volume.mnc 
+gzip sphere_volume.nii 
+```
+
+Figure 2: $ Display sphere_volume.mnc sphere.obj 
+
+# Transform Files on MNC Volume
+## Scaling along the x-axis
+```
+param2xfm -scale 2 1 1 scale.xfm
+antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.mnc -o [scale.mnc,1] --verbose 
+
+# XFM Transform on MNC Volume:
+antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t scale.xfm -o sphere_volume_scaleXFM.mnc
+
+# MNC Transform on MNC Volume:
+antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t scale.mnc -o sphere_volume_scaleMNC.mnc
+```
+Both the XFM transform and MNC transform perform the inverse operation on the MNC file: they shrink the sphere by a factor of 2, along the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
+
+Figure 3: $ register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc
+
+## Translation along the x-axis
+```
+param2xfm -translation 2 0 0 translation.xfm
+antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.mnc -o [translation.mnc,1] --verbose 
+
+# XFM Transform on MNC Volume:
+antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translation.xfm -o sphere_volume_translationXFM.mnc
+
+# MNC Transform on MNC Volume:
+antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translation.mnc -o sphere_volume_translationMNC.mnc
+```
+Just as is the case with scaling, translations perform the inverse operation on MNC files. Translations in the +x direction move the sphere to the left; translations in the +y direction move the sphere to the posterior direction; translations along the +z move the sphere to the inferior direction.
+
+# Transform Files on NII.GZ Volume
+## Scaling along the x-axis
+```
+param2xfm -scale 2 1 1 scale.xfm
+antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.nii.gz -o [scale.nii.gz,1] --verbose
+
+# XFM Transform on NII.GZ Volume:
+antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t scale.xfm -o sphere_volume_scaleXFM.nii.gz
+
+# NII.GZ Transform on NII.GZ Volume:
+antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t scale.nii.gz -o sphere_volume_scaleNIIGZ.nii.gz
+```
+Both the XFM transform and NII.GZ transform perform the inverse operation on the NII.GZ file: they shrink the sphere by a factor of 2, along the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
+
+Figure 4: $ register sphere_volume.nii.gz  sphere_volume_scaleXFM.nii.gz sphere_volume_scaleNIIGZ.nii.gz
+
+## Translation along the x-axis
+```
+param2xfm -translation 2 0 0 translation.xfm
+antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.nii.gz -o [translation.nii.gz,1] --verbose
+
+# XFM Transform on NII.GZ Volume:
+antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t translation.xfm -o sphere_volume_translationXFM.nii.gz
+
+# NII.GZ Transform on NII.GZ Volume:
+antsApplyTransforms -d 3 -i sphere_volume.nii.gz -r sphere_volume.nii.gz -t translation.nii.gz -o sphere_volume_translationNIIGZ.nii.gz
+```
+Unlike the case with scaling, translations perform the forward operation on NII.GZ files along the x- and y-axes. Translations in the +x direction move the sphere to the right; translations in the +y direction move the sphere to the anterior direction; translations along the +z move the sphere to the inferior direction.
+
+
+# Transform Files on OBJ surface
+## Scaling along the x-axis
+```
+param2xfm -scale 2 1 1 scale.xfm
+antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.mnc -o [scale.mnc,1] --verbose 
+antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.nii.gz -o [scale.nii.gz,1] --verbose
+
+# XFM Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj scale.xfm sphere_scaleXFM.obj
+
+# MNC Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj scale.mnc sphere_scaleMNC.obj
+
+# NII.GZ Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj scale.nii.gz sphere_scaleNIIGZ.obj
+
+# XFM Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj scale.xfm sphere_scaleXFM_RAS_LPS.obj
+
+# MNC Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj scale.mnc sphere_scaleMNC_RAS_LPS.obj
+
+# NII.GZ Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj scale.nii.gz sphere_scaleNIIGZ_RAS_LPS.obj
+```
+ALL of the above transforms perform the forward operation on the OBJ surface (ie the inverse of what they do to the MNC and NIFTI volumes): the sphere radius is doubled falong the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
