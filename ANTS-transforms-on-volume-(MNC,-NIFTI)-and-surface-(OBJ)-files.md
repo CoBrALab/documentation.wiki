@@ -80,16 +80,19 @@ antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translatio
 Just as is the case with scaling, translations perform the inverse operation on MNC files. Translations in the +x direction move the sphere to the left; translations in the +y direction move the sphere to the posterior direction; translations along the +z move the sphere to the inferior direction.
 
 
-<img width="700" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253064-06209980-a0fa-11eb-8f55-5bde06ae8440.png">
+<img width="700" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253899-d7ef8980-a0fa-11eb-9f14-025a3d0186dd.png">
+
 **Figure:** _left_ translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
 
 
-<img width="700" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253261-349e7480-a0fa-11eb-8ed0-42f92b2d985c.png">
-**Figure:** _posterior_ translation along the y-axis
+<img width="700" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253945-e342b500-a0fa-11eb-8513-80055a3de93e.png">
+
+**Figure:** _posterior_ translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 2 1`)
 
 
-<img width="700" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115253316-4253fa00-a0fa-11eb-9306-4836a63b34c4.png">
-**Figure:** _inferior_ translation along the z-axis
+<img width="700" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115254065-fd7c9300-a0fa-11eb-8e01-1d9f46fa861d.png">
+
+**Figure:** _posterior_ translation along the y-axis (same steps as above, but replace `translation 2 1 1` with `translation 1 1 2`)
 
 # Transform Files on NII.GZ Volume
 ## Scaling along the x-axis
