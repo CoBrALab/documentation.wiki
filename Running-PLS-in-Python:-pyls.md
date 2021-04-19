@@ -27,13 +27,13 @@ cd ~/.virtualenvs
 ```
 virtualenv --system-site-packages ~/.virtualenvs/PLS_venv
 ```
-**5.** Screen is a very useful tool: it allows you to open a new terminal session, start running something, and “detach” the screen such that your script keeps running even if you decide to log off the remote server. Open a new screen:\
+**5.** Screen is a very useful tool: it allows you to open a new terminal session, start running something, and “detach” the screen such that your script keeps running even if you decide to log off the remote server. Open a new screen:
 ```
 screen
 # to detach your screen, press: ctrl+A+D; to exit screen, type exit + enter
 # to enter a previously opened screen, type “screen -list”, then “screen -r screen_of_interest_ID”
 ```
-**6.** Activate your virtual environment (note that to deactivate your venv, you just need to type “deactivate” into your command line):\
+**6.** Activate your virtual environment (note that to deactivate your venv, you just need to type “deactivate” into your command line):
 ```
 source ~/.virtualenvs/PLS_venv/bin/activate
 ```
@@ -48,7 +48,7 @@ python setup.py install
 ```
 python PLS_script.py
 ```
-**9.** your commands to run the PLS analysis\
+**9.** your commands to run the PLS analysis
 ```
 screen # if you currently do not have a screen open already
 source ~/.virtualenvs/PLS_venv/bin/activate
