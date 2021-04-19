@@ -2,13 +2,13 @@
 
 <img width="700" src="https://user-images.githubusercontent.com/33006815/115250738-dcff0980-a0f7-11eb-8e09-59beba392165.png">
 
-MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
+**Figure:** MRI from _Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305._
 
 # RAS file orientation: register MRI.{mnc,nii.gz}
 
 <img width="600" src="https://user-images.githubusercontent.com/33006815/115250936-0c157b00-a0f8-11eb-8357-0786f3cbb194.png">
 
-MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
+**Figure:** MRI from _Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305._
 
 # Transform Files: MAT, XFM and MNC
 
@@ -46,7 +46,7 @@ gzip sphere_volume.nii
 ```
 <img width="700" alt="vol_surf" src="https://user-images.githubusercontent.com/33006815/115251448-9231c180-a0f8-11eb-8010-f703bb880215.png">
 
-Figure: sphere surface (green) and volume (white) (`Display sphere_volume.mnc sphere.obj`)
+**Figure:** sphere surface (green) and volume (white) (`Display sphere_volume.mnc sphere.obj`)
 
 # Transform Files on MNC Volume
 ## Scaling along the x-axis
@@ -64,7 +64,7 @@ Both the XFM transform and MNC transform perform the inverse operation on the MN
 
 <img width="600" alt="scale_x_MNC" src="https://user-images.githubusercontent.com/33006815/115252020-171cdb00-a0f9-11eb-97bd-3b929af6223c.png">
 
-Figure: scale along the x-axis (`register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc`)
+**Figure:** scale along the x-axis (`register sphere_volume.mnc  sphere_volume_scaleXFM.mnc sphere_volume_scaleMNC.mnc`)
 
 ## Translation along the x-axis
 ```
@@ -78,6 +78,15 @@ antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translatio
 antsApplyTransforms -d 3 -i sphere_volume.mnc -r sphere_volume.mnc -t translation.mnc -o sphere_volume_translationMNC.mnc
 ```
 Just as is the case with scaling, translations perform the inverse operation on MNC files. Translations in the +x direction move the sphere to the left; translations in the +y direction move the sphere to the posterior direction; translations along the +z move the sphere to the inferior direction.
+
+<img width="600" alt="translation_x_MNC" src="https://user-images.githubusercontent.com/33006815/115253064-06209980-a0fa-11eb-8f55-5bde06ae8440.png">
+**Figure:** translation along the x-axis (`register sphere_volume.mnc sphere_volume_translationXFM.mnc sphere_volume_translationMNC.mnc`)
+
+<img width="600" alt="translation_y_MNC" src="https://user-images.githubusercontent.com/33006815/115253261-349e7480-a0fa-11eb-8ed0-42f92b2d985c.png">
+**Figure:** translation along the y-axis
+
+<img width="600" alt="translation_z_MNC" src="https://user-images.githubusercontent.com/33006815/115253316-4253fa00-a0fa-11eb-9306-4836a63b34c4.png">
+**Figure:** translation along the z-axis
 
 # Transform Files on NII.GZ Volume
 ## Scaling along the x-axis
