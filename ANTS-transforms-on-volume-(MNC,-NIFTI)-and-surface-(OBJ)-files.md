@@ -1,7 +1,8 @@
 # NIFTI/MNC file orientation
 
+![RAS](https://user-images.githubusercontent.com/33006815/115249383-8ba24a80-a0f6-11eb-85fe-b9fdd0a05f77.png)
 
-Figure 1: RAS orientation
+Figure 1: RAS orientation, MRI from: Neudorfer, C., Germann, J., Elias, G. J. B., Gramer, R., Boutet, A., & Lozano, A. M. (2020). A high-resolution in vivo magnetic resonance imaging atlas of the human hypothalamic region. Scientific Data, 7(1), 305.
 INCLUDE REF REGISTER & DISPLAY
 
 # Transform Files: MAT, XFM and MNC
