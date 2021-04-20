@@ -196,6 +196,7 @@ antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.nii.gz -o [translat
 ```
 The XFM, MNC and NII.GZ transforms all perform the forward operation of moving the OBJ surface to the right, when applied with `ants_transform_objects.sh` (see below). As expected, the XFM, MNC and NII.GZ transforms all perform the inverse operation of moving the OBJ surface to the left, when applied with `ants_transform_objects_RAS_LPS_convert.sh` (see below).
 
-<img width="500" alt="translate_x_RAS" src="https://user-images.githubusercontent.com/33006815/115466186-b7f4be80-a1fd-11eb-9285-0d567da7afc3.png">
-<img width="500" alt="translate_x_LPS" src="https://user-images.githubusercontent.com/33006815/115466201-bfb46300-a1fd-11eb-89fe-6b2d94263a5b.png">
-**Figure:* Original sphere (green), translated to the right when applied with `ants_transform_objects.sh` (LHS, yellow) or to the left when applied with `ants_transform_objects_RAS_LPS_convert.sh` (RHS, yellow)
+<img width="600" alt="translate_x_RAS" src="https://user-images.githubusercontent.com/33006815/115466186-b7f4be80-a1fd-11eb-9285-0d567da7afc3.png">
+<img width="600" alt="translate_x_LPS" src="https://user-images.githubusercontent.com/33006815/115466201-bfb46300-a1fd-11eb-89fe-6b2d94263a5b.png">
+
+**Figure:* Original sphere (green), translated to the right when applied with `ants_transform_objects.sh` (top, yellow) or to the left when applied with `ants_transform_objects_RAS_LPS_convert.sh` (bottom, yellow)
