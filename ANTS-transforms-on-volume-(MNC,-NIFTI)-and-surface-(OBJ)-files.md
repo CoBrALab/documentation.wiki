@@ -31,11 +31,11 @@ $ antsApplyTransforms -d 3 -t transform.xfm -r reference_MRI.mnc -o [transform.m
 * positive scaling (XFM or MNC transform) shrinks the volume
 * translations (XFM or MNC transform) applied along +L +P +S
 ## NIIGZ volume files:
-	* positive scaling (XFM or NIIGZ transform) shrinks the volume (same as for MNC files)
-	* translations (XFM or NIIGZ transform) applied along +R +A +I (inverse of LPS)
+* positive scaling (XFM or NIIGZ transform) shrinks the volume (same as for MNC files)
+* translations (XFM or NIIGZ transform) applied along +R +A +I (inverse of LPS)
 ## OBJ surface files
-	* positive scaling (XFM, MNC or NIIGZ transform) increases the surface (whether you apply the transform via `ants_transform_objects.sh` OR `ants_transform_objects_RAS_LPS_convert.sh`)
-	* translations (XFM, MNC or NIIGZ transform) applied along +L +P +S with `ants_transform_objects_RAS_LPS_convert.sh` and +R +A +S with `ants_transform_objects.sh`
+* positive scaling (XFM, MNC or NIIGZ transform) increases the surface (whether you apply the transform via `ants_transform_objects.sh` OR `ants_transform_objects_RAS_LPS_convert.sh`)
+* translations (XFM, MNC or NIIGZ transform) applied along +L +P +S with `ants_transform_objects_RAS_LPS_convert.sh` and +R +A +S with `ants_transform_objects.sh`
 
 See below for visual proof.
 
