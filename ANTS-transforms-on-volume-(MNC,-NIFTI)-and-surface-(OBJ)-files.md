@@ -196,14 +196,22 @@ antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.nii.gz -o [translat
 ```
 The XFM, MNC and NII.GZ transforms all perform the forward operation of moving the OBJ surface to the right, when applied with `ants_transform_objects.sh` (see below). As expected, the XFM, MNC and NII.GZ transforms all perform the inverse operation of moving the OBJ surface to the left, when applied with `ants_transform_objects_RAS_LPS_convert.sh` (see below).
 
-<img width="600" alt="translate_x_RAS" src="https://user-images.githubusercontent.com/33006815/115466186-b7f4be80-a1fd-11eb-9285-0d567da7afc3.png">
-<img width="600" alt="translate_x_LPS" src="https://user-images.githubusercontent.com/33006815/115466201-bfb46300-a1fd-11eb-89fe-6b2d94263a5b.png">
+<img width="500" alt="translation_x_RAS" src="https://user-images.githubusercontent.com/33006815/115467106-fb9bf800-a1fe-11eb-9915-53fe3274d98e.png">
+<img width="500" alt="translation_x_LPS" src="https://user-images.githubusercontent.com/33006815/115467126-02c30600-a1ff-11eb-9c07-1161528fa7d9.png">
 
 **Figure:** Original sphere (green), translated to the right when applied with `ants_transform_objects.sh` (top, yellow) or to the left when applied with `ants_transform_objects_RAS_LPS_convert.sh` (bottom, yellow)
 
 ## Translating along the y-axis
 Replacing `param2xfm -translation 2 0 0` above with `param2xfm -translation 0 2 0`, you obtain similar results as to the ones for the translation along the x-axis. The XFM, MNC and NII.GZ transforms all perform the forward operation of moving the OBJ surface in the anterior direction, when applied with `ants_transform_objects.sh` (see below). As expected, the XFM, MNC and NII.GZ transforms all perform the inverse operation of moving the OBJ surface in the posterior direction, when applied with `ants_transform_objects_RAS_LPS_convert.sh` (see below).
+
 <img width="450" alt="translation_y_RAS" src="https://user-images.githubusercontent.com/33006815/115466696-6ef13a00-a1fe-11eb-9e50-e719fa0ed7e8.png">
 <img width="450" alt="translation_y_LPS" src="https://user-images.githubusercontent.com/33006815/115466725-76184800-a1fe-11eb-9e2e-2541eb00e736.png">
 
 **Figure:** Original sphere (green), translated in the anterior direction when applied with `ants_transform_objects.sh` (top, yellow) or to the posterior direction when applied with `ants_transform_objects_RAS_LPS_convert.sh` (bottom, yellow)
+
+## Translating along the z-axis
+Replacing `param2xfm -translation 2 0 0` above with `param2xfm -translation 0 0 2`, you obtain similar results as to the ones for the translation along the x-axis. The XFM, MNC and NII.GZ transforms all perform the forward operation of moving the OBJ surface in the anterior direction, when applied with `ants_transform_objects.sh` (see below). As expected, the XFM, MNC and NII.GZ transforms all perform the inverse operation of moving the OBJ surface in the posterior direction, when applied with `ants_transform_objects_RAS_LPS_convert.sh` (see below).
+
+<img width="512" alt="translation_z" src="https://user-images.githubusercontent.com/33006815/115467160-0fdff500-a1ff-11eb-8b14-3cb9be690ed2.png">
+
+**Figure:** Original sphere (green), translated to the superior direction when applied with either or `ants_transform_objects.sh` (top, yellow) `ants_transform_objects_RAS_LPS_convert.sh` (bottom, yellow)
