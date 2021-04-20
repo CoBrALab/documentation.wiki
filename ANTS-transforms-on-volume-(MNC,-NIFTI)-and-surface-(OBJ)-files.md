@@ -169,3 +169,33 @@ ALL of the above transforms perform the forward operation on the OBJ surface (ie
 <img width="700" alt="scale_x_obj" src="https://user-images.githubusercontent.com/33006815/115465279-5c760100-a1fc-11eb-98d8-406c1a896924.png">
 
 **Figure:** Original sphere (green) and transformed sphere (orange, doubled along the x-axis for any one of the 6 transforms above) (`Display sphere.obj sphere_scale*obj`)
+
+## Translating along the x-axis
+```
+param2xfm -translation 2 0 0 translation.xfm
+antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.mnc -o [translation.mnc,1] --verbose 
+antsApplyTransforms -d 3 -t translation.xfm -r sphere_volume.nii.gz -o [translation.nii.gz,1] --verbose
+
+# XFM Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj translation.xfm sphere_translationXFM.obj
+
+# MNC Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj translation.mnc sphere_translationMNC.obj
+
+# NII.GZ Transform on OBJ Surface, using ants_transform_objects.sh
+./../ants_transform_objects.sh sphere.obj translation.nii.gz sphere_translationNIIGZ.obj
+
+# XFM Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj translation.xfm sphere_translationXFM_RAS_LPS.obj
+
+# MNC Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj translation.mnc sphere_translationMNC_RAS_LPS.obj
+
+# NII.GZ Transform on OBJ Surface, using ants_transform_objects_RAS_LPS_convert.sh
+./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj translation.nii.gz sphere_translationNIIGZ_RAS_LPS.obj
+```
+The XFM, MNC and NII.GZ transforms all perform the forward operation of moving the OBJ surface to the right, when applied with `ants_transform_objects.sh` (see below). As expected, the XFM, MNC and NII.GZ transforms all perform the inverse operation of moving the OBJ surface to the left, when applied with `ants_transform_objects_RAS_LPS_convert.sh` (see below).
+
+<img width="500" alt="translate_x_RAS" src="https://user-images.githubusercontent.com/33006815/115466186-b7f4be80-a1fd-11eb-9285-0d567da7afc3.png">
+<img width="500" alt="translate_x_LPS" src="https://user-images.githubusercontent.com/33006815/115466201-bfb46300-a1fd-11eb-89fe-6b2d94263a5b.png">
+**Figure:* Original sphere (green), translated to the right when applied with `ants_transform_objects.sh` (LHS, yellow) or to the left when applied with `ants_transform_objects_RAS_LPS_convert.sh` (RHS, yellow)
