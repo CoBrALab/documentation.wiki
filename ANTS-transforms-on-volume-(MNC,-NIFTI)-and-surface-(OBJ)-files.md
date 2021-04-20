@@ -1,4 +1,7 @@
 # RAS file orientation: Display MRI.{mnc,nii.gz}
+* x-axis: values increase from left (L) to right (R)
+* y-axis: values increase from posterior (P) to anterior (A)
+* z-axis: values increase from inferior (I) to superior (S)
 
 <img width="700" src="https://user-images.githubusercontent.com/33006815/115250738-dcff0980-a0f7-11eb-8e09-59beba392165.png">
 
@@ -22,6 +25,19 @@ $ antsApplyTransforms -d 3 -t transform.xfm -r reference_MRI.mnc -o [transform.m
 	# -r: template space where voxels are defined (how big they are and how they are oriented in space) 
 	# -o [ output.mnc,1 ]: outputs a composite warp field (combination of several warp fields)
 ```
+# Transform files (XFM, MNC or NIIGZ) on volumes (MNC, NIIGZ) or surface (OBJ)
+
+## MNC volume files: 
+	* positive scaling (XFM or MNC transform) shrinks the volume
+	* translations (XFM or MNC transform) applied along +L +P +S
+## NIIGZ volume files:
+	* positive scaling (XFM or NIIGZ transform) shrinks the volume (same as for MNC files)
+	* translations (XFM or NIIGZ transform) applied along +R +A +I (inverse of LPS)
+## OBJ surface files
+	* positive scaling (XFM, MNC or NIIGZ transform) increases the surface (whether you apply the transform via `ants_transform_objects.sh` OR `ants_transform_objects_RAS_LPS_convert.sh`)
+	* translations (XFM, MNC or NIIGZ transform) applied along +L +P +S with `ants_transform_objects_RAS_LPS_convert.sh` and +R +A +S with `ants_transform_objects.sh`
+
+See below for visual proof.
 
 # Create sphere volume and surface files
 The sphere volume (MNC format) and surface files (OBJ) will be used for downstream testing. Note that <referenceMRI>.mnc is needed to define the voxels (size and direction) of the spherical volume.
