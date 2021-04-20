@@ -17,7 +17,7 @@
 
 ## Extracting the vector field from a .mat file (ie going from .mat to .mnc):
 ```
-$ antsApplyTransforms -d 3 -t transform.xfm -r reference_MRI.mnc -o [transform..mnc,1] --verbose 
+$ antsApplyTransforms -d 3 -t transform.xfm -r reference_MRI.mnc -o [transform.mnc,1] --verbose 
 	# -i : this does not take an input
 	# -r: template space where voxels are defined (how big they are and how they are oriented in space) 
 	# -o [ output.mnc,1 ]: outputs a composite warp field (combination of several warp fields)
