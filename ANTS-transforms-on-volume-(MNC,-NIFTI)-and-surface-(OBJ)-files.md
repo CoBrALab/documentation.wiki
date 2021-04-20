@@ -168,4 +168,4 @@ ALL of the above transforms perform the forward operation on the OBJ surface (ie
 
 <img width="700" alt="scale_x_obj" src="https://user-images.githubusercontent.com/33006815/115465279-5c760100-a1fc-11eb-98d8-406c1a896924.png">
 
-**Figure:** Original sphere (green) and transformed sphere (orange, doubled along the x-axis for any one of the 6 transforms above) (`Display sphere.obj sphere_scale*`)
+**Figure:** Original sphere (green) and transformed sphere (orange, doubled along the x-axis for any one of the 6 transforms above) (`Display sphere.obj sphere_scale*obj`)
