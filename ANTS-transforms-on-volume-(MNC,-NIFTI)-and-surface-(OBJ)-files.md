@@ -165,3 +165,7 @@ antsApplyTransforms -d 3 -t scale.xfm -r sphere_volume.nii.gz -o [scale.nii.gz,1
 ./../ants_transform_objects_RAS_LPS_convert.sh sphere.obj scale.nii.gz sphere_scaleNIIGZ_RAS_LPS.obj
 ```
 ALL of the above transforms perform the forward operation on the OBJ surface (ie the inverse of what they do to the MNC and NIFTI volumes): the sphere radius is doubled falong the x-axis. You obtain the same results if you scale along the y-axis (-scale 1 2 1 …) or along the z-axis (-scale 1 1 2…).
+
+<img width="700" alt="scale_x_obj" src="https://user-images.githubusercontent.com/33006815/115465279-5c760100-a1fc-11eb-98d8-406c1a896924.png">
+
+**Figure:** Original sphere (green) and transformed sphere (orange, doubled along the x-axis for any one of the 6 transforms above) (`Display sphere.obj sphere_scale*`)
