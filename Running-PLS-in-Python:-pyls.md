@@ -437,6 +437,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 import math
 import matplotlib.pyplot as plt
 os.mkdir(f"{output_dir}/behavioural_loadings/")
+behav = ordered_list_of_behavioural_variable_names
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):  
         y_load = y_loadings_2[:,i]
