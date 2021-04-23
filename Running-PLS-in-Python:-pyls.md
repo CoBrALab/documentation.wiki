@@ -437,6 +437,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 import math
 import matplotlib.pyplot as plt
 os.mkdir(f"{output_dir}/behavioural_loadings/")
+permres_pvals = np.loadtxt(f"{input_dir}/permres_pvals.csv",delimiter=",")
 behav = ordered_list_of_behavioural_variable_names
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals[i][0] <= pval):  # Set pval to whichever value is considered significant
