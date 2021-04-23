@@ -436,6 +436,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 ```
 import math
 import matplotlib.pyplot as plt
+import numpy as np
 os.mkdir(f"{output_dir}/behavioural_loadings/")
 permres_pvals = np.loadtxt(f"{input_dir}/permres_pvals.csv",delimiter=",")
 y_loadings = np.loadtxt(f"{input_dir}/y_loadings.csv",delimiter=",")
