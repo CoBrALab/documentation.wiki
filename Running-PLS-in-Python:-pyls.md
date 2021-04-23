@@ -442,7 +442,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
         y_load = y_loadings_2[:,i]
         x_error = []
         for j in range(len(behav)):
-            y_loadings_ci = np.loadtxt(f"{input_dir}/y_loadings_ci/bootres_y_loadings_ci_behaviour_{j}.csv",delimiter=",")
+            y_loadings_ci = np.loadtxt(f"{input_dir}/y_loadings_ci/bootres_y_loadings_ci_{j}.csv",delimiter=",")
             pair = y_loadings_ci[i]
             entry = [math.fabs(float((y_load[j]-pair[0]))),math.fabs(float((y_load[j]-pair[1])))]
             x_error.append(entry)
