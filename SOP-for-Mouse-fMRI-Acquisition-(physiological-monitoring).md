@@ -1,4 +1,3 @@
-# Purpose of this SOP:
 This document describes the mouse set-up and physiological monitoring. It will not go over the anesthesia protocol in detail(there is already an SOP for this) or the MRI sequence (this aspect is still under development).  
 
 # Part 1: Why physiological monitoring is important.
