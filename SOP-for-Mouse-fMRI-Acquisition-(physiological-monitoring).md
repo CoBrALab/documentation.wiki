@@ -10,6 +10,7 @@ Some of these factors can be controlled and maintained at a desired value throug
 
 ## Why monitor temperature?
 Anesthesia alters the mouse’s ability to perform thermoregulation (Quinones, 2019). In particular, since mice have a high surface area to weight ratio, they are susceptible to hypothermia when anesthetized, and their body temperature can decrease by >3 degrees in 10 minutes. This drop in temperature will cause vasoconstriction, hyperventilation and shivering. Additionally, it can shift the oxygen binding curve of hemoglobin (Steiner, 2020) and alter T2* relaxation time (Chuang et al., 2017), both of which will affect the BOLD signal. Finally, body temperature can also directly impact neural activity (Reig et al., 2010). Overall, even minor changes in temperature of 2℃ can cause BOLD fluctuations of 6% (Vanhoutte et al., 2006). Thus, controlling body temperature is very important for consistent and meaningful fMRI results.
+![image](https://user-images.githubusercontent.com/47565996/117213562-c8926080-adc9-11eb-8322-70cf5af244ab.png)
 
 ### Normal temperature: 36.5 +- 0.5 C
 
@@ -37,6 +38,7 @@ In the literature, an integrated water circuit is often used for maintaining the
 
 ### Why monitor heart rate and oxygen saturation?
 It is known that cardiovascular changes influence the BOLD signal, with the BOLD amplitude being proportional to the amount of oxygen delivered to the tissue (Schroeter et al., 2014). Hence, any unusual variability in the oxygen saturation or heart rate may justify excluding a mouse.
+![image](https://user-images.githubusercontent.com/47565996/117213682-f11a5a80-adc9-11eb-8246-572e1a04aef4.png)
 
 ### Normal heart rate under med/iso: 384.9 ± 3.8 bpm
 ### Normal O2 saturation under med/iso: 96.7 ± 0.5 %
@@ -51,6 +53,7 @@ We have 2 types of sensors at our disposal: a clip-on sensor that can be clipped
 2. Thread the mouse’s foot gently through the round opening of the sensor. It may be necessary to tie a string around the ankle and use this to pull the foot through the sensor.
 3. DO NOT TAPE THE SENSOR DIRECTLY ONTO THE MOUSE LEG. The tape will interfere with the light from the oximeter and cause noisy measurements. If your heart rate recording doesn’t make sense (looks noisy and gives values ~600 bpm), it is either due to tape or hairs or something interfering with the sensor’s light.
 4. Carefully put the mouse bed into the MRI bore, the foot may fall out of the oximeter and need to be replaced. We are looking into alternative ways of securing the sensor without using tape. If you used the thread to pull the mouse’s foot through the sensor, the thread can be taped down.
+![image](https://user-images.githubusercontent.com/47565996/117213618-db0c9a00-adc9-11eb-9cda-61e5ef8cd7b7.png)
 
 # Part 4: Respiration
 
@@ -62,6 +65,8 @@ Respiration is a useful indicator of the animal’s alertness. Ideally, we want 
 
 ### Monitoring respiration:
 Respiration is recorded with a pneumatic sensor underneath the mouse’s abdomen. The mouse is taped down to put sufficient pressure on the sensor. Note that if the respiration is too shallow, the respiration rate cannot be accurately estimated by the software. In this case, you can attempt to estimate the rate yourself by trying to discern the breaths.
+
+![image](https://user-images.githubusercontent.com/47565996/117213763-07c0b180-adca-11eb-9b67-9ee7973ae549.png)
 
 ### Using respiration to guide anesthesia:
 The dexmedetomidine bolus injection and continuous infusion are determined based on the mouse weight, and cannot be easily modified to control alertness. Instead, isoflurane levels can be slightly adjusted from mouse to mouse to ensure consistent levels of alertness (based on respiration rate). 
@@ -84,6 +89,8 @@ We have found that using a head holder carved out of foam works just as well as 
 During scanning, the respiration trace may provide indications of large movements, since a movement will also put pressure on the pneumatic sensor. If you notice spikes or irregularities in your respiration trace, it is likely due to motion and you may have to increase anesthesia or reposition your mouse, and reacquire your scan.
 
 During analysis, you can roughly quantify the motion present in a given scan with the framewise displacement (FD) metric. Essentially, each timepoint from your fMRI timeseries is registered to an average image across all timepoints, then the FD is calculated from the realignment parameters at each timepoint. So more motion, means a given timepoint differs more from the average, more realignment is required to make it fit to the average, so greater FD. Luckily the FD is provided by RABIES in the ‘QC_report’ folder.
+
+![image](https://user-images.githubusercontent.com/47565996/117213810-17d89100-adca-11eb-818d-323c5f7e8daa.png)
 
 # Part 6: Anesthesia
 See Gabe’s dex/iso anesthesia protocol. 
