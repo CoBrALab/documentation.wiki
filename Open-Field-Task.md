@@ -18,3 +18,5 @@ To run this test you will need the following equipment:
 
 ** NOTE: it is best to test male and female mice separately, as the smell of the opposite say may confound their behaviour.
 
+** Additional reading: https://www.noldus.com/blog/behavioral-testing-improve-your-open-field-test
+
