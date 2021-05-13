@@ -5,55 +5,54 @@ The steps below outline how to run opNMF using vertex wise outputs from CIVET. T
 3. Visualize components
 4. Analyze weights
 
-Most of the analysis can be run at the CIC or Niagara, although for visualization in some cases a jupyter notebook is more useful which will require either remote desktop or running some things on your laptop.
+The analysis is setup to run on Niagara, although for visualization in some cases a jupyter notebook is more useful which will require either remote desktop/CIC or running some things on your laptop.
 
-## 1. Sort your demographics spreadsheet by age
+Start by cloning the repository at https://github.com/CoBrALab/cobra-nmf. All the python scripts can be found in this git repo.
+```
+git clone https://github.com/CoBrALab/cobra-nmf.git
+#Check out the branch called ‘argparse’ 
+cd cobra-nmf
+git checkout argparse
+git status
+```
+
+All steps below require loading the `cobralab` module. Instructions below are written as though you are in your `cobra-nmf` folder, but if this is not the case be sure to adjust and use appropriate relative paths.
+
+## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
 
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/sort_sheet.py```
-
-Copy the script and it can be run as follows:
 ```
-module load anaconda/5.1.0-python3 #this is needed to run any of these python scripts at cic
 python sort_sheet.py $input.csv $agevariable $output.csv
 ```
-Where $agevariable = the name of the column listing ages in your spreadsheet, $input.csv = your spreadsheet, and $output.csv = the name of the new .csv you want to create. Alternatively, you can do this in R, whichever you prefer.
+Where `$agevariable` = the name of the column listing ages in your spreadsheet, `$input.csv` = your spreadsheet, and `$output.csv` = the name of the new .csv you want to create. Alternatively, you can do this in R, whichever you prefer.
+
+Sorting by age is technically optional. However it is required to do the following:
+* Create 1 column for every metric file that you wish to analyse that contains the paths to the relevant vertex data for each subject. Ie if doing an analysis of CT and SA, you should have 4 columns added to your spreadsheet - one for each of left/right ct/sa. 
+* If you wish to stratify your data during the stability splits by any demographic variables, make sure they are categorical or have categorical equivalent. So if using age, you will need to create a categorical age variable that has 2 or more groups. Most simple approach is to create 2 groups (old/young) with a median split (this is what was done previously already in the define_splits script)
+* See `/home/m/mchakrav/patelmo6/scratch/pnmf_bin/nmf_vertex/test/wh/derivatives/extract_metrics/df_inputs.csv` on niagara as an example
+
 
 ## 2. Extract cortical data
-For each of your metrics, you need to build a vertex x subject matrix. Then you’ll need to normalize and concatenate the data to build your input matrix.
+For each of your metrics, you need to build a vertex x subject matrix. In the cobra-nmf repo, the `vertex/extract_metrics.py` script can do this. It requires you to specify the columns in your spreadsheet that point to the .txt vertex files. You also need a copy of the CIVET mask file (`/project/m/mchakrav/quarantine/resources/CIVET_2.0_mask_left_short.txt` on Niagara).
+An example usage of the script is: 
+```
+python vertex/extract_metrics.py --metric ct --metric_column left_ct right_ct --metric sa --metric_column left_sa right_sa --input_csv df_inputs.csv --mask_file CIVET_2.0_mask_left_short.txt
+```
+The `--metric` and `--metric_column` options have to be used together, and the order is important. In the above, `--metric ct --metric_column left_ct right_ct` is saying that my CT filepaths are found in the columns titled `left_ct` and `right_ct` in the `df_inputs.csv` sheet. The `ct` given to the `--metric` option could in theory be anything, but keep it as an abbreviation of the relevant metric as it is used in naming of the output files. Assuming you have separate `.txt` files for left and right hemispheres, make sure you specify the correct column names together. `--metric_column left_ct right_ct` results in your left ct data and right ct data being grouped together, if specified incorrectly you will mix up your metric data.
+The script will output 3 `.mat` files for each metric - one for each of left ct, right ct, and whole brain CT. 
 
-The following script is written to extract CT data: ```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/sample_extract_ct.py```
-
-Copy this script to your project folders. You also need the civet mask files which denote ‘valid’ vertices (invalid vertices are those on the medial wall). The script uses this file to only extract vertices with valid data and put them into your matrix. Otherwise, NMF would be operating on vertices with unreliable data and this would distort your results. The mask files are at the CIC, copy them to your folder as well:
-```
-/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt
-/opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt
-```
-You need to modify some lines of the sample_extract_ct.py script, lines which point to demographic files, mask files, and cortical thickness files, as well as a line that references the ‘subject id’ column of your spreadsheet. These lines are marked in the script with a “#MODIFY’ comment - modify the lines as described by each comment. For example, line 20 should read:
-df_sorted = pd.read_csv('/path/to/your/sorted/csv/’) after your modification. Once completed all modifications, you can run the script:
-```
-python sample_extract_ct.py
-```
-The script should will output 3 .mat files - one for each of left ct, right ct, and whole brain CT. After extracting CT data, create copies of the sample_extract_ct.py script for each of your other variables (eg sample_extract_sa.py). Modify these scripts to instead point to the surface area or other metric files. Eg take a look at line 37 in the script:
-```
-fname="../civet/thickness/oxmg_" + str(row) + '_Struct_N_defaced_native_rms_rsl_tlaplace_30mm_left.txt'
-```
-This is pointing to a thickness file. For your SA script, it should be adjusted to instead point to the surface area files. If you look through the script, the following lines would need to be edited in similar fashion: 37, 43, 50, 56. The script is also hardcoded for a particular filename which you should change. Else, your output SA files will overwrite your already created CT files. Check the following lines for this: 73, 74, 79, 80, 90, 91
-
-You should also change some variable names. Eg line 38 creates a variable ‘left_ct’. You could leave this for SA or curvature, as it's just a text string. But for clarity, you should change all left_ct to left_sa, and same for right. (Hint: use find and replace tools in nano or vi for this instead of changing each variable)
-
-After creating your new scripts, run them in the same fashion as the sample_extract_ct.py script.
 
 ## 3. Build multivariate NMF input
-The next step is to concatenate each of the wholebrain*raw.mat files you created in step 3 - ie paste the wholebrain_ct, wholebrain_sa, etc files together. When using different metrics, you also have to zscore each metric before concatenating together. The following script is a sample script that loads in each of the files created in step 3, zscores and shifts each so everything is non negative and on the same scale, and concatenates them side by side:
+The next step is to concatenate each of the `wb*.mat` files you created in step 1 - eg for an anlysis of ct and sa, paste the `wb_ct.mat` and `wb_sa.mat` files together. 
+You can use the `vertex/build_nmf_vertexinput.py` script as follows:
 
-/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/sample_build_nmf_zall_matrix_vertex.py
+```python vertex/build_nmf_vertexinput.py --inputs $.matfilesfromstep2 --output $output.mat --norm all```
 
-Copy it to your project folder and modify the necessary lines. The script can than be run with:
-```
-python sample_build_nmf_zall_matrix_vertex.py $output.mat
-```
-Where $output.mat is the output file you want to create - name it something that reflects the nature of the data (it should be clear that the file contains ct, sa, curvature data and has been zscored)
+`--inputs` wants a list of the files you want to concatenate - these are the whole brain metric files from step 2, separated by spaces. `--output` wants the name of your `output.ma`t file. `--norm` lets you specify how zscoring is done - default is ‘all’, as in across both subjects and vertices. You can also specify ‘vertex’ to do zscoring on a per vertex basis only
+After creating your input matrix, you can visualize/plot it with:
+
+```python vertex/plot_input.py --input $nmfmatrix.mat --output $output.png```
+
 
 ## 4. Run opNMF on Niagara
 
@@ -87,43 +86,24 @@ Note: Full analysis of NMF outputs should only be completed after stability anal
 
 ## 5. Visualize Components
 
-After nmf is complete, you will have a W matrix contained in the output .mat file that contains the component scores of every voxel. IF you map these back to a .txt file, you can visualize the spatial patterns using brainview/Display. Copy the following script which you can use to create a .txt file containing the component scores for every voxel:
+After nmf is complete, you will have a W matrix contained in the output `.mat` file that contains the component scores of every voxel. If you map these back to a `.txt` file, you can visualize the spatial patterns using brainview/Display.
 
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/mat_to_brainview.py```
+```python mat_to_brainview.py --nmf_results $nmfresults.mat --mask_file $civetmaskfile.txt --output_dir $outputdirectory```
+ 
+The script should output two files: `left_k${componentnumber}.txt` and `right_k${componentnumber}.txt`
+So for 10 components you should have e.g. `left_k10.txt` and `right_k10.txt`. This file is like an R stats output file. It has 1 line for every vertex, and one column for every component. You can use a `.obj` file and this `.txt` file to look at your results using brainview. The `.txt` files also contain an additional column containing a clustering derived from the component scores. The clustering is a ‘winner take all’ clustering - so for every vertex, find the component with the highest score, then assign that vertex to that cluster. So, for 10 component analysis you will have 11 total columns to view.
 
-Open up the script at modify the lines marked with #MODIFY to point to the correct files. Create an output directory, then ,the script can be run as follows:
-```
-python mat_to_brainview.py $nmfresults.mat $output_directory
-```
-Where $nmfresults.mat = the output .mat file from step 3 and $output_directory = the folders where you want the outputs to go. The script should output two files:
-left_k${componentnumber}.txt"
-right_k${componentnumber}.txt"
-
-So for 10 components you should have e.g. left_k10.txt. This file is like an R stats output file. It has 1 line for every vertex, and one column for every component. You can use a .obj file and this .txt file to look at your results using brainview. The .txt files also contain an additional column containing a clustering derived from the component scores. The clustering is a ‘winner take all’ clustering - so for every vertex, find the component with the highest score, then assign that vertex to that cluster. So, for 10 component analysis you will have 11 total columns to view.
 
 ## 6. Plot component weights, extract to csv
 In addition to looking at the spatial components on the brain, you can also view a plot of the weightings. This tells you whats happening in each component. Similar to the plotting of the input matrix in step 2, there is a script that can be used to plot:
 
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/plot_Hweights.py```
+```python vertex/plot_Hweights.py --nmf_weights $nmfresults.mat ```
 
-Copy it to your project folder, then you can run:
-```
-module load anaconda/5.1.0-python3 #skip if already loaded
-python plot_Hweights.py $nmfoutput.mat Hweights.png
-```
-Where $nmfoutput.mat = the output file from your nmf run in step 3.
+You can convert the nmf .mat results to a csv containing the H weights for each subject, so that you can then run linear models/PLS/other analyses: 
 
-If you instead want to plot the vertex wise component scores, you can use the script ```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/plot_Wscores.py```
-In similar fashion to the plot_Hweight.py script. Make sure to change the output file .png name when you run it
-
-You can convert the nmf .mat results to a csv containing the H weights for each subject, so that you can then run linear models/PLS/other analyses. The following script can do this
-
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/make_pls_sheets.py```
-
-Copy it to your project folder, and modify necessary lines. Make sure you point it to the .mat file of the nmf results of interest (line 41). The script outputs two .csv files by default - one which contains the H weights appended to your full input spreadsheet, and another containing just subject ID column and nmf weight data only. The latter is useful for PLS analysis where you only want select columns, but the former would likely be more useful for linear models. You can edit the names of these output files by modifying lines 47 and 63 respectively. To run the script, modify lines and then
-```
-python make_pls_sheets.py
-```
+```python vertex/Hweights_tocsv.py --demo_csv $demographicscsv --id_col $subject --metrics $listofmetrics --nmf_results $nmfresults.mat```
+ 
+The script outputs two `.csv` files by default - one which contains the H weights appended to your full input spreadsheet, and another containing just subject ID column and nmf weight data only. The latter is useful for PLS analysis where you only want select columns, but the former would likely be more useful for linear models. 
 
 ## 7. Run Stability Analysis
 
@@ -145,20 +125,16 @@ The components between splitA_0 are compared to those from splitB_0, those from 
 ## 7.1 Build input matrices for splits
 
 Each of the splits described above need an input matrix which will be subject to NMF. The following script can be used to create these:
-```
-/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/define_splits.py
-```
-Copy it to your project folders. This script uses demographic information you provide to create stratified splits of data (ie ensure that the age distribution is similar across splits), and build a zscored and shifted multimodal input matrix for each. Modify the lines noted in the script, pay particular attention to lines 20-23 where you define the variables to stratify by. This should likely be age and sex, potentially disease group if applicable as well. Also note line 99 which says to comment out or delete the for loop if you are only using one metric. The loop at line 99 is cycling through each metric, so if only using CT this should be commented out or deleted.
 
-The script will create a folder ‘stability_splits’ with files a_0.mat, b_0.mat,....a_4.mat, b_4.mat containing the input matrices for stability.
-```
-module load anaconda/5.1.0-python3 #skip if already loaded
-python define_splits.py
-```
+```python vertex/define_splits.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup --norm all```
+
+
+The script will create a folder `stability_splits` with files `a_0.mat, b_0.mat,....a_9.mat, b_9.mat` containing the input matrices for stability.
+
 
 ## 7.2 Run opNMF for each split
 
-Next, run nmf as in step 3 for each of the 10 splits, at each granularity of interest. For practicality, you may choose to analyze every 2 granularities (eg k=2,4,6,8) as opposed to every single granularity. Upload the .mat splits created in 7.1 to niagara in order to run opNMF on them.
+Next, run nmf as in step 3 for each of the 10 splits, at each granularity of interest. For practicality, you may choose to analyze every 2 granularities (eg k=2,4,6,8) as opposed to every single granularity. 
 
 On Niagara, build a joblist to run nmf, eg:
 ```
@@ -183,28 +159,13 @@ This will create commands to run an nmf for every other granularity from k=2 to 
 > qbatch -c10 -j10 -w 10:00:00 stability_joblist
 ```
 ## 7.3 Extract stability metrics
-After nmf for each split is complete, you can calculate the similarity of the outputs to determine the spatial stability at each granularity. This involves correlating the voxel wise similarity of component scores between splitA_0 and splitB_0, and between splitA_1 and splitB_1, etc etc
+After nmf for each split is complete, you can calculate the similarity of the outputs to determine the spatial stability at each granularity. This involves correlating the voxel wise similarity of component scores between splitA_0 and splitB_0, and between splitA_1 and splitB_1. This can be computed for each granularity assessed as follows:
 
-The following script loads in your computed NMF results, computes the necessary correlations, and saves outputs to a .csv file for future plotting
+```python vertex/compute_stability_corr.py --n_folds 10 --stability_results_dir $stabilityresultsfolder --k 5```
+ 
+The script is set up to operate on different granularities individually - i.e. compute stability at k=2 only or k=4 only, etc, and so needs to be run once for each of the granularities of interest. Thus, run the above once for every granularity, varying the number specified to `--k`
+This should output 1 csv file for each granularity, in a folder named `stability_correlations`. After the above jobs run, combine all these outputs to one csv file:
 
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/compute_stability_corr.py```
-
-Copy it to your project folders. I suggest actually uploading it to Niagara and running this step there, as all your nmf stability results will already be on Niagara. Modify the necessary lines. Note that in the above script, it is referencing all the .mat files created in 6.2 so adjust the appropriate paths to point to those files depending on how you named them.
-
-The script can be set up to operate on different granularities individually - i.e. compute stability at k=2 only or k=4 only, etc, and so needs to be run once for each of the granularities of interest. This is because it can take a while to run, so doing 2,4,6,8,......20 for example at once would be a very long job. The script can be run as follows:
-```
-module load cobralab/2019b
-python compute_stability_corr.py $k
-```
-Where $k = granularity of interest.
-
-Create a joblist to run the above script at each granularity for which you computed split nmf results in 6.2. For example, if you did 2 - 20 at intervals of 2, the following could work:
-```
-module load cobralab/2019b
-for k in $(seq 2 2 20); do echo python compute_stability_corr.py $k;done > joblist_compute_stability
-qbatch -w 2:00:00 -c 1 -j 1 joblist_compute_stability
-```
-This should output 1 csv file for each granularity, in a folder named stability_correlations. After the above jobs run, combine all these outputs to one csv file:
 ```
 cd stability_correlations
 ls #should see 1 csv file for each granularity
@@ -218,14 +179,8 @@ done
 ```
 ## 7.4. Plot Stability
 
-After obtaining the .csv with stability metrics, use it to plot the compute stability. The script below can be used to create this plot. Download your .csv to the CIC and copy the following script:
+After obtaining the .csv with stability metrics, use it to plot the compute stability. The script below can be used to create this plot. 
 
-```/data/chamal/projects/raihaan/projects/misc/nmf_vertex/bin/plot_stability_general.py```
+```python vertex/plot_stability.py --stability_correlations $spreadsheet --spacing $kinterval --output $stabilityplot.png```
 
-It can then be run as follows:
-```
-module load anaconda/5.1.0-python3 #skip if already loaded
-python plot_stability_general.py $stabilitycorrelations.csv $stabilityplot.png
-```
-Where $stabilitycorrelations.csv = the .csv file created in step 7 and $stabilityplot.png = the output file name for the plot (must be a .png file)
-
+where `$spreadsheet` is the concatenated `.csv` from 7.3, and `$kinterval` is the interval of granularities assessed. For example, if you ran stability analysis for k=2,4,6,8..., `$kinterval = 2`
