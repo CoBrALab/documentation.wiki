@@ -572,6 +572,8 @@ tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
   theme(legend.position = "none")
 
 ```
+![basic](https://user-images.githubusercontent.com/7913859/119008011-c1d62280-b95f-11eb-852e-1d3327b6d195.png)
+
 There are a variety of different layout options. See `?ggraph` for more. You can also instead specify `geom_edge_link()` instead of `geom_edge_arc()` to have straight lines instead of smooth arcs as edges. A note of caution on the legend - it is hidden in the above code. If you have many nodes each with unique names, turning on the legend will show a symbol for each node. Probably not ideal if you have say 100 nodes. Later examples show how to select what to show in the legend.
 
 You can colour code the nodes so long as you have some colour info for them in your nodes spreadsheet. In this example I have rgb codes which first need to be converted to hex codes.
@@ -605,6 +607,7 @@ tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
   theme(legend.position = "none")
 ```
 As shown above, colour coding requires specifying the `aes(color=)` in the geom specification, but also using the `scale_color` set of functions. Here, the `guide=FALSE` is specifying we don’t want this colour coding to show up in the legend. Adjust if applicable.
+![colournodes](https://user-images.githubusercontent.com/7913859/119007789-8cc9d000-b95f-11eb-8346-601f682813f0.png)
 
 Similarly, you can colour code edges by modifying the aes setting of geom_edge_arc:
 ```R
@@ -617,12 +620,14 @@ tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
                                     "#036eec",
                                     "#f3be5b",
                                     "#eb5bdb",
-                                    "#01c6ac"),name='Component') +
+                                    "#01c6ac"),
+                           name='Component',guide = guide_legend(override.aes = list(edge_width = 3) )) +
   theme_graph() + 
-  theme(legend.position = "right", legend.text = element_text(size=20))
+  theme(legend.position = "right", legend.text = element_text(size=20), legend.key.width = unit(1,"cm"))
 ```
 
 In the above, `scale_edge_color_manual()` is used to manually colour code the 5 levels of the component variable. You could replace this with predefined colours if appropriate, more like what is done for the node colours. Note that `guide=FALSE` does not show up in `scale_edge_colour_manual()` so that the legend shows this info. 
+![colournodesedges](https://user-images.githubusercontent.com/7913859/119008789-77a17100-b960-11eb-8cc1-2f658256f948.png)
 
 This describes how to make a basic chord diagram, but tidygraph and ggraph have a huge array of different layouts to choose from for network/relational data. Some references for more info and options:
 https://www.r-graph-gallery.com/309-intro-to-hierarchical-edge-bundling.html
