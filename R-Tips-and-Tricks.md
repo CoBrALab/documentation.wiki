@@ -559,6 +559,11 @@ Using the `tbl_graph` function, you can make a basic diagram as follows:
 my_nodes<-read.csv('nodes.csv')
 my_edges<-read.csv('edges.csv')
 
+# my_nodes$name my_edges$from my_edges$to should be characters, not factors
+my_nodes$name<-as.character(my_nodes$name)
+my_edges$from<-as.character(my_edges$from)
+my_edges$to<-as.character(my_edges$to)
+
 tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
   ggraph(layout = 'linear', circular = TRUE) + 
   geom_edge_arc() + 
@@ -573,6 +578,11 @@ You can colour code the nodes so long as you have some colour info for them in y
 ```R
 my_nodes<-read.csv('nodes.csv')
 my_edges<-read.csv('edges.csv')
+
+#my_nodes$name my_edges$from my_edges$to should be characters, not factors
+my_nodes$name<-as.character(my_nodes$name)
+my_edges$from<-as.character(my_edges$from)
+my_edges$to<-as.character(my_edges$to)
 
 my_nodes$R<-my_nodes$R/255
 my_nodes$G<-my_nodes$G/255
