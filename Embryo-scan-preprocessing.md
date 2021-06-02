@@ -68,8 +68,11 @@ You can then run it with the following line:
 for file in *.mnc; do echo ./embryo-preprocessing2.sh $file N4/$(basename $file swapped.mnc)preproc.mnc; done > joblist2
 ```
 
+If using the command above, make a directory called N4 in your working directory to store the output folders.
+
 To run it:
 ```
+module load minc-toolkit minc-toolkit-extras qbatch
 qbatch --ppj 8 joblist2
 ```
 
