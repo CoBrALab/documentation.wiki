@@ -22,7 +22,8 @@ If using X2Go or at the CIC:
 
 ```shell
 > module load PyQC
-> PyQC.py *png
+> PyQC.py */verify/*verify.png
+# Or */verify/*clasp.png
 ```
 
 For CIVET QC, the first column in PyQC can be kept blank (can fill with 0). Use keyboard numbers to indicate QC ratings (1=1; 2=0.5; 3=0).
