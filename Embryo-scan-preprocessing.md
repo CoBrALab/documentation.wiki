@@ -102,3 +102,19 @@ In my case, some of the scans were cut off with that box, so I ran the command b
 ```
 for file in *preproc.mnc; do echo autocrop -bbox tags.mnc $file ../cropped_inputs/$(basename $file .mnc)_cropped.mnc -extend 0v,20v 0v,0v 30v,30v -clobber; done > joblist_crop
 ```
+
+**Optional final step:
+
+In my case, some of my embryos had extra pieces of tissue outside the head that were causing some of the registrations to fail. For that, I used Display to create a paint a label that covered the extra tissue (for each individual scan that had problematic tissue; by going into the Segmenting panel (F) in Display you can reduce the size of your paintbrush by changing the dimensions of the XY radius (F), and then use your right click button of your mouse to shade in the area you want to remove. If you make a mistake you can undo or click shift plus right click and erase)
+
+To invert the labels so that you can delete the extra bits outside the embryo:
+
+```
+for file in *label.mnc; do ImageMath 3 $(basename $file .mnc)_invert.mnc Neg $file; done
+```
+
+To multiple the embryo scans by the inverted masks to delete the extra bits:
+
+```
+for file in path_to_labels_for_cleanup/*invert.mnc; do ImageMath 3 directory_for_cleaned_up_images/$(basename $file _label_invert.mnc)_cleaned.mnc m $file $(basename $file _label_invert.mnc).mnc; done  
+```
