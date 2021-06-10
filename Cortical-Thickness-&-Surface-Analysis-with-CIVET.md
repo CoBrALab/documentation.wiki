@@ -219,7 +219,7 @@ File example:
 
 File example: 
 
-`thickness/prefix_id_native_rms_rsl_tlink_20mm.txt`
+`thickness/prefix_id_native_rms_rsl_tlaplace_30mm_left.txt`
 
 -Cortical Surface Area
 
@@ -231,7 +231,7 @@ File example:
 
 File example: 
 
-`thickness/prefix_id_native_mc_rsl_20mm_left.txt`
+`thickness/prefix_id_native_mc_rsl_30mm_mid_left.txt`
 
 ### Statistical Analysis in RMINC
 We now move to use RMINC to investigate out output. If you are using Scinet, then you need to have R, Minc-toolkit and RMINC installed in your local computer and download the output from CIVET. From here on the tutorial applies to the use of R in any environment. 
