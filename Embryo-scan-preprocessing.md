@@ -9,7 +9,30 @@ You can do so with the following command:
 ```
 for file in ../raw_data/*.mnc; do volmash -swap yz $file $(basename $file .mnc)_swapped.mnc; done
 ```
-**Step 2: Preprocess the scans**
+
+**Step 2: Manual corrections**
+Some of your scans may violate assumptions made by the preprocessing algorithms, such as orientation or "extra" tissue/artefacts outside of the brain. Before we can automatically process, we may need to perform some manual corrections. To do so, we first create an Otsu mask that separates the embryo's body from the rest of the image with the following steps:
+
+```
+#In the directory with your swapped images
+#1. get rid of negative intensities
+for file in ./*.mnc; do mincmath -clobber -clamp -const2 0 1.79769e+308 $file ../cleaned/$(basename $file .mnc)_clamped.mnc;done
+
+#2. Threshold the image to creat the otsu mask
+module load ANTs
+for file in /data/chamal/projects/lani/embryos/cleaned/*; do ThresholdImage 3 $file ./$(basename $file .mnc)_otsu.mnc Otsu 2;done
+
+#3. Assign voxels within the mask 1 and outside the mask 0
+for file in /data/chamal/projects/lani/embryos/cleaned/*otsu*; do ThresholdImage 3 $file ./$(basename $file .mnc)_otsu2.mnc 1 Inf 1 0; done
+
+#4.Find the dimensions (?) of the largest component from the otsu
+for file in ./*otsu2*; do ImageMath 3 ./$(basename $file otsu_otsu2.mnc)_otsu3.mnc GetLargestComponent $file; done
+
+#5. Fill in any holes
+for file in ./*otsu3*; do ImageMath 3 ./$(basename $file _otsu3.mnc)otsu4.mnc FillHoles $file 2; done
+```
+
+**Step 3: Preprocess the scans**
 
 Save the following scrip, written by Dr. Gabriel A Devenyi, as, for example, `embryo-preprocessing.sh`:
 
@@ -76,7 +99,7 @@ module load minc-toolkit minc-toolkit-extras qbatch
 qbatch --ppj 8 joblist2
 ```
 
-**Step 3: Crop images to include just the brain**
+**Step 4: Crop images to include just the brain**
 
 Now that you have your beautiful N4 corrected images, we will create an average of them so that we can crop out just the brain.
 
