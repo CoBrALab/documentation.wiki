@@ -139,7 +139,7 @@ Y = Y.replace(True,1)
 Here is how to make sure all of your data is numerical:
 ```
 for col in Y.columns:
-Y[col] = Y[col].astype(float)’
+Y[col] = Y[col].astype(float)
 ```
 
 ## Variance of your data.
