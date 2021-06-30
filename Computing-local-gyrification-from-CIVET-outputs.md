@@ -14,10 +14,8 @@ Below is the script that will generate a `gyrification_joblist`, which you can t
 
 The reference surfaces will be .obj files with "icbm_avg_mid_sym_mc_{left,right}" in the name - copy these to your local directory containing `make-gyrification.sh` and your CIVET output folder. The script is not optimized for hires outputs from CIVET (163,842 vertices/hemi), so ensure that you do not copy the _hires surfaces.
 
-You will also need the [surfaceratio](https://github.com/r03ert0/surfaceratio) code, which you can get using this command:
-```shell
-> git clone https://github.com/r03ert0/surfaceratio.git
-```
+You will also a copy of the [surfaceratio](https://github.com/r03ert0/surfaceratio) scripts, found here (on CIC): /data/chamal/projects/alyssaD/PS_Dimensions/derivatives/scripts/surfaceratio
+
 To summarize, the working directory should contain:
 * `make-gyrification.sh` (see below)
 * your CIVET output folder
