@@ -57,6 +57,17 @@ If you mess up, you can use `ctrl - z`.
 Use the + and - keys to move through the image.
 When you are ready to save, use `space` to pop to the main menu. Hit `T` File.  Hit `W` Save Labels.mnc Choose a name/file location to save your label. Good job!
 
+After you have generated all of your fixed labels (only took a couple of minutes, right? ;D) it's time to apply them to our original images. The label comprises a value of 1 for regions we want to include and a 0 for regions we don't want to include, so to apply this label to an image, we just need to multiply the original image and the label file since all voxels outside of the ROI will be set to 0. There are different tools we can use to do this. Below is one option to loop through all mncs in a folder named swapped and to multiply that file by the corresponding label file in a folder named labels before storing the output in a folder named cropped_to_label. 
+
+```
+for file in ./swapped/*.mnc;
+do mincmath -mult $file ./labels/$(basename $file _sept2014_dist_corr_swapped.mnc)*.mnc ./cropped_to_label/$(basename $file _sept2014_dist_corr_swapped.mnc)_labelled.mnc;
+done
+```
+
+If we look at the output for the same file that we visualized earlier we see this:
+![image](https://user-images.githubusercontent.com/43609456/124314113-e36e2080-db3f-11eb-92b8-456bfd2c22c4.png)
+
 
 **Step 3: Preprocess the scans**
 
