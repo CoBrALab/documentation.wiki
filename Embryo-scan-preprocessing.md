@@ -32,6 +32,16 @@ for file in ./*otsu2*; do ImageMath 3 ./$(basename $file otsu_otsu2.mnc)_otsu3.m
 for file in ./*otsu3*; do ImageMath 3 ./$(basename $file _otsu3.mnc)otsu4.mnc FillHoles $file 2; done
 ```
 
+Next we will use Display to overlay the otsu mask (label) on top of the image to see if it masks the roi properly.
+```Display [swapped_image.mnc] -label [corresponding_otsu4.mnc]```
+
+Here is an example of an image with the extra tissue in the label:
+![image](https://user-images.githubusercontent.com/43609456/124310669-8885fa80-db3a-11eb-9028-73a255d244b7.png)
+
+Using the following process, we can fix the mask so that it looks more like this image:
+![image](https://user-images.githubusercontent.com/43609456/124310830-c420c480-db3a-11eb-8b07-bb45bc4c4a4e.png)
+Please note, this is a rough mask to help our preprocessing, it does not need to be perfect to the voxel level.
+
 **Step 3: Preprocess the scans**
 
 Save the following scrip, written by Dr. Gabriel A Devenyi, as, for example, `embryo-preprocessing.sh`:
