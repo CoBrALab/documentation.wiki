@@ -42,6 +42,22 @@ Using the following process, we can fix the mask so that it looks more like this
 ![image](https://user-images.githubusercontent.com/43609456/124310830-c420c480-db3a-11eb-8b07-bb45bc4c4a4e.png)
 Please note, this is a rough mask to help our preprocessing, it does not need to be perfect to the voxel level.
 
+As usualy, the Display command will pop open the image as well as a on-screen keyboard. You can either use your physical keyboard or that virtual one. 
+
+First, hit `space` to make sure you pop to the top menu. Then hit `D` Colour Coding `D` Gray Scale, to turn the background image grey.
+Hit `space` Pop menu to return to the main menu. 
+Hit `F` Segmenting. `F` XY Radius: 3 . Enter a value for the brush size I like to use 0.2 for fine segmenting.
+Hit `G` Out-plane Rad: 0. Enter a value for the brush size in the out-of-plane dimension. I like to use 0.1. 
+
+To zoom in on a plane, scroll. 
+To move the center of the image, hold `shift` and left click and drag the image. Pretty intuitive!
+To add more voxels to the label, right click your mouse. 
+To erase voxels from the label, hold `shift` and left click the mouse. 
+If you mess up, you can use `ctrl - z`. 
+Use the + and - keys to move through the image.
+When you are ready to save, use `space` to pop to the main menu. Hit `T` File.  Hit `W` Save Labels.mnc Choose a name/file location to save your label. Good job!
+
+
 **Step 3: Preprocess the scans**
 
 Save the following scrip, written by Dr. Gabriel A Devenyi, as, for example, `embryo-preprocessing.sh`:
