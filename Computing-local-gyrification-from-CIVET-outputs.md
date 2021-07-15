@@ -87,11 +87,11 @@ if echo "$atlas_names" | grep -q "AAL"; then
   $atlas_names=temp_atlas_names.txt
 fi
 
-for subject in $subject_dir/*/;
+for subject in $subject_dir/*/; do
   subID=$(basename $subject)
 
-  paste $atlas_left ${subject}surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_left}.txt
-  paste $atlas_right ${subject}/surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > $subject/surfaces/${subID}_${feature_right}.txt
+  paste $atlas_left ${subject}surfaces/gyrification_rsl_left.txt | column -o $'\t' -t > ${subject}surfaces/${subID}_${feature_left}.txt
+  paste $atlas_right ${subject}surfaces/gyrification_rsl_right.txt | column -o $'\t' -t > ${subject}surfaces/${subID}_${feature_right}.txt
 done
 
 
@@ -112,8 +112,8 @@ for subject in $subject_dir/*/; do
   python3 get_regional_gyrif.py $rh_gyrif $rh_filename $atlas_names
 
   # modify for your file path
-  mv /path/to/my_civet_directory/${lh_filename}.csv $subject/surfaces/
-  mv /path/to/my_civet_directory/${rh_filename}.csv $subject/surfaces/
+  mv /path/to/my_civet_directory/${lh_filename}.csv ${subject}surfaces/
+  mv /path/to/my_civet_directory/${rh_filename}.csv ${subject}surfaces/
 done
 
 # delete temporary file generated if AAL atlas is chosen
