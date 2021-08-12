@@ -54,8 +54,9 @@ You should now have a bash script to run the pipeline:
 
 module load cobralab/2019b
 
-twolevel_ants_dbm/twolevel_dbm.py --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh \
-	--cluster-type=slurm  [possibly other options] 1level input.csv 2>&1 | tee -a dbm_logfile.log 2>&1
+twolevel_ants_dbm/twolevel_dbm.py \
+    --modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh \
+	--cluster-type=slurm [possibly other options] 1level input.csv 2>&1 | tee -a dbm_logfile.log
 ```
 
 And run it:
