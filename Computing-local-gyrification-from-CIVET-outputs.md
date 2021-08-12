@@ -84,7 +84,7 @@ feature_right=DKT_gyrification_rsl_right
 if echo "$atlas_names" | grep -q "AAL"; then
   is_aal=true
   cat $atlas_names | tr -s "[:blank:]" " " | cut -d" " -f 1,2 | tr -d "'" | tail -n +2 > temp_atlas_names.txt
-  $atlas_names=temp_atlas_names.txt
+  atlas_names=temp_atlas_names.txt
 fi
 
 for subject in $subject_dir/*/; do
