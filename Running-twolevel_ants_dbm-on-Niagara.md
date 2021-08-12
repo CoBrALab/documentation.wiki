@@ -49,7 +49,7 @@ Finally, after determining the configuration of interest based on https://github
 This points the pipeline at the custom template builder and tells it to use SLURM.
 
 You should now have a bash script to run the pipeline:
-```bash
+```sh
 #!/bin/bash
 
 module load cobralab/2019b
