@@ -461,12 +461,32 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
             pair = y_loadings_ci[i]
             entry = [math.fabs(float((y_load[j]-pair[0]))),math.fabs(float((y_load[j]-pair[1])))]
             x_error.append(entry)
+            
+        # SORTING LOADINGS IN ASCENDING ORDER BY:
+        x_error_new = [x_error[i] for i in new_indices]
+        colors_new = [colors[i] for i in new_indices]
+        behav_new = [behav[i] for i in new_indices]
+        y_load.sort()
+        x_error_new = np.array(x_error_new)
+        x_error_new = x_error_new.T
+
+        # COLOURING IT SUCH THAT ONLY THE BEHAVIOURS WITH LOWER & UPPER CIs IN THE SAME DIRECTION APPEAR IN RED:
+        colors=[]
+        for i in range(x_error_new.shape[1]):
+            a=y_load[i]-x_error_new[0,i]
+            b=y_load[i]+x_error_new[1,i]
+            c=a*b
+            if (c >= 0):
+                colors.append("red")
+            elif (c < 0):
+                colors.append("blue")
+
         x_error = np.array(x_error)
         x_error = x_error.T
         fig, ax = plt.subplots(figsize=(15, 10),dpi=300)
-        ax.barh(y_pos, y_load,xerr=x_error, align='center')
+        ax.barh(y_pos, y_load,xerr=x_error_new, align='center',colors=colors)
         ax.set_yticks(y_pos)
-        ax.set_yticklabels(behav)
+        ax.set_yticklabels(behav_new)
         ax.invert_yaxis()
         ax.set_xlabel('Loadings')
         ax.set_title(f"LV{i+1} Behavioural Loadings")
