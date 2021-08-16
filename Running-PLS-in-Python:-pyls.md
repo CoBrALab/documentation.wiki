@@ -472,9 +472,9 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
 
         # COLOURING IT SUCH THAT ONLY THE BEHAVIOURS WITH LOWER & UPPER CIs IN THE SAME DIRECTION APPEAR IN RED:
         colors=[]
-        for i in range(x_error_new.shape[1]):
-            a=y_load[i]-x_error_new[0,i]
-            b=y_load[i]+x_error_new[1,i]
+        for k in range(x_error_new.shape[1]):
+            a=y_load[k]-x_error_new[0,k]
+            b=y_load[k]+x_error_new[1,k]
             c=a*b
             if (c >= 0):
                 colors.append("red")
