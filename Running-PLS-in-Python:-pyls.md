@@ -251,7 +251,7 @@ Y = numpy_array_with_matrix_Y
 # Create a directory in which to save the outputs
 # note that if output_dir already exists, your run will stop here. 
 output_dir = “/path/to/directory/where/you/save/PLS/outputs”
-os.mkdir(f“{output_dir}")
+os.makedirs(f“{output_dir}", exist_ok = True)
 
 # Run plsr
 plsr = pls_regression(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
@@ -504,7 +504,7 @@ color = 'tab:red'
 ax1.set_xlabel('latent variable')
 
 ax1.set_ylabel('% covariance', color=color)
-ax1.scatter(LV, varexp, color=color)
+ax1.scatter(LV, varexp*100, color=color)
 ax1.tick_params(axis='y', labelcolor=color)
 ax1.tick_params()
 
