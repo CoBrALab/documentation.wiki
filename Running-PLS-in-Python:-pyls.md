@@ -527,6 +527,7 @@ fig.savefig(f"{output_dir}/pval_by_covexp_per_LV.png",bbox_inches = "tight", dpi
 import statsmodels.api as sm # import statsmodels 
 import pandas as pd
 X = df["Sex"] # or however else the sex variable is called in your df
+X = sm.add_constant(X)
 os.mkdir(f"{output_dir}/lm_X_sex")
 ```
 Brain scores:
