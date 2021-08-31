@@ -27,18 +27,31 @@ You use the following syntax to write a script (e.g. rabies_singularity_call.sh)
 module load singularity
 singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/nii_inputs:/nii_inputs:ro \
 -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out:/rabies_out \
-/home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies.sif -p MultiProc preprocess /nii_inputs /rabies_out \
---disable_anat_preproc \
---anatomical_resampling 0.15x0.15x0.15 \
---autoreg
+/home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies.sif -p MultiProc preprocess /nii_inputs /rabies_out \ -other_options
 
 
 ```
+**Explanation of the Niagara options:**
+* ```#SBATCH``` is the command for submitting a job on the cluster in niagara (similar to qbatch that we use on the CIC)
+* ```#SBATCH --time``` sets the maximum amount of time that the command will run for
+* ```#SBATCH --nodes``` will specify the number of nodes to request. Each node has 80 cores, so you can run 80 parallel processes (if you specify -p MultiProc later on)
+* ```#SBATCH --account``` refers to one of our lab's accounts. Don't change this line.
 
-The "-p MultiProc" will activate the option to run the pipeline using the multiple cores available on niagara clusters (80 cores per node, so up to 80 parallel processes). The option #SBATCH --nodes=1 will specify the number of nodes to request.
+**Explanation of the RABIES options:**
+
+The first two lines are specific to the container execution. You need to relate the location of the input and output folders on Niagara, to a new folder within the container. This is called binding.
+* ```-B``` This flag binds the Niagara folders to a folder within the container. The two are separated by a colon.
+* ```ro``` stands for read only. This will ensure that the input folders that you put on the container cannot be modified. It is optional.
+
+The next line will call rabies. For more details on which options to use, see the original rabies github.
+* ```rabies.sif``` refers to the singularity image that you downloaded earlier. Use the appropriate path.
+* ```-p Multiproc``` will run rabies in parallel
+* folder names: use the folder names on the container that you bound your original folders to 
+
 You can display the --help message by simply typing ```singularity run /path_to_singularity_image/rabies-0.2.0.sif --help```, to prepare your RABIES call.
 <br/>
-Note the syntax involving -B and the paths. In a sense, we give those paths certain nicknames, so in this script when we refer to /rabies_out it is directed to the path /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out. **Before running the script, create a file rabies_out to deposit your outputs.**
+
+**Before running the script, create a file rabies_out to deposit your outputs.**
 
 I highly recommend that you execute the newly created .sh script by calling "bash rabies_singularity_call.sh" and making sure there is no errors in the syntax of the command. If it starts to run, or if you get an error saying insufficient space/memory it means your script will run correctly, but that there just isn't enough space on the initial node in Niagara, so it's time to submit the job to the cluster. To send the job request on the clusters: "sbatch rabies_singularity_call.sh". You can then visualize your job list through "squeue -u your_account_name".
 
