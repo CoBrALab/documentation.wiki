@@ -666,3 +666,67 @@ You can access both the fixed (global) effects and random (subject deviations fr
 ```
 
 Note: depending on the package you are using to run mixed effects model, the output format  of `coef` may be slightly different, and you may not have to append `$subjectID` to the call. Run a test of `coef(results)` to see what the output format for your specific package 
+
+
+# Saving the output of a function to a text file
+
+In this section, you'll learn how to save the output of a variable to a text file. In my case, I saved the output of the minc false discovery rate function (mincFDR). 
+
+To show you a little bit where my code is coming from, let me show you the linear mixed-effects model I ran:
+```
+s2mlmer <- mincLmer(resampled_log_full_det ~ TreatmentGroup*Age_days + (1|ID), 
+                   data = s2m, 
+                   mask = mask,
+                   parallel = c("SGE", 200),
+                   REML = TRUE)
+```
+After this was executed, I used mincFDR (plus the function to calculate degrees of freedom 'mincLmerEstimateDF'), to control for false positives, so that I can identify significant results:
+
+```
+fdrs2m <- mincFDR(mincLmerEstimateDF(model = s2mlmer), mask = mask)
+```
+Now the variable fdrs2m contains my FDR results, if I would print in the terminal my FDR results, they would look like this:
+```
+>fdrs2m
+Multidimensional MINC volume
+Columns:       qvalue-(Intercept) qvalue-TreatmentGroupHFD_Tg qvalue-Age_days qvalue-TreatmentGroupHFD_Tg:Age_days 
+[1] "/data/chamal/projects/chloe/2017_lifestyle/Chloe/3_derivatives/scan/Pydpiper/RCA_25August2019_first_level/10_001_processed/mch_rca_1210_001_20180905_114432_131073_mri_lsq6/mch_rca_1210_001_20180905_114432_131073_mri_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2_res_to_RCA_25August2019_second_level-nlin-3.mnc"
+Degrees of Freedom: 23.999999999565 23.9999999994728 23.9999999994992 23.9999999995242 
+FDR Thresholds:
+     tvalue-(Intercept) tvalue-TreatmentGroupHFD_Tg tvalue-Age_days
+0.01           4.494333                    5.609232        4.344495
+0.05           3.326460                    3.930236        3.223780
+0.1            2.772412                    3.158971        2.689660
+0.15           2.426796                    2.714389        2.353925
+0.2            2.173277                    2.408499        2.102806
+     tvalue-TreatmentGroupHFD_Tg:Age_days
+0.01                             5.632350
+0.05                             3.800115
+0.1                              3.026946
+0.15                             2.600388
+0.2                              2.307256
+>
+```
+Since I wanted to run several models overnight, I used the following lines of code to save the outputs in a text file, and look at my results in the morning (explanation follows):
+```
+#save FDR Results
+cat("fdrs2m", file = "HFD_FDR_Results.txt", append = TRUE) #add subtitle
+cat("\n", file = "HFD_FDR_Results.txt", append = TRUE) #add one space
+capture.output(fdrs2m, file="HFD_FDR_Results.txt", append=TRUE) #add results
+
+cat("\n\n", file = "HFD_FDR_Results.txt", append = TRUE) #add two lines
+
+cat("fdrs2f", file = "HFD_FDR_Results.txt", append = TRUE) #add subtitle
+cat("\n", file = "HFD_FDR_Results.txt", append = TRUE) #add one space
+capture.output(fdrs2f, file="HFD_FDR_Results.txt", append=TRUE)
+cat("\n", file = "HFD_FDR_Results.txt", append = TRUE) #add one space
+```
+
+The lines above are indicating R to add "fdrs2m" text to the text file "HFD_FDR_Results.txt"(you don't need to create this file, R will create it if it doesn't exist). The append argument will tell the cat function if the information should be added (attach, adjoin). If append is set to FALSE, new information will overwrite the current content of the indicated file (be careful).
+Then I would add "\n" which means one space.
+Then I would add the actual output of my variable fdrs2m with this other function 'capture.output'.
+Then I would add two spaces "\n\n", and then paste another FDR analysis (fdrs2f). 
+
+If you fail to add subtitles, you will have the results but you won't be able to identify from which analysis they came from. Do your tests before you rely on these lines. 
+
+
