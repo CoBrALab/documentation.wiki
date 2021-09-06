@@ -45,7 +45,7 @@ While this example is done for a lmer call, the lm method is exactly the same.
 
 ![gm-age-sex](https://user-images.githubusercontent.com/3001850/86493360-4071a380-bd3f-11ea-8667-da98a06fdfc0.png)
 
-### Plotting a voxel's trajectory after running mincLMER
+# Plotting a voxel's trajectory after running mincLMER
 If you want to use the effects package to plot the trajectory of the model in one specific voxel, this is what you need to do:
 
 1. After you run your mincLMER and FDR correction, you can save the stats of interest and visualize them with Display. If you don't know how to save your stats go [here](https://rdrr.io/github/Mouse-Imaging-Centre/RMINC/man/mincWriteVolume.html), if you don't know how to visualize them with Display go [here](https://github.com/CoBrALab/documentation/wiki/Display-mnc-files-from-the-terminal).
