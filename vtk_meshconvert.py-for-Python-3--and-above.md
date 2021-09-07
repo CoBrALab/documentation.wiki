@@ -1,5 +1,3 @@
-# vtk_meshconvert.py
-
 This script allows one to convert surface files across formats (`.vtk`, `.obj` and `.stl`). The original `minc-stuffs` [vtk_meshconvert.py](https://github.com/Mouse-Imaging-Centre/minc-stuffs/blob/develop/python/vtk_meshconvert.py) was written in Python 2.7. Here is the same script, updated for Python 3 and above:
 
 ```
