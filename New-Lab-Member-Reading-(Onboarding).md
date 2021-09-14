@@ -5,6 +5,8 @@
 A text-based mystery to learn bash
 [Command line mystery](https://github.com/veltman/clmystery#the-command-line-murders)
 
+[The Pirates Guide to YaRrr](https://bookdown.org/ndphillips/YaRrr/)
+
 ## How to think like hackers/coders and ask good questions
 
 https://www.chiark.greenend.org.uk/~sgtatham/bugs.html
