@@ -1,6 +1,11 @@
 # Computers
 
-http://software-carpentry.org/lessons/
+[Software Carpentry Lessons](http://software-carpentry.org/lessons/) covers the shell, R, python and git.
+
+A text-based mystery to learn bash
+[Command line mystery](https://github.com/veltman/clmystery#the-command-line-murders)
+
+## How to think like hackers/coders and ask good questions
 
 https://www.chiark.greenend.org.uk/~sgtatham/bugs.html
 
@@ -10,8 +15,6 @@ https://en.wikipedia.org/wiki/XY_problem
 
 https://stackoverflow.com/help/minimal-reproducible-example
 
-A text-based mystery to learn bash
-https://github.com/veltman/clmystery#the-command-line-murders
 
 # Writing Clearly
 
