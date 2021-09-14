@@ -38,6 +38,8 @@ https://stackoverflow.com/help/minimal-reproducible-example
 
 [Elements of Statistical Learning](http://statweb.stanford.edu/~tibs/ElemStatLearn/)
 
+[RPsychologist Guide to mixed-effect models](https://rpsychologist.com/r-guide-longitudinal-lme-lmer)
+
 # Textbooks
 
 Content needed
