@@ -4,7 +4,7 @@ http://software-carpentry.org/lessons/
 
 https://www.chiark.greenend.org.uk/~sgtatham/bugs.html
 
-http://www.catb.org/~esr/faqs/smart-questions.html#beprecise
+http://www.catb.org/~esr/faqs/smart-questions.html
 
 https://en.wikipedia.org/wiki/XY_problem
 
