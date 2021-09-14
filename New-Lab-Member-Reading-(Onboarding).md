@@ -25,6 +25,8 @@ https://github.com/veltman/clmystery#the-command-line-murders
 
 [Getting Things Done, David Allen](http://www.amazon.ca/dp/B00KWG9M2E)
 
+[Getting Things Done for Academics](https://rtalbert.org/gtd/)
+
 # Statistical Learning
 
 [Introduction to Statistical Learning](http://www-bcf.usc.edu/~gareth/ISL/)
