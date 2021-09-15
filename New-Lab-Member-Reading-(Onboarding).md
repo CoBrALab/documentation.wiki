@@ -2,7 +2,7 @@
 
 [Software Carpentry Lessons](http://software-carpentry.org/lessons/) covers the shell, R, python and git.
 
-Resources from SciNet's Virtual Summer Training Program: (free for SciNet/Niagara users, usually runs from June-August - would highly recommend signing up for some courses that interest you!)
+Resources from SciNet's Virtual Summer Training Program: (free for SciNet/Niagara users, usually runs from June-August - would highly recommend signing up for any courses that interest you!)
 * [Intro to Supercomputing (+ Niagara)](https://www.youtube.com/watch?v=gkMma643l1k&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=28)
 * [Intro to the Linux command-line interface](https://www.youtube.com/watch?v=eLF598YqbFw&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=24) 
 
