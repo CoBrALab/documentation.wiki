@@ -2,6 +2,12 @@
 
 [Software Carpentry Lessons](http://software-carpentry.org/lessons/) covers the shell, R, python and git.
 
+Resources from SciNet's Virtual Summer Training Program: (free for SciNet/Niagara users, usually runs from June-August - would highly recommend signing up!)
+* [Intro to Supercomputing (+ Niagara)](https://www.youtube.com/watch?v=gkMma643l1k&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=28)
+* [Intro to the Linux command-line interface](https://www.youtube.com/watch?v=eLF598YqbFw&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=24) 
+
+The [SciNet YouTube Channel](https://www.youtube.com/c/SciNetHPCattheUniversityofToronto) has videos for the other modules of the Virtual Summer Training Program as well, most of which build on knowledge from the two above.
+
 A text-based mystery to learn bash
 [Command line mystery](https://github.com/veltman/clmystery#the-command-line-murders)
 
