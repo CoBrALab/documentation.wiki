@@ -48,6 +48,10 @@ https://stackoverflow.com/help/minimal-reproducible-example
 
 [RPsychologist Guide to mixed-effect models](https://rpsychologist.com/r-guide-longitudinal-lme-lmer)
 
+# Linear Algebra
+
+[3Blue1Brown's beautifully visualized Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
+
 # Textbooks
 
 Content needed
