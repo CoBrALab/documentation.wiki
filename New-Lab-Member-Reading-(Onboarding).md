@@ -13,6 +13,8 @@ A text-based mystery to learn bash
 
 [The Pirates Guide to YaRrr](https://bookdown.org/ndphillips/YaRrr/)
 
+Intro to data preprocessing in Python; log in to CIC computer and navigate to the following directory: `/data/chamal/projects/nadia/intro_data_preprocessing_python`
+
 ## How to think like hackers/coders and ask good questions
 
 https://www.chiark.greenend.org.uk/~sgtatham/bugs.html
