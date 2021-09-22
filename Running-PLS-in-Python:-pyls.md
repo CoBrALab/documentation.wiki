@@ -315,6 +315,7 @@ f.close()
 * **bootres_x_weights_normed.csv** (B x L): Bootstrap ratio. PLSR: bootres_x_weights_normed= x_weights/bootres_x_weights_stderr. PLSC: bootres_x_weights_normed= (x_weights * singvals)/bootres_x_weights_stderr
   * Rows = vertices, columns = LVs
   * This is the file that should be used in create_civet_image.sh or create_morpho_image.sh
+  * These values will have to be thresholded according to the unit normal distribution. A BSR threshold of 3.29 corresponds to p < 0.001, 2.57 to p < 0.01 and 1.95 to p < 0.05.
 * **bootres_x_weights_stderr.csv** (B x L): Allows for computation of the BSR
   * Rows = vertices, Columns = LVs
 * **plsr[bootres][y_loadings_boot][ci]** (J x L x boot):
