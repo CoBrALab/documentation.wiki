@@ -161,20 +161,20 @@ g) Sulci poorly outlined
 
 This subject was given a CIVET QC rating of 1 (near perfect) based on the Verify image. The Clasp image shows that WM surfaces (rows 1-2) appear smooth and not jagged, GM surfaces (rows 3-4) have distinct sulci & gyri and are not noticeably puffy, and tlaplace maps (rows 5-6) show uniform green colouration throughout the cortex apart from primary sensory areas, which are expected to be relatively thinner.
 
-![Clasp_1](https://user-images.githubusercontent.com/79486684/135695118-5eac96fe-2118-4e02-9318-e33f98d9cdea.png)
+![Clasp1](https://user-images.githubusercontent.com/79486684/135696577-6f0127ca-4072-4ce0-977f-4be7c958b9f4.png)
 
 This subject failed CIVET QC. The Verify image contained WM underestimation (observed in the surface outline of row 4) in the right hemisphere, resulting in the appearance of cortical thinning in the Clasp image (widespread blue colour in last row).
 
-![Clasp2](https://user-images.githubusercontent.com/79486684/135695247-4a8c4f05-c3d8-40cd-b35b-054c80579b8b.png)
-
+![Clasp2](https://user-images.githubusercontent.com/79486684/135696579-b2f6e1c7-e073-439f-b7fc-0b4aa88d0c5f.png)
 
 This subject failed CVIET QC. The Verify image contained numerous WM bridges across multiple slices. In the Clasp image, WM surfaces appear jagged and ‘messy’, and GM surfaces are puffy with several less distinct sulci.
 
-![Clasp3](https://user-images.githubusercontent.com/79486684/135695355-c14fa318-c385-4d9d-9136-e0c2f1c162e5.png)
+![Clasp3](https://user-images.githubusercontent.com/79486684/135696581-bed6bd5c-66ac-4428-b596-35fdd9626712.png)
 
 
 This subject failed CIVET QC. The Verify image contained regions of significant GM overestimations on the meninges. The Clasp image shows pieces of skull attached to the surfaces, likely due to a masking error. Atypical patterns of cortical thinning also appear in the tlaplace maps.
 
-![Clasp_4](https://user-images.githubusercontent.com/79486684/135695647-f375e3a7-aa1e-4bf9-99c3-cfc419079133.png)
+![Clasp4](https://user-images.githubusercontent.com/79486684/135696583-fe758ce6-c2df-4beb-b125-89d2a9b2622f.png)
+
 
 
