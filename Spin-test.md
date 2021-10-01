@@ -1,5 +1,3 @@
-<img width="550" src="https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png">
-
 ## Introduction
 The spin test is a permutation technique designed to assess the spatial correspondence between two brain maps of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned.
 
@@ -209,6 +207,7 @@ This script should run in under 1 minute
 `correspondence_stat_null.txt`
 * List of randomly generated estimates for the correspondence statistic;
 * You can take a look at the the distribution of that statistic through on the graph saved as `correspondence_stat_histogram.png`:
+<img width="600" src="https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png">
 
 `pvalue.txt`
 * P-value of the correlation coefficient;
@@ -220,6 +219,7 @@ This script should run in under 1 minute
 * Every point is one vertex, the y-axis is the value on the first surface and the x-axis is the value on the second surface;
 * This graph can be used to better interpret the source of the higher residuals;
 * It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...);
+<img width="600" src=https://user-images.githubusercontent.com/33006815/135671234-2cdfd74c-33f1-4669-b7de-4d11006f3cd1.png>
 
 `residuals_left.txt` and `residuals_right.txt`
 * Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the `create_civet_image.sh` script (in minc_extras module on CIC);
