@@ -225,8 +225,8 @@ This script should run in under 1 minute
 * Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the `create_civet_image.sh` script (in minc_extras module on CIC);
 * Values are expressed in standard deviations;
 * Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line;
-* The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.
-\\
+* The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.\
+<br/>
 <figure>
     <img height="600" src='https://user-images.githubusercontent.com/33006815/135671727-ce4fb47c-65dc-4b64-bced-2d5c174c6dfa.png' />
     <font size="5">
@@ -234,7 +234,7 @@ This script should run in under 1 minute
     </figcaption>
     </font>
 </figure>
-\\
+<br/>
 <figure>
     <img width="600" src='https://user-images.githubusercontent.com/33006815/135671893-ef735d0b-520b-4241-b446-cf66217aa05b.jpg' />
     <font size="5">
