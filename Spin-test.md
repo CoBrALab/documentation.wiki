@@ -231,7 +231,7 @@ This script should run in under 1 minute
 <figure>
     <img height="600" src='https://user-images.githubusercontent.com/33006815/135671727-ce4fb47c-65dc-4b64-bced-2d5c174c6dfa.png' />
     <font size="5">
-    <figcaption> <br/> Residuals plotted on the cortex with the rminc red and rminc blue colour maps. Figure by Olivier Parent.
+    <figcaption> <br/> Residuals plotted on the cortex with the rminc red and rminc blue colour maps, thresholded at +/- 1 SD. Figure by Olivier Parent.
     </figcaption>
     </font>
 </figure>
