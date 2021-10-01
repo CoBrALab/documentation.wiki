@@ -227,3 +227,10 @@ This script should run in under 1 minute
 * Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line;
 * The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.
 
+<figure>
+    <img src='https://user-images.githubusercontent.com/33006815/135671727-ce4fb47c-65dc-4b64-bced-2d5c174c6dfa.png' />
+    <font size="2">
+    <figcaption> Hello World
+    </figcaption>
+    </font>
+</figure>
