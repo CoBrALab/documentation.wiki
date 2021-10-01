@@ -207,7 +207,7 @@ This script should run in under 1 minute
 `correspondence_stat_null.txt`
 * List of randomly generated estimates for the correspondence statistic;
 * You can take a look at the the distribution of that statistic through on the graph saved as `correspondence_stat_histogram.png`:
-![histogram](https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png)
+![histogram](https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png width=100)
 
 `pvalue.txt`
 * P-value of the correlation coefficient;
