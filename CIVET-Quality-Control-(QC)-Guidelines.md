@@ -2,16 +2,16 @@
 
 Please note that the quality control (QC) page of the McConnell Brain Imaging Centre website was referenced in the making of this wiki: https://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Quality-Control
 
-The overall goal of QCing CIVET outputs is to ensure that the gray matter (GM)/ white matter (WM) classification and extraction of cortical surfaces were successful. To do so, two types of QC files outputted by CIVET are mainly examined: ‘Verify’ and ‘Clasp’ images. These and other QC image files can be found in the `verify/` subdirectory of each CIVET output folder (e.g. per subject). 
+The overall goal of QCing CIVET outputs is to ensure that the gray matter (GM)/ white matter (WM) classification and extraction of cortical surfaces were successful. To do so, two types of QC files outputted by CIVET are mainly examined: ‘Verify’ and ‘Clasp’ images. These and other QC image files can be found in the `verify/` subdirectory of each CIVET output folder (i.e. per subject). 
 
 
 ## Verify images
-Found in /verify/*verify.png. Each row of the image offers a snapshot of the scan at various stages of the pipeline. The first row shows the linearly registered brain and the second row shows the non-linearly transformed brain to the stereotaxic model. Ideally, the brain in the second row should fit inside the red outline, which indicates the stereotaxic model mask. The third row shows the GM/WM classification. The fourth row indicates the quality of the cortical surfaces extraction, and can be used to evaluate the accuracy of the tissue boundaries (red outline = pial surface, blue outline = white/gray surface) extracted by CIVET. The surfaces extraction is most important for computing accurate structural measures inside CIVET (e.g., cortical thickness). Thus, we will mostly be referencing the fourth row for our QC.
+Found in /verify/*verify.png. Each row of the image displays a snapshot of the scan at various stages of the pipeline. The first row shows the linearly registered brain and the second row shows the non-linearly transformed brain to the stereotaxic model. Ideally, the brain in the second row should fit inside the red outline, which indicates the stereotaxic model mask. The third row shows the GM/WM classification. The fourth row indicates the quality of the cortical surfaces extraction, and can be used to evaluate the accuracy of the tissue boundaries (red outline = pial surface, blue outline = white/gray surface) extracted by CIVET. The surfaces extraction is most important for computing accurate structural measures inside CIVET (e.g., cortical thickness). Thus, we will mostly be referencing the fourth row for our QC.
 
 ## Clasp images
 Found in `verify/*clasp.png`. They provide more detailed information about surface extraction. The first two rows show the WM surface, which should be examined for a jagged appearance or pieces of skull attached. The third and fourth rows show the GM surface, which should be examined for noticeable overall puffiness. Generally, the white and gray surfaces should look distinct and not very close in shape. If this is not the case, there were likely errors with surface extraction. 
 
-The last two rows of the clasp image show cortical thickness tlaplace maps. In general, the brains should be a uniform green colour, although certain cortical areas are expected to be thinner (cooler colour, often in somatomotor regions) or thicker (warmer colour, often in in anterior temporal regions). However, tlaplace maps with widespread colour deviations should be flagged. These indicate abnormalities in cortical thickness patterns possibly stemming from motion, poor bias field correction, processing errors, or individual variation. Scans with seemingly unusual cortical thickness patterns should be further examined with other QC files such as the verify images, `_laplace.png` and `_converg.png` images showing convergence of gray surface expansion, or `_surfsurf.png` images showing intersections of GM and WM surfaces.
+The last two rows of the clasp image show cortical thickness tlaplace maps. In general, the brains should be a uniform green colour, although certain cortical areas are expected to be thinner (cooler colour, often in somatomotor regions) or thicker (warmer colour, often in anterior temporal regions). However, tlaplace maps with widespread colour deviations should be flagged. These indicate abnormalities in cortical thickness patterns possibly stemming from motion, poor bias field correction, processing errors, or individual variation. Scans with seemingly unusual cortical thickness patterns should be further examined with other QC files such as the verify images, `_laplace.png` and `_converg.png` images showing convergence of gray surface expansion, or `_surfsurf.png` images showing intersections of GM and WM surfaces.
 
 
 ### PyQC Program
@@ -42,14 +42,14 @@ Note that scrolling through the processed brain volume in Display (i.e., slice b
 > module load minc-toolkit minc-toolkit-extras
 > Display final/*tal.mnc surfaces/*{gray,white}_surface_{left,right}*obj 
 ```
-(Note: if using X2Go, you will first need to transfer your CIVET outputs to the CIC.)
+(Note: if using X2Go, you will first need to transfer your CIVET outputs to the CIC).
 
 ### QC Rating Scale
 3 point scale: 0 - 0.5 - 1
 
 #### 0: Fail
 
-* Significant errors involving one or many of the following: parts of cortex missing, under-segmentation or over-segmentation of GM/WM,  misclassification of GM/WM or brain/non-brain tissue (e.g. meninges, skull, neck muscles, optic nerve classified as brain). A failed rating may also be given to scans with several less obvious yet decently-sized errors or numerous small errors spread across many slices.
+* Significant errors involving one or many of the following: parts of cortex missing, under-segmentation or over-segmentation of GM/WM,  misclassification of GM/WM or brain/non-brain tissue (e.g. meninges, skull, neck muscles, optic nerve, orbital bone classified as brain). A failed rating may also be given to scans with several less obvious yet decently-sized errors or numerous small errors spread across many slices.
 * Obvious pathologies
 * Many GM/WM boundary intersections
 
@@ -104,7 +104,7 @@ General note: The recommended CIVET setting '-mask-hippocampus' excludes the hip
 
 a) Appearance of WM underestimation in somatomotor areas
 
-In CIVET 2.1.1, cortical myelin in the somatomotor (or adjacent) areas is often classified as WM due to the limitations of contrast-based classifiers. This can lead to the appearance of WM underestimation (seen in the fourth row of the verify.png), where WM seems to extend beyond the white surface boundary. In such cases, it is useful to inspect the scans in the first row to identify the location of the true WM boundary within these regions. If the location of the WM outline in the fourth row (blue) appears to follow the tissue boundary visually identifiable in the first row, you do not need to penalize the QC score.
+In CIVET 2.1.1, cortical myelin in the somatomotor (or adjacent) areas is often classified as WM due to the limitations of contrast-based classifiers. This can lead to the appearance of WM underestimation (seen in the fourth row of the verify.png), where WM seems to extend beyond the white surface boundary. In such cases, it is useful to inspect the scans in the first row to identify the location of the true WM boundary within these regions. If the location of the WM outline in the fourth row (blue) appears to follow the tissue boundary visually identifiable in the first row, the QC score should not be penalized.
 
 Here, WM appears to be underestimated in the middle slice
 
@@ -116,7 +116,7 @@ But when we compare the WM boundary outline to that of the same slice from the f
 
 b) Ventricles misclassified as GM/WM
 
-If the misclassification is very small (only slightly encroaches on the ventricle space), the scan may be usable. To determine the size of this artifact, it may be worthwhile to inspect the final surfaces in Display. The following scan was failed due to erroneous extraction of surfaces inside the ventricles.
+If the misclassification is very small (only slightly encroaches on the ventricle space), the scan may be usable. To determine the extent of this artifact, the final surfaces should be inspected in Display because errors that appear minor on the Verify image may in fact span a sizeable portion of the brain. This misclassification can negatively affect the accuracy of cortical measures. The following scan was failed due to erroneous extraction of surfaces inside the ventricles.
 
 ![Picture_17](https://user-images.githubusercontent.com/79486684/111008351-e78eec00-835e-11eb-8c38-c2626b7ce6b0.png)
 
@@ -137,7 +137,7 @@ Scans with blood vessel errors may also be accompanied by poor outlining of the 
 
 d) White surface bridges
 
-Can be observed in the fourth row of the verify.png (surface extraction). They look like segments of the white surface (blue) outline that connect or “bridge” two areas of WM via a line or thin loop, where such a bridge doesn’t actually exist in the original T1 image (first row).
+Can be observed in the fourth row of the Verify image. They look like segments of the white surface outline (blue) that connect or “bridge” two areas of WM via a line or thin loop, where such a bridge doesn’t actually exist in the original T1 image (first row).
 
 For QC, consider the number of white surface bridges visible, whether they are localized to one slice or found all over the brain, and the overall quality of the surface extraction aside from this artifact for the subject. E.g., the presence of 1-2 white surface bridges in a subject which are either very minor/small or localized to only one area of the brain, accompanied by an otherwise good surface extraction, likely doesn’t warrant a Fail rating.
 
@@ -156,3 +156,25 @@ f) GM underestimation in frontal pole
 g) Sulci poorly outlined
 
 ![Picture_26](https://user-images.githubusercontent.com/79486684/111009928-eeb7f900-8362-11eb-8208-4e0a8a59a4a6.png)
+
+# Clasp Images
+
+This subject was given a CIVET QC rating of 1 (near perfect) based on the Verify image. The Clasp image shows that WM surfaces (rows 1-2) appear smooth and not jagged, GM surfaces (rows 3-4) have distinct sulci & gyri and are not noticeably puffy, and tlaplace maps (rows 5-6) show uniform green colouration throughout the cortex apart from primary sensory areas, which are expected to be relatively thinner.
+
+![Clasp_1](https://user-images.githubusercontent.com/79486684/135695118-5eac96fe-2118-4e02-9318-e33f98d9cdea.png)
+
+This subject failed CIVET QC. The Verify image contained WM underestimation (observed in the surface outline of row 4) in the right hemisphere, resulting in the appearance of cortical thinning in the Clasp image (widespread blue colour in last row).
+
+![Clasp2](https://user-images.githubusercontent.com/79486684/135695247-4a8c4f05-c3d8-40cd-b35b-054c80579b8b.png)
+
+
+This subject failed CVIET QC. The Verify image contained numerous WM bridges across multiple slices. In the Clasp image, WM surfaces appear jagged and ‘messy’, and GM surfaces are puffy with several less distinct sulci.
+
+![Clasp3](https://user-images.githubusercontent.com/79486684/135695355-c14fa318-c385-4d9d-9136-e0c2f1c162e5.png)
+
+
+This subject failed CIVET QC. The Verify image contained regions of significant GM overestimations on the meninges. The Clasp image shows pieces of skull attached to the surfaces, likely due to a masking error. Atypical patterns of cortical thinning also appear in the tlaplace maps.
+
+![Clasp_4](https://user-images.githubusercontent.com/79486684/135695647-f375e3a7-aa1e-4bf9-99c3-cfc419079133.png)
+
+
