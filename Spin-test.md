@@ -1,4 +1,4 @@
-<img width="700" src="https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png">
+<img width="400" src="https://user-images.githubusercontent.com/33006815/135670512-3ac6dd11-5c8d-4fb6-bd59-dce30a14de42.png">
 
 ## Introduction
 The spin test is a permutation technique designed to assess the spatial correspondence between two brain maps of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned.
