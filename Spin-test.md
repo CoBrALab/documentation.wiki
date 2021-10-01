@@ -227,18 +227,20 @@ This script should run in under 1 minute
 * Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line;
 * The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.\
 <br/>
+<br/>
 <figure>
     <img height="600" src='https://user-images.githubusercontent.com/33006815/135671727-ce4fb47c-65dc-4b64-bced-2d5c174c6dfa.png' />
     <font size="5">
-    <figcaption> Residuals plotted on the cortex with the rminc red and rminc blue colour maps. Figure by Olivier Parent.
+    <figcaption> <br/> Residuals plotted on the cortex with the rminc red and rminc blue colour maps. Figure by Olivier Parent.
     </figcaption>
     </font>
 </figure>
 <br/>
+<br/>
 <figure>
     <img width="600" src='https://user-images.githubusercontent.com/33006815/135671893-ef735d0b-520b-4241-b446-cf66217aa05b.jpg' />
     <font size="5">
-    <figcaption> Residuals plotted on the striatum, thalamus and globus pallidus with an inverted colour map (matplotlib's twilight). Figure by Nadia Blostein.
+    <figcaption> <br/> Residuals plotted on the striatum, thalamus and globus pallidus with an inverted colour map (matplotlib's twilight). Figure by Nadia Blostein.
     </figcaption>
     </font>
 </figure>
