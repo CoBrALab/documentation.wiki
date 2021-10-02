@@ -18,6 +18,16 @@ git status
 
 All steps below require loading the `cobralab` module. Instructions below are written as though you are in your `cobra-nmf` folder, but if this is not the case be sure to adjust and use appropriate relative paths.
 
+## Shortcuts
+1. [Set up your input spreadsheet](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#1-set-up-your-input-spreadsheet)
+2. [Extract cortical metrics](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#2-extract-cortical-data)
+3. [Build multivariate NMF input](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#3-build-multivariate-nmf-input)
+4. [Run opNMF on Niagara](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#4-run-opnmf-on-niagara)
+5. [Visualize components](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#5-visualize-components)
+6. [Plot component weights, extract to csv](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#6-plot-component-weights-extract-to-csv)
+7. [Run stability analysis](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#7-run-stability-analysis)
+8. Run NMF on metrics residualized for a global measure
+
 ## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
 
@@ -84,7 +94,7 @@ Then run:
 
 Note: Full analysis of NMF outputs should only be completed after stability analysis. It can be helpful to run a test with an arbitrary selection of number of components prior to stability analysis (eg to identify any processing issues), but refrain from any post hoc analyses until stability is assessed.
 
-## 5. Visualize Components
+## 5. Visualize components
 
 After nmf is complete, you will have a W matrix contained in the output `.mat` file that contains the component scores of every voxel. If you map these back to a `.txt` file, you can visualize the spatial patterns using brainview/Display.
 
@@ -105,7 +115,7 @@ You can convert the nmf .mat results to a csv containing the H weights for each 
  
 The script outputs two `.csv` files by default - one which contains the H weights appended to your full input spreadsheet, and another containing just subject ID column and nmf weight data only. The latter is useful for PLS analysis where you only want select columns, but the former would likely be more useful for linear models. 
 
-## 7. Run Stability Analysis
+## 7. Run stability analysis
 
 The instructions in 4-6 above assume you have a number of components selected or are experimenting with a certain number. To select for your full analysis a stability analysis is used. Stability analysis involves running NMF of various ‘splits’ of data at varying granularities (i.e. varying number of components). The premise is to split your data into two equal sized groups, run NMF on each, and look at the similarity of the output components. High similarity -> the components across diff subsets of participants at this granularity are similar -> high stability. 
 
@@ -122,7 +132,7 @@ The participants in splitA_0 are completely different from those in splitB_0. Th
 
 The components between splitA_0 are compared to those from splitB_0, those from splitA_1 to those from splitB_1, etc. 
 
-## 7.1 Build input matrices for splits
+### 7.1 Build input matrices for splits
 
 Each of the splits described above need an input matrix which will be subject to NMF. The following script can be used to create these:
 
@@ -132,7 +142,7 @@ Each of the splits described above need an input matrix which will be subject to
 The script will create a folder `stability_splits` with files `a_0.mat, b_0.mat,....a_9.mat, b_9.mat` containing the input matrices for stability.
 
 
-## 7.2 Run opNMF for each split
+### 7.2 Run opNMF for each split
 
 Next, run nmf as in step 3 for each of the 10 splits, at each granularity of interest. For practicality, you may choose to analyze every 2 granularities (eg k=2,4,6,8) as opposed to every single granularity. 
 
@@ -158,7 +168,13 @@ This will create commands to run an nmf for every other granularity from k=2 to 
 ```
 > qbatch -c10 -j10 -w 10:00:00 stability_joblist
 ```
-## 7.3 Extract stability metrics
+**Walltime recommendations for stability analysis:**  
+4 raw metrics, niter = 100000, convergence tolerance = 0.00001 (default in `generic_niagara_pnmf`)
+* ks 2-10: 5:00:00
+* ks 12-20: 10:00:00
+* ks 22-30: 14:00:00
+
+### 7.3 Extract stability metrics
 After nmf for each split is complete, you can calculate the similarity of the outputs to determine the spatial stability at each granularity. This involves correlating the voxel wise similarity of component scores between splitA_0 and splitB_0, and between splitA_1 and splitB_1. This can be computed for each granularity assessed as follows:
 
 ```python vertex/compute_stability_corr.py --n_folds 10 --stability_results_dir $stabilityresultsfolder --k 5```
@@ -177,10 +193,127 @@ do
 tail -n10 stability_corr_k${k}.csv >> stability_metrics.csv
 done
 ```
-## 7.4. Plot Stability
+## 7.4 Plot stability
 
 After obtaining the .csv with stability metrics, use it to plot the compute stability. The script below can be used to create this plot. 
 
 ```python vertex/plot_stability.py --stability_correlations $spreadsheet --spacing $kinterval --output $stabilityplot.png```
 
 where `$spreadsheet` is the concatenated `.csv` from 7.3, and `$kinterval` is the interval of granularities assessed. For example, if you ran stability analysis for k=2,4,6,8..., `$kinterval = 2`
+
+## 8. Run NMF on metrics residualized for a global measure
+Below example residualizes vertex-level cortical thickness (CT), surface area (SA), mean curvature (MC), and gyrification index (GI) estimates from PNC subjects for subject-level mean CT and total SA. Replace prefixes as needed.  
+**Load required modules:**  
+Niagara: 
+```
+module load cobralab/2019b
+```
+CIC:
+```
+module load R/3.5.1 minc-toolkit/1.9.17 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-toolkit-1.9.17 RMINC/1.5.2.2^minc-toolkit-1.9.17^R-3.5.1 rstudio
+```
+### 8.1 Calculate mean CT and total SA per subject
+```R
+> R  
+
+library(RMINC)
+
+# create dataframe with IDs *sorted by age*
+demog <- read.csv("demographics_agesort.csv")[1] # demographics spreadsheet from step 1
+data <- demog$id
+
+## calculate mean CT
+# create paths to left/right CT text files from CIVET and store in same `data` dataframe
+data$left_ct <- paste("output_PS_N3/PNC_",data$id,"/thickness/PNC_",data$id,"_native_rms_rsl_tlaplace_30mm_left.txt",sep="")
+data$right_ct <- paste("output_PS_N3/PNC_",data$id,"/thickness/PNC_",data$id,"_native_rms_rsl_tlaplace_30mm_right.txt",sep="")
+
+# create tables of metric values - dimensions n_vertices x subjects
+left_ct_tab <- vertexTable(data$left_ct)
+right_ct_tab <- vertexTable(data$right_ct)
+left_ct_tab <- as.data.frame(left_ct_tab)
+right_ct_tab <- as.data.frame(right_ct_tab)
+
+# load midline mask files (can be found in the data quarantine on Niagara/CIC or at https://github.com/CoBrALab/minc-toolkit-extras)
+left_mask <- read.csv("mask_files/CIVET_2.0_mask_left_short.txt", header = F)
+right_mask <- read.csv("mask_files/CIVET_2.0_mask_right_short.txt", header = F)
+
+# multiply each column of left/right vertex-wise CT tables with the corresponding mask
+left_ct_tab_masked <- left_ct_tab * left_mask$V1
+right_ct_tab_masked <- right_ct_tab * right_mask$V1
+ct_tab_masked <- rbind(left_ct_tab_masked, right_ct_tab_masked) # vertically concatenate hemispheres
+mean_ct <- colSums(ct_tab_masked)/77122 # (81924 vertices – 2(2401 midline vertices)) - could make this more elegant
+
+## calculate total SA
+# repeat above steps, changing CT file paths/variable names to SA ones as necessary. As well, the last line `mean_ct <- colSums(ct_tab_masked)/77122`
+# should be changed to something like `total_sa <- colSums(sa_tab_masked)`
+
+# create dataframe containing subject IDs, mean CT, total SA
+globalmeas <- cbind(id=data$id, mean_ct=mean_ct, total_sa=total_sa)
+write.table(globalmeas, file = “ids_meanCT-totalSA_agesort.csv”, sep= “,”, row.names=F)
+
+# append mean_ct, total_sa to your existing NMF demographics spreadsheet
+demog$mean_ct = mean_ct
+demog$total_sa = total_sa
+write.table(demog, file = "demographics_with_mean-ct_total-sa_agesort.csv")
+
+```
+### 8.2 Residualize metrics
+Assuming you have already generated whole-brain raw metric .mat files (wb_ct.mat, wb_sa.mat, etc.) for a regular NMF run, the next step is to regress vertex-wise values of each metric against both mean CT and total SA to obtain whole-brain, residualized metric .mat files (wb_ct_resid.mat, wb_sa_resid.mat, etc.). These will be used to run any NMF decompositions on the entire sample, but not for split-half stability analysis.  
+
+(**Load required modules from 8.1**)
+```R
+> R
+
+library(R.matlab)
+
+# load in whole-brain metric matrices
+ct <- as.data.frame(readMat("input/wholebrain_ct_raw.mat")$X)
+sa <- as.data.frame(readMat("input/wholebrain_sa_raw.mat")$X)
+mc <- as.data.frame(readMat("input/wholebrain_mc_raw.mat")$X)
+gi <- as.data.frame(readMat("input/wholebrain_gi_raw.mat")$X)
+
+# sanity check
+dim(ct) # should be 77122 x n_subjects
+
+# load in mean CT & total SA values (can ignore this line if `globalmeas` variable is still in your workspace)
+globalmeas <- read.csv("ids_meanCT-totalSA_agesort.csv") 
+
+# for each metric dataframe, use a for loop to apply the following regression equation to each vertex column: vertex_i ~ meanCT + totalSA
+residf <- function(metric) {
+    metric <- t(metric) # transpose dataframe to match orientation of spreadsheet with global measures
+    metric_resid <- matrix(nrow = 266, ncol = 77122) # NOTE: nrow should correspond to your n_subjects!
+    for (i in 1:77122) {
+        metric_resid[,i] <- residuals(lm(metric[,i] ~ globalmeas[,2] + globalmeas[,3])) } # columns 2 and 3 in globalmeas are my mean_CT and total_SA 
+        columns, respectively
+    metric_resid <- t(metric_resid) # transpose back to vertices x n_subjects
+    return(metric_resid) }
+
+# apply above function to each metric
+ct_resid <- residf(ct)
+sa_resid <- residf(sa)
+gi_resid <- residf(gi)
+mc_resid <- residf(mc)
+
+# write residualized matrices to .mat files
+writeMat("wholebrain_ct_resid.mat", X = ct_resid)
+writeMat("wholebrain_sa_resid.mat", X = sa_resid)
+writeMat("wholebrain_mc_resid.mat", X = mc_resid)
+writeMat("wholebrain_gi_resid.mat", X = gi_resid)
+```
+To run an NMF with a specific k (e.g. k=10), use the above wholebrain_{metric}_resid matrices to build your whole-brain multivariate input matrix (i.e. using `build_nmf_vertexinput.py`) and proceed according to [step 4](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#4-run-opnmf-on-niagara).
+
+### 8.3. Stability analysis with residualized metrics
+To run a stability analysis, use the following modified version of define_splits.py on Niagara to build the input matrices for your splits: /scratch/m/mchakrav/daialy/PS_Dimensions/scripts/define_splits_resid.py
+
+This script residualizes each split of the raw data for mean CT and total SA separately (treating each split as its own sample), and uses the per-vertex z-scoring method by default (this version does not include a command-line argument for z-scoring method). FYI, lines modified from the cobra-nmf define_splits.py are marked with # A.D. Edit lines which have the word “MODIFY” in the comment (e.g. lines where you specify z-scoring method), as needed.
+
+Command-line usage is otherwise the same as for `define_splits.py`, but the demographics csv you pass to the script must include a mean CT column (by default, the script looks for “mean_ct”) and a total SA column (by default, the script looks for “total_sa”) for the residualization to work:
+```
+python define_splits_resid.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup
+```
+**You will need to submit a joblist with the above command.** Before doing so, ensure that any existing folder called stability_splits in your working directory is renamed to something else (otherwise it will be overwritten by the script).
+```
+qbatch -w 1:15:00 define_splits_joblist
+```
+Once the job finishes running, proceed with the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/Run-opNMF-for-each-split)).
+
