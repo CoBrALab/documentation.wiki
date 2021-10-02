@@ -26,7 +26,7 @@ All steps below require loading the `cobralab` module. Instructions below are wr
 5. [Visualize components](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#5-visualize-components)
 6. [Plot component weights, extract to csv](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#6-plot-component-weights-extract-to-csv)
 7. [Run stability analysis](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#7-run-stability-analysis)
-8. Run NMF on metrics residualized for a global measure
+8. [Run NMF on metrics residualized for a global measure](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#Run-NMF-on-metrics-residualized-for-a-global-measure)
 
 ## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
@@ -315,5 +315,5 @@ python define_splits_resid.py --demo_csv $demographicscsv --id_col $subject  --n
 ```
 qbatch -w 1:15:00 define_splits_joblist
 ```
-Once the job finishes running, proceed with the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/Run-opNMF-for-each-split)).
+Once the job finishes running, proceed with the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#72-run-opnmf-for-each-split).
 
