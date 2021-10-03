@@ -54,7 +54,7 @@ In that file you will find a column for the filename of each scan (RawData), the
 
 
 
-Now you can convert your scans using<br/>:
+Now you can convert your scans using:<br/>
 
 ```brkraw bids_convert <path to bruker scans> <path to xlsx file> -o <path to directory for converted scans>```
 
