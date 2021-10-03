@@ -46,5 +46,16 @@ If you know your FLASH is the 4th scan, for example, and only want to convert th
 
 ```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
 
+You can use brkraw to convert bruker files to nifti, and rename and organize them according to BIDS. First generate a BIDS datasheet (.xlsx):<br/>
+
+```brkraw bids_helper <input directory with your bruker files> <name of xlsx file>```
+
+In that file you will find a column for the filename of each scan (RawData), the id for each subject (SubjID), the session or timepoint for that scan (SessID), and the scan number (ScanID) and its type of scan (DataType). An example of this is shown in the next figure: 
+
+
+
+Now you can convert your scans using<br/>:
+
+```brkraw bids_convert <path to bruker scans> <path to xlsx file> -o <path to directory for converted scans>```
 
 
