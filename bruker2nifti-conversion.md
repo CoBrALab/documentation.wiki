@@ -52,7 +52,7 @@ You can use brkraw to convert bruker files to nifti, and rename and organize the
 
 In that file you will find a column for the filename of each scan (RawData), the id for each subject (SubjID), the session or timepoint for that scan (SessID), and the scan number (ScanID) and its type of scan (DataType). An example of this is shown in the next figure: 
 
-
+<img width="973" alt="Screen Shot 2021-10-03 at 6 14 00 PM" src="https://user-images.githubusercontent.com/65029012/135773364-3a95ce61-bb38-4685-8bfb-a8788f0abc6b.png">
 
 Now you can convert your scans using:<br/>
 
