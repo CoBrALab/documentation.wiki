@@ -185,9 +185,8 @@ X = numpy_array_with_matrix_X
 Y = numpy_array_with_matrix_Y
 
 # Create a directory in which to save the outputs
-# note that if output_dir already exists, your run will stop here. 
 output_dir = “/path/to/directory/where/you/save/PLS/outputs”
-os.mkdir(f“{output_dir}")
+os.makedirs(f“{output_dir}", exist_ok = True)
 
 # Run plsc
 bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
@@ -248,8 +247,7 @@ import os
 X = numpy_array_with_matrix_X
 Y = numpy_array_with_matrix_Y
 
-# Create a directory in which to save the outputs
-# note that if output_dir already exists, your run will stop here. 
+# Create a directory in which to save the outputs 
 output_dir = “/path/to/directory/where/you/save/PLS/outputs”
 os.makedirs(f“{output_dir}", exist_ok = True)
 
