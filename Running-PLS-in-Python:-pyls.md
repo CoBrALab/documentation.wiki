@@ -186,7 +186,7 @@ Y = numpy_array_with_matrix_Y
 
 # Create a directory in which to save the outputs
 output_dir = “/path/to/directory/where/you/save/PLS/outputs”
-os.makedirs(f“{output_dir}", exist_ok = True)
+os.makedirs(output_dir, exist_ok = True)
 
 # Run plsc
 bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
@@ -249,7 +249,7 @@ Y = numpy_array_with_matrix_Y
 
 # Create a directory in which to save the outputs 
 output_dir = “/path/to/directory/where/you/save/PLS/outputs”
-os.makedirs(f“{output_dir}", exist_ok = True)
+os.makedirs(output_dir, exist_ok = True)
 
 # Run plsr
 plsr = pls_regression(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
