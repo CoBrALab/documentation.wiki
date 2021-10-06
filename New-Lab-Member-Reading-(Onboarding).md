@@ -58,6 +58,9 @@ Content needed
 
 # Academic Papers
 
+Resources on browsing academic literature:
+- https://www.connectedpapers.com
+
 Seminal papers on CIVET
 
 - http://www.ncbi.nlm.nih.gov/pubmed/17097767
