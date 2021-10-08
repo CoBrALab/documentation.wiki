@@ -8,7 +8,7 @@ The steps below outline how to run opNMF using vertex wise outputs from CIVET. T
 The analysis is setup to run on Niagara, although for visualization in some cases a jupyter notebook is more useful which will require either remote desktop/CIC or running some things on your laptop.
 
 Start by cloning the repository at https://github.com/CoBrALab/cobra-nmf. All the python scripts can be found in this git repo.
-```
+```shell
 git clone https://github.com/CoBrALab/cobra-nmf.git
 #Check out the branch called ‘argparse’ 
 cd cobra-nmf
@@ -31,7 +31,7 @@ All steps below require loading the `cobralab` module. Instructions below are wr
 ## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
 
-```
+```shell
 python sort_sheet.py $input.csv $agevariable $output.csv
 ```
 Where `$agevariable` = the name of the column listing ages in your spreadsheet, `$input.csv` = your spreadsheet, and `$output.csv` = the name of the new .csv you want to create. Alternatively, you can do this in R, whichever you prefer.
@@ -58,7 +58,7 @@ You can use the `vertex/build_nmf_vertexinput.py` script as follows:
 
 ```python vertex/build_nmf_vertexinput.py --inputs $.matfilesfromstep2 --output $output.mat --norm all```
 
-`--inputs` wants a list of the files you want to concatenate - these are the whole brain metric files from step 2, separated by spaces. `--output` wants the name of your `output.ma`t file. `--norm` lets you specify how zscoring is done - default is ‘all’, as in across both subjects and vertices. You can also specify ‘vertex’ to do zscoring on a per vertex basis only
+`--inputs` wants a list of the files you want to concatenate - these are the whole brain metric files from step 2, separated by spaces. `--output` wants the name of your `output.mat` file. `--norm` lets you specify how zscoring is done - default is ‘all’, as in across both subjects and vertices. You can also specify ‘vertex’ to do zscoring on a per vertex basis only
 After creating your input matrix, you can visualize/plot it with:
 
 ```python vertex/plot_input.py --input $nmfmatrix.mat --output $output.png```
@@ -71,7 +71,7 @@ The next step is to run NMF using the wholebrain matrix created in step 2 as inp
 
 The script takes in 3 arguments in order - input matrix, k, output filename
 Modules needed for octave on niagara are:
-```
+```shell
 module load cobralab/2019b #this should also load octave/5.2.0 and qbatch which are also needed. Use module list to confirm
 ```
 To run the script, the following would work:
@@ -136,8 +136,10 @@ The components between splitA_0 are compared to those from splitB_0, those from 
 
 Each of the splits described above need an input matrix which will be subject to NMF. The following script can be used to create these:
 
-```python vertex/define_splits.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup --norm all```
-
+```shell
+python vertex/define_splits.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup --norm all
+# $wholebrainrawmetricdata is a list of your wholebrain metric files, e.g. wb_ct.mat wb_sa.mat
+```
 
 The script will create a folder `stability_splits` with files `a_0.mat, b_0.mat,....a_9.mat, b_9.mat` containing the input matrices for stability.
 
@@ -147,7 +149,7 @@ The script will create a folder `stability_splits` with files `a_0.mat, b_0.mat,
 Next, run nmf as in step 3 for each of the 10 splits, at each granularity of interest. For practicality, you may choose to analyze every 2 granularities (eg k=2,4,6,8) as opposed to every single granularity. 
 
 On Niagara, build a joblist to run nmf, eg:
-```
+```shell
 #create output folders
 mkdir stability_outputs
 for k in $(seq 2 2 20);
@@ -165,7 +167,7 @@ done
 done > stability_joblist
 ```
 This will create commands to run an nmf for every other granularity from k=2 to k=20 components across 10 splits of data and save the corresponding .mat files in the output directory. Adjust the loop to create commands for higher granularities if applicable. Then submit your stability jobs:
-```
+```shell
 > qbatch -c10 -j10 -w 10:00:00 stability_joblist
 ```
 **Walltime recommendations for stability analysis:**  
@@ -182,7 +184,7 @@ After nmf for each split is complete, you can calculate the similarity of the ou
 The script is set up to operate on different granularities individually - i.e. compute stability at k=2 only or k=4 only, etc, and so needs to be run once for each of the granularities of interest. Thus, run the above once for every granularity, varying the number specified to `--k`
 This should output 1 csv file for each granularity, in a folder named `stability_correlations`. After the above jobs run, combine all these outputs to one csv file:
 
-```
+```shell
 cd stability_correlations
 ls #should see 1 csv file for each granularity
 #grab the header/col names and store in stability_metrics.csv, which will contain stability metrics for all granularities
