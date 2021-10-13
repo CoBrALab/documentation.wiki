@@ -20,9 +20,9 @@ if [ -s ./output/$subject/subject*mri_2_lsq611Warp.nii.gz ]; then
 	echo "Moving warp_2_to_1.nii.gz to subject folder"
 
 #	#Create a jacobian from the merged warps
-#	echo $subject
-#	CreateJacobianDeterminantImage 3 ./output/$subject/warp_2_to_1.nii.gz \
-#	./output/$subject/jacobian_1_to_2.nii.gz 1 1
+	echo $subject
+	CreateJacobianDeterminantImage 3 ./output/$subject/warp_2_to_1.nii.gz \
+	./output/$subject/jacobian_1_to_2.nii.gz 1 1
 
 #Second create jacobian of either nlin+affine (absolutes) or just nlin (relative)
         #FOR ABSOLUTES
