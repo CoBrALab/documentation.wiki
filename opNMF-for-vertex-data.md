@@ -28,6 +28,7 @@ All steps below require loading the `cobralab` module. Instructions below are wr
 7. [Run stability analysis](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#7-run-stability-analysis)
 8. [Run NMF on metrics residualized for a global measure](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#8-run-nmf-on-metrics-residualized-for-a-global-measure)
 9. [Automatically plot component scores on a cortical surface](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data/#9-automatically-plot-component-scores-on-a-cortical-surface-using-modified-create_civet_imagesh)
+10. [Visualize component-metric BSR values from PLS results as mini heatmaps](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data/#10-visualize-component-metric-bsr-values-from-pls-results-as-mini-heatmaps)
 
 ## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
@@ -324,7 +325,7 @@ Clone the [nmf_viz](https://github.com/alyssadai/nmf_viz) repository: `git clone
 
 Run the scripts below in the specified order, **editing lines in the scripts marked with # MODIFY as needed**.
 
-Modules required: `R/3.5.1 minc-toolkit minc-toolkit-extras anaconda/5.1.0-python3`
+Modules required: `R/3.5.1 minc-toolkit minc-toolkit-extras`
 ```shell
 # i. Extract min & max component score for each hemisphere from the {left,right}_$k.txt files created in Step 5, storing them into two csv files for Step ii
 > nmf_viz/get_nmf_comp_limits.R 
@@ -335,4 +336,17 @@ Modules required: `R/3.5.1 minc-toolkit minc-toolkit-extras anaconda/5.1.0-pytho
 An example map for one component is shown below:  
 ![k8_comp_1_sample](https://user-images.githubusercontent.com/65699389/137179582-8fddd683-2961-4cf0-be28-c71e52c4662a.png)
 
+## 10. Visualize component-metric BSR values from PLS results as mini heatmaps
+Running a PLS analysis using subject-specific component-metric weights (H weights) as the brain input results in latent variables where the brain pattern is described by a bootstrap ratio (BSR) value for each component-metric combination. e.g., If you have a k=8 NMF decomposition from 4 metrics CT, SA, MC, and GI, the PLS brain pattern for a given LV will include a BSR for comp1_CT, comp1_SA, comp2_CT, comp2_SA, etc.
 
+One way to visualize these results besides a simple bar plot is to color code each metric according to its BSR, using a specified colormap:  
+![pls_bsr_sample](https://user-images.githubusercontent.com/65699389/137207057-fcde03cc-9acc-4b89-a5c7-9a4c6e0c2a9d.PNG)
+![bsr_colormap_sample](https://user-images.githubusercontent.com/65699389/137213623-94a11f68-b005-4705-9d14-7651c2f23ba3.png)
+
+The script `nmf_viz/create_NMF_BSR_heatmaps.py` will automatically create the 2x2 plots as well as the colorbar in the image above (as individual .png files), which can then be combined with the brain maps from [Step 9](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data/#9-automatically-plot-component-scores-on-a-cortical-surface-using-modified-create_civet_imagesh) to visualize the brain pattern for a given LV of your PLS results. The script is set up to work with 4 metrics and to display metrics with BSRs below a user-defined threshold (default: 1.96 or p>.05) as a different color (e.g., gray).
+
+Modules required: `anaconda/5.1.0-python3`  
+Usage:
+```shell
+> python nmf_viz/create_NMF_BSR_heatmaps.py # EDIT lines in script marked with # MODIFY
+```
