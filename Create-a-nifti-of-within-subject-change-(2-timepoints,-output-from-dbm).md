@@ -12,12 +12,12 @@ for file in /home/m/mchakrav/lanicupo/scratch/dbm_20200807/output/subject*; do s
 if [ -s ./output/$subject/subject*mri_2_lsq611Warp.nii.gz ]; then
 #First create jacobian between the two timepoints
         #Merge two warps to create one between the timepoints
-#	antsApplyTransforms --verbose -d 3 -r ./output/$subject/*_template0.nii.gz \
-#	-t ./output/$subject/subject*mri_1_lsq601InverseWarp.nii.gz \
-#	-t ./output/$subject/subject*mri_2_lsq611Warp.nii.gz \
-#	-o [ warp_2_to_1.nii.gz,1 ] --verbose
-#	mv warp_2_to_1.nii.gz ./output/$subject/
-#	echo "Moving warp_2_to_1.nii.gz to subject folder"
+	antsApplyTransforms --verbose -d 3 -r ./output/$subject/*_template0.nii.gz \
+	-t ./output/$subject/subject*mri_1_lsq601InverseWarp.nii.gz \
+	-t ./output/$subject/subject*mri_2_lsq611Warp.nii.gz \
+	-o [ warp_2_to_1.nii.gz,1 ] --verbose
+	mv warp_2_to_1.nii.gz ./output/$subject/
+	echo "Moving warp_2_to_1.nii.gz to subject folder"
 
 #	#Create a jacobian from the merged warps
 #	echo $subject
