@@ -27,6 +27,7 @@ All steps below require loading the `cobralab` module. Instructions below are wr
 6. [Plot component weights, extract to csv](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#6-plot-component-weights-extract-to-csv)
 7. [Run stability analysis](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#7-run-stability-analysis)
 8. [Run NMF on metrics residualized for a global measure](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#8-run-nmf-on-metrics-residualized-for-a-global-measure)
+9. [Automatically plot component scores on a cortical surface](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data/#9-automatically-plot-component-scores-on-a-cortical-surface-using-modified-create_civet_imagesh)
 
 ## 1. Set up your input spreadsheet
 For the analysis, it is convenient to have your demographic spreadsheet sorted by age. This can make certain major trends (e.g. CT decrease with age) easily visible and that can be a nice sanity check after building matrices. The following script can be used:
@@ -101,7 +102,7 @@ After nmf is complete, you will have a W matrix contained in the output `.mat` f
 ```python mat_to_brainview.py --nmf_results $nmfresults.mat --mask_file $civetmaskfile.txt --output_dir $outputdirectory```
  
 The script should output two files: `left_k${componentnumber}.txt` and `right_k${componentnumber}.txt`
-So for 10 components you should have e.g. `left_k10.txt` and `right_k10.txt`. This file is like an R stats output file. It has 1 line for every vertex, and one column for every component. You can use a `.obj` file and this `.txt` file to look at your results using brainview. The `.txt` files also contain an additional column containing a clustering derived from the component scores. The clustering is a ‘winner take all’ clustering - so for every vertex, find the component with the highest score, then assign that vertex to that cluster. So, for 10 component analysis you will have 11 total columns to view.
+So for 10 components you should have e.g. `left_k10.txt` and `right_k10.txt`. This file is like an R stats output file. It has 1 line for every vertex, and one column for every component. You can use a `.obj` file and this `.txt` file to look at your results using brainview or automatically plot component scores on a cortical surface using `create_civet_image.sh`, following Section 9. The `.txt` files also contain an additional column containing a clustering derived from the component scores. The clustering is a ‘winner take all’ clustering - so for every vertex, find the component with the highest score, then assign that vertex to that cluster. So, for 10 component analysis you will have 11 total columns to view.
 
 
 ## 6. Plot component weights, extract to csv
@@ -318,4 +319,21 @@ python define_splits_resid.py --demo_csv $demographicscsv --id_col $subject  --n
 qbatch -w 1:15:00 define_splits_joblist
 ```
 Once the job finishes running, proceed with the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#72-run-opnmf-for-each-split)).
+
+## 9. Automatically plot component scores on a cortical surface using modified create_civet_image.sh
+Clone the [nmf_viz](https://github.com/alyssadai/nmf_viz) repository: `git clone https://github.com/alyssadai/nmf_viz.git` to a directory on the CIC (it is convenient to run visualization scripts on the CIC, as a lot of plotting packages (e.g. Python's seaborn) are available by default with anaconda).
+
+Run the scripts below in the specified order, **editing lines in the scripts marked with # MODIFY as needed**.
+
+Modules required: `R/3.5.1 minc-toolkit minc-toolkit-extras anaconda/5.1.0-python3`
+```shell
+# i. Extract min & max component score for each hemisphere from the {left,right}_$k.txt files created in Step 5, storing them into two csv files for Step ii
+> nmf_viz/get_nmf_comp_limits.R 
+
+# ii. Use customized create_civet_image_nmf.sh to generate a brain map of each component in your NMF solution (e.g. if your k=8, this script will output 8 images with file name format k8_comp_${compnum}.png)
+> nmf_viz/make_nmf_brain_maps.sh # RdPu colormap in nmf_viz used by default
+```
+An example map for one component is shown below:  
+![k8_comp_1_sample](https://user-images.githubusercontent.com/65699389/137179582-8fddd683-2961-4cf0-be28-c71e52c4662a.png)
+
 
