@@ -339,7 +339,7 @@ An example map for one component is shown below:
 ## 10. Visualize component-metric BSR values from PLS results as mini heatmaps
 Running a PLS analysis using subject-specific component-metric weights (H weights) as the brain input results in latent variables where the brain pattern is described by a bootstrap ratio (BSR) value for each component-metric combination. e.g., If you have a k=8 NMF decomposition from 4 metrics CT, SA, MC, and GI, the PLS brain pattern for a given LV will include a BSR for comp1_CT, comp1_SA, comp2_CT, comp2_SA, etc.
 
-One way to visualize these results besides a simple bar plot is to color code each metric according to its BSR, using a specified colormap:  
+One way to visualize these results besides a standard bar plot is to color code each metric according to its BSR, using a specified colormap:  
 ![pls_bsr_sample](https://user-images.githubusercontent.com/65699389/137207057-fcde03cc-9acc-4b89-a5c7-9a4c6e0c2a9d.PNG)
 ![bsr_colormap_sample](https://user-images.githubusercontent.com/65699389/137213623-94a11f68-b005-4705-9d14-7651c2f23ba3.png)
 
