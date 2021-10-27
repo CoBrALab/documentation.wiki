@@ -268,7 +268,6 @@ Assuming you have already generated whole-brain raw metric .mat files (wb_ct.mat
 > R
 
 library(R.matlab)
-# This line may give you an error if R.matlab is not already installed; run `install.packages("R.matlab")` if so and type "yes" to the prompt to install the package in a personal library. 
 
 # load in whole-brain metric matrices
 ct <- as.data.frame(readMat("input/wholebrain_ct_raw.mat")$X)
