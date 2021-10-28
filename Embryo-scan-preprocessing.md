@@ -122,7 +122,7 @@ ExtractRegionFromImageByMask 3 ${tmpdir}/N4.mnc ${output} ${tmpdir}/thresholdmas
 
 rm -rf ${tmpdir}
 ```
-
+## Using Qbatch
 You can then run it with the following line:
 ```
 for file in *.mnc; do echo ./embryo-preprocessing2.sh $file N4/$(basename $file swapped.mnc)preproc.mnc; done > joblist2
