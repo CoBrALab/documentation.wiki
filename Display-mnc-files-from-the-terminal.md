@@ -2,12 +2,14 @@ So you have mnc files and you want to use "Display" to visualize them from the t
 
 One great resource is: [https://en.wikibooks.org/wiki/MINC/VisualTools/Display](https://en.wikibooks.org/wiki/MINC/VisualTools/Display), but I'll walk through some useful tricks here. 
 
-First of all, the modules I have loaded are:   
+First of all, the modules I have loaded on the CIC are:   
 1. quarantine           
 2. minc-toolkit/1.9.16
 
-They are sufficient for what I will describe below. By the way, you can check which modules you have listed with the command $ module list
-If you don't have minc-toolkit, you  can load it with this command: `module load minc-toolkit`
+They are sufficient for what I will describe below. By the way, you can check which modules you have listed with the command `module list`.
+If you don't see minc-toolkit, you  can load it with this command: `module load minc-toolkit`
+
+**Note:** If you are accessing the CIC remotely and want to use Display, you can install a remote desktop client such as [X2Go](https://wiki.x2go.org/doku.php/doc:installation:x2goclient) to run the graphical program in a remote workstation session. Once in the terminal (Xterm or UXterm) on the remote desktop, load the same modules as above, as well as module `remotemesa` (without this additional module, you may encounter an error when trying to open Display).
 
 For these examples, I will be referring primarily to the output of my two-level DBM model built with Pydpiper. Mouse brains! Here's that wiki, if you're confused:  [https://github.com/CobraLab/documentation/wiki/Introduction-to-Two-Level-Model-Building-with-Pydpiper](https://github.com/CobraLab/documentation/wiki/Introduction-to-Two-Level-Model-Building-with-Pydpiper)
 
