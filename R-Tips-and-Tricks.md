@@ -242,6 +242,7 @@ Since you've created your figure as "figure" you can now use the "ggsave" comman
 ```R
 ggsave(filename="/data/scratch/gumeli/D2-basline-L-PSMC.pdf", device=cairo_pdf, plot=figure, width=35, height=26.25, units="mm", pointsize=7 )
 ```
+**A note on saving plots in R on Niagara:** The ggsave() command is unable to write png or jpeg images on Niagara due to the system lacking a display. R on Niagara also does not have cairo, so your options are to 1) save plots as standard .pdf files, 2) generate your figures in R on the CIC, or 3) generate your figures on your local computer (e.g., using RStudio).
 
 # Example of plotting two-level timepoints by faceting.
 ![](http://s23.postimg.org/v1aipgxmj/exampleplot.png)
