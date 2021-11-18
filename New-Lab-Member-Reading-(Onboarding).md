@@ -2,9 +2,9 @@
 
 [Software Carpentry Lessons](http://software-carpentry.org/lessons/) covers the shell, R, python and git.
 
-Resources from SciNet's Virtual Summer Training Program: (free for SciNet/Niagara users, usually runs from June-August - would highly recommend signing up for any courses that interest you!)
-* [Intro to Supercomputing (+ Niagara)](https://www.youtube.com/watch?v=gkMma643l1k&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=28)
-* [Intro to the Linux command-line interface](https://www.youtube.com/watch?v=eLF598YqbFw&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=24) 
+Additional resources from SciNet's Virtual Summer Training Program: (free for SciNet/Niagara users, usually runs from June-August - would highly recommend signing up for any courses that interest you!)
+* [Intro to supercomputing (+ Niagara)](https://www.youtube.com/watch?v=gkMma643l1k&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=28)
+* [Advanced intro to the Linux command-line interface](https://www.youtube.com/watch?v=eLF598YqbFw&list=PLZRRlbOTxTmB7yHzOAYegnWLjS2_1o8xA&index=24) (NOTE: this video assumes some knowledge about the basic commands for working with files and folders; please refer to the Software Carpentry lesson on the Unix Shell for a comprehensive beginner-oriented tutorial)
 
 The [SciNet YouTube Channel](https://www.youtube.com/c/SciNetHPCattheUniversityofToronto) has videos for the other courses of the Virtual Summer Training Program as well, most of which build on knowledge from the two above.
 
