@@ -87,6 +87,12 @@ if echo "$atlas_names" | grep -q "AAL"; then
   atlas_names=temp_atlas_names.txt
 fi
 
+# Split atlases names file into left/right hemis
+head -n 32 ${atlas_names} > DKT_names_L.txt
+tail -n 32 ${atlas_names} > DKT_names_R.txt
+atlas_names_L=DKT_names_L.txt
+atlas_names_R=DKT_names_R.txt
+
 for subject in $subject_dir/*/; do
   subID=$(basename $subject)
 
@@ -103,13 +109,13 @@ for subject in $subject_dir/*/; do
   lh_gyrif=${subject}surfaces/${subID}_${feature_left}.txt
   lh_filename=${subID}_${feature_left}
   # echo $lh_filename
-  python3 get_regional_gyrif.py $lh_gyrif $lh_filename $atlas_names
+  python3 get_regional_gyrif.py $lh_gyrif $lh_filename $atlas_names_L
 
   # right hemi
   rh_gyrif=${subject}surfaces/${subID}_${feature_right}.txt
   rh_filename=${subID}_${feature_right}
   # echo $rh_filename
-  python3 get_regional_gyrif.py $rh_gyrif $rh_filename $atlas_names
+  python3 get_regional_gyrif.py $rh_gyrif $rh_filename $atlas_names_R
 
   # modify for your file path
   mv /path/to/my_civet_directory/${lh_filename}.csv ${subject}surfaces/
@@ -136,16 +142,13 @@ filepath = sys.argv[1]
 filename = sys.argv[2]
 atlasnamespath = sys.argv[3]
 
-with open(filepath, 'r') as file:
-    vert_gyrif = pd.read_csv(file, sep='\t', names=['Label', 'ROI value'])
+vert_gyrif = pd.read_csv(file, sep='\t', names=['Label', 'ROI value'])
+roi_gyrif = vert_gyrif.groupby('Label')['ROI value'].mean().reset_index()
+roi_gyrif = roi_gyrif.round(4)
 
-    roi_gyrif = vert_gyrif.groupby('Label')['ROI value'].mean().reset_index()
-    roi_gyrif = roi_gyrif.round(4)
+roi_names = pd.read_csv(file, sep=' ', names=['Label', 'ROI name'])
+roi_names_gyrif = pd.merge(roi_names, roi_gyrif, on = 'Label', how = 'right')
 
-with open(atlasnamespath, 'r') as file:
-    roi_names = pd.read_csv(file, sep=' ', names=['Label', 'ROI name'])
-    roi_names_gyrif = pd.merge(roi_names, roi_gyrif, on = 'Label', how = 'right')
-
-    roi_names_gyrif.to_csv(filename + '.csv', sep=',', index=False, header=False)
+roi_names_gyrif.to_csv(filename + '.csv', sep=',', index=False, header=False)
 
 ```
