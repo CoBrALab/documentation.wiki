@@ -1,3 +1,10 @@
+## Logging into Niagara
+
+Log in with your Compute Canada credentials:
+``ssh MYCCUSERNAME@niagara.scinet.utoronto.ca``
+
+For more info on directories, modules, and running jobs in Niagara, see https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart. In general, the [SciNet docs](https://docs.scinet.utoronto.ca/) are very extensive, so any question you have regarding the Niagara system likely will have an answer there!
+
 ## Setup the COBRA lab software modules
 
 Niagara has an extensive [library of software](https://docs.computecanada.ca/wiki/Niagara_Quickstart) you should learn how to navigate. The use a piece of software called `environment-modules` to manage it all, and there is a great write up on their wiki on how to use it.
