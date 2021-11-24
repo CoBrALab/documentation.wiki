@@ -3,7 +3,7 @@
 Log in with your Compute Canada credentials:
 ``ssh MYCCUSERNAME@niagara.scinet.utoronto.ca``
 
-For more info on directories, modules, and running jobs in Niagara, see https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart. In general, the [SciNet docs](https://docs.scinet.utoronto.ca/) are very extensive, so any question you have regarding the Niagara system likely will have an answer there!
+For more info on directories, modules, and running jobs in Niagara, see https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart. In general, the [SciNet docs](https://docs.scinet.utoronto.ca/) are very extensive, so any question you have regarding the Niagara cluster likely will have an answer there!
 
 ## Setup the COBRA lab software modules
 
