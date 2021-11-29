@@ -100,6 +100,8 @@ NOTE: If you are using non-cortical data, you can comment out or modify lines 10
 If you are working with cortical data, it is highly recommended to exclude the medial wall. To do so, you can download the left and right medial wall masks from the CIC (`/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_left_short_inv.txt` and `/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_right_short_inv.txt`), and move these files into the "data" folder of your spin test directory
 
 ```
+function pval=pvalvsNull_resid(x_label,y_label,readleft1,readright1,readleft2,readright2,permno,wsname, real_rho_path, resid_path_left, resid_path_right)
+
 %load the saved workspace from SpinPermu
 load(wsname);
 
