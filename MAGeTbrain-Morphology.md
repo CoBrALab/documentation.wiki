@@ -22,7 +22,7 @@ In addition to labels, you will also get displacement and surface area outputs f
 
 Displacement
 `output/displacement/` - displacement .txt files, describing the displacement of each vertex in a structure, for each subject.  In this folder, you will find displacement outputs for all .obj files in your input/model/objects folder.  The files of interest for statistics are the `*blur.txt` files.  For a given .obj, you will have one of these for every subject.  Naming is as follows:
-<inputfilebasename>_<objectfilebasename>_<blurringkernel>_blur.txt
+`<inputfilebasename>_<objectfilebasename>_<blurringkernel>_blur.txt`
 eg, for the file `input/subjects/subjectbrain.mnc`, and for `input/model/striatum_left.obj`, you will find:
 `output/displacement/subjectbrain_striatum_left_5mm_blur.txt`
 
