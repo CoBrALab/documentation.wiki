@@ -17,3 +17,18 @@ You may get a warning that you are overwriting a file, this is okay and expected
 3. ``ln -s $SCRATCH ~/scratch``
 
 Now CoBrALab modules are available for your account on Niagara. **Note that you only need to do the above steps once**, after that you should have access to the modules immediately after logging in.
+
+## Moving data to/from Niagara
+The general format, as with any rsync command, is `rsync [options] <source path> <destination path>`. If either the source or destination is a remote server, the corresponding path will need to be prepended with the username and hostname used to access the remote server, i.e., `[username@hostname]:`.  
+
+### Between your local machine and Niagara
+On your **local machine**, run:
+```shell
+rsync -avz username@niagara.scinet.utoronto.ca:/path/to/files/on/remote /path/to/save/files/on/local
+```
+
+### Between Niagara and another remote server (e.g., the CIC)
+On the **source remote**, run:
+```shell
+rsync -avz [-e '<specific ssh port, if required>'] /path/to/files/to/transfer username@destinationhostname.com:/path/to/save/files
+```
