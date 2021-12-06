@@ -609,10 +609,8 @@ f.close()
 The following figure illustrates the first significant LV of a brain-behaviour PLS correlation analysis of chronically stress and control male mice. A) Behaviour weight for each behavioural variable included in the analysis. Size of the bar is estimated through singular value decomposition, confidence intervals are calculated by bootstrapping. Variables whose lines that cross the zero line should not be considered to significantly weight onto the LV. B) Covariance explained (left Y axis) and permutation p-values (right Y axis) for all 14 LVs in the analysis (For LV1: 45.8% covariance explained, p=.002). C) Individual mouse brain and behaviour score, color coded by group with a trend line per group. D) Brain loaded bootstrapping ratios of deformation patterns overlaid on population average, warm colors (yellow-orange) indicate larger volume whereas cool colors (blue) indicate smaller volumes. 
 ![pls_male2](https://user-images.githubusercontent.com/65029012/117505479-15a13e80-af52-11eb-8b71-059644addddc.png)
 
-### Very creative alternative implementation of PLS, Figure 1 from Hansen et al. 2020:
-![IMG_0966](https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg = 250x250)
-
-<img src=https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg width="200">
+### Creative implementation of PLSC: Figure 1 from Hansen et al. 2020
+<img src=https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg width="600">
 
 # 7. References
 
