@@ -610,7 +610,7 @@ The following figure illustrates the first significant LV of a brain-behaviour P
 ![pls_male2](https://user-images.githubusercontent.com/65029012/117505479-15a13e80-af52-11eb-8b71-059644addddc.png)
 
 ### Very creative alternative implementation of PLS, Figure 1 from Hansen et al. 2020:
-![IMG_0966](https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg | width=200)
+![IMG_0966](https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg)
 
 # 7. References
 
