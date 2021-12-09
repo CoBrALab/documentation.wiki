@@ -19,7 +19,7 @@ You may get a warning that you are overwriting a file, this is okay and expected
 Now CoBrALab modules are available for your account on Niagara. **Note that you only need to do the above steps once**, after that you should have access to the modules immediately after logging in.
 
 ## Moving data to/from Niagara
-This can be accomplished with [rsync](https://linux.die.net/man/1/rsync). The general format, as with any rsync command, is `rsync [options] <source path> <destination path>`. If either the source or destination is a remote server, the corresponding path will need to be prepended with the username and hostname used to access the remote server, i.e., `[username@hostname]:`.  
+This can be accomplished with [rsync](https://linux.die.net/man/1/rsync). The general format, as with any rsync command, is `rsync [options] <source path> <destination path>`. If you are moving files to/from your local machine, and either the source or destination is a remote server, the corresponding path will need to be prepended with the username and hostname used to access the remote server, i.e., `[username@hostname]:`.  
 
 ### Between your local machine and Niagara
 On your **local machine**, run:
