@@ -3,7 +3,7 @@ Useful for resampling issues in volumes/surfaces
 
 http://www.mrexcel.com/forum/excel-questions/379391-round-up-nearest-number-within-list-2.html#post3972903
 
-# How to summarize a dataframe by arbirary groups
+# How to summarize a dataframe by arbitrary groups
 
 ```R
 library(doBy)
