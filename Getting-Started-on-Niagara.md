@@ -32,3 +32,5 @@ On the **source remote**, run:
 ```shell
 rsync -avz [-e '<specific ssh port, if required>'] /path/to/files/to/transfer username@destinationhostname.com:/path/to/save/files
 ```
+
+Note that if you are moving >10 GB of data, you should use the Niagara datamover nodes rather than the login nodes. See this [SciNet docs page](https://docs.scinet.utoronto.ca/index.php/Data_Management#Using_rsync.2Fscp) for more information.
