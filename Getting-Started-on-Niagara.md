@@ -27,7 +27,7 @@ This can be accomplished with [rsync](https://linux.die.net/man/1/rsync). The ge
 ### Between your local machine and Niagara
 On your **local machine**, run:
 ```shell
-rsync -avz username@niagara.scinet.utoronto.ca:/path/to/files/on/remote /path/to/save/files/on/local
+rsync -avz username@niagara.computecanada.ca:/path/to/files/on/remote /path/to/save/files/on/local
 ```
 
 ### Between Niagara and another remote server (e.g., the CIC)
