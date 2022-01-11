@@ -4,7 +4,7 @@ Log in with your Compute Canada credentials:
 
 You will need to setup SSH keys for Niagara, first see, https://docs.computecanada.ca/wiki/SSH_Keys
 
-``ssh MYCCUSERNAME@niagara.scinet.utoronto.ca``
+``ssh MYCCUSERNAME@niagara.computecanada.ca``
 
 For more info on directories, modules, and running jobs in Niagara, see https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart. In general, the [SciNet docs](https://docs.scinet.utoronto.ca/) are very extensive, so any question you have regarding the Niagara cluster likely will have an answer there!
 
