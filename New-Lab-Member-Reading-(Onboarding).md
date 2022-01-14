@@ -50,6 +50,8 @@ https://stackoverflow.com/help/minimal-reproducible-example
 
 [Covariance explained intuitively](https://stats.stackexchange.com/questions/18058/how-would-you-explain-covariance-to-someone-who-understands-only-the-mean)
 
+[Quantitative Methods for Linguistic Data (Good coverage of R modelling, including lmer)](http://people.linguistics.mcgill.ca/~morgan/qmld-book/lmem.html)
+
 # Linear Algebra
 
 [3Blue1Brown's beautifully visualized Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
