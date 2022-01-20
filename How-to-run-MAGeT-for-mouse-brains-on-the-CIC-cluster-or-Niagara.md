@@ -75,3 +75,5 @@ This will use the Dorr atlas as input. Use bash to run the script:
 ```ssh
 bash maget-run.sh
 ```
+
+If you would like to use a different atlas, copy the config file (/gpfs/fs0/project/m/mchakrav/gdevenyi/quarantine/2019b/pydpiper/2.0.13/niagara-maget.cfg) locally and make edits to the -atlas-library with the directory where the new maget atlas is located; don't forget to change the export PYDPIPER_CONFIG_FILE command line in your run-maget.sh script
