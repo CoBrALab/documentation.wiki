@@ -306,19 +306,17 @@ writeMat("wholebrain_gi_resid.mat", X = gi_resid)
 To run an NMF with a specific k (e.g. k=10), use the above wholebrain_{metric}_resid matrices to build your whole-brain multivariate input matrix (i.e. using `build_nmf_vertexinput.py`) and proceed according to [step 4](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#4-run-opnmf-on-niagara).
 
 ### 8.3. Stability analysis with residualized metrics
-To run a stability analysis, use the following modified version of define_splits.py on Niagara to build the input matrices for your splits: /scratch/m/mchakrav/daialy/PS_Dimensions/scripts/define_splits_resid.py
-
-This script residualizes each split of the raw data for mean CT and total SA separately (treating each split as its own sample), and uses the per-vertex z-scoring method by default (this version does not include a command-line argument for z-scoring method). FYI, lines modified from the cobra-nmf define_splits.py are marked with # A.D. Edit lines which have the word “MODIFY” in the comment (e.g. lines where you specify z-scoring method), as needed.
-
-Command-line usage is otherwise the same as for `define_splits.py`, but the demographics csv you pass to the script must include a mean CT column (by default, the script looks for “mean_ct”) and a total SA column (by default, the script looks for “total_sa”) for the residualization to work:
+To appropriately define splits for the stability analysis, we need to residualize each split of the raw data for mean CT and total SA separately (treating each split as its own sample). To do this, use the optional `--residfor` argument to define_splits.py, e.g.
 ```
-python define_splits_resid.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup
+python vertex/define_splits.py --demo_csv $demographicscsv --id_col $subject  --n_folds 10 --inputs $wholebrainrawmetricdata --stratifyby dummy_agegroup --norm all --residfor mean_ct total_sa
 ```
+`--residfor` accepts a list of strings corresponding to names of columns in your demographics csv that you wish to residualize for.
+
 **You will need to submit a joblist with the above command.** Before doing so, ensure that any existing folder called stability_splits in your working directory is renamed to something else (otherwise it will be overwritten by the script).
 ```
 qbatch -w 1:15:00 define_splits_joblist
 ```
-Once the job finishes running, proceed with the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#72-run-opnmf-for-each-split)).
+Once the job finishes running, proceed with the rest of the stability analysis as usual (see [7.2](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#72-run-opnmf-for-each-split)).
 
 ## 9. Automatically plot component scores on a cortical surface using modified create_civet_image.sh
 Clone the [nmf_viz](https://github.com/alyssadai/nmf_viz) repository: `git clone https://github.com/alyssadai/nmf_viz.git` to a directory on the CIC (it is convenient to run visualization scripts on the CIC, as a lot of plotting packages (e.g. Python's seaborn) are available by default with anaconda).
