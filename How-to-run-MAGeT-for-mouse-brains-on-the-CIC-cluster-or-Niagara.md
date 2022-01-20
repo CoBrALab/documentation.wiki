@@ -62,7 +62,7 @@ ssh username@niagara.computecanada.ca
 
 Then you just need to create a shell script with the following (updated November 2019):
 ```ssh
-module load cobralab/2019b
+module load cobralab
 module load minc-toolkit/1.9.17 pyminc/0.51 minc2-simple/2.2.30 minc-stuffs/0.1.24 ANTs pydpiper/2.0.13
 
 export PYDPIPER_CONFIG_FILE=/gpfs/fs0/project/m/mchakrav/gdevenyi/quarantine/2019b/pydpiper/2.0.13/niagara-maget.cfg
