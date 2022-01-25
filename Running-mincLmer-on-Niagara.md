@@ -1,11 +1,11 @@
 ## Set up
 First, after loading to Niagara, load the appropriate modules (or add them to the bash script to submit to the Niagara cluster later on)
-```
+```bash
  > module load cobralab
 ```
 ## R script
 Install the necessary packages 
-```
+```R
 #!/usr/bin/env Rscript
 library(lme4)
 library(lmerTest)
@@ -13,7 +13,7 @@ library(RMINC)
 library(tidyverse)
 ```
 Load your input csv file (file containing the variables in your lmer)
-```
+```R
 # set working directory 
 setwd("/path/to/your/working/directory")
 
@@ -26,7 +26,7 @@ In order to parallelize your jobs on the Niagara cluster, you will have to inclu
 
 An example of mincLmer model should look something like this: 
 
-```
+```R
 # run in parallel with multiple processors on the niagara node
 vs<-mincLmer(filename ~-1 + time + (time|subject_id), 
             data=data, 
@@ -40,7 +40,7 @@ save(vs, file = "minclmer_output.Rdata")
 If you have to run your model multiple times, I suggest you check the efficiency of your code once it's done running on the cluster by doing ```seff #niagara_job_id``` and check the **CPU and Memory efficiency** so that you can increase the number of processors to be used by R.
 
 Export the desired lmer output in minc files 
-```
+```R
 unique_id=unique(data['subject_id']) # get the ids in your csv input file 
 for(i in 1:nrow(unique_id))
 {
@@ -61,13 +61,13 @@ for(i in 1:nrow(unique_id))
 ```
 ## Submit to the Niagara cluster
 Once your R script is done, you should now have a bash script to submit it to the Niagara cluster:
-```
+```bash
 #!/bin/bash
 module load cobralab
 
 Rscript name_of_your_mincLmer_script.R
 ```
 And run it (change the time accordingly):
-```
+```bash
 qbatch -N mincLmer -w 1:00:00 run_minclmer.sh
 ```
