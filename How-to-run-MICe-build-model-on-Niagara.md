@@ -23,16 +23,9 @@ module load cobralab
 
 MBM.py --verbose --pipeline-name=whatever_name_you_want \
 --files path_to/input_folder/*input_files.mnc \
---init-model path_to/atlas.mnc \
---no-inormalize \
---lsq6-large-rotations \
 --resolution resolution_of_your_data \
---max-failed-executors 1000 \
---memory-factor 1.5 \
---stats-kernels 0.08 \
---maget-atlas-library path_to_atlas_and_lables
-
 ```
+
 `MBM.py`: the pipeline that will run the registrations. Running `MBM.py --help` in your terminal will give you a list of all the pipeline options.
 
 `--verbose`: will print jobs to screen
