@@ -6,7 +6,8 @@ First, you must create a .csv file with a list of absolute paths to all of your 
 
 Next, you'll create your run script, which will look something like this: 
 ```shell
-module load minc-toolkit/1.9.17 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-toolkit-1.9.17 qbatch pydpiper/2.0.13
+module load pydpiper
+#or module load cobralab on niagara
 
 MBM.py --verbose --pipeline-name=whateveryoulike \
 --csv-file mbm_subjects.csv \
