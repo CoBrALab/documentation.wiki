@@ -37,13 +37,15 @@ screen
 ```
 source ~/.virtualenvs/PLS_venv/bin/activate
 ```
-**7.** Install the packages that you need (the instructions on how to install the Ross Markello’s PYLS package come from here: https://github.com/rmarkello/pyls)
+**7.** Install the packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls)
 ```
 cd PLS_venv/lib/python3.6/site-packages/
 git clone https://github.com/rmarkello/pyls.git
 cd pyls
 python setup.py install
 ```
+Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing (which will speed up permutation testing and bootstrap resampling significantly). In the same directory where you installed pyls, run `pip install joblib` to install this package.
+
 **8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
 ```
 python PLS_script.py
@@ -60,7 +62,7 @@ qbatch -c1 --walltime=4:00:00 joblist.txt # the walltime can be changed; the sho
 ```
 module load anaconda/miniconda3 
 conda info --envs # take a look at what virtual environments you already have, and where they are located
-conda create --name PLS_venv  python=3.8.3 # once again, PLV_env is just an arbitrary name choice
+conda create --name PLS_venv  python=3.8.3 # once again, PLS_venv is just an arbitrary name choice
 source activate PLS_venv
 ```
 **2.** One disadvantage is that you have to install all of the packages you will need from scratch. Thus, any packages that you are importing in your python script should be installed via conda:
@@ -71,13 +73,17 @@ conda install scipy
 conda install matplotlib
 conda install statsmodels
 ```
-**3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s PYLS package come from here: https://github.com/rmarkello/pyls):
+**3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls):
 ```
 conda info --envs # obtain the /path/to/PLS_venv
 cd /path/to/PLS_venv/lib/python3.8/site-packages
 git clone https://github.com/rmarkello/pyls.git
 cd pyls
 python setup.py install
+```
+Additionally install the `joblib` package to enable parallelization within `pyls`: (you can check first whether `joblib` is already installed by running `import joblib` within a python instance)
+```
+pip install joblib
 ```
 **4.** Running PLS: once you have prepared your PLS script (see step 2 below), run the following:
 ```
