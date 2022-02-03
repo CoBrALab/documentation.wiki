@@ -44,7 +44,7 @@ git clone https://github.com/rmarkello/pyls.git
 cd pyls
 python setup.py install
 ```
-Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing (which will speed up permutation testing and bootstrap resampling significantly). In the same directory where you installed pyls, run `pip install joblib` to install this package.
+Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing (which will speed up permutation testing and any resampling operations). In the same directory where you installed pyls, run `pip install joblib` to install this package.
 
 **8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
 ```
