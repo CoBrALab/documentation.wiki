@@ -24,3 +24,9 @@ export MANPATH=${MINC_TOOLKIT}/man${MANPATH:+:$MANPATH}
 # integrated ANTs tools
 #export ANTSPATH=${MINC_TOOLKIT}/bin
 ```
+
+Test your installation by typing 
+```
+Display
+```
+it should open the display window.
