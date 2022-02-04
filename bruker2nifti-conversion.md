@@ -1,3 +1,4 @@
+# For anatomical data only:
 Install bruker2nifti on conda environment from https://github.com/SebastianoF/bruker2nifti:
 
 1. create a new conda environment: conda create -n bruker2nifti_1.0.4 python=3.7
@@ -17,11 +18,14 @@ Further corrections on the bruker2nifti outputs are recommended, as the left-rig
 python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py functional_image.nii.gz anatomical_image.nii.gz output_folder
 ```
 
-### Alternative method <br/>
-For those of you converting fMRI data, this is the method! For structural, still use the above. 
-Updated 20201208
+# For fMRI data: <br/>
+For those of you converting fMRI data (EPIs and anatomical scans), this is the method! For structural, still use the above. 
+Updated 20220204
 
-Best practice as of now is using brkraw. https://brkraw.github.io/ Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
+Best practice as of now is using brkraw. https://brkraw.github.io/ 
+
+### Installation
+Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
 
 Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
 
@@ -34,9 +38,13 @@ Activate your environments:<br/>
 Install brkraw:<br/>
 ```pip install git+https://github.com/brkraw/bruker```
 
+### Access file information
+
 Then you can read information about your files as follows:<br/>
 
 ```brkraw info 20201202_MCH_NEO_DEV_003.5q1/```
+
+### Convert from bruker to nifti
 
 You can convert all scans in one folder as follows:<br/>
 
@@ -46,7 +54,12 @@ If you know your FLASH is the 4th scan, for example, and only want to convert th
 
 ```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
 
-You can use brkraw to convert bruker files to nifti, and rename and organize them according to BIDS. First generate a BIDS datasheet (.xlsx):<br/>
+### Convert from bruker to nifti (BIDS format)
+
+
+Brkraw can help you automatically format all your niftis into the standardized BIDS format. This is convenient for running RABIES, as RABIES requires your data to be in BIDS. Otherwise, it is also good practice to use BIDS.
+
+First generate a BIDS datasheet (.xlsx):<br/>
 
 ```brkraw bids_helper <input directory with your bruker files> <name of xlsx file>```
 
