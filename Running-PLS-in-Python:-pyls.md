@@ -38,7 +38,7 @@ screen
 source ~/.virtualenvs/PLS_venv/bin/activate
 ```
 **7.** Install the packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls)
-```
+```bash
 cd PLS_venv/lib/python3.6/site-packages/
 git clone https://github.com/rmarkello/pyls.git
 cd pyls
@@ -51,7 +51,7 @@ Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module)
 python PLS_script.py
 ```
 **9.** your commands to run the PLS analysis
-```
+```bash
 screen # if you currently do not have a screen open already
 source ~/.virtualenvs/PLS_venv/bin/activate
 module load gnu-parallel qbatch
@@ -59,14 +59,14 @@ qbatch -c1 --walltime=4:00:00 joblist.txt # the walltime can be changed; the sho
 ```
 ## ON CIC
 **1.** The steps are pretty similar, but you use the conda instead of pip (CIC does not have virtual environment package; conda environments has many advantages over virtual environments anyway)
-```
+```bash
 module load anaconda/miniconda3 
 conda info --envs # take a look at what virtual environments you already have, and where they are located
 conda create --name PLS_venv  python=3.8.3 # once again, PLS_venv is just an arbitrary name choice
 source activate PLS_venv
 ```
 **2.** One disadvantage is that you have to install all of the packages you will need from scratch. Thus, any packages that you are importing in your python script should be installed via conda:
-```
+```bash
 conda install numpy
 conda install pandas
 conda install scipy
@@ -74,7 +74,7 @@ conda install matplotlib
 conda install statsmodels
 ```
 **3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls):
-```
+```bash
 conda info --envs # obtain the /path/to/PLS_venv
 cd /path/to/PLS_venv/lib/python3.8/site-packages
 git clone https://github.com/rmarkello/pyls.git
@@ -91,21 +91,21 @@ python PLS_script.py
 ```
 ## Taking command-line inputs in Python
 It may be useful for you to learn how to modify your Python script to take command-line inputs. For instance, if ever you want to run through a few iterations of the same PLS script (PLS_script.py), with one parameter modified for each iteration (ex: num_boot; see below), you can adapt your Python script to take command line inputs:
-```
+```python
 import sys
 num_boot =  str(sys.argv[1])
 ```
 This would allow you to create a joblist (joblist.txt, see above) to submit to Niagara where each line can take command-line inputs. For instance, if your joblist.txt went as follows:
-```
+```bash
 python PLS_script.py 5
 python PLS_script.py 1000
 python PLS_script.py 5000
 python PLS_script.py 10000
 ```
 This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash:
-```
+```python
 output_dir = f"/path/to/directory/where/you/save/PLS/outputs_{num_boot} 
-NOT: output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
+# NOT: output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
 ```
 
 # 2. PREPARING THE INPUTS
@@ -120,7 +120,7 @@ Neither the column or the row names in either matrix need to be labeled.
 ## Handling NaN and Inf values.
 Every value in the matrix should be numerical: INF and NaN values cannot be handled. \
 The recommended way to handle NaN values is via imputation by using singular value decomposition (SVD), described [here](https://github.com/CoBrALab/documentation/wiki/How-to-impute-missing-data-a-data-matrix-using-SVD). One issue that arises here is that the SVDmiss function is written in R. If you are looking for a challenge, you can take a look at the source code [here](https://rdrr.io/cran/SpatioTemporal/src/R/temporal_SVD_incomplete_data.R) and translate it to Python. If you are short on time, you can do something less elegant but just as effective, on the CIC computers:
-```
+```python
 Y_zscore = (Y-Y.mean())/Y.std() # z-score your dataframe
 Y_zscore.to_csv("Y_zScored_with_nas.csv") # save to .csv
 # load the right packages by interacting directly with your shell:
@@ -132,7 +132,7 @@ Y_zscore.to_csv("Y_zScored_with_nas.csv") # save to .csv
 ```
 
 An alternative would be to drop your columns with two many NaN values (up to you to determine a “threshold” above which you discard a whole column), in dataframe Y:
-```
+```python
 remove_cols=[]
 for i in range(len(Y.columns)):
      if (Y.iloc[:,i].isnull().sum() > threshold):
@@ -140,31 +140,31 @@ for i in range(len(Y.columns)):
      Y = Y.drop(columns=remove_cols)
 ```
 The laziest method would just be to replace your NaN values with the median value of the column they are:
-```
+```python
 for col in Y.columns:
      Y[col].fillna(Y[col].median(), inplace = True)
 ```
 Here is an example of how you can replace all of your positive and negative inf values with NaN, before handling the NaN values as shown above:
-```
+```python
 Y = Y.replace([np.inf, -np.inf], np.nan)
 ```
 Read [this](http://dirtydata.science/python/gen_notes/01_missing_values.html#the-fully-observed-data-a-toy-regression-problem) to learn more on how to handle missing values.
 
 ## Data types.
 Be careful with strings representing numbers, they must be converted either into an int or a float. Here are a couple examples of how to do that in the Y data frame:
-```
+```python
 Y = Y.replace('0',0)
 Y = Y.replace(True,1)
 ```
 Here is how to make sure all of your data is numerical:
-```
+```python
 for col in Y.columns:
 Y[col] = Y[col].astype(float)
 ```
 
 ## Variance of your data.
 Note that for pyls to run, there needs to be a minimum amount of variance within the values of a variable. You can also remove your columns with 0 or very little standard deviation (up to you to set a threshold):
-```
+```python
 Y = Y.loc[:, Y.std() > threshold]
 ```
 
@@ -181,7 +181,7 @@ In order to run PLS, the following script should be executed from within the pyl
 * Loading the object: https://pyls.readthedocs.io/en/latest/generated/pyls.load_results.html#pyls.load_results
 
 ## For PLSC:
-```
+```python
 from pyls import behavioral_pls
 import numpy as np
 import os
@@ -195,7 +195,7 @@ output_dir = “/path/to/directory/where/you/save/PLS/outputs”
 os.makedirs(output_dir, exist_ok = True)
 
 # Run plsc
-bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, n_proc = number_of_desired_processors)
+bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, seed = 123, n_proc = number_of_desired_processors)
 # n_proc can be set to ‘max’ on niagara
 
 np.savetxt(f'{output_dir}/x_weights.csv', bpls['x_weights'], delimiter=',') # p x m
@@ -244,7 +244,7 @@ f.close()
 ```
 
 ## For PLSR:
-```
+```python
 from pyls import pls_regression
 import numpy as np
 import os
@@ -369,7 +369,7 @@ One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out
 There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. Feel free to share figures of your own visualizations in section 6.7. 
 
 ## 6.1 Reading PYLS output dfs 
-```
+```python
 import pandas as pd
 import numpy as np
 input_dir=/path/to/PLS/outputs # directory in which your PLS outputs have been saved
@@ -401,11 +401,11 @@ y_loadings= pd.read_csv(f"{input_dir}/y_loadings.csv", header=None)
 print("y_loadings shape: ",y_loadings.shape)
 ```
 Select the p-value threshold above which you do not keep a LV:
-```
+```python
 pval=0.05
 ```
 Create the directory in which you will store all of the analysis outputs:
-```
+```python
 import os
 os.mkdir(f'{output_dir}')
 ```
@@ -424,7 +424,7 @@ This will make the downstream visualization of the BSR on 3D brain surfaces **a 
   - rows 39000 to 41999 (inclusively) of the bootres_x_weights_normed matrix are part of the left globus pallidus; 
   - rows 42000 to 44999 (inclusively) of the bootres_x_weights_normed matrix are part of the right globus pallidus.
 
-```
+```python
 os.mkdir(f'{output_dir}/brain_loadings/')
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):
@@ -452,7 +452,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 ```
 
 ## 6.3 Visualizing behavioural variable loadings onto significant LVs
-```
+```python
 import math
 import matplotlib.pyplot as plt
 os.mkdir(f"{output_dir}/behavioural_loadings/")
@@ -501,7 +501,7 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
 ```
 
 ## 6.4 p-value by % covariance explained
-```
+```python
 fig, ax1 = plt.subplots()
 LV = list(range(1,df.shape[1]+1))
 
@@ -528,7 +528,7 @@ fig.savefig(f"{output_dir}/pval_by_covexp_per_LV.png",bbox_inches = "tight", dpi
 ```
 
 ## 6.5 Relationship between subject scores and sex
-```
+```python
 import statsmodels.api as sm # import statsmodels 
 import pandas as pd
 X = df["Sex"] # or however else the sex variable is called in your df
@@ -536,7 +536,7 @@ X = sm.add_constant(X)
 os.mkdir(f"{output_dir}/lm_X_sex")
 ```
 Brain scores:
-```
+```python
 f=open(f'{output_dir}/lm_X_sex/pearson_r_brain.txt','w')
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):
@@ -553,7 +553,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 Behaviour scores:
-```
+```python
 f=open(f'{output_dir}/lm_X_sex/pearson_r_behav.txt','w')
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):
@@ -571,7 +571,7 @@ f.close()
 ```
 
 ## 6.6 Relationship between subject scores and age
-```
+```python
 X = df["age"] # or however else the age variable is called in your df
 os.mkdir(f"{output_dir}/lm_X_age")
 ```
@@ -593,7 +593,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 Behaviour scores:
-```
+```python
 f=open(f'{output_dir}/lm_X_age/pearson_r_behav.txt','w')
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):
@@ -612,7 +612,7 @@ f.close()
 
 ## 6.7 Brainstorming PLS visualization ideas
 ### Visualization idea no. 1
-The following figure illustrates the first significant LV of a brain-behaviour PLS correlation analysis of chronically stress and control male mice. A) Behaviour weight for each behavioural variable included in the analysis. Size of the bar is estimated through singular value decomposition, confidence intervals are calculated by bootstrapping. Variables whose lines that cross the zero line should not be considered to significantly weight onto the LV. B) Covariance explained (left Y axis) and permutation p-values (right Y axis) for all 14 LVs in the analysis (For LV1: 45.8% covariance explained, p=.002). C) Individual mouse brain and behaviour score, color coded by group with a trend line per group. D) Brain loaded bootstrapping ratios of deformation patterns overlaid on population average, warm colors (yellow-orange) indicate larger volume whereas cool colors (blue) indicate smaller volumes. 
+The following figure illustrates the first significant LV of a brain-behaviour PLS correlation analysis of chronically stress and control male mice. A) Behaviour weight for each behavioural variable included in the analysis. Size of the bar is estimated through singular value decomposition, confidence intervals are calculated by bootstrapping. Variables whose lines that cross the zero line should not be considered to significantly weight onto the LV. B) Covariance explained (left Y axis) and permutation p-values (right Y axis) for all 14 LVs in the analysis (For LV1: 45.8% covariance explained, p=.002). C) Individual mouse brain and behaviour score, color coded by group with a trend line per group. D) Brain loaded bootstrapping ratios of deformation patterns overlaid on population average, warm colors (yellow-orange) indicate larger volume whereas cool colors (blue) indicate smaller volumes.  
 ![pls_male2](https://user-images.githubusercontent.com/65029012/117505479-15a13e80-af52-11eb-8b71-059644addddc.png)
 
 ### Creative implementation of PLSC: Figure 1 from Hansen et al. 2020
