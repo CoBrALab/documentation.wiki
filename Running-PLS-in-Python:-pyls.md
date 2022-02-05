@@ -44,7 +44,7 @@ git clone https://github.com/rmarkello/pyls.git
 cd pyls
 python setup.py install
 ```
-Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing (which will speed up permutation testing and any resampling operations). In the same directory where you installed pyls, run `pip install joblib` to install this package.
+Note: if you are using Python 3.6.8 (provided by the intelpython3/2019u4 module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing. This will speed up permutation testing and any resampling operations, and is especially important if you plan to run split-half resampling. In the same directory where you installed pyls, run `pip install joblib` to install this package.
 
 **8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
 ```
@@ -172,7 +172,7 @@ Y = Y.loc[:, Y.std() > threshold]
 Make sure that your final X and Y matrices that you will be using for your PLS are numpy arrays (as opposed to pandas dataframes). Although the `pyls` should be able to accept both numpy arrays and panda data frames, numpy arrays are a lot less computationally demanding and this may save you a lot of processing time.
 
 ## Bootstrap resampling (n_boot) and permutation testing (n_perm)
-The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 times to compute the BSR, and it gets permuted 5000 times to compute a p-value). When testing your script to see whether or not it works, it is advised to set n_boot=1 and n_perm=1 so that it runs faster and you make sure nothing is crashing. Then, we recommend either using n_boot=5000 and n_perm=5000 or n_boot=100000 and n_perm=10000.
+The default setting for both is 5000 (i.e. your data gets bootstrapped 5000 times to compute the BSR, and it gets permuted 5000 times to compute a p-value). When testing your script to see whether or not it works, it is advised to set n_boot=1 and n_perm=1 so that it runs faster and you make sure nothing is crashing. Then, we recommend either using n_boot=5000 and n_perm=5000 or n_boot=10000 and n_perm=10000.
 
 # 3. RUNNING PYLS
 
@@ -196,7 +196,8 @@ os.makedirs(output_dir, exist_ok = True)
 
 # Run plsc
 bpls = behavioral_pls(X,Y, n_perm = desired_number_of_permutations, n_boot = desired_number_of_bootstrap_resamplings, seed = 123, n_proc = number_of_desired_processors)
-# n_proc can be set to ‘max’ on niagara
+# n_proc can be set to ‘max’ on niagara (make sure that joblib is installed)
+# setting the seed is optional, but highly recommended to ensure your results are reproducible (since the permutation testing and bootstrap resampling are random, your p-values and CIs may be slightly different if you need to rerun the analysis)
 
 np.savetxt(f'{output_dir}/x_weights.csv', bpls['x_weights'], delimiter=',') # p x m
 np.savetxt(f'{output_dir}/y_weights.csv', bpls['y_weights'], delimiter=',') # m x m
@@ -242,6 +243,21 @@ f.write(f"Verbose: {bpls['inputs']['verbose']}\n") # True
 f.close()
 
 ```
+
+### Split-half resampling
+You can optionally implement split-half resampling during the permutation testing to assess the **reliability** of each observed latent variable (or, more specifically, the reliability of the *associations* captured by each LV). This is useful if you are interested in answering the question: would the same behavioural pattern still link with a similar brain pattern if a different [sub]set of subjects were chosen? See [Kovacevic et al., 2013](https://www.researchgate.net/publication/281402921_Revisiting_PLS_Resampling_Comparing_Significance_Versus_Reliability_Across_Range_of_Simulations) for more information on this method.
+
+To turn on split-half resampling, add the parameter `n_split = 200` (or other desired number of resamples) to your `behavioral_pls()` command. To save the results, add the following lines to your PLS script:
+
+```python
+os.makedirs(f'{out_dir}/splitres/', exist_ok=True)
+np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr.csv', np.column_stack((bpls['splitres']['ucorr'], bpls['splitres']['vcorr'])), delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr_pvals.csv', np.column_stack((bpls['splitres']['ucorr_pvals'], bpls['splitres']['vcorr_pvals'])), delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_ucorr_lo-uplim.csv', np.column_stack((bpls['splitres']['ucorr_lolim'], bpls['splitres']['ucorr_uplim'])),delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_vcorr_lo-uplim.csv', np.column_stack((bpls['splitres']['vcorr_lolim'], bpls['splitres']['vcorr_uplim'])),delimiter=',')
+```
+Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, you may need to request `-w=10:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 2:00:00` when using the default PLS parameters.
+
 
 ## For PLSR:
 ```python
