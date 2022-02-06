@@ -245,8 +245,8 @@ f.close()
 ```
 
 ### Split-half resampling
-You can optionally implement split-half resampling during the permutation testing to assess the **reliability** of each observed latent variable (or, more specifically, the reliability of the *associations* captured by each LV). This is useful if you are interested in answering the question: would the same behavioural pattern still link with a similar brain pattern if a different [sub]set of subjects were chosen? See [Kovacevic et al., 2013](https://www.researchgate.net/publication/281402921_Revisiting_PLS_Resampling_Comparing_Significance_Versus_Reliability_Across_Range_of_Simulations) for more information on this method.
-
+You can optionally implement split-half resampling during the permutation testing to assess the **reliability** of each observed latent variable (or, more specifically, the reliability of the *associations* captured by each LV). This is useful if you are interested in answering the question: would the same behavioural pattern still link with a similar brain pattern if a different [sub]set of subjects were chosen? Below is a diagram of how the split-half resampling works, from [Kovacevic et al., 2013](https://www.researchgate.net/publication/281402921_Revisiting_PLS_Resampling_Comparing_Significance_Versus_Reliability_Across_Range_of_Simulations) (see this paper for more information on the method).  
+![image](https://user-images.githubusercontent.com/65699389/152700432-b58b8745-44db-4789-bf0b-8bed10afb9d7.png)  
 To turn on split-half resampling, add the parameter `n_split = 200` (or other desired number of resamples) to your `behavioral_pls()` command. To save the results, add the following lines to your PLS script:
 
 ```python
@@ -256,8 +256,12 @@ np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr_pvals.csv', np.column_stack((bp
 np.savetxt(f'{out_dir}/splitres/splitres_ucorr_lo-uplim.csv', np.column_stack((bpls['splitres']['ucorr_lolim'], bpls['splitres']['ucorr_uplim'])),delimiter=',')
 np.savetxt(f'{out_dir}/splitres/splitres_vcorr_lo-uplim.csv', np.column_stack((bpls['splitres']['vcorr_lolim'], bpls['splitres']['vcorr_uplim'])),delimiter=',')
 ```
-Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, you may need to request `-w=10:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 2:00:00` when using the default PLS parameters.
+Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, you may need to request `-w 10:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 2:00:00` when using the default PLS parameters.
 
+More details about each split-half resampling result in the `bpls['splitres']` dictionary can be found in the [corresponding pyls wiki page](https://pyls.readthedocs.io/en/latest/generated/pyls.structures.PLSSplitHalfResults.html).  
+To determine if an LV is reliable, you can use either of the following output criteria:
+* `splitres_u-vcorr_pvals.csv` (L latent variables x 2): the p values of the split-half correlations of **both** the left (p<sub>UCorr</sub>, first col) and right (p<sub>Vcorr</sub>, second col) singular vectors are < 0.05
+* `splitres_ucorr_lo-uplim.csv` & `splitres_vcorr_lo-uplim.csv` (L x 2 in each .csv): the lower (first col) and upper (second col) limits of the confidence interval for the correlation between split halves does not include 0, for **both** Ucorr and Vcorr
 
 ## For PLSR:
 ```python
