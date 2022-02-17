@@ -14,3 +14,4 @@ This wiki's purpose is to provide documentation about the use of software at the
 | [DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion) | [Finding an optimal mixed effects model](https://github.com/CobraLab/documentation/wiki/Finding-an-optimal-mixed-effects-model) |
 | [Mouse Scan Preprocessing](https://github.com/CobraLab/documentation/wiki/Mouse-Scan-Preprocessing) | |
 | [Two level model building](https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py) | |
+| [Two level model building on Niagara](https://github.com/CoBrALab/documentation/wiki/Running-twolevel_ants_dbm-on-Niagara)| |
