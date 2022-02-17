@@ -263,7 +263,7 @@ np.savetxt(f'{out_dir}/splitres/splitres_vcorr_lo-uplim.csv', np.column_stack((b
 ```
 Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, you may need to request `-w 10:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 2:00:00` when using the default PLS parameters.
 
-More details about each split-half resampling result in the `bpls['splitres']` dictionary can be found in the [corresponding pyls wiki page](https://pyls.readthedocs.io/en/latest/generated/pyls.structures.PLSSplitHalfResults.html).  
+More details about each split-half resampling result in the `bpls['splitres']` dictionary can be found in the [corresponding pyls documentation page](https://pyls.readthedocs.io/en/latest/generated/pyls.structures.PLSSplitHalfResults.html).  
 To determine if an LV is reliable, you can use either of the following output criteria:
 * `splitres_u-vcorr_pvals.csv` (L latent variables x 2): the p values of the split-half correlations of **both** the left (p<sub>UCorr</sub>, first col) and right (p<sub>Vcorr</sub>, second col) singular vectors are < 0.05
 * `splitres_ucorr_lo-uplim.csv` & `splitres_vcorr_lo-uplim.csv` (L x 2 in each .csv): the lower (first col) and upper (second col) limits of the confidence interval for the correlation between split halves does not include 0, for **both** Ucorr and Vcorr
