@@ -263,7 +263,7 @@ Of note, as above, 'run_simPressShaped_siemens_fast.m' (a .m file made by alteri
 # Making a basis set using LCModel
 Important note for first-time users!
 The first time you want to use LCModel you must copy the directory from another one, for example: 
-```rsync -avz /home/cic/cuplan/.lcmodel [YOUR HOME DIRECTORY]
+```rsync -avz /home/cic/cuplan/.lcmodel [YOUR HOME DIRECTORY]```
 
 By now, you have simulated all of your metabolites, which exist as .RAW files in your working directory. Now it is time to turn them into a basis set to be used for analysis. For this, you can use LCModel's makebasis function. At the CIC, to utilize LCModel, you need access from Dr. Near and to be on ciccs10.  
 
