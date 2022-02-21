@@ -1,4 +1,4 @@
-# Mouse Scan Preprocessing
+# Mouse Scan Preprocessing PV5
 
 ## Assumptions
 You have minc files from scans acquired here at the CIC, and have already generated them from DICOM format output by the Bruker computer collected under PV5. For conversion to minc, please see [Mouse DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion)
@@ -24,3 +24,9 @@ This one script/new tool does the following in one step:
 - denoising
 - quick registration to an atlas to get a mask (may be used later in our pipelines when we figure out how to do that)  
 - bias field calculation and correction (corrects intensity difference due to magnetic field inhomogeneities)
+
+# Mouse Scan Preprocessing PV6
+
+Preprocessing for PV6 depends upon how you did your conversion, the same modules apply.
+
+For DICOM to MINC, use `mouse-preprocessing-v5_pv6_dicom.sh`, for Bruker to NIFTI to MINC via brkraw, use `mouse-preprocessing-v5_pv6_brkraw_nifti.sh`
