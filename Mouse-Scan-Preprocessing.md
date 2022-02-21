@@ -3,10 +3,10 @@
 ## Assumptions
 You have minc files from scans acquired here at the CIC, and have already generated them from DICOM format output by the Bruker computer. For conversion to minc, please see [Mouse DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion)
 
-## `mouse-preprocessing-v4.sh`
+## `mouse-preprocessing-v5.sh`
 Having the modules `minc-toolkit`, `ANTs` , `qbatch` and `minc-toolkit-extras` loaded is required to start.
 
-`mouse-preprocessing-v4.sh <filename to preprocess> <filename to save preprocessed minc>`
+`mouse-preprocessing-v5.sh <filename to preprocess> <filename to save preprocessed minc>`
 
 To process multiple files, use a for-loop the run script itself over multiple files. For example:
 
