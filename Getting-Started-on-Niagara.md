@@ -8,7 +8,7 @@ You will need to setup SSH keys for Niagara, first see, https://docs.computecana
 
 For more info on directories, modules, and running jobs in Niagara, see https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart. In general, the [SciNet docs](https://docs.scinet.utoronto.ca/) are very extensive, so any question you have regarding the Niagara cluster likely will have an answer there!
 
-## Setup the COBRA lab software modules
+## Setup the CoBrA lab software modules
 
 Niagara has an extensive [library of software](https://docs.computecanada.ca/wiki/Niagara_Quickstart) you should learn how to navigate. The use a piece of software called `environment-modules` to manage it all, and there is a great write up on their wiki on how to use it.
 
