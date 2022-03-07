@@ -88,7 +88,7 @@ If you wish to run CIVET with options different from the default settings, you m
 The recommended default CIVET command for inputs which have been preprocessed by minc-bpipe-library is:
 ```sh
 > CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40 -granular -run <list of IDS to run>
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run <list of IDS to run>
 ```
 
 A quick overview of the options:
@@ -113,11 +113,11 @@ CIVET is smart enough to not redo work, which means you can re-run the CIVET com
 Example:
 ```
 CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40 -granular -run subject1 &&
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run subject1 &&
 CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas DKT -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40 -granular -run subject1 &&
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas DKT -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run subject1 &&
 CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas lobes -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40 -granular -run subject1
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas lobes -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run subject1
 ```
 
 Will run the full CIVET pipeline for the first command, then run it again with a different surface option twice, to generate the extra parcellations. If submitting a job like this these extra parcellations
