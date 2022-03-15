@@ -197,3 +197,8 @@ scatter(brainsc_tp1_LV1_demo(59:end),IHCsc_tp1_LV2_demo(59:end),'b','filled');
 
 refline;
 ```
+## Step 2: Visualizing results
+You can visualize your brain outputs with the niftis you create. As for the results from a mincLM/LMER, you can use:
+```Display secondlevel_template0.nii.gz LV2.nii LV2.nii``` 
+
+The process is described in detail here (https://github.com/CoBrALab/documentation/wiki/Display-mnc-files-from-the-terminal). Set the lower threshold for your "hot"/red/positive bar to 3 and the max threshold for your "cold"/blue/negative bar to -3.
