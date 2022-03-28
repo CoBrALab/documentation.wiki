@@ -135,7 +135,7 @@ For Niagara, CIVET does not integrate into the scheduler, so we need to generate
 ```
 > for file in input/*t1.mnc; do
 echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run $(basename $file _t1.mnc)
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -interp sinc -template 0.50 -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run $(basename $file _t1.mnc)
 done > joblist
 ```
 
@@ -172,7 +172,7 @@ In these cases, CIVET can be rerun by removing ``` “-interp sinc -template 0.5
 ```shell
 > for file in input/*t1.mnc; do
 echo CIVET_Processing_Pipeline -sourcedir input -targetdir output -lsq12 -mean-curvature \
-  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -thickness tlaplace 0:30 -area-fwhm 0:40 -volume-fwhm 0:40 -granular -run $(basename $file _t1.mnc)
+  -mask-hippocampus -resample-surfaces -N3-distance 0 -correct-pve -surface-atlas AAL -thickness tlaplace 30:0 -area-fwhm 40:0 -volume-fwhm 40:0 -granular -run $(basename $file _t1.mnc)
 
 ```
 
