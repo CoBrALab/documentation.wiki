@@ -29,7 +29,7 @@ library(lmerTest)
 
 #Load data and such here ##
 
-# Here gmvolume could also be a voxel value generated from mincGetVoxel or mincGetWorldVoxel from DBM data
+# Here gmvolume could by ananatomy volume from MAGET, a voxel value generated from mincGetVoxel or mincGetWorldVoxel from DBM data
 # Or a vertex value from vertexTable
 gmvolume_model = lmer(gmvolume ~ poly(age, 2) + sex + brainvolume + (1|DICOM_field_strength) + (1|subject), data = data)
 fitdata_gmvolume = as.data.frame(Effect(c("sex", "age"),gmvolume_model, xlevels=list(age=seq(6,53,1))))
