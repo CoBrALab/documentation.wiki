@@ -48,7 +48,7 @@ While this example is done for a lmer call, the lm method is exactly the same.
 ![gm-age-sex](https://user-images.githubusercontent.com/3001850/86493360-4071a380-bd3f-11ea-8667-da98a06fdfc0.png)
 
 
-# THIS CODE IS DEPRECIATED AND NOT VALIDATED
+# THE CODE BELOW IS DEPRECIATED AND NOT VALIDATED
 
 Plotting a voxel's trajectory after running mincLMER
 If you want to use the effects package to plot the trajectory of the model in one specific voxel, this is what you need to do:
