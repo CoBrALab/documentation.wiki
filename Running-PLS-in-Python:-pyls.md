@@ -556,7 +556,7 @@ ax1.set_title("p-value and covariance explained by each latent variable")
 fig.savefig(f"{output_dir}/pval_by_covexp_per_LV.png",bbox_inches = "tight", dpi=1000)
 ```
 split-half resampling p-values
-```
+```python
 import math
 import matplotlib.pyplot as plt
 
