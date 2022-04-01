@@ -182,7 +182,12 @@ After nmf for each split is complete, you can calculate the similarity of the ou
 
 ```python vertex/compute_stability_corr.py --n_folds 10 --stability_results_dir $stabilityresultsfolder --k 5```
  
-The script is set up to operate on different granularities individually - i.e. compute stability at k=2 only or k=4 only, etc, and so needs to be run once for each of the granularities of interest. Thus, run the above once for every granularity, varying the number specified to `--k`
+The script is set up to operate on different granularities individually - i.e. compute stability at k=2 only or k=4 only, etc, and so needs to be run once for each of the granularities of interest. Thus, run the above once for every granularity, varying the number specified to `--k`:  
+```shell
+> for k in $(seq 2 2 20); do echo python vertex/compute_stability_corr.py --n_folds 10 --stability_results_dir $stabilityresultsfolder --k $k; done > joblist_compute_stability 
+> qbatch -w 2:00:00 -c 1 -j 1 joblist_compute_stability 
+# these qbatch options tell scheduler to run 1 command per job; -j 1 helps with Python parallelizing matrix operations involved in script
+```
 This should output 1 csv file for each granularity, in a folder named `stability_correlations`. After the above jobs run, combine all these outputs to one csv file:
 
 ```shell
