@@ -44,7 +44,7 @@ git clone https://github.com/rmarkello/pyls.git
 cd pyls
 python setup.py install
 ```
-Note: if you are using Python 3.6.8 (provided by the `intelpython3/2019u4` module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing. This will speed up permutation testing and any resampling operations, and is especially important if you plan to run [split-half resampling](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling). 
+**NOTE:** if you are using Python 3.6.8 (provided by the `intelpython3/2019u4` module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing. This will speed up permutation testing and any resampling operations, and is especially important if you plan to run [split-half resampling](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling). 
 ```bash
 cd ~/.virtualenvs/PLS_venv/lib/python3.6/site-packages/
 pip install joblib
@@ -261,12 +261,11 @@ np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr_pvals.csv', np.column_stack((bp
 np.savetxt(f'{out_dir}/splitres/splitres_ucorr_lo-uplim.csv', np.column_stack((bpls['splitres']['ucorr_lolim'], bpls['splitres']['ucorr_uplim'])),delimiter=',')
 np.savetxt(f'{out_dir}/splitres/splitres_vcorr_lo-uplim.csv', np.column_stack((bpls['splitres']['vcorr_lolim'], bpls['splitres']['vcorr_uplim'])),delimiter=',')
 ```
-Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, you may need to request `-w 10:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 2:00:00` when using the default PLS parameters.
+Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, and you have specified 200 split-halves, you may need to request `-w 15:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 00:15:00` when split-half resampling is turned off (assuming the `joblib` Python package is available in your environment).
 
 More details about each split-half resampling result in the `bpls['splitres']` dictionary can be found in the [corresponding pyls documentation page](https://pyls.readthedocs.io/en/latest/generated/pyls.structures.PLSSplitHalfResults.html).  
-To determine if an LV is reliable, you can use either of the following output criteria:
+To determine if an LV is reliable, you can use the following output criteria:
 * `splitres_u-vcorr_pvals.csv` (L latent variables x 2): the p values of the split-half correlations of **both** the left (p<sub>UCorr</sub>, first col) and right (p<sub>Vcorr</sub>, second col) singular vectors are < 0.05
-* `splitres_ucorr_lo-uplim.csv` & `splitres_vcorr_lo-uplim.csv` (L x 2 in each .csv): the lower (first col) and upper (second col) limits of the confidence interval for the correlation between split halves does not include 0, for **both** Ucorr and Vcorr
 
 ## For PLSR:
 ```python
@@ -644,7 +643,7 @@ X = df["age"] # or however else the age variable is called in your df
 os.mkdir(f"{output_dir}/lm_X_age")
 ```
 Brain scores:
-```
+```python
 f=open(f'{output_dir}/lm_X_age/pearson_r_brain.txt','w')
 for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
     if (permres_pvals.loc[i][0] <= pval):
