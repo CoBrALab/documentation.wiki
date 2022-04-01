@@ -394,6 +394,7 @@ One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out
 There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. Feel free to share figures of your own visualizations in section 6.7. 
 
 ## 6.1 Reading PYLS output dfs 
+Comment last two lines if not using split-half resampling
 ```python
 import pandas as pd
 import numpy as np
@@ -424,6 +425,8 @@ x_weights= pd.read_csv(f"{input_dir}/x_weights.csv", header=None)
 print("x_weights shape: ",x_weights.shape)
 y_loadings= pd.read_csv(f"{input_dir}/y_loadings.csv", header=None)
 print("y_loadings shape: ",y_loadings.shape)
+splitres_u_vcorr_pvals = pd.read_csv(f"{results_dir}splitres/splitres_u-vcorr_pvals.csv", header=None)
+print("splitres_u_vcorr_pvals shape: ",splitres_u_vcorr_pvals.shape)
 ```
 Select the p-value threshold above which you do not keep a LV:
 ```python
@@ -525,7 +528,8 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
         plt.show()
 ```
 
-## 6.4 p-value by % covariance explained
+## 6.4 p-value by % covariance explained and split-half resampling p-values results
+p-value by % covariance explained
 ```python
 fig, ax1 = plt.subplots()
 LV = list(range(1,df.shape[1]+1))
@@ -550,6 +554,45 @@ fig.tight_layout()  # otherwise the right y-label is slightly clipped
 ax1.set_title("p-value and covariance explained by each latent variable")
 
 fig.savefig(f"{output_dir}/pval_by_covexp_per_LV.png",bbox_inches = "tight", dpi=1000)
+```
+split-half resampling p-values
+```
+import math
+import matplotlib.pyplot as plt
+
+# P-values and covariance explained by each latent variable
+fig, ax1 = plt.subplots()
+LV = list(range(1,df.shape[1]+1))
+
+LV_sp1=list()
+LV_sp2=list()
+LV_sp1[:] = [i-0.1 for i in LV]
+LV_sp2[:] = [i+0.1 for i in LV]
+
+color = 'tab:red'
+ax1.set_xlabel('latent variable')
+
+ax1.set_ylabel('P Ucorr', color=color)
+ax1.scatter(LV_sp1, np.minimum(splitres_u_vcorr_pvals[0], 0.199), color=color)
+ax1.tick_params(axis='y', labelcolor=color)
+ax1.tick_params()
+ax1.set_ylim([0, 0.20])
+
+ax2 = ax1.twinx()  # instantiate a second axes that shares the same x-axis
+
+color = 'tab:blue'
+ax2.set_ylabel('P Vcorr', color=color)  # we already handled the x-label with ax1
+ax2.scatter(LV_sp2, np.minimum(splitres_u_vcorr_pvals[1], 0.199), color=color)
+ax2.tick_params(axis='y', labelcolor=color)
+ax2.set_ylim([0, 0.20])
+
+plt.axhline(y=0.05, color="tab:blue")
+
+fig.tight_layout()  # otherwise the right y-label is slightly clipped
+
+ax1.set_title("Split-half resampling p-values")
+
+fig.savefig(f"{output_dir}/splitres_u_vcorr_pvals.png",bbox_inches = "tight", dpi=1000)
 ```
 
 ## 6.5 Relationship between subject scores and sex
