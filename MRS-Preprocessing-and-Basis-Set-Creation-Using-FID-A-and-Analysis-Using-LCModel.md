@@ -329,5 +329,31 @@ located at: /data/chamal/projects/lani/MIA_lani/mrs/preprocessing/mrs_preprocess
 
 For my mouse data and for other rodent data collected at the CIC, it turns out processing may not always benefit the spectra. This is in part because they (compared to human data) can be so noisy that in attempting to align averages, the algorithm ends up aligning noise instead. To test if this is the case, Jamie has written a script that outputs both the processed and unprocessed spectra, then computes the Peak height/FWHM for both spectra, where a higher ratio indicates a better scan. Whichever scan has the higher ratio is written out to LCModel format to be analyzed. The script can be found here: /data/chamal/projects/lani/MIA_lani/mrs/preprocessing/run_pressproc_brukAuto_threshold.m
 
+After you have completed preprocessing, as described above, you will create a basis-set to quantify the data with LCModel. 
+module load matlab/R2014a #I think our license expires with newer versions of matlab
 
-(WORK IN PROGRESS, LANI TO UPDATE 20210305)
+## Making a basis set
+1. Edit /data/chamal/projects/lani/rotation_3/FID-A-master/exampleRunScripts/run_simExampleBasisSet.m to fit your data (in your FID-A-master folder)
+    Change ref = ‘n’ to ref = ‘y’ in run_simExampleBasisSet.m to add a reference peak at 0ppm.
+2. Mine is saved in /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/run_simExampleBasisSet_8_5.m
+3. Before running this file, make sure you have run addpath(genpath('[YOUR_FID_A_DIRECTORY]'); along with the path to your script.
+ Also, make sure you are in the directory where you want the .RAW files to be produced!
+4. My .RAWs are in /data/chamal/projects/lani/MIA_lani/mrs/preprocessing/basis_set_RAWs as well as on ciccs10: ~/.lcmodel/basis-sets/matlabBasis/lc_press_7t_te8p5_300mhz_basis/
+5. Edited /data/chamal/projects/eric/erics_mrs_scripts/makebasis.in and saved it: .lcmodel/basis-sets/matlabBasis/lc_press_7t_te8p5_300mhz_basis/lc_makebasis8p5.in
+6. Make sure you are logged in to ciccs10 for this part
+7. While running lc_makebasis8p5.in, I encountered an error `SEGMENTATION FAULT` even on ciccs10. Gabe reinstalled LCModel to fix the error (it needed to updated since over 2021, the software was abandoned. 
+8. Because Gabe reinstalled LCModel and saved the previous installation as .lcmodel.bak, I needed to copy files from the old installation:
+mkdir .lcmodel/basis-sets
+mkdir .lcmodel/basis-sets/matlabBasis
+rsync -avz ~/.lcmodel.bak/basis-sets/matlabBasis/lc* /.lcmodel/basis-sets/matlabBasis/
+Running the makebasis.in produced the following error:
+At line 277 of file makebasis.f (unit = 1, file = '.lcmodel/basis-sets/matlabBasis/lc_press_7t_te8p5_300mhz_basis/Ala.RAW')
+Fortran runtime error: Cannot match namelist object name ala
+I found the source of the error. As of 20220221, in the .RAW files produced by FID-A, the $NMID ID and the $FMTDAT are NOT
+in quotations, but the ~/.lcmodel/test/raw/*.RAW files have quotations. I went back through and changed my .RAW files.
+
+# Run LCModel
+1. After creating the basis set, run LCModel
+2. Prepare a run script like the example in: /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/RunLCM_mia.sh If you are running the new installation and there is a fatal error resulting from the licensing. Run the following command: touch  $HOME/.lcmodel/license
+Then, edit jn_runlcm_7Tpress_8_5ms.sh to include key = 210387309
+# After running LCModel, compile all of the CSVs produced with a script like this: /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/compileCSV_mia.sh
