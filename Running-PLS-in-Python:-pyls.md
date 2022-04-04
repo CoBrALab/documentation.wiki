@@ -424,7 +424,7 @@ x_weights= pd.read_csv(f"{input_dir}/x_weights.csv", header=None)
 print("x_weights shape: ",x_weights.shape)
 y_loadings= pd.read_csv(f"{input_dir}/y_loadings.csv", header=None)
 print("y_loadings shape: ",y_loadings.shape)
-splitres_u_vcorr_pvals = pd.read_csv(f"{results_dir}splitres/splitres_u-vcorr_pvals.csv", header=None)
+splitres_u_vcorr_pvals = pd.read_csv(f"{input_dir}/splitres/splitres_u-vcorr_pvals.csv", header=None)
 print("splitres_u_vcorr_pvals shape: ",splitres_u_vcorr_pvals.shape)
 ```
 Select the p-value threshold above which you do not keep a LV:
