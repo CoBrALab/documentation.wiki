@@ -27,6 +27,8 @@ This one script/new tool does the following in one step:
 
 # Mouse Scan Preprocessing PV6
 
-Preprocessing for PV6 depends upon how you did your conversion, the same modules apply.
+Preprocessing for PV6 depends upon if you are starting from the raw Bruker data or exported DICOMs. For PV6, DICOM export is not required, and so starting from the Bruker raw data is generally the way to go. The same modules apply.
 
-For DICOM to MINC, use `mouse-preprocessing-v5_pv6_dicom.sh`, for Bruker to NIFTI to MINC via brkraw, use `mouse-preprocessing-v5_pv6_brkraw_nifti.sh`
+For raw Bruker data, first convert to NIFTI using Brkraw ([documentation](https://github.com/CoBrALab/documentation/wiki/bruker2nifti-conversion) on setting up a Brkraw environment and performing conversion). Then, use the NIFTIs as input for running the script `mouse-preprocessing-v5_pv6_brkraw_nifti.sh`. It will output MINC files.
+
+For DICOMs, use `mouse-preprocessing-v5_pv6_dicom.sh`. It should take DICOMS as input and output MINC files. Note, this is seldom used if at all because DICOM export is not required for PV6. This has not been real-world tested in the lab yet.
