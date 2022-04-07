@@ -37,5 +37,18 @@ On the **source remote**, run:
 ```shell
 rsync -avz [-e '<specific ssh port, if required>'] /path/to/files/to/transfer username@destinationhostname.com:/path/to/save/files
 ```
-
 Note that if you are moving >10 GB of data, you should use the Niagara datamover nodes rather than the login nodes. See this [SciNet docs page](https://docs.scinet.utoronto.ca/index.php/Data_Management#Using_rsync.2Fscp) for more information.
+
+### Data on Niagara, commands locally
+Instead of copying files down from Niagara, you can view and even manipulate them from the CIC terminal with the following command.
+Create a directory that you want to mount (e.g. for DBM outputs)
+
+```shell
+mkdir /data/chamal/projects/lani/neonate/dbm_outputs
+sshfs lanicupo@niagara.computecanada.ca:/home/m/mchakrav/lanicupo/scratch/20220328_neonate_dbm/output /data/chamal/projects/lani/neonate/dbm_outputs
+```
+The command always takes the form:
+```shell
+sshfs user@remote:/remote/path /local/target/path
+```
+Then, you can use commands as usual (Display, mv, register, etc) but the data (and any created files) stay on Niagara. Don't forget that Niagara periodically empties your folders, though!
