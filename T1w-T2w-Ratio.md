@@ -84,7 +84,7 @@ If needed, reate a new ratio images that contains only the T1w/T2w values (after
 Need to have the following module loaded: `module load FSL`
 1. Invert labels -- will get label 0 only for the striatum (for example)
 
-     `fslmaths labels.ni.igz  -binv inverted-labels.nii.gz`
+     `fslmaths labels.nii.igz  -binv inverted-labels.nii.gz`
 
 2. Create ratio image with corrected t1w/t2w values in region of interest
 
