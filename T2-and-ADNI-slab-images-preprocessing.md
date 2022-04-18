@@ -1,3 +1,6 @@
+# This document too specific, you need to understand what you're doing, not follow it blindly.
+
+
 ## 1) Motion QC
 
 - Same thing than for motion QC T1
