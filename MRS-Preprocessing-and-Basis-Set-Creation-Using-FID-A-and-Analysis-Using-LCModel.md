@@ -356,4 +356,5 @@ in quotations, but the ~/.lcmodel/test/raw/*.RAW files have quotations. I went b
 1. After creating the basis set, run LCModel
 2. Prepare a run script like the example in: /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/RunLCM_mia.sh If you are running the new installation and there is a fatal error resulting from the licensing. Run the following command: touch  $HOME/.lcmodel/license
 Then, edit jn_runlcm_7Tpress_8_5ms.sh to include key = 210387309
-# After running LCModel, compile all of the CSVs produced with a script like this: /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/compileCSV_mia.sh
+
+After running LCModel, compile all of the CSVs produced with a script like this: /data/chamal/projects/lani/MIA_lani/mrs/mrs_scripts/compileCSV_mia.sh
