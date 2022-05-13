@@ -7,10 +7,13 @@
 **the Dorr–Steadman–Ullman atlas:**
   * **Dorr**, A. E., Lerch, J. P., Spring, S., Kabani, N., & Henkelman, R. M. (2008). High resolution three-dimensional brain atlas using an average magnetic resonance image of 40 adult C57Bl/6J mice. Neuroimage, 42(1), 60-69.
   * **Steadman**, P. E., Ellegood, J., Szulc, K. U., Turnbull, D. H., Joyner, A. L., Henkelman, R. M., & Lerch, J. P. (2014). Genetic effects on cerebellar structure across mouse models of autism using a magnetic resonance imaging atlas. Autism research, 7(1), 124-137.
-  * **Ullmann**, J. F., Watson, C., Janke, A. L., Kurniawan, N. D., Paxinos, G., & Reutens, D. C. (2014). An MRI atlas of the mouse basal ganglia. Brain Structure and Function, 219(4), 1343-1353.
+  * **Ullmann**, J. F., Watson, C., Janke, A. L., Kurniawan, N. D., & Reutens, D. C. (2013). A segmentation protocol and MRI atlas of the C57BL/6J mouse neocortex. Neuroimage, 78, 196-203.
   * Richards 2011
   * Qiu 2016
   * Egan 2015
+
+**Allen Institute's CCFv3 template and reference atlas of the adult mouse brain**
+  * Wang, Q., Ding, S. L., Li, Y., Royall, J., Feng, D., Lesnar, P., ... & Ng, L. (2020). The Allen mouse brain common coordinate framework: a 3D reference atlas. Cell, 181(4), 936-953.
 
 ## human
 
