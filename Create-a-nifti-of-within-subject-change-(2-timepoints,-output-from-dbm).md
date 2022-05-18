@@ -4,6 +4,22 @@ For this, I used files on Niagara.
 **Create a script in the directory where you ran the 2level**, for example named within_subject_difference.sh. The files used here are outputs from Gabe's two-level dbm.
 
 Currently, the parts of the script below only relevant for absolute jacobians are commented out. 
+
+Lines to edit to make the script run for you:
+* path to the 2level run on niagara
+* the time point files
+> (note: here the script is using the first two time points, however you can use any two timepoints if you have more than 2)
+> > * time point 1 = ./output/$subject/subject*lsq601Warp.nii.gz
+> > * time point 2 = ./output/$subject/subject*lsq611Warp.nii.gz
+> > * time point 3 = ./output/$subject/subject*lsq621Warp.nii.gz
+> > * _time point n = ./output/$subject/subject*lsq6n1Warp.nii.gz_
+
+
+> > this is useful is you didn't explicitly hard code time point in your mri file name - however this workaround will not work for the section of the code that uses the absolute jacobians - you'll likely need to rename the mri files.
+* if you do change the time points that you will use, you should change everything that has "1_to_2" and "2_to_1" with the appropriate numbers
+
+
+
 ```
 module load cobralab
 
