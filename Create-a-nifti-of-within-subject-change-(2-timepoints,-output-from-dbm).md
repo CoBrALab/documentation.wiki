@@ -1,7 +1,7 @@
 Goal: Create a nifti that represents the difference between two scans (usually different timepoints). One reason you may want to do this if you want to use a multivariate technique such as non-negative matrix factorization to examine variation and don't have a longitudinal approach, but want to capture change between two time points. To create a single image per subject representing this change, the following script warps two images together and creates a single output per subject.  
 
 For this, I used files on Niagara. 
-Create a script, for example named within_subject_difference.sh. The files used here are outputs from Gabe's two-level dbm.
+**Create a script in the directory where you ran the 2level**, for example named within_subject_difference.sh. The files used here are outputs from Gabe's two-level dbm.
 
 Currently, the parts of the script below only relevant for absolute jacobians are commented out. 
 ```
@@ -9,12 +9,12 @@ module load cobralab
 
 for file in /home/m/mchakrav/lanicupo/scratch/dbm_20200807/output/subject*; do subject=$(basename $file);
 
-if [ -s ./output/$subject/subject*mri_2_lsq611Warp.nii.gz ]; then
+if [ -s ./output/$subject/subject*lsq611Warp.nii.gz ]; then
 #First create jacobian between the two timepoints
         #Merge two warps to create one between the timepoints
 	antsApplyTransforms --verbose -d 3 -r ./output/$subject/*_template0.nii.gz \
-	-t ./output/$subject/subject*mri_1_lsq601InverseWarp.nii.gz \
-	-t ./output/$subject/subject*mri_2_lsq611Warp.nii.gz \
+	-t ./output/$subject/subject*lsq601InverseWarp.nii.gz \
+	-t ./output/$subject/subject*lsq611Warp.nii.gz \
 	-o [ warp_2_to_1.nii.gz,1 ] --verbose
 	mv warp_2_to_1.nii.gz ./output/$subject/
 	echo "Moving warp_2_to_1.nii.gz to subject folder"
@@ -31,6 +31,7 @@ if [ -s ./output/$subject/subject*mri_2_lsq611Warp.nii.gz ]; then
         #ImageMath 3 ./output/$subject/affine_jacobian_1_to_2.nii.gz - \
         #./output/jacobians/groupwise/$subject*_mri_2_lsq6_affine.nii.gz \
         #./output/jacobians/groupwise/$subject*_mri_1_lsq6_affine.nii.gz
+
 
         #FOR RELATIVES
         #Get ants transform from deformation field
