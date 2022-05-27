@@ -52,13 +52,15 @@ https://stackoverflow.com/help/minimal-reproducible-example
 
 [Quantitative Methods for Linguistic Data (Good coverage of R modelling, including lmer)](http://people.linguistics.mcgill.ca/~morgan/qmld-book/lmem.html)
 
+[Statistical Methods for Data Science - Elizabeth Purdom](https://epurdom.github.io/Stat131A/book/)
+
 # Linear Algebra
 
 [3Blue1Brown's beautifully visualized Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
 
 # Textbooks
 
-R for Data Science https://r4ds.had.co.nz/index.html
+[R for Data Science ](https://r4ds.had.co.nz/index.html)
 
 # Academic Papers
 
