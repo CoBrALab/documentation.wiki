@@ -58,7 +58,7 @@ https://stackoverflow.com/help/minimal-reproducible-example
 
 # Textbooks
 
-[R for Data analysis] (https://r4ds.had.co.nz/explore-intro.html)
+R for Data analysis https://r4ds.had.co.nz/explore-intro.html
 
 # Academic Papers
 
