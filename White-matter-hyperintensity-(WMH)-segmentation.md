@@ -40,7 +40,7 @@ pip install --upgrade scikit-learn==0.17
 # Download and install pyezminc
 git clone https://github.com/BIC-MNI/pyezminc/
 cd pyezminc
- ~/.virtualenvs/WMH_env/WMH_env/bin/python setup.py install
+ ~/.virtualenvs/WMH_env/bin/python setup.py install
 cd /path/to/your/WMH/segmentation/directory
 
 # Download and install iterativeN3.sh
