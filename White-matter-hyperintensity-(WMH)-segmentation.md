@@ -26,6 +26,8 @@ It is recommended to work in a virtual environment.
 On Niagara, a virtual environment can be created and all dependencies installed/loaded with the following code (specify /path/to/your/WMH/segmentation/directory)
 ```
 # Load python modules
+module load cobralab/2019b
+module unload intelpython3
 module load python/2.7.15
 
 # Create and activate virtual environment
@@ -45,9 +47,6 @@ cd /path/to/your/WMH/segmentation/directory
 
 # Download and install iterativeN3.sh
 git clone https://github.com/CoBrALab/iterativeN3
-
-# Load cobralab module
-module load cobralab
 ```
 To use the ADNI template with the iterativeN3.sh script (which is needed), the iterativeN3.sh needs to be slightly modified. More specifically, comment lines 17 to 21 (KEEP LINE 22), and uncomment lines 11-15, as follows:
 ```
