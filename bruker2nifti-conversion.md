@@ -1,35 +1,14 @@
-# For anatomical data only:
-Install bruker2nifti on conda environment from https://github.com/SebastianoF/bruker2nifti:
-
-1. create a new conda environment: conda create -n bruker2nifti_1.0.4 python=3.7
-2. activate environment: source activate bruker2nifti_1.0.4
-3. install dependencies: conda install setuptools numpy nibabel
-4. install bruker2nifti: pip install bruker2nifti==1.0.4
-
-Recommended bruker2nifti execution: 
-
-```bash
-bruker2nifti -i raw_data/20190807_MCH_MFC_054.UE1 -o raw_nii -qform_code 1 -sform_code 1 -correct_slope -correct_offset -verbose 1
-```
-
-Further corrections on the bruker2nifti outputs are recommended, as the left-right orientation is inverted in the anatomical image, and the XYZ axis of the images may not be consistently representing the same anatomical axes. You can run the following script to re-orient the anatomical image and convert the axes to a consistent RAS orientation, where X=right-left, Y=Anterior-Posterior and Z=Superior-Inferior axes:
-
-```bash
-python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py functional_image.nii.gz anatomical_image.nii.gz output_folder
-```
-
-# For fMRI data: <br/>
-For those of you converting fMRI data (EPIs and anatomical scans), this is the method! For structural, still use the above. 
-Updated 20220204
-
-Best practice as of now is using brkraw. https://brkraw.github.io/ 
+Best practice as of now is using brkraw for both structural and functional scans. https://brkraw.github.io/ 
 
 ### Installation
 Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
 
 Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
 
-For example, create an environment named brkraw with python installed:<br/>
+First, load the anaconda module:<br/>
+`module load anaconda`
+
+Create an environment named brkraw with python installed:<br/>
 ```conda create -n brkraw python=3.7.9```
 
 Activate your environments:<br/>
@@ -72,3 +51,23 @@ Now you can convert your scans using:<br/>
 ```brkraw bids_convert <path to bruker scans> <path to xlsx file> -o <path to directory for converted scans>```
 
 
+
+## For anatomical data only (additional, retired method):
+Install bruker2nifti on conda environment from https://github.com/SebastianoF/bruker2nifti:
+
+1. create a new conda environment: conda create -n bruker2nifti_1.0.4 python=3.7
+2. activate environment: source activate bruker2nifti_1.0.4
+3. install dependencies: conda install setuptools numpy nibabel
+4. install bruker2nifti: pip install bruker2nifti==1.0.4
+
+Recommended bruker2nifti execution: 
+
+```bash
+bruker2nifti -i raw_data/20190807_MCH_MFC_054.UE1 -o raw_nii -qform_code 1 -sform_code 1 -correct_slope -correct_offset -verbose 1
+```
+
+Further corrections on the bruker2nifti outputs are recommended, as the left-right orientation is inverted in the anatomical image, and the XYZ axis of the images may not be consistently representing the same anatomical axes. You can run the following script to re-orient the anatomical image and convert the axes to a consistent RAS orientation, where X=right-left, Y=Anterior-Posterior and Z=Superior-Inferior axes:
+
+```bash
+python /data/chamal/projects/Gabriel_DG/utils_scripts/process_bru2nii_outputs.py functional_image.nii.gz anatomical_image.nii.gz output_folder
+```
