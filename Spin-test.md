@@ -34,6 +34,8 @@ You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the m
 
 ## Preparing the surfaces of interest (ps: skip this step if you are looking at the cortex)
 
+_**NOTE: This section is currently under construction and should not be used. The order of vertices along a custom sphere generated using this method does not recapitulate the order of data in surface (vertex) text files, e.g. from CIVET.**_
+
 **Input:** `surface_of_interest.obj` (ipsilateral surface of interest) \
 **Output:** `sphere.obj` (spherical object with same number of vertices as `surface_of_interest.obj`) \
 **Note**: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
