@@ -103,7 +103,7 @@ This custom preprocessing script does:
 7. generates csv used as input for the WMH segmentation pipeline.
 
 The optimal modality is the one with the best contrast for WMHs (FLAIR > T2w > T1w)
-
+The following script assumes that the user has FLAIR, T2w and T1w, and thus registers the other scans to FLAIR. However, this can be modified depending on the types of scans available.
 It is recommended to save this code as a script named WMH_preprocessing.sh, then call the script from bash with the ID as an argument (see below)
 ```
 # All preprocessing required for WMH segmentation algorithm
@@ -234,6 +234,8 @@ The following code can be used to parcellate WMHs and normal-appearing white mat
 To do this parcellation, a mask of the ventricules of the ADNI template is required, and is available on the CIC at this location: /data/chamal/projects/paroli/ressources/ADNI_template_ventricules.mnc. Copy-paste this file to your main folder.
 
 Save this code as WMH_segment_PV_SWM_deep.sh in your main folder.
+
+*** WARNING: This only works for 1mm isotropic data ***
 ```
 # Parcelatte WMHs in periventricular (PV), superficial white matter (SWM) and deep
 
