@@ -11,3 +11,4 @@ For more information on the interpolation type, check out this: https://manpages
 ```bash
 $ ResampleImage 3 DSURQE_40micron.nii.gz DSURQE_70micron.nii.gz 0.07x0.07x0.07 0 0 6
 ```
+In this formula, spacing refers to the voxel dimensions and size refers to the number of slices in each dimension. In this case, by specifying 0 for size and spacing, we tell the command to interpret the new resolution (MxNxO) to get the number of slices and the slices per dimension. 
