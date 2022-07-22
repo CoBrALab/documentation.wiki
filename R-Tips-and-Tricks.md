@@ -491,10 +491,27 @@ for (i in 1:ncol(residualized_vertexwise_data)){
 }
 ```
 
-# Dark mode for ggplots (black background and white titles) using dark_theme_gray
+# Dark mode for ggplots (black background and white titles)
 
 ```R
-library(ggdark)
+#new way to make dark theme - need to manual set paratmers (see theme commands) - since ggdark does not work for latest R versions
+ggplot(df, aes(x=group, y=C4)) +  geom_boxplot(aes(fill = group), colour="white") +
+  # scale_fill_manual(values = c(brewer.pal(3, "Set1")[2],brewer.pal(3, "Set1")[1])) +
+  scale_fill_manual(values = c("#619CFF", "#F564E3")) +
+  geom_jitter(color="white", size=0.6, alpha=0.9) +
+  geom_signif(annotations = c(paste("p=",round(summary(lm(C4~group*sex, data=df))$coefficients[2,4],digits=3))),
+              y_position = c(max(df$C4)+5), xmin=c(1), xmax=c(2), textsize=6, colour = "white") +  # manually add position using x and y coordinates
+  ylab("Subject Component Weights") + xlab ("Group") + 
+  theme(legend.position="none") +
+  # theme(legend.title=element_blank(),legend.background = element_rect(colour="black"), legend.text=element_text(colour="white")) + 
+  theme(panel.background=element_rect(fill="grey10"), panel.grid = element_line(colour="grey30")) +
+  theme(plot.background=element_rect(fill="black", colour="black"), text=element_text(colour="white"), axis.text = element_text(colour="white")) +
+  theme(text = element_text(size=20)) + 
+  theme(plot.title = element_text(hjust = 0.5)) +
+  ggtitle('Component 4')
+```
+```R
+library(ggdark) #only works for old versions of R
 
 ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
   geom_boxplot(aes(fill = group)) +                                     # create boxplots and colour code the groups
@@ -506,7 +523,6 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 
 ```
-
 # Add significance notation to plot using geom_signif
 ```R
 library(ggsignif)
