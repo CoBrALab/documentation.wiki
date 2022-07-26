@@ -58,7 +58,9 @@ An example usage of the script is:
 python vertex/extract_metrics.py --metric ct --metric_column left_ct right_ct --metric sa --metric_column left_sa right_sa --input_csv df_inputs.csv --mask_file CIVET_2.0_mask_left_short.txt
 ```
 The `--metric` and `--metric_column` options have to be used together, and the order is important. In the above, `--metric ct --metric_column left_ct right_ct` is saying that my CT filepaths are found in the columns titled `left_ct` and `right_ct` in the `df_inputs.csv` sheet. The `ct` given to the `--metric` option could in theory be anything, but keep it as an abbreviation of the relevant metric as it is used in naming of the output files. Assuming you have separate `.txt` files for left and right hemispheres, make sure you specify the correct column names together. `--metric_column left_ct right_ct` results in your left ct data and right ct data being grouped together, if specified incorrectly you will mix up your metric data.
-The script will output 3 `.mat` files for each metric - one for each of left ct, right ct, and whole brain CT. 
+The script will output 3 `.mat` files for each metric - one for each of left ct, right ct, and whole brain CT.
+
+If extracting >1 metric or if your dataset is larger than a few hundred subjects, try submitting the above command to the cluster in a joblist, e.g. using `qbatch -w 00:30:00 extract_metrics_joblist` (Niagara) or `qbatch --ppj 8 extract_metrics_joblist` (CIC) to avoid the script running out of memory.
 
 
 ## 3. Build multivariate NMF input
