@@ -236,10 +236,8 @@ data$left_ct <- paste("output_PS_N3/PNC_",data$id,"/thickness/PNC_",data$id,"_na
 data$right_ct <- paste("output_PS_N3/PNC_",data$id,"/thickness/PNC_",data$id,"_native_rms_rsl_tlaplace_30mm_right.txt",sep="")
 
 # create tables of metric values - dimensions n_vertices x subjects
-left_ct_tab <- vertexTable(data$left_ct)
-right_ct_tab <- vertexTable(data$right_ct)
-left_ct_tab <- as.data.frame(left_ct_tab)
-right_ct_tab <- as.data.frame(right_ct_tab)
+left_ct_tab <- as.data.frame(vertexTable(data$left_ct))
+right_ct_tab <- as.data.frame(vertexTable(data$right_ct))
 
 # load midline mask files (can be found in the data quarantine on Niagara/CIC or at https://github.com/CoBrALab/minc-toolkit-extras)
 left_mask <- read.csv("mask_files/CIVET_2.0_mask_left_short.txt", header = F)
@@ -262,7 +260,7 @@ write.table(globalmeas, file = “ids_meanCT-totalSA_agesort.csv”, sep= “,�
 # append mean_ct, total_sa to your existing NMF demographics spreadsheet
 demog$mean_ct = mean_ct
 demog$total_sa = total_sa
-write.table(demog, file = "demographics_with_mean-ct_total-sa_agesort.csv")
+write.table(demog, file = "demographics_with_mean-ct_total-sa_agesort.csv", sep=",", row.names=F)
 
 ```
 ### 8.2 Residualize metrics
