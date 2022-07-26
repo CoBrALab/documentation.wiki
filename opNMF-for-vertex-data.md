@@ -39,8 +39,15 @@ python sort_sheet.py $input.csv $agevariable $output.csv
 Where `$agevariable` = the name of the column listing ages in your spreadsheet, `$input.csv` = your spreadsheet, and `$output.csv` = the name of the new .csv you want to create. Alternatively, you can do this in R, whichever you prefer.
 
 Sorting by age is technically optional. However it is required to do the following:
-* Create 1 column for every metric file that you wish to analyse that contains the paths to the relevant vertex data for each subject. Ie if doing an analysis of CT and SA, you should have 4 columns added to your spreadsheet - one for each of left/right ct/sa. 
-* If you wish to stratify your data during the stability splits by any demographic variables, make sure they are categorical or have categorical equivalent. So if using age, you will need to create a categorical age variable that has 2 or more groups. Most simple approach is to create 2 groups (old/young) with a median split (this is what was done previously already in the define_splits script)
+* Create 1 column for every metric file that you wish to analyse that contains the paths (absolute paths highly recommended here) to the relevant vertex data for each subject. Ie if doing an analysis of CT and SA, you should have 4 columns added to your spreadsheet - one for each of left/right ct/sa. 
+* If you wish to stratify your data during the stability splits by any demographic variables, make sure they are categorical or have categorical equivalent. So if using age, you will need to create a categorical age variable that has 2 or more groups. Most simple approach is to create 2 groups (old/young) with a median split (this is what was done previously already in the define_splits script), as in the following snippet:
+  ```python
+  ...
+  # assuming "demog" is the dataframe of your demographics spreadsheet, and "age" is the column with subject ages
+  median_age = np.median(demog['age'].values)
+  demog['age_dummy'] = np.where(demog['age'].values > median_age, 'old', 'young')
+  ...
+  ```
 * See `/home/m/mchakrav/patelmo6/scratch/pnmf_bin/nmf_vertex/test/wh/derivatives/extract_metrics/df_inputs.csv` on niagara as an example
 
 
