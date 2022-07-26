@@ -12,7 +12,7 @@ To process multiple files, use a for-loop the run script itself over multiple fi
 
 ```sh
 for file in /path/to/converted/scans/*.mnc; do 
-	echo mouse-preprocessing-v5.sh $file /path/to/save/preprocessed/$(basename $file) | qbatch -N mouse-preprocessing --ppj 4 -
+	mouse-preprocessing-v5.sh $file /path/to/save/preprocessed/$(basename $file) | qbatch -N mouse-preprocessing --ppj 4 -
 done
 ```
 
