@@ -18,7 +18,7 @@ You can use `less` to browse a log file and `/` inside `less` to search. Use the
 
 When asking for help, it's important to fully explain the problem you're having, this means explaining
 - what you're doing, including anything out of the ordinary
-- where you're doing it (what computer, and how you're accessing it)
+- where you're doing it (what computer, and how you're accessing it, i.e. locally/remotely, SSH, X2Go, wifi, ethernet, inside/outside Douglas network)
 - what the error/problem/unexpected result you're getting
 - the complete paths/access to the inputs, outputs, and logs
 
