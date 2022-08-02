@@ -22,7 +22,7 @@ When asking for help, it's important to fully explain the problem you're having,
 - what the error/problem/unexpected result you're getting
 - the complete paths/access to the inputs, outputs, and logs
 
-For more background on getting help, these documents are excellent in understanding how to communicate about this:\
+For more background on getting help, these documents are excellent in understanding how to communicate about this:
 - https://www.chiark.greenend.org.uk/~sgtatham/bugs.html
 - http://www.catb.org/~esr/faqs/smart-questions.html#beprecise
 - https://en.wikipedia.org/wiki/XY_problem
