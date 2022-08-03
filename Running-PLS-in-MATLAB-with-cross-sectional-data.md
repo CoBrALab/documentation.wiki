@@ -110,6 +110,13 @@ result.perm_result.sprob
 % percent covariance
 pct_cov = (result.s .^2) / sum(result.s .^2)
 
+%% plot covariance vs pvalue for all LVs
+figure;
+plot(result.perm_result.sprob,pct_cov*100, '.', 'MarkerSize',15,'LineWidth',2)
+xlabel('p-value','FontSize',15) 
+ylabel('Percent Variance Explained','FontSize',15) 
+xlim([0 0.05]) % only show LVs where pvalues is less than 0.05
+
 %% plot the variable loadings for LV1 with confidence intervals
 %% LV1
 upper = result.boot_result.ulcorr(:,1) - result.lvcorrs(:,1);
