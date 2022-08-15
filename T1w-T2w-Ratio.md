@@ -76,7 +76,7 @@ The column names must be the same as those used in this example .csv
 
 To visualise it on the terminal:
 
-`cat > /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv`
+`cat /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv`
 
 > (example if the mask used is a mask of the whole brain)
 
