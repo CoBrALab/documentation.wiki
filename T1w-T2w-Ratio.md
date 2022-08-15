@@ -1,39 +1,92 @@
-# **1) How to create T1w/T2w image**
+## **Overview** 
+T1w/T2w ratio has been shown to represent myelin content (Glasser et al., 2011;  Shams et al., 2019). T1w and T2w are ones of the few most standard MRI images, which makes this metric relatively easy to obtain to measure myelin. 
 
-## Steps:
-1. Register T2w to T1 using rigid body transformation
+# 1. Creating the T1w/T2w image
 
-     ``bestlinreg_g -nmi -lsq6 T2.mnc T1.mnc transform.xfm``
+### 1.1. Register T2w to T1 and using rigid body transformation and keep this transformation in transform.xfm file.
 
-     ``mincresample -like T1.mnc -sinc -short -unsigned -transform transform.xfm T2.mnc T2_lsq6.mnc``
+`bestlinreg_g -nmi -lsq6 T2.mnc T1.mnc transform.xfm`
 
-2. Create T1w/T2w images
+### 1.2. Use transform.xfm file to resample the T2w in the T1w image space.
 
-     `minccalc -expression "(A[0]>0.05*$(mincstats -quiet -max T1.mnc) && A[1]>0.05*$(mincstats -quiet -max T2_lsq6.mnc))?A[0]/A[1]:0" T1.mnc T2_lsq6.mnc ratio.mnc`
+`mincresample -like T1.mnc -sinc -short -unsigned -transform transform.xfm T2.mnc T2_lsq6.mnc`
 
-# **2) Extracting the T1w/T2w values for Subcortical structures**
+### 1.3. Calculate the T1w/T2w ratio at each voxel to create the T1w/T2w ratio image.
 
-## Steps:
-### 1) Filtering T1w/T2w values
+`minccalc -expression "(A[0]>0.05*$(mincstats -quiet -max T1.mnc) && A[1]>0.05*$(mincstats -quiet -max T2_lsq6.mnc))?A[0]/A[1]:0" T1.mnc T2_lsq6.mnc ratio.mnc`
+
+
+# 2. Filtering the ratio values using a mask
+
+Whether the goal is to only extract the ratio values for a certain structure (i.e. globus pallidus) or to extract the ratio values for the whole brain, it will be necessary to use the appropriate **_mask_** (based on needs refers either to wholebrain maks, MAGeT labels or other binary mnc file) of the desired structure for each subject. 
+
+The script used in later step requires one folder per subject. The subject folder name should be names based on the ID of the subject and each folder should initially store 2 files (or more if there are more than one mask used): the T1w/T2w ratio image and the mask file for the corresponding subject. Any outputs should also be stored in their corresponding subject specific folders seeing as the script runs on a per subject  basis (1 job per subject).
+
+(Steps developed by Rai; see /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/filter_instructions for detailed instructions.
+
+Note that in this context, 'label' and 'mask' designate the same thing, just two different nomenclatures)
 
 > From Glasser & Van Essen, 2011: **Method for correcting aberrant T1w/T2w values**
 > _“Each vertex’s cortical thickness and T1w/T2w values were compared with the mean values of the neighbors within 10 steps across the surface. If the values of both the cortical thickness and the T1w/T2w exceeded 2 SDs from the mean, it was assumed that an error had occurred in surface reconstruction and thus the data were unreliable. These values were replaced by a Gaussian-weighted average of their neighbors using a geodesic distance weighting. Only vertices having cortical thickness values and T1w/T2w values <2 SDs from the mean were included in the Gaussian weighted average.”_
 
-#### Steps (developed by Rai; see /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/filter_instructions for detailed instructions):
-1. Create a subject folder for each subject
-2. Transfer the T1w/T2w ratio images into its corresponding subject folder
-3. Transfer the maget labels into its corresponding subject folder
-4. Convert all mnc files to nii file format using mnc2nii command
+### 2.1. Create a folder structure for all subjects: 
 
-     Note: before converting the label mnc file into a nii file, need to normalize the label range, to ensure that label 1 doesn't end up as 1.01 in conversion
+#### 2.1.1. Create a subject folder for each subject
 
-     `mincreshape -normalize -unsigned -byte -image_range 0 255 -valid_range 0 255 labels.mnc labels_fix.mnc `
+`mkdir subjectID`
 
-5. Create a lookup .csv table with label number and structure name; see example: /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv. The column names must be the same as those used in this example .csv
-6. Make a copy of Rai’s filtering script in your working directory
+#### 2.1.2.  Transfer the T1w/T2w ratio images into their corresponding subject folder
+
+`cp subjectID_ratio.mnc subjectID/`
+
+#### 2.1.3.  Transfer the masks into their corresponding subject folder
+
+`cp subjectID_mask.mnc subjectID/`
+
+### 2.2. Normalize the mask range 
+
+Nedded to ensure that mask 1 doesn’t end up as 1.01 in future conversion.
+
+`mincreshape -normalize -unsigned -byte -image_range 0 255 -valid_range 0 255 mask.mnc mask_fix.mnc `
+
+### 2.3. Check the dimension of the ratio and the mask file.
+
+`mincinfo ratio.mnc`
+`mincinfo mask_fix.mnc`
+
+### 2.4. If they are not the same at this stage, the dimensions need to be changed.
+
+`module load ANTs`
+`antsApplyTransforms -d 3 -i ratio.mnc -r mask_fix.mnc -o ratio_cropped.mnc`
+
+### 2.5. Convert all mnc files to nii file format 
+
+`mnc2nii mask_fix.mnc mask_fix.nii`
+`mnc2nii ratio_cropped.mnc ratio_cropped.nii`
+
+### 2.6. Create a lookup .csv table with mask number and structure name
+
+See example: /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv. 
+The column names must be the same as those used in this example .csv
+
+To visualise it on the terminal:
+
+`cat > /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv`
+
+> (example if the mask used is a mask of the whole brain)
+
+Label_val, Label
+
+2, left_gp_lb
+5, right_gp_lb
+
+
+### 2.7. Make a copy of Rai’s filtering script in your working directory
 
      `cp /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/generic_t1t2_filter.py .`
-7. Run script generic_t1t2_filter.py on each subject
+
+
+### 2.8. Run script generic_t1t2_filter.py on each subject
 
      `module unload minc-toolkit`
 
@@ -60,14 +113,14 @@
 
 As noted in the optional inputs, if your label set includes the globus pallidus you must include the appropriate option to specify the label values for the left and right gp.  As the gp is a smaller structure, a slight modification to the smoothing parameters is required.  If your label set does not include these structures, do not use the --left_gp_lb or --right_gp_lb options.
 
-
-
-8. Submit jobs
+### 2.9. Submit jobs
 
      `qbatch -c 1 --ppj 2 -w 1:00:00 filterjobs`
 
      Please note: these settings that have worked when running about 100 Healthy Aging Subjects
-9. Get summary stats for all subjects
+     Can be very long if the label used is the wholebrain mask. In this case, run  `qbatch -c 1 --ppj 2 filterjobs`
+
+### 2.10. Get summary stats for all subjects (less meaningful if used wholebrain mask than structure-wise labels)
 
      The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 
      in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate 
@@ -76,49 +129,32 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
      `head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
       for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
 
-### **3) Create filtered ratio image**
+# 3) Extract vertex-wise T1w/T2w ratio values
+
+It can be done at the cortex level using CIVET outputs or at the structure level using MAGeT morph outputs.
+
+Look at https://github.com/CoBrALab/documentation/wiki/Surface-Sampling-Using-CIVET-surfaces for more details in how to do it. 
+
+# 4) Optional step : Create filtered ratio image 
 	
-If needed, reate a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest 
+Create a new ratio images that contains only the T1w/T2w values (after filtering) for the structure(s) of interest. 
 
-#### Steps: 
-Need to have the following module loaded: `module load FSL`
-1. Invert labels -- will get label 0 only for the striatum (for example)
+### 3.0 Load modules
 
-     `fslmaths labels.nii.igz  -binv inverted-labels.nii.gz`
+ `module load FSL`
 
-2. Create ratio image with corrected t1w/t2w values in region of interest
+### 3.1. Invert labels
 
-     `fslmaths ratio.nii.gz -mul inverted-labels.nii.gz -add L_stri_filter.nii.gz ratio-filter.nii.gz`
+Will get label 0 only for the striatum (for example)
 
-     Note: L_stri_filter.nii.gz  is the output of the generic_subcorticalfilter.py script (see above)
+`fslmaths labels.nii.gz -binv inverted-labels.nii.gz`
 
-3. Create mnc version of filtered ratio image using the nii2mnc command
+### 3.2. Create ratio image with corrected t1w/t2w values in region of interest
 
-# **4) How to plot average T1w/T2w across age, where the size of the point denotes the variance (developed by Gabe), in R**
+`fslmaths ratio.nii.gz -mul inverted-labels.nii.gz -add L_stri_filter.nii.gz ratio-filter.nii.gz`
 
-```R
-library(metafor)
-library(ggplot2)
+Note: L_stri_filter.nii.gz  is the output of the generic_subcorticalfilter.py script (see above)
 
-subjects_incl_stddev <- read.csv("/data/chamal/projects/stephanie/HA_subcortical/myelination/subjects_incl_stddev.csv")
-subjects_incl_stddev$L_str_var = subjects_incl_stddev[,"L_str_stdev"]^2
-subjects_incl_stddev$age2 = subjects_incl_stddev[,"age"]^2
+### 3.3 Create mnc version of filtered ratio image using the nii2mnc command
 
-model = rma(L_str_mean, vi = L_str_var, mods = ~ age + age2, data = subjects_incl_stddev, method ="FE")
-predframe  = as.data.frame(predict(model))
-ggplot(data=subjects_incl_stddev,aes(x=age,y=L_str_mean,size=1/L_str_var))+
-  geom_point(data=subjects_incl_stddev,shape=16)+
-  geom_line(data=subjects_incl_stddev,aes(x=age,y=predframe$pred,size=1))+
-  geom_ribbon(data=predframe,aes(x=subjects_incl_stddev$age, ymin=pred+se,ymax=pred-se),alpha=0.3, inherit.aes = FALSE)
-
-```
-
-Example of plot:
-
-
-![](http://i63.tinypic.com/ng1sua.png)
-
-
-
-
-
+`nii2mnc ratio-filter.nii.gz ratio-filter.mnc`
