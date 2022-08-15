@@ -54,16 +54,19 @@ Nedded to ensure that mask 1 doesn’t end up as 1.01 in future conversion.
 ### 2.3. Check the dimension of the ratio and the mask file.
 
 `mincinfo ratio.mnc`
+
 `mincinfo mask_fix.mnc`
 
 ### 2.4. If they are not the same at this stage, the dimensions need to be changed.
 
 `module load ANTs`
+
 `antsApplyTransforms -d 3 -i ratio.mnc -r mask_fix.mnc -o ratio_cropped.mnc`
 
 ### 2.5. Convert all mnc files to nii file format 
 
 `mnc2nii mask_fix.mnc mask_fix.nii`
+
 `mnc2nii ratio_cropped.mnc ratio_cropped.nii`
 
 ### 2.6. Create a lookup .csv table with mask number and structure name
@@ -80,6 +83,7 @@ To visualise it on the terminal:
 Label_val, Label
 
 2, left_gp_lb
+
 5, right_gp_lb
 
 
