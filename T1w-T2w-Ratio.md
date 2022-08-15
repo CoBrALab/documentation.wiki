@@ -89,16 +89,16 @@ Label_val, Label
 
 ### 2.7. Make a copy of Rai’s filtering script in your working directory
 
-     `cp /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/generic_t1t2_filter.py .`
+`cp /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/generic_t1t2_filter.py .`
 
 
 ### 2.8. Run script generic_t1t2_filter.py on each subject
 
-     `module unload minc-toolkit`
+`module unload minc-toolkit`
 
-     `module load anaconda qbatch`
+`module load anaconda qbatch`
 
-     `for subj in *HA*; do echo python generic_t1t2_filter.py --resn 0.64 --lookup labels_subcort.csv --subjdir $subj --t1t2_stem ratio.nii.gz --label_stem labels.nii.gz --left_gp_lb 2 --right_gp_lb 5; done > filterjobs`
+`for subj in *HA*; do echo python generic_t1t2_filter.py --resn 0.64 --lookup labels_subcort.csv --subjdir $subj --t1t2_stem ratio.nii.gz --label_stem labels.nii.gz --left_gp_lb 2 --right_gp_lb 5; done > filterjobs`
 
 
           It assumes the files in a given folder pertain to 1 subject. Required inputs:
@@ -121,19 +121,17 @@ As noted in the optional inputs, if your label set includes the globus pallidus 
 
 ### 2.9. Submit jobs
 
-     `qbatch -c 1 --ppj 2 -w 1:00:00 filterjobs`
+`qbatch -c 1 --ppj 2 -w 1:00:00 filterjobs`
 
-     Please note: these settings that have worked when running about 100 Healthy Aging Subjects
-     Can be very long if the label used is the wholebrain mask. In this case, run  `qbatch -c 1 --ppj 2 filterjobs`
+Please note: these settings that have worked when running about 100 Healthy Aging Subjects
+Can be very long if the label used is the wholebrain mask. In this case, run  `qbatch -c 1 --ppj 2 filterjobs`
 
 ### 2.10. Get summary stats for all subjects (less meaningful if used wholebrain mask than structure-wise labels)
 
-     The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 
-     in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate 
-     these for all subjects.
+The generic_t1t2_filter.py script outputs two .csv files for each subject - one containing the mean t1/t2 in each structure and another containing the stdev of t1/t2 in each structure.  Use bash to concatenate these for all subjects.
 
-     `head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
-      for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
+`head -n1 subject1/subject1_meant1t2.csv > group_meant1t2.csv #Get the header
+for subj in allsubjectdirs; do tail -n1 $subj/"$subj"_meant1t2.csv; done >> group_meant1t2.csv`
 
 # 3) Extract vertex-wise T1w/T2w ratio values
 
