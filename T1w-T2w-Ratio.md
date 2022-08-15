@@ -78,7 +78,7 @@ To visualise it on the terminal:
 
 `cat /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv`
 
-> (example if the mask used is a mask of the whole brain)
+(example if the mask used is a mask of the left and right globus pallidus)
 
 Label_val, Label
 
