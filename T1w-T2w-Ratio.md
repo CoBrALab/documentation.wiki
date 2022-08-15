@@ -7,11 +7,11 @@ T1w and T2w images are ones of the few most standard MRI images, which makes thi
 
 # 1. Creating the T1w/T2w image
 
-### 1.1. Register T2w to T1 and using rigid body transformation and keep this transformation in transform.xfm file.
+### 1.1. Register T2w to T1w and save this transformation.
 
 `bestlinreg_g -nmi -lsq6 T2.mnc T1.mnc transform.xfm`
 
-### 1.2. Use transform.xfm file to resample the T2w in the T1w image space.
+### 1.2. Use transform.xfm file to resample T2w in T1w image space.
 
 `mincresample -like T1.mnc -sinc -short -unsigned -transform transform.xfm T2.mnc T2_lsq6.mnc`
 
