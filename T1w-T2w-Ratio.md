@@ -1,5 +1,9 @@
 ## **Overview** 
-T1w/T2w ratio has been shown to represent myelin content (Glasser et al., 2011;  Shams et al., 2019). T1w and T2w are ones of the few most standard MRI images, which makes this metric relatively easy to obtain to measure myelin. 
+T1w/T2w ratio has been used as a myelin index (Glasser et al., 2011;  Shams et al., 2019). 
+
+Be careful : T1w/T2w ratio value is not only related to myelin content but also to other molecules such as iron.
+
+T1w and T2w images are ones of the few most standard MRI images, which makes this metric relatively easy to obtain a measure of myelin. 
 
 # 1. Creating the T1w/T2w image
 
@@ -18,13 +22,11 @@ T1w/T2w ratio has been shown to represent myelin content (Glasser et al., 2011; 
 
 # 2. Filtering the ratio values using a mask
 
-Whether the goal is to only extract the ratio values for a certain structure (i.e. globus pallidus) or to extract the ratio values for the whole brain, it will be necessary to use the appropriate **_mask_** (based on needs refers either to wholebrain maks, MAGeT labels or other binary mnc file) of the desired structure for each subject. 
+**Important:** Whether the goal is to only extract the ratio values for a certain structure (i.e. globus pallidus) or to extract the ratio values for the whole brain, it will be necessary to use the appropriate **_mask_** ( in this wiki, "mask" can refers either to wholebrain maks, MAGeT labels or other binary mnc file and is sometimes used interchangeably with "label") of the desired structure for each subject. 
 
 The script used in later step requires one folder per subject. The subject folder name should be names based on the ID of the subject and each folder should initially store 2 files (or more if there are more than one mask used): the T1w/T2w ratio image and the mask file for the corresponding subject. Any outputs should also be stored in their corresponding subject specific folders seeing as the script runs on a per subject  basis (1 job per subject).
 
 (Steps developed by Rai; see /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/filter_instructions for detailed instructions.
-
-Note that in this context, 'label' and 'mask' designate the same thing, just two different nomenclatures)
 
 > From Glasser & Van Essen, 2011: **Method for correcting aberrant T1w/T2w values**
 > _“Each vertex’s cortical thickness and T1w/T2w values were compared with the mean values of the neighbors within 10 steps across the surface. If the values of both the cortical thickness and the T1w/T2w exceeded 2 SDs from the mean, it was assumed that an error had occurred in surface reconstruction and thus the data were unreliable. These values were replaced by a Gaussian-weighted average of their neighbors using a geodesic distance weighting. Only vertices having cortical thickness values and T1w/T2w values <2 SDs from the mean were included in the Gaussian weighted average.”_
