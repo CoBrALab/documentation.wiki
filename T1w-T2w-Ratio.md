@@ -1,7 +1,7 @@
 ## **Overview** 
 T1w/T2w ratio has been used as a myelin index (Glasser et al., 2011;  Shams et al., 2019). 
 
-Be careful : T1w/T2w ratio value is not only related to myelin content but also to other molecules such as iron.
+**Be careful :** T1w/T2w ratio value is not only related to myelin content but also to other molecules such as iron.
 
 T1w and T2w images are ones of the few most standard MRI images, which makes this metric relatively easy to obtain a measure of myelin. 
 
@@ -78,7 +78,7 @@ To visualise it on the terminal:
 
 `cat /data/chamal/projects/raihaan/projects/misc/t1t2-ratio/label_lookup.csv`
 
-(example if the mask used is a mask of the left and right globus pallidus)
+(example if the mask used is a label of the left and right globus pallidus)
 
 Label_val, Label
 
