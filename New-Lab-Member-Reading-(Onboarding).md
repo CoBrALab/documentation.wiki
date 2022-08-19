@@ -19,7 +19,9 @@ Intro to data preprocessing in Python; log in to CIC computer and navigate to th
 A common starting point for new T1w MRI projects is comparing cortical macrostructural measures (cortical thickness, surface area, etc.) between individuals or groups. If you have a raw dataset that you're not sure what to do with, below are links to our documentation for the typical workflow steps for transforming it into a useful format and obtaining the basic processed outputs we use for statistical analyses. QC = quality control
 1. [Manual motion QC of raw T1w volumes](https://github.com/CoBrALab/documentation/wiki/Motion-Quality-Control-(QC)-Manual)
 2. [Image preprocessing using minc-bpipe-library](https://github.com/CoBrALab/minc-bpipe-library) (outputs include things like brain masks and bias field-corrected brain volumes, which can improve the performance of any subsequent processing/analysis pipelines, like CIVET and MAGeT)
-3. Image processing for cortical surface extraction and analysis: [running](https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET) and [QCing outputs](https://github.com/CoBrALab/documentation/wiki/CIVET-Quality-Control-Guidelines) of the CIVET pipeline
+3. Image processing for cortical surface extraction and analysis: [running](https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET) and [QCing outputs](https://github.com/CoBrALab/documentation/wiki/CIVET-Quality-Control-Guidelines) of the CIVET pipeline 
+
+Most structural MRI tools used in the lab require that your images be in MINC format. See [here](https://github.com/CoBrALab/documentation/wiki/QC-and-fix-MRIs-converted-from-other-formats#convert-mris-from-other-formats) for how to convert different file types to .mnc.
 
 
 ## How to think like hackers/coders and ask good questions
