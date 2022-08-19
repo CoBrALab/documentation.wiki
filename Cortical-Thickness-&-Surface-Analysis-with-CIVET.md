@@ -185,7 +185,7 @@ Please see below for more information about other CIVET errors:
 ## Quality Control (CIC & Scinet)
 In the output folders for each subject, you will find a "verify" image.  This image, a .png file, displays the calculated masks, as well as grey and white matter classification.  Use this image to examine the quality of the CIVET output.
 
-You can copy them in a new folder for visual inspection.
+You can copy them in a new folder for visual inspection. Our in-house manual for CIVET output quality control can be found [here](https://github.com/CoBrALab/documentation/wiki/CIVET-Quality-Control-Guidelines).
 
 ```
 $ mkdir QC
