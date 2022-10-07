@@ -342,7 +342,7 @@ R> write.table(x=vs[,"tvalue-DX_blAD"], col.names=FALSE, row.names=FALSE, file="
 ```
 
 This simply outputs the statics column that we want to see. Our stats for this comparison are done.
-Time to look at the results.  To do this we will need to unload CIVET, and load brain-view2.
+Time to look at the results.  To do this we will need to unload CIVET, and load brain-view2. (NOTE: brain-view2 is not very customizable and is also no longer actively maintained, so is probably most useful if you just want to get a quick glance at your results. For more detailed visualization, skip directly to the next section.)
 ```shell
 > module unload CIVET/1.1.12
 > module load minc-toolkit/1.0.01
