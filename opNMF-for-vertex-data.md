@@ -18,6 +18,17 @@ git status
 
 All steps below require loading the `cobralab` module. Instructions below are written as though you are in your `cobra-nmf` folder, but if this is not the case be sure to adjust and use appropriate relative paths.
 
+It is recommended to use a Python environment to run `cobra-nmf` scripts for easier management of dependencies and to keep the analysis or project environment isolated and (more) reproducible. The repo you just cloned contains a .yml environment file that can be used to [create a conda environment with the code dependencies](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file):
+```shell
+conda env create -f cobra-nmf.yml
+```
+Check that the environment was installed correctly, and then activate the environment: 
+```
+conda env list  # you should see an environment called `cobranmf` listed
+
+conda activate cobranmf
+```
+
 ## Shortcuts
 1. [Set up your input spreadsheet](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#1-set-up-your-input-spreadsheet)
 2. [Extract cortical metrics](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#2-extract-cortical-data)
