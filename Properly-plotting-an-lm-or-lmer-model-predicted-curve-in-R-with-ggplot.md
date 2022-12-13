@@ -10,7 +10,7 @@ The `effects` package offers a solution to this, which I will show in the code b
 The way that this visualization is achieved is by "simulating" or "predicting" the
 model effects for hypothetical subjects using the `Effect` function. For any predictor
 not specified in the `Effect` options to stratify, the prediction will be made for the mean
-of the population.
+of the population. This means predictors you don't intend to graph should be left out of the Effect call.
 
 In the below example, we run a model for total GM volume of subject brains, with a poly age effect
 a sex effect, a covariate of total brain volume, and random effects of field strength and subject.
@@ -32,6 +32,7 @@ library(lmerTest)
 # Here gmvolume could by ananatomy volume from MAGET, a voxel value generated from mincGetVoxel or mincGetWorldVoxel from DBM data
 # Or a vertex value from vertexTable
 gmvolume_model = lmer(gmvolume ~ poly(age, 2) + sex + brainvolume + (1|DICOM_field_strength) + (1|subject), data = data)
+# Note that, for the effects call below, ONLY THE PREDICTORS YOU WISH TO GRAPH should be called. If you include more, R will chunk the data by other predictors and you will not get a single line, but many fractured ones.
 fitdata_gmvolume = as.data.frame(Effect(c("sex", "age"),gmvolume_model, xlevels=list(age=seq(6,53,1))))
 
 ggplot(data = data, aes(y=gmvolume,x=age, color=sex, group=sex, fill=sex)) +
