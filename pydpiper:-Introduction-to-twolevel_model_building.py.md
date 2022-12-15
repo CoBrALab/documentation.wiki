@@ -1,3 +1,5 @@
+# These instructions are old, see optimized_antsMultivariateTemplateConstruction
+
 So you want to run 2 level model building version of pydpiper?
 
 Why: You have MRI scans and want to know if there are volume differences between groups (e.g. stimulated animals vs not, or mutant vs not), AND you have a longitudinal design with multiple scans per subject over time.
