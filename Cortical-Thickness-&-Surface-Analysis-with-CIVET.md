@@ -324,7 +324,7 @@ This will fail because we have some failed civet outputs.  We can use the subset
 R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$CIVETQC==1))
 ```
 Now we need to correct for multiple comparisons using FDR.
-The mask excludes midline vertices, where CIVET thickness estimates are unreliable (CIVET 2.0 and 2.1 masks are identical).
+The mask prevents non-cortical midline vertices, where CIVET thickness estimates are unreliable (CIVET 2.0 and 2.1 masks are identical), from influencing our FDR threshold calculations.
 ```R
 R> left_mask <- read.table('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
 R> vs_FDR <- vertexFDR(vs, mask=left_mask)
