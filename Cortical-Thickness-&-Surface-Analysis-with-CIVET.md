@@ -15,16 +15,15 @@ ssh username@niagara.computecanada.ca
 CIVET requires certain software packages in order to run.  These packages are loaded into modules.  When you first access the compute node:
 ```shell
 > module list
-Currently Loaded Modulefiles:
-   1) quarantine
+No modules loaded
 ```
 
-This shows that only the quarantine module is loaded, which contains some basic software.  In order to run CIVET, you will need to load some additional modules using the following command:
+In order to run CIVET, you will need to load some additional modules using the following command:
 ```shell
-> module load CIVET/2.1.0
+> module load CIVET/2.1.1
 > module list
-Currently Loaded Modulefiles:
-  1) quarantine    2) CIVET/2.1.0
+Currently Loaded Modules:
+  1) CIVET/2.1.1
 ```
 
 ### Niagara
@@ -44,9 +43,10 @@ CIVET has a required folder structure and naming convention for your input files
 ```
 
 Your input folder is where you will place all your images.  Populate your input folder with the images you wish to process. Your input images should be **non-extracted**, so if you are using bpipe outputs, you should use `*cutneckapplyautocrop.mnc` scans and **not** `*cutneckapplyautocrop.beastextract.mnc`. 
-It is also strongly recommended that you provide CIVET with a mask file for each subject to disable the masking feature inside CIVET. Experimentation has determined that masks generated from BeAST (say from inside minc-bpipe-library) and superior to those produced internally in CIVET. In this case the input masks must be `*.cutneckapplyautocrop.beastmask.mnc` and the files must be named ``ID_mask.mnc``
 
-_The following command only applies to individuals taking the CIC CIVET course.  In other cases, you are responsible for populating your input folder on your own._
+It is also strongly recommended that you add a mask file for each subject to the same input folder to disable the masking feature inside CIVET. Experimentation has determined that masks generated from BeAST (say from inside minc-bpipe-library) are superior to those produced internally in CIVET. In this case the input masks must be `*.cutneckapplyautocrop.beastmask.mnc` and the files must be named ``ID_mask.mnc``
+
+_The following command only applies to individuals taking the CIC CIVET course. These files are no longer available. In your case, you are responsible for populating your input folder on your own._
 
 ```shell
 > cp -s /data/scratch/civet-course/complete/images/*mnc input/
@@ -107,7 +107,7 @@ A quick overview of the options:
 An overview of all available options can be found under the Basic Usage tab of the CIVET website:
 http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET
 
-###Using more than one surface atlas
+### Using more than one surface atlas
 CIVET is smart enough to not redo work, which means you can re-run the CIVET command with different `-surface-atlas` options to generate the other surface parcellations.
 
 Example:
@@ -198,12 +198,15 @@ Example of the verify:
 
 Make sure the last row, which is showing the borders of the cortex, doesn't show big errors.
 
-### Compute the average surfaces for your output
+### Surface templates
 
 After you have your output, you can compute the average surfaces of each hemisphere using the `average_surface` command.  
 ```shell
 > average_surfaces lh_average.obj none none 2  /data/scratch/civet-course/complete/output/*/surfaces/ADNI_*_gray_surface_rsl_left_81920.obj
 ```
+
+Alternatively, you can access standard CIVET 2 surfaces at:
+`/opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj`
 
 ### Cortical variables available
 
@@ -236,9 +239,11 @@ File example:
 ### Statistical Analysis in RMINC
 We now move to use RMINC to investigate out output. If you are using Scinet, then you need to have R, Minc-toolkit and RMINC installed in your local computer and download the output from CIVET. From here on the tutorial applies to the use of R in any environment. 
 
+This data is no longer accessible, so you cannot follow along directly with the example. See the example file names above to decide which specific output files to use in your analysis.
+
 Open up a new terminal in which to use RMINC, and log in to the compute node.  Once logged in, load the required modules.  Use `module avail` to identify the RMINC module in the list of available modules.
 ```shell
-module load R/3.5.1 minc-toolkit/1.9.17 anaconda/5.1.0-python3 minc-stuffs/0.1.24^minc-toolkit-1.9.17 RMINC/1.5.2.2^minc-toolkit-1.9.17^R-3.5.1 rstudio
+> module load anaconda minc-toolkit-v2 minc-stuffs R RMINC rstudio
 ```
 
 Start R in this new terminal, and load the appropriate libraries:
@@ -247,7 +252,9 @@ Start R in this new terminal, and load the appropriate libraries:
 R> library (RMINC)
 ```
 
-In order to investigate the data, you will need a table listing the IDs and associated variables.  For this test, we have a table `/remotescratch/civet-course/complete/civet_ADNI.csv' listing the age, gender, and diagnosis of each of our subjects.  Read this file into R:
+In order to investigate the data, you will need a table listing the IDs and associated variables.  For this test, we have a table `/remotescratch/civet-course/complete/civet_ADNI.csv' listing the age, gender, and diagnosis of each of our subjects.  
+
+Read this file into R:
 ```R
 R> data <- read.csv('/data/scratch/civet-course/complete/civet_ADNI.csv')
 ```
@@ -258,7 +265,7 @@ R> names(data)
 [1] "ID"     "DX_bl"  "Age"    "Gender" "CIVETQC"
 ```
 
-As you can see, the names command lists the header of each column in your data table.  You can see all the data in a single column using the `$` operator.  For example, to view ages:
+As you can see, the names command lists the header of each column in your data table (with DX_bl as a group label).  You can see all the data in a single column using the `$` operator.  For example, to view ages:
 ```R
 R> data$Age
 [1] 79.3 70.7 84.6 73.4 63.6 75.8 90.9 71.8 83.4 76.0 83.3 59.9 77.0 79.7 71.4
@@ -303,9 +310,12 @@ In another window, use `ls` to ensure the file paths you loaded exist
 /data/scratch/civet-course/complete/output/002_S_0559/thickness/ADNI_002_S_0559_native_rms_rsl_tlink_28.28mm_left.txt
 ```
 
-Decide on your statistical model and implement.  In this case we are going run a diagnosis contrast while having age and sex in a linear model.  First make sure that your reference group is the normal control group
+Decide on your statistical model and implement.  In this case we are going run a vertex-wise cortical thickness diagnosis contrast while accounting for age and sex in a linear model.  First make sure that your reference group is the normal control group (if you have multiple groups in your sample, this will compare each of them to the reference separately).
+
+Note that groups, and any other categorical variables in your data (e.g., sex), should be marked as factors so R interprets them as categorical.
 ```R
-R> data$DX_bl<-relevel(data$DX_bl, ref="CN")
+R> data$DX_bl <- as.factor(data$DX_bl)
+R> data$DX_bl <- relevel(data$DX_bl, ref="CN")
 R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, data)
 ```
 
@@ -313,9 +323,11 @@ This will fail because we have some failed civet outputs.  We can use the subset
 ```R
 R> vs <- vertexLm(left_thickness ~ DX_bl + Age + Gender, subset(data, data$CIVETQC==1))
 ```
-Now we need to correct for multiple comparison using FDR
+Now we need to correct for multiple comparisons using FDR.
+The mask excludes midline vertices, where CIVET thickness estimates are unreliable (CIVET 2.0 and 2.1 masks are identical).
 ```R
-R> vertexFDR(vs)
+R> left_mask <- read.table('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
+R> vs_FDR <- vertexFDR(vs, mask=left_mask)
 ```
 
 This yields the following output table
@@ -329,38 +341,38 @@ FDR Thresholds:
 0.2     1.665635           2.016547       1.329860   2.828436                NA
 ```
 
-The first column indicates the level of FDR correction (i.e: 1% FDR, 5% FDR, etc).  Now output the statistics into a text file. First look at the column headers for the stats output 
+The first column indicates the level of FDR correction (i.e: 1% FDR, 5% FDR, etc).  
+
+Now output the vertex-wise t-values into a .csv file. First look at the column headers for the linear model output
 ```R
 R> vs
 Multidimensional Vertstats file
 Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta-GenderMale tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale 
 ```
 
-You'll notice that the t-values are stored in column #8.  Output that column.
+You'll notice that the relevant t-values are stored in column #8.  Output that column.
 ```R
-R> write.table(x=vs[,"tvalue-DX_blAD"], col.names=FALSE, row.names=FALSE, file="civet_ADNI_contrast_Feb_2_2016.txt")
+R> write.csv(x=vs[,"tvalue-DX_blAD"], file="civet_ADNI_contrast_tvals_Feb_2_2016.txt")
 ```
 
-This simply outputs the statics column that we want to see. Our stats for this comparison are done.
-Time to look at the results.  To do this we will need to unload CIVET, and load brain-view2. (NOTE: brain-view2 is not very customizable and is also no longer actively maintained, so is probably most useful if you just want to get a quick glance at your results. For more detailed visualization, skip directly to the next section.)
-```shell
-> module unload CIVET/1.1.12
-> module load minc-toolkit/1.0.01
-> module load brain-view2/1.0^minc-toolkit-1.0.01
+If you'd like to output the vertex-wise q-values:
+```R
+R> write.csv(x=vs_FDR[,"qvalue-tvalue-DX_blAD"], file="civet_ADNI_contrast_qvals_Feb_2_2016.txt")
 ```
 
-Use brain-view2, the .obj file you created using the surfaces, and your output statistics table to view your results.
-```shell
-> brain-view2 lh_average.obj civet_ADNI_contrast_Feb_2_2016.txt 
+And, if you'd like to output the FDR thresholds as well:
+```R
+R> vs_thresholds <- attr(vs_FDR, "thresholds")
+R> write.csv(x=vs_thresholds[,"tvalue-DX_blAD"], file="civet_ADNI_contrast_thresholds_Feb_2_2016.txt")
 ```
 
-Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
 
+## Visualizing results using create_civet_image.sh
 
-## Visualizing results using civet_create_image.sh script
-
-Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .txt files containing vertex-wise cortical thickness values for each hemisphere. 
+Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .txt files containing vertex-wise cortical thickness t-values for each hemisphere. 
 These data will now be projected onto a brain map to visualize the spatial distribution of your statistics.
+
+Here, we'll generate a map where highlighted vertices scale in colour from those passing 5% FDR correction to those passing 1% FDR correction (with two separate colour bars to mark t-values above or below zero). But, the script is highly flexible and can be used to generate images for statistical maps and thresholds of your choice.
 
 Modules to load on CIC:
 ```shell
@@ -378,27 +390,49 @@ If you run the script without any inputs like so:
 ```
 
 you will see a description of its usage and a template of inputs to fill in:
-```shell
-> create_civet_image.sh left.obj left_statmap left_FDR5,left_FDR1 right.obj right_statmap right_FDR5,right_FDR1 column_name|column_number output.png
+```
+> create_civet_image.sh [--colourmap <arg>] [--left-statmap <arg>] [--right-statmap <arg>] [--left-thresholds <arg>] [--right-thresholds <arg>] [--left-mask <arg>] [--right-mask <arg>] [--colourbar-labels <arg>] [--image-label <arg>] [--(no-)annotate-directions] [--(no-)draw-colourbar] [-h|--help] [-d|--(no-)debug] <left-obj> <right-obj> <output>
+        <left-obj>: The left object file.
+        <right-obj>: The right object file.
+        <output>: The filename for the output image.
+        --colourmap: Colour map name, or FILE to colourize objects, provide comma-separated pair for negative,positive map. See 'colour_object' for built in options. (default: 'spectral')
+        --left-statmap: Statistical map file to use for left object, use ":columnname" or ":columnnumber" to select column. (no default)
+        --right-statmap: Statistical map file to use for left object, use ":columnname" or ":columnnumber" to select column. (no default)
+        --left-thresholds: Comma separated thresholds which map statmap to colourmap, absolute values will be used on negative and positive side for diverging colourmaps, MIN and MAX to use detected data range. (default: 'MIN,MAX')
+        --right-thresholds: Comma separated thresholds which map statmap to colourmap, absolute values will be used on negative and positive side for diverging colourmaps, MIN and MAX to use detected data range. (default: 'MIN,MAX')
+        --left-mask: Binary mask file of same length as statmaps, which will be used to zero-out regions which should be excluded. (no default)
+        --right-mask: Binary mask file of same length as statmaps, which will be used to zero-out regions which should be excluded. (no default)
+        --colourbar-labels: Comma separated set of text labels which will be printed next to colourbar. (default: 'FDR 5%,FDR 1%')
+        --image-label: Label placed at the top of the image, defaults to column name of left statmap. (default: 'LEFT_COLUMN')
+        --annotate-directions, --no-annotate-directions: Label anatomical directions in image. (on by default)
+        --draw-colourbar, --no-draw-colourbar: Draw colourbar on image. (on by default)
+        -h, --help: Prints help
+        -d, --debug, --no-debug: Show all internal comands and logic for debug. (off by default)
+
 ```
 
 To build the image, you will need to customize the template with information from your data by specifying:
 
-1) The average surface files of both hemispheres: Replacing ``` “left.obj” ``` and ```“right.obj” ```
-with the file names of the left and right average surface files, respectively. 
-These were generated using the average_surface command outlined above.
- 
-2) Statmap files for both hemispheres: Replacing ``` “left_statmap” ``` and ```“right_statmap” ```
-with the names of the left and right cortical thickness files (i.e., statmaps), respectively. 
-Note that the statmaps should be in .txt form for single-column data or .csv data form for multiple columns.
-You can output these files from RMINC using write.table (for .txt format statmap) or write.csv (for .csv format statmap) commands. 
+
+1) Statmap files: where ``` “left-statmap” ``` and ```“right-statmap” ``` are names of files with vertex-wise cortical thickness statistics for the left and right hemisphere, respectively. These can be generated in R using write.csv, as shown above.
+If statmap files are in .csv form with multiple columns, you must specify your target column name or number after the file name, e.g., ``` civet_ADNI_contrast_tvals_Feb_2_2016.txt:'tvalue-DX_blAD' ```
 
 
-3) T-values of the variable of interest: Replacing ```“left_FDR5,left_FDR1”``` and ```“right_FDR5,right_FDR1”``` with the values corresponding to the 5% and 1% levels of FDR correction for each hemisphere. See below for an example. 
+2) Thresholds: where ```“left-thresholds”``` and ```“right-thresholds”``` are the minimum and maximum of the range of values you'd like to highlight for the left and right hemisphere, respectively. These values are absolute and will mark vertices passing the thresholds above or below zero. In our case, for each hemisphere, our minimum and maximum will be t-value thresholds for 5% and 1% FDR correction, respectively. See below for an example. 
 
 
-4) Name OR number of the column you would like to map: Replacing ```“Column_name|column_number”``` as appropriate.
-e.g. ”5” for column 5, or “tvalue-Age” for column name.
+3) Colour maps: where ``` “colourmap” ``` is a default colourmap name or the name of a colourmap file which will be used to colour thresholded values. If you have negative and positive values which pass the threshold, you can input one colour map for the negative values and one for the positive by separating their names with a comma (e.g., ``` --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut, /opt/quarantine/resources/colourmaps/RMINC_red.lut ``` will apply RMINC's blue colourmap to negative values and RMINC's red colourmap to positive values)
+
+
+4) Masks: where ```“left-mask”``` and ```“right-mask”``` are file names of your left and right hemisphere masks, respectively.
+
+
+5) Surface files: where ``` “left-obj” ``` and ```“right-obj” ``` are replaced by names of your left and right surface template files, respectively. These are either standard CIVET surfaces or were generated using the average_surface command, both described above.
+
+
+6) Output file: where ``` “output” ``` is replaced by an output file name.
+
+
 
 This FDR table represents cortical thickness measures as a function of Age and Sex in the left hemisphere.
 If you would like to map the Age variable, the corresponding FDR values for 
@@ -412,16 +446,16 @@ Combined with the FDR values for the right hemisphere, this script will output a
  
 Taken together, the customized create.civet command:
 ```shell
-> create_civet_image.sh l_average.obj Age_left.txt 2.06,2.68 r_average.obj Age_right.txt 2.07,2.60 1 CT_Age.png
+> create_civet_image.sh --left-statmap Age_left.txt --right-statmap Age_right.txt --left-thresholds 2.06,2.68 --right-thresholds 2.07,2.60 --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj CT_Age.png
 ```
-would create a .png file like this:
+
+would create a .png file like this (this is an arbitrary image which does not correspond to the data described above):
+
+![sample](https://user-images.githubusercontent.com/50081943/212393126-1a4d0aa3-bb8e-4530-a5d7-b3a2e6e212a1.png)
 
 
-![first](https://user-images.githubusercontent.com/60011970/99320064-c3038700-2838-11eb-9db7-dc609d085cc5.png)
 
 
-If the column name is inserted instead of column number (which in this example is “1”), the name of the variable will appear at the top of the .png file instead.
-Please note that t-values that do not pass significant FDR thresholds (“ns” in the FDR table) are best visualized with brain-view2.
 
 # Using CIVET-1.1.12
 
@@ -448,3 +482,21 @@ Sorry for the inconvenience.
 
 Claude LePage
 ```
+
+# DEPRECATED: Visualizing results using brain-view2
+
+Our stats for this comparison are done, and it's time to look at the results.  To do this we will need to unload CIVET, and load brain-view2. (NOTE: brain-view2 is not very customizable and is also no longer actively maintained, so is probably most useful if you just want to get a quick glance at your results. For more detailed visualization, skip directly to the next section.)
+```shell
+> module unload CIVET/1.1.12
+> module load minc-toolkit/1.0.01
+> module load brain-view2/1.0^minc-toolkit-1.0.01
+```
+
+Use brain-view2, the .obj file you created using the surfaces, and your output statistics table to view your results.
+```shell
+> brain-view2 lh_average.obj civet_ADNI_contrast_Feb_2_2016.txt 
+```
+
+Threshold brain-view2 in order to see the most significant stats that survive FDR at 1% and 5% thresholds as per the thresholds that were output in vertexFDR
+
+
