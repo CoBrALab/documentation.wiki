@@ -421,23 +421,21 @@ If statmap files are in .csv form with multiple columns, you must specify your t
 2) Thresholds: where ```“left-thresholds”``` and ```“right-thresholds”``` are the minimum and maximum of the range of values you'd like to highlight for the left and right hemisphere, respectively. These values are absolute and will mark vertices passing the thresholds above or below zero. In our case, for each hemisphere, our minimum and maximum will be t-value thresholds for 5% and 1% FDR correction, respectively. See below for an example. 
 
 
-3) Colour maps: where ``` “colourmap” ``` is a default colourmap name or the name of a colourmap file which will be used to colour thresholded values. If you have negative and positive values which pass the threshold, you can input one colour map for the negative values and one for the positive by separating their names with a comma (e.g., ``` --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut, /opt/quarantine/resources/colourmaps/RMINC_red.lut ``` will apply RMINC's blue colourmap to negative values and RMINC's red colourmap to positive values)
+3) Colour maps: where ``` “colourmap” ``` is a default colourmap name or the name of a colourmap file (any .lut available to you) which will be used to colour thresholded values. If you have negative and positive values which pass the threshold, you can input one colour map for the negative values and one for the positive by separating their names with a comma (e.g., ``` --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut, /opt/quarantine/resources/colourmaps/RMINC_red.lut ``` will apply RMINC's blue colourmap to negative values and RMINC's red colourmap to positive values)
 
 
 4) Masks: where ```“left-mask”``` and ```“right-mask”``` are file names of your left and right hemisphere masks, respectively.
 
 
-5) Surface files: where ``` “left-obj” ``` and ```“right-obj” ``` are replaced by names of your left and right surface template files, respectively. These are either standard CIVET surfaces or were generated using the average_surface command, both described above.
+5) Surface files: where ``` “left-obj” ``` and ```“right-obj” ``` are positional arguments replaced by names of your left and right surface template files, respectively. These are either standard CIVET surfaces or were generated using the average_surface command, both described above.
 
 
-6) Output file: where ``` “output” ``` is replaced by an output file name.
+6) Output file: where ``` “output” ``` is a positional argument replaced by an output file name.
 
 
 
 This FDR table represents cortical thickness measures as a function of Age and Sex in the left hemisphere.
-If you would like to map the Age variable, the corresponding FDR values for 
-left_FDR5,left_FDR1
-are as follows:
+If you would like to map the Age variable, the corresponding t-values for the 5% and 1% FDR thresholds are:
 2.06,2.68
 
 ![FDR_example](https://user-images.githubusercontent.com/60011970/99319212-22609780-2837-11eb-8c75-fe0b2a8ec8b0.png)
