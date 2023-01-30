@@ -442,9 +442,9 @@ If you would like to map the Age variable, the corresponding t-values for the 5%
 
 Combined with the FDR values for the right hemisphere, this script will output a .png file with lateral, medial, superior, and inferior views of our results, only showing those that pass the thresholds specified.
  
-Taken together, the customized create.civet command:
+Taken together, a customized create.civet command like:
 ```shell
-> create_civet_image.sh --left-statmap Age_left.txt --right-statmap Age_right.txt --left-thresholds 2.06,2.68 --right-thresholds 2.07,2.60 --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj CT_Age.png
+> create_civet_image.sh --left-statmap civet_ADNI_contrast_left.csv:"tvalue-age" --right-statmap civet_ADNI_contrast_right.csv:"tvalue-age" --left-thresholds 2.06,2.68 --right-thresholds 2.07,2.60 --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj CT_Age.png
 ```
 
 would create a .png file like this (this is an arbitrary image which does not correspond to the data described above):
