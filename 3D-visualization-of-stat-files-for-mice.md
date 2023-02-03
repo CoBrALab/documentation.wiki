@@ -115,7 +115,7 @@ Visualize your mesh files.
 
 4) when all your mesh files are loaded you can see the following video to learn how to change color, export them as images or animations.
 
-youtube video: 
+youtube video: https://youtu.be/LsGntCnPwxw
 
 
 
