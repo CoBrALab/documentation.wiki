@@ -18,7 +18,7 @@ CIVET requires certain software packages in order to run.  These packages are lo
 No modules loaded
 ```
 
-In order to run CIVET, you will need to load some additional modules using the following command:
+In order to run CIVET, you will need to load some it's module using the following command:
 ```shell
 > module load CIVET/2.1.1
 > module list
