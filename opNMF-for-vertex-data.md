@@ -7,18 +7,21 @@ The steps below outline how to run opNMF using vertex wise outputs from CIVET. T
 
 The analysis is setup to run on Niagara, although for visualization in some cases a jupyter notebook is more useful which will require either remote desktop/CIC or running some things on your laptop.
 
-Start by cloning the repository at https://github.com/CoBrALab/cobra-nmf. All the python scripts can be found in this git repo.
+Start by cloning the repository at https://github.com/CoBrALab/cobra-nmf. All scripts can be found in this git repo.
 ```shell
-git clone https://github.com/CoBrALab/cobra-nmf.git
-#Check out the branch called ‘argparse’ 
+git clone https://github.com/CoBrALab/cobra-nmf.git 
 cd cobra-nmf
-git checkout argparse
-git status
+```
+You should find `vertex` and `voxel` folders each containing python scripts to manipulate inputs (e.g. create input matrix) and outputs (e.g. plot output weight matrix) of OPNMF analysis based on either a vertex or voxel analysis. You should also see a `cobra_brainparts` folder which contains the Matlab/octave scripts to run the OPNMF decomposition. `generic_niagara_pnmf` is a wrapper script to run the OPNMF analysis given an input, output, and number of components.
+
+All steps below require loading the `cobralab/2019b` module. Instructions below are written as though you are in your `cobra-nmf` folder, but if this is not the case be sure to adjust and use appropriate relative paths.
+
+Start by loading `cobralab/2019b`
+```
+module load cobralab/2019b
 ```
 
-All steps below require loading the `cobralab` module. Instructions below are written as though you are in your `cobra-nmf` folder, but if this is not the case be sure to adjust and use appropriate relative paths.
-
-It is recommended to use a Python environment to run `cobra-nmf` scripts for easier management of dependencies and to keep the analysis or project environment isolated and (more) reproducible. The repo you just cloned contains a .yml environment file that can be used to [create a conda environment with the code dependencies](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file):
+Analyses using voxel data also require specific python packages contained in the Python environment to run `cobra-nmf`. The repo you just cloned contains a .yml environment file that can be used to [create a conda environment with the code dependencies](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file):
 ```shell
 conda env create -f cobra-nmf.yml
 ```
@@ -28,6 +31,8 @@ conda env list  # you should see an environment called `cobranmf` listed
 
 conda activate cobranmf
 ```
+
+For vertex based analyses, `cobralab/2019b` is sufficient.
 
 ## Shortcuts
 1. [Set up your input spreadsheet](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#1-set-up-your-input-spreadsheet)
@@ -88,15 +93,12 @@ After creating your input matrix, you can visualize/plot it with:
 
 ## 4. Run opNMF on Niagara
 
-The next step is to run NMF using the wholebrain matrix created in step 2 as input. Upload the whole brain .mat file you created to Niagara. The following script (located on Niagara) can be copied to your project folder on Niagara and then used to run NMF:
-```/scratch/m/mchakrav/patelmo6/pnmf_bin/generic_niagara_pnmf```
+The next step is to run NMF using the wholebrain matrix created in step 2 as input. Upload the whole brain .mat file you created to Niagara. The ```generic_niagara_pnmf``` can be used to run NMF. This script points to and references scripts in the `cobra_brainparts` folder contained in your git repo.
 
 The script takes in 3 arguments in order - input matrix, k, output filename
-Modules needed for octave on niagara are:
-```shell
-module load cobralab/2019b #this should also load octave/5.2.0 and qbatch which are also needed. Use module list to confirm
-```
-To run the script, the following would work:
+Module `cobralab/2019b` is required.
+
+To run the script, the following would work if run from your cobra-nmf folder****:
 ```
 octave generic_niagara_pnmf $wholebrain.mat $k $output.mat
 ```
