@@ -9,7 +9,7 @@ The analysis is setup to run on Niagara, although for visualization in some case
 
 Start by cloning the repository at https://github.com/CoBrALab/cobra-nmf. All scripts can be found in this git repo.
 ```shell
-git clone https://github.com/CoBrALab/cobra-nmf.git 
+git clone --recursive https://github.com/CoBrALab/cobra-nmf.git 
 cd cobra-nmf
 ```
 You should find `vertex` and `voxel` folders each containing python scripts to manipulate inputs (e.g. create input matrix) and outputs (e.g. plot output weight matrix) of OPNMF analysis based on either a vertex or voxel analysis. You should also see a `cobra_brainparts` folder which contains the Matlab/octave scripts to run the OPNMF decomposition. `generic_niagara_pnmf` is a wrapper script to run the OPNMF analysis given an input, output, and number of components.
