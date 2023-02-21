@@ -21,10 +21,15 @@ Categories of variables include:
 * Cognition
 * Genetics
 * Mental health
+* Etc.
 
 Of note, some variables have a lot of missing data, so it would be wise to check if there is enough data in your variables of interest before planning a project! Still, the size of the dataset allows for subsets of the data that are still very large.
 
-## MRI data
+## Imaging-Derived Phenotypes
+UK Biobank has already processed the brain MRI data with the FSL pipeline, and derived what they call Imaging Derived Phenotypes (IDPs)
+These are summary measures of brain morphometry/microstructure/connectivity per structure (e.g., cortial thickness in medial temporal lobe, FA in amygdala, etc.). These numbers are all already available and ready for analysis.
+
+## Raw MRI data
 There are 5 types of MRI acquisitions available:
 * T1-weighted (T1w)
 * Fluid Attenuated Inversion Recovery (FLAIR) (Like a T2w but with nulled CSF signal)
@@ -34,7 +39,7 @@ There are 5 types of MRI acquisitions available:
 * Task and Resting state Functional MRI (fMRI) (Not further discussed here)
 
 ### T1-weighted
-The T1w images are of good quality
+The T1w images are of good quality (MPRAGE, 1x1x1 mm). These images can be used mainly to investigate the morphology of the brain (i.e., the size and shape of the different brain regions). 
 
 
 ## Resources
