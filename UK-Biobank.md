@@ -1,4 +1,3 @@
-# UK Biobank
 (Written by Olivier Parent)
 # Overview
 Uk Biobank is a very large dataset of midlife and aging participants acquired in the UK. UK Biobank aims to recruit over 1,000,000 participants. Right now, the dataset contains over 500,000 participants, with 40,000 of them with detailed brain MRI data, and 5,000 with longitudinal MRI data. 
