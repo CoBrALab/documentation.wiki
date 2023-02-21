@@ -84,9 +84,3 @@ I have transferred a lot of that data on Niagara. However, since I had originall
 * [variable browser](https://biobank.ndph.ox.ac.uk/showcase/browse.cgi)
 * [Overview of brain MRI protocol](https://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=1977)
 * [Detailed brain MRI protocol](https://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=2367)
-
-
-
-
-
-
