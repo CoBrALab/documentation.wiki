@@ -87,6 +87,14 @@ The CIVET data is available via the [CBRAIN](https://portal.cbrain.mcgill.ca/ses
 I have transferred a lot of that data on Niagara. You can find the paths to all the data available on Niagara and on the CIC on [this google Sheet](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0)
 
 # Resources
+* [Google sheet with paths to data on Niagara and CIC](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0)
 * [variable browser](https://biobank.ndph.ox.ac.uk/showcase/browse.cgi)
 * [Overview of brain MRI protocol](https://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=1977)
 * [Detailed brain MRI protocol](https://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=2367)
+* Manuela's preprint: [Menopause, Brain Anatomy, Cognition and Alzheimer's Disease](https://doi.org/10.1101/2022.10.18.512730)
+* Grace's preprint: [The impact of study design choices on significance and generalizability of canonical correlation analysis in neuroimaging studies
+](https://doi.org/10.1101/2022.12.14.520275)
+* Interesting paper about confounds: [Confound modelling in UK Biobank brain imaging](https://doi.org/10.1016/j.neuroimage.2020.117002)
+* [Image processing and Quality Control for the first 10,000 brain imaging datasets from UK Biobank](https://doi.org/10.1016/j.neuroimage.2017.10.034)
+* QSM associations in UKB: [Phenotypic and genetic associations of quantitative magnetic susceptibility in UK Biobank brain imaging](https://doi.org/10.1038/s41593-022-01074-w)
+* 
