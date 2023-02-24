@@ -74,11 +74,7 @@ The
 
 I have transferred a lot of that data on Niagara. However, since I had originally planned to only use the subset of participants that had longitudinal MRI data (4,500 x 2), I have have only transfered their files. 
 
-| Data | Niagara access | CIC access | Other access | Comments |
-| --- | --- | --- | --- | --- |
-| Tabular data (csv) | /gpfs/fs0/scratch/m/mchakrav/parent41/UKB/tabular/current_t1.csv | /data/chamal/projects/paroli/WMH_UKB_spatial/tabular/current_t1.csv | (On Beluga) /project/rpp-aevans-ab/neurohub/ukbb/tabular/current.csv | CSV with all tabular data. Subset with T1w scan only |
-| Tabular data (html) | /gpfs/fs0/scratch/m/mchakrav/parent41/UKB/tabular/current.html | /data/chamal/projects/paroli/WMH_UKB_spatial/tabular/ukb49190.html | (On Beluga) /project/rpp-aevans-ab/neurohub/ukbb/tabular/current.html | Colomn numbers, IDs, description for CSV file |
-| Raw MRI images | /gpfs/fs0/scratch/m/mchakrav/parent41/UKB/raw_scans | - | /project/rpp-aevans-ab/neurohub/ukbb/imaging | On Niagara, only subset with longitudinal MRI data. For access on Beluga, have to mount the files using singularity, see below |
+You can find the paths to all the data available on Niagara and on the CIC on [this google Sheet](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0)
 
 # Resources
 * [variable browser](https://biobank.ndph.ox.ac.uk/showcase/browse.cgi)
