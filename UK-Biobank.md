@@ -97,4 +97,3 @@ I have transferred a lot of that data on Niagara. You can find the paths to all 
 * Interesting paper about confounds: [Confound modelling in UK Biobank brain imaging](https://doi.org/10.1016/j.neuroimage.2020.117002)
 * [Image processing and Quality Control for the first 10,000 brain imaging datasets from UK Biobank](https://doi.org/10.1016/j.neuroimage.2017.10.034)
 * QSM associations in UKB: [Phenotypic and genetic associations of quantitative magnetic susceptibility in UK Biobank brain imaging](https://doi.org/10.1038/s41593-022-01074-w)
-* 
