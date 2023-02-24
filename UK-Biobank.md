@@ -70,11 +70,21 @@ See bellow for the locations of the data
 
 All of the raw and UKB-processed MRI and non-MRI data can be found on Beluga, after having completed the [necessary steps](https://github.com/neurohub/neurohub_documentation/wiki/1.2.UKBiobank-Access-Request) to gain access the data
 
-The 
+The CIVET data is available via the [CBRAIN](https://portal.cbrain.mcgill.ca/session/new) platform. **Before transferring CIVET data, please consult this [google sheet](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0) to make sure the data is not already on Niagara**. Since the complete outputs are very large, it is recommended to transfer only the specific outputs needed. This process is (unnecessarily?) complicated, here's how to do it:
+1. On CBRAIN, click "files" tab
+2. Create CIVET filter (more -> custom filters -> new filter -> File types -> CIVET output)
+3. Select max 5000 subjects (tip: 1000 subjects per page, select all in page, 5 pages)
+4. Lauch SimpleFileExtractor to get specific files (Launch -> SimpleFileExtractor -> Converter 1 or 2 -> save results to SFTP-1 or 2)
+5. Select file pattern(s) to extract (eg. (*/surfaces/*_mid_surface_right_81920.obj) and click "Start SimpleFileExtractor"
+6. When job is done, click on job from dashboard -> click on Final file -> Compress
+7. To transfer on Niagara, first go to your Niagara directory (eg $SCRATCH) -> sftp -o port=7500 USER@ace-cbrain-1.cbrain.mcgill.ca or USER@ace-cbrain-2.cbrain.mcgill.ca
+8. Your compressed file should be there. To transfer it: get -r *
+9. Exit to return to Niagara, cd into new directory
+10. Uncompress file with tar xzvf CBRAIN_ArchivedContent.tar.gz
+11. Do that again in chunks of 5000 IDs to get all files
+12. It's that easy HAHAHAHAHAHAHAHAHAH
 
-I have transferred a lot of that data on Niagara. However, since I had originally planned to only use the subset of participants that had longitudinal MRI data (4,500 x 2), I have have only transfered their files. 
-
-You can find the paths to all the data available on Niagara and on the CIC on [this google Sheet](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0)
+I have transferred a lot of that data on Niagara. You can find the paths to all the data available on Niagara and on the CIC on [this google Sheet](https://docs.google.com/spreadsheets/d/1CJfAlXvd4f5i-wo4WVp8rpdyZIsIGZ1mkcOtnohzClI/edit#gid=0)
 
 # Resources
 * [variable browser](https://biobank.ndph.ox.ac.uk/showcase/browse.cgi)
