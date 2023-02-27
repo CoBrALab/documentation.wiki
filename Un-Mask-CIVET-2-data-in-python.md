@@ -1,5 +1,3 @@
-# DO NOT USE THIS
-
 Vertex-wise CIVET outputs contain data at 40962 vertices for each hemisphere. A portion of these vertices are located on the midline, where CIVET estimates are unreliable. If you are conducting analyses such as PLS or NMF with CIVET data, you want to remove those invalid vertices prior to your analysis. Then, when mapping outputs back to CIVET files you want assign 0 to the invalid vertices.  The code snippets below can help do that using the CIVET 2 mask file and some python code.
 
 This requires python, and numpy. The below is written for python 3. It should work in python 2 as well, just edit or remove the print statements. The code below is not a straight plug and play. Edit it to point to your files. The code below is operating on only 1 subjects data (only loads one `.txt` file). If you are operating with multiple subjects, you may be concatenating each subjects data together and your dimensions will be slightly different (eg instead of `(1,n_vertex)`, you'll have `(n_subjects,n_vertex)` perhaps). But the below should be adjustable for most cases.
