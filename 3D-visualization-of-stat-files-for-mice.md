@@ -31,6 +31,22 @@ This is how the statistic map looks when is thresholded from 1% to Maximum value
 
 Because we like to plot in red the positive values of the slope, and in blue the negative values of the slope, from this statistic file we will create two files, one with only the positive values above 3.29, and the other one with negative values below -3.29.
 
+To do it, you can use minccalc (see [this](http://bic-mni.github.io/man-pages/man/minccalc.html)).
+
+First, in a terminal load the minc toolkit:
+
+`module load minc-toolkit-v2`
+
+Then use minccalc to threshold the statistic files (minc files only, then you can convert them to niftii as explained above):
+
+`minccalc -expression '(abs(A[0]) > 3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1pos1percent.mnc`
+
+The line above is asking to output a minc file with the name "Ctrl_LFD_Tgpoly1pos1percent.mnc" only if the absolute values of the input file (Ctrl_LFD_Tgpoly1.mnc) are above 3.29, otherwise set the value of the voxel to zero. 
+
+To create a minc file with values below -3.29, see example below:
+
+`minccalc -expression '(abs(A[0]) < 3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1neg1percent.mnc`
+
 To do it in matlab first open a terminal and load MATLAB and SPM modules:
 
 `module load MATLAB`
