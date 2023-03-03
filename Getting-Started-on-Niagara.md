@@ -32,12 +32,23 @@ On your **local machine**, run:
 rsync -avz username@niagara.computecanada.ca:/path/to/files/on/remote /path/to/save/files/on/local
 ```
 
-### Between Niagara and another remote server (e.g., the CIC)
-On the **source remote**, run:
+### Between Niagara and the CIC
+On the **CIC**, run:
 ```shell
-rsync -avz [-e '<specific ssh port, if required>'] /path/to/files/to/transfer username@destinationhostname.com:/path/to/save/files
+# Niagara -> CIC
+rsync -avz username@niagara.computecanada.ca:/path/to/files/on/niagara /path/to/save/files/on/cic
+
+# CIC -> Niagara
+rsync -avz /path/to/files/on/cic username@niagara.computecanada.ca:/path/to/save/files/on/niagara
 ```
-Note that if you are moving >10 GB of data, you should use the Niagara datamover nodes rather than the login nodes. See this [SciNet docs page](https://docs.scinet.utoronto.ca/index.php/Data_Management#Using_rsync.2Fscp) for more information.
+
+Note that if you are moving >10 GB of data, you should use the Niagara datamover nodes rather than the login nodes:
+```bash
+nia-datamover1.scinet.utoronto.ca
+nia-datamover2.scinet.utoronto.ca
+```
+
+**Do not use rsync while logged into Niagara/Beluga nodes to transfer data to/from the CIC computers! This will impact the usability of remote access for all users.**
 
 ### Data on Niagara, commands locally
 Instead of copying files down from Niagara, you can view and even manipulate them from the CIC terminal with the following command.
