@@ -25,10 +25,10 @@ So far, we seek to image pups PND 3-9 (or 10).
 
 2. We next apply a function to rewerite the niftis, which corrects an issue in the Bruker raw data. The function comes from the ANTs package, so we must load this module, if you haven't loaded it already. The output of this step is individual images with _fix.nii.gz appended to their names. 
 
-```module load ANTs
-for file in *nii.gz; do
-  ConvertImage 3 ${file} $(basename $file .nii.gz)_fix.nii.gz
-done```
+`module load ANTs`
+`for file in *nii.gz; do`
+  `ConvertImage 3 ${file} $(basename $file .nii.gz)_fix.nii.gz`
+`done`
 
 3. QC the structural scans, as you would with adult scans (for a starting place, look [here](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural))).
 
@@ -40,7 +40,7 @@ done```
 mkdir p03/ p05/ p07/ p10/
 
 6. move images to corresponding folders in the form: 
-for file in *03_1-2*.mnc; do mv $file p03; done
+`for file in *03_1-2*.mnc; do mv $file p03; done`
 
 7. copy over the  model images from the Qiu paper to use in the preprocessing script. They can be found: /data/chamal/projects/lani/neonate/preproc_v3_test/models/Pydpiper-pride-of-models 
 
@@ -50,6 +50,7 @@ b. Copy the preprocessing script to your folder from:  /data/chamal/projects/lan
 c. Make a little script to run the preprocessing:
 ```nano run_neonate_preproc.sh```
 In this script write:
+
 ```
 for dir in .; do
   for file in ${dir}/*mnc; do
