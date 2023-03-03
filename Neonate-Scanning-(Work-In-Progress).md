@@ -33,7 +33,7 @@ done```
 3. QC the structural scans, as you would with adult scans (for a starting place, look [here](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural))).
 
 4. Convert to mincs for the preprocessing:
-```for file in ./*fix.nii.gz; do nii2mnc $file $(basename ${file%.nii.gz}.mnc); done```
+`for file in ./*fix.nii.gz; do nii2mnc $file $(basename ${file%.nii.gz}.mnc); done`
 
 5. make a folder per timepoint: 
 #Here, even if you scanned on P09, call it P10, because I think it needs correspondence with directory names of the models we have from Lily Qiu's work. 
