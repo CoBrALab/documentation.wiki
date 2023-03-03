@@ -25,10 +25,12 @@ So far, we seek to image pups PND 3-9 (or 10).
 
 2. We next apply a function to rewerite the niftis, which corrects an issue in the Bruker raw data. The function comes from the ANTs package, so we must load this module, if you haven't loaded it already. The output of this step is individual images with _fix.nii.gz appended to their names. 
 
-`module load ANTs`
-`for file in *nii.gz; do`
-  `ConvertImage 3 ${file} $(basename $file .nii.gz)_fix.nii.gz`
-`done`
+```
+module load ANTs
+for file in *nii.gz; do
+  ConvertImage 3 ${file} $(basename $file .nii.gz)_fix.nii.gz
+done
+```
 
 3. QC the structural scans, as you would with adult scans (for a starting place, look [here](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural))).
 
@@ -48,7 +50,7 @@ mkdir p03/ p05/ p07/ p10/
 a. module load minc-toolkit ANTs
 b. Copy the preprocessing script to your folder from:  /data/chamal/projects/lani/neonate/scripts/neonate_preprocessing_v3_lc.sh
 c. Make a little script to run the preprocessing:
-```nano run_neonate_preproc.sh```
+`nano run_neonate_preproc.sh`
 In this script write:
 
 ```
@@ -60,7 +62,7 @@ for dir in .; do
   done
 done
 ```
-In this script, $dir is each of the directories (p03, p05, etc.). $file is each of the mincs. The variable: $(basename $(dirname $file)) should be something like "P03" which tells the script which age-appropriate model to use. The output is found in preproc3_output with the same directory structure. For each input image, you will have four outputs: the original minc, the mask.mnc the lsq6.mnc and the lsq6_mask.mnc. The primary output of interest to check will be the lsq6.mnc. 
+In this script, dir is each of the directories (p03, p05, etc.). file is each of the mincs. The variable: $(basename $(dirname $file)) should be something like "P03" which tells the script which age-appropriate model to use. The output is found in preproc3_output with the same directory structure. For each input image, you will have four outputs: the original minc, the mask.mnc the lsq6.mnc and the lsq6_mask.mnc. The primary output of interest to check will be the lsq6.mnc. 
 
 Trouble-shooting: if you're running into any errors, first check all of the paths to the models, data, and output and make sure they are what you expect. 
 
