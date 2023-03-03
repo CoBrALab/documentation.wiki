@@ -21,7 +21,7 @@ So far, we seek to image pups PND 3-9 (or 10).
 ## Preprocessing Structural Scans
 1. As with adults, convert the scans with brkraw with instructions found [here](https://github.com/CoBrALab/documentation/wiki/bruker2nifti-conversion). 
 
-```for file in ./2021*; do brkraw tonii -s 2 $file; done```
+`for file in ./2021*; do brkraw tonii -s 2 $file; done`
 
 2. We next apply a function to rewerite the niftis, which corrects an issue in the Bruker raw data. The function comes from the ANTs package, so we must load this module, if you haven't loaded it already. The output of this step is individual images with _fix.nii.gz appended to their names. 
 
