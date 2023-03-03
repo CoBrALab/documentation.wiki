@@ -72,4 +72,7 @@ You have now finished preprocessing.
 
 ## Running DBM on longitudinal structural scans from neonates
 
+The major difference between the adult DBM and the neonatal DBM is that for the neonates we must extract the brains before running the DBM. That is because there is such drastic change from PND 3 to 9/10, especially in the cerebellum, that the registration will fail in these regions, as seen in the top row of the figure below:
+![cupo_committee_3](https://user-images.githubusercontent.com/43609456/222816461-e84760fa-a95b-4126-a681-b0b970120282.png)
+If we extract the brains, the hard boundary of brain:outside of brain aids registration and allows us to successfully register across timepoints, as seen in the image in the bottom right of the figure above. Here I will explain how to extract the brains. 
 
