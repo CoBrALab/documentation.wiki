@@ -543,7 +543,7 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 ```
 # Visualising subject lines on plot
-An example of code to plot weights across time (number of days post-injection). This code plots the weight of mice of two genotpyes (WT and hemizygous) that were injected with either PBS, Hu-PFF or Ms-PFF, and also using facet_wrap to visualize the males and the females onto separate subplots. Also, note, colouring coding of the points and the lines according to injection group and linestyle corresponds to genotype. Also, you can use alpha to dictate the opacity. The code below using the code written in a separate wiki on (properly plotting lm and lmer model)[https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot] 
+An example of code to plot weights across time (number of days post-injection). This code plots the weight of mice of two genotpyes (WT and hemizygous) that were injected with either PBS, Hu-PFF or Ms-PFF, and also using facet_wrap to visualize the males and the females onto separate subplots. Also, note, colouring coding of the points and the lines according to injection group and linestyle corresponds to genotype. Also, you can use alpha to dictate the opacity. The code below using the code written in a separate wiki on [properly plotting lm and lmer model](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot) 
 
 ```R
   model = lmer(weight ~ genotype*injection*poly(X.dpi,3)*sex +
