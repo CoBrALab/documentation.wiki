@@ -542,7 +542,33 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
   theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 ```
+# Visualising subject lines on plot
+An example of code to plot weights across time (number of days post-injection). This code plots the weight of mice of two genotpyes (WT and hemizygous) that were injected with either PBS, Hu-PFF or Ms-PFF, and also using facet_wrap to visualize the males and the females onto separate subplots. Also, note, colouring coding of the points and the lines according to injection group and linestyle corresponds to genotype. Also, you can use alpha to dictate the opacity. The code below using the code written in a separate wiki on (properly plotting lm and lmer model)[https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot] 
 
+```R
+  model = lmer(weight ~ genotype*injection*poly(X.dpi,3)*sex +
+                       (1|litter_size) + (1|X.mice.in.cage) + 
+                       (1|batch) + (1|cohort) + (1|animal_ID), data= subset(data, !is.na(data$X.dpi)&!is.na(data$weight)))
+
+  fitdata_jacob= as.data.frame(Effect(c("genotype", "injection", "X.dpi"),model,xlevels=list(X.dpi=seq(-12,126,1))))
+
+  print(
+  ggplot(data = subset(data, !is.na(data$X.dpi)&!is.na(data$weight)), 
+         aes(x=X.dpi, y=weight, group=injection:genotype, colour = injection, linetype=genotype)) +
+    geom_point(aes(y = weight, x = X.dpi, fill=sex, shape=genotype, colour=injection, alpha=0.8)) +
+    geom_line(data = fitdata_jacob, aes(y=fit),size=1, alpha=0.8) +
+    geom_line(aes(group = animal_ID, linetype=genotype, alpha=0.7)) + #PLOTTING SUBJECT LINES
+    geom_ribbon(data = fitdata_jacob, aes(y=fit, ymin=lower, ymax=upper, color=NULL), alpha=0.1) +
+    scale_colour_manual(values = c(brewer.pal(3, "Set1")[2],brewer.pal(3, "Set1")[1],brewer.pal(3, "Set1")[3])) +
+    scale_fill_manual(values = c("#619CFF", "#F564E3")) +
+    scale_shape_manual(values=c(21, 24))+
+    facet_wrap(~sex) + # makes two subplots; one for each sex
+    labs(x = "Days post-injection", y= "Weight (grams)", title = paste())+
+    theme(plot.title = element_text(hjust = 0.5), text = element_text(size=15))
+  )
+
+
+```
 
 # Chord Diagram in R
 A chord diagram can be useful displaying relational/network type data in which you want to show how different data points relate to each other. For example, you may have regions as data points and connectivity type metrics for different pairs of regions, and you want to visualize connectivity for each pair of regions. Your data points/nodes/regions are arranged in a circle, and edges are drawn between regions according to the connectivity value. You can colour code both nodes and edges according to any grouping of interest.
