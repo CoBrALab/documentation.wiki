@@ -350,9 +350,9 @@ Multidimensional Vertstats file
 Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta-GenderMale tvalue-(Intercept) tvalue-DX_blAD tvalue-Age tvalue-GenderMale 
 ```
 
-To output the column with the vertex-wise t-values:
+To output the vertex-wise t-values for your predictors:
 ```R
-R> write.csv(x=vs[,"tvalue-DX_blAD"], file="civet_ADNI_contrast_tvals_Feb_2_2016.txt")
+R> write.csv(x=vs, file="civet_ADNI_contrast_tvals_Feb_2_2016.txt")
 ```
 
 
