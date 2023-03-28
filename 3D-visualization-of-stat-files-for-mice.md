@@ -39,13 +39,13 @@ First, in a terminal load the minc toolkit:
 
 Then use minccalc to threshold the statistic files (minc files only, then you can convert them to niftii as explained above):
 
-`minccalc -expression '(abs(A[0]) > 3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1pos1percent.mnc`
+`minccalc -expression '(A[0] > 3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1pos1percent.mnc`
 
-The line above is asking to output a minc file with the name "Ctrl_LFD_Tgpoly1pos1percent.mnc" only if the absolute values of the input file (Ctrl_LFD_Tgpoly1.mnc) are above 3.29, otherwise set the value of the voxel to zero. 
+The line above is asking to output a minc file with the name "Ctrl_LFD_Tgpoly1pos1percent.mnc" only if the values of the input file (Ctrl_LFD_Tgpoly1.mnc) are above 3.29, otherwise set the value of the voxel to zero. 
 
-To create a minc file with values below -3.29, see example below:
+To create a minc file with values below -3.29, see the example below:
 
-`minccalc -expression '(abs(A[0]) < 3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1neg1percent.mnc`
+`minccalc -expression '(A[0] < -3.29)?A[0]:0' Ctrl_LFD_Tgpoly1.mnc  Ctrl_LFD_Tgpoly1neg1percent.mnc`
 
 To do it in matlab first open a terminal and load MATLAB and SPM modules:
 
