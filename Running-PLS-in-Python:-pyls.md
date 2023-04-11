@@ -123,7 +123,7 @@ Note that although the ordering of your X and Y variables does not matter in the
 Neither the column or the row names in either matrix need to be labeled.
 
 ## Removing medial wall values
-If your brain data is vertex-wise, you will need to exclude the medial wall vertices from the X matrix so that they are not considered in PLS correlations. [This](https://github.com/CoBrALab/documentation/wiki/Mask-CIVET-2-data-in-python) wiki includes instructions for doing this, as well as for adding back medial wall indices following statistical analysis so that the final stats data are in the correct dimensions to be visualized on a cortical surface (e.g., using create_civet_image.sh).
+If your brain data is vertex-wise, you will need to exclude the medial wall vertices from the X matrix so that they are not considered in PLS correlations. [This](https://github.com/CoBrALab/documentation/wiki/Masking-CIVET-2-data-in-Python) wiki includes instructions for doing this, as well as for adding back medial wall indices following statistical analysis so that the final stats data are in the correct dimensions to be visualized on a cortical surface (e.g., using create_civet_image.sh).
 
 ## Handling NaN and Inf values.
 Every value in the matrix should be numerical: INF and NaN values cannot be handled. \
