@@ -123,7 +123,61 @@ Note that although the ordering of your X and Y variables does not matter in the
 Neither the column or the row names in either matrix need to be labeled.
 
 ## Removing medial wall values
-If your brain data is vertex-wise, you will need to exclude the medial wall vertices from the X matrix so that they are not considered in PLS correlations. [This](https://github.com/CoBrALab/documentation/wiki/Masking-CIVET-2-data-in-Python) wiki includes instructions for doing this, as well as for adding back medial wall indices following statistical analysis so that the final stats data are in the correct dimensions to be visualized on a cortical surface (e.g., using create_civet_image.sh).
+If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CT estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET output files are converted to an X matrix, including non-midine vertices from both hemispheres.
+
+
+```python
+
+import numpy as np
+import os
+
+# Path to your CIVET outputs, with one folder for each subject
+# Assumes EVERY subject in this directory passed QC or should otherwise be included in the analysis
+# If this isn't the case, you should index the resulting X array, or make sure you're only looping through subjects you want to include.
+ct_dir = '/path/to/civet/outputs/'
+
+# CIVET masks - 0 at midline vertices, 1 everywhere else
+left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
+right_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt')
+
+# Indices of non-midline vertices, used to slice CT values later
+left_indices = np.where(left_mask==1)
+right_indices = np.where(right_mask==1)
+
+# Define "brain" matrix
+# Will be of size (n, m)
+# Where n = number of subjects, m = number of stable vertices (values=1 in both masks)
+subjects = len(subject_ids)
+vertices = int(np.sum(left_mask) + np.sum(right_mask))
+brain_matrix = np.zeros((subjects, vertices))
+
+# List subject IDs (for "finding" CT files)
+subject_ids = os.listdir(ct_dir)
+
+
+# For each subject
+for subject in range(subjects):
+    subject_id = subject_ids[subject] # Get ID
+        
+    # Load and mask vertex-wise CT values from the left and right hemisphere
+    left_thickness = np.loadtxt(f'{ct_dir}/{subject_id}/thickness/{subject_id}_native_rms_rsl_tlaplace_30mm_left.txt')
+    left_thickness = left_thickness[left_indices]
+
+    right_thickness = np.loadtxt(f'{ct_dir}/{subject_id}/thickness/{subject_id}_native_rms_rsl_tlaplace_30mm_right.txt')
+    right_thickness = right_thickness[right_indices]
+
+    # Concatenate the CT values, fill in a given row of the brain matrix
+    # Here, left vertices go before right, but this is arbitrary
+    brain_matrix[subject,:] = np.concatenate((left_thickness, right_thickness), axis=0)
+    
+
+ # Save matrix
+ np.savetxt('/path/to/output/filename.txt', brain_matrix, fmt='%f')
+
+
+
+```
+
 
 ## Handling NaN and Inf values.
 Every value in the matrix should be numerical: INF and NaN values cannot be handled. \
