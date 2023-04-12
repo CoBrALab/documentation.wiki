@@ -569,6 +569,8 @@ An example of code to plot weights across time (number of days post-injection). 
 
 
 ```
+![plot-weight-longitudinal-sexeffects](https://user-images.githubusercontent.com/22180198/231488518-36d6ee14-f261-4182-a4ee-7bddc4deaca2.png)
+
 
 # Chord Diagram in R
 A chord diagram can be useful displaying relational/network type data in which you want to show how different data points relate to each other. For example, you may have regions as data points and connectivity type metrics for different pairs of regions, and you want to visualize connectivity for each pair of regions. Your data points/nodes/regions are arranged in a circle, and edges are drawn between regions according to the connectivity value. You can colour code both nodes and edges according to any grouping of interest.
