@@ -123,7 +123,7 @@ Note that although the ordering of your X and Y variables does not matter in the
 Neither the column or the row names in either matrix need to be labeled.
 
 ## Removing medial wall values
-If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CT estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET output files are converted to an X matrix, including non-midine vertices from both hemispheres.
+If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CIVET estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET cortical thickness measures are converted into an X matrix, including non-midine vertices from both hemispheres.
 
 
 ```python
@@ -584,7 +584,85 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
         plt.show()
 ```
 
-## 6.4 p-value by % covariance explained and split-half resampling p-values results
+## 6.4 Visualizing vertex-wise brain BSRs for significant LVs
+If you ran a vertex-wise analysis, we want to visualize, the vertices which most contribute to an LV. To do this, we need to map the outputs from each hemisphere back to a 40 962-dimensional array, with 0s in spots corresponding to midline vertices, so a function like [create_civet_image.sh](https://github.com/CoBrALab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET#visualizing-results-using-create_civet_imagesh) works properly.
+
+The example below takes the (vertices * LVs) matrix of bootstrap ratios output from PLS plots weights by hemisphere for each significant latent variable, with 0s in any locations corresponding to midline vertices.
+
+
+```python
+
+import numpy as np
+import os
+import pandas as pd
+
+
+# Some values to define - can have these as inputs to a function, etc.
+output_dir = '/path/to/pls/outputs'
+p_thresh = 0.05 % max. p value for an LV to be considered significant
+bsr_thresh = 2.58 % min. vertex BSR to plot. Correspond to z-scores (1.96/p=0.05, 2.58/p=0.01, 3.29/p=0.001)
+
+
+# Load in civet masks - 0 at unstable midline vertices, 1 everywhere else
+left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
+right_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt')
+
+# Get indices corresponding to non-midline vertices
+left_indices = np.where(left_mask==1)
+right_indices = np.where(right_mask==1)
+
+# Useful variables: total vertices, and total non-midline vertices, for each hemisphere
+# Using the left mask for this, but it's the same for both
+total_vertices = left_mask.shape[0]
+included_vertices = int(left_mask.sum())
+
+# Load in BSR, of shape (vertices * LVs)
+bootres_x_weights_normed = np.genfromtxt(f"{output_dir}/bootres_x_weights_normed.csv", delimiter=',')
+
+# Load in pvals, one for each LV, then find out how many are significant (< our defined threshold)
+permres_pvals = np.genfromtxt(f"{output_dir}/permres_pvals.csv", delimiter=',')
+sig_lvs = (permres_pvals <= p_thresh).sum()
+
+# Make an output directory to store "plotabble" weights
+os.makedirs(f'{output_dir}/bsr_to_plot/', exist_ok=True)
+
+    
+# For each significant LV
+for lv in range(sig_lvs): 
+    # Make an output directory (for index 0, this is LV 1)
+    lv_output_dir = f'{output_dir}/bsr_to_plot/LV_{lv+1}'
+    os.makedirs(lv_output_dir, exist_ok=True)
+
+    # Pre-define an empty array for each hemisphere
+    left_vertices = np.zeros((total_vertices,))
+    right_vertices = np.zeros((total_vertices,))
+
+    # Then fill at non-midline indices with the relevant BSR values
+    # Based on how I made the brain_matrix (above), the first half of the rows include left hemisphere values, and the second half include right hemisphere values
+    left_vertices[left_indices,] = bootres_x_weights_normed[0:included_vertices, lv]
+    right_vertices[right_indices,] = bootres_x_weights_normed[included_vertices:, lv]  
+
+    # Save (as .csv with a header using pandas, since create_civet_image.sh seems to prefer this)
+    left_vertices = pd.Series(left_vertices)
+    right_vertices = pd.Series(right_vertices)
+    left_vertices.to_csv(f'{lv_output_dir}/left_vertices.csv', header=['BSR'])
+    right_vertices.to_csv(f'{lv_output_dir}/right_vertices.csv', header=['BSR'])
+
+    # Find the max. BSR across hemispheres (just for a plot label)
+    vertices = np.concatenate((left_vertices, right_vertices))
+    max_val = round(vertices.max(), 2)
+        
+    # Plot vertex-wise BSR with create_civet_image.sh
+    # Make sure to module load minc-toolkit-v2 and minc-toolkit-extras before this
+    image_command = (f"create_civet_image.sh --left-statmap {lv_output_dir}/left_vertices.csv:\"BSR\" --right-statmap {lv_output_dir}/right_vertices.csv:\"BSR\" --left-thresholds {bsr_thresh},\"MAX\" --right-thresholds {bsr_thresh},\"MAX\" --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --colourbar-labels \"{bsr_thresh}\",\"{max_val}\" --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --image-label \"LV_{lv+1}\" --no-annotate-directions /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj {lv_output_dir}/lv{lv+1}_brain_bsr.png")
+    os.system(image_command)
+
+```
+
+
+
+
+## 6.5 p-value by % covariance explained and split-half resampling p-values results
 p-value by % covariance explained
 ```python
 fig, ax1 = plt.subplots()
@@ -651,7 +729,7 @@ ax1.set_title("Split-half resampling p-values")
 fig.savefig(f"{output_dir}/splitres_u_vcorr_pvals.png",bbox_inches = "tight", dpi=1000)
 ```
 
-## 6.5 Relationship between subject scores and sex
+## 6.6 Relationship between subject scores and sex
 ```python
 import statsmodels.api as sm # import statsmodels 
 import pandas as pd
@@ -694,7 +772,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 
-## 6.6 Relationship between subject scores and age
+## 6.7 Relationship between subject scores and age
 ```python
 X = df["age"] # or however else the age variable is called in your df
 os.mkdir(f"{output_dir}/lm_X_age")
@@ -734,7 +812,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 
-## 6.7 Brainstorming PLS visualization ideas
+## 6.8 Brainstorming PLS visualization ideas
 ### Visualization idea no. 1
 The following figure illustrates the first significant LV of a brain-behaviour PLS correlation analysis of chronically stress and control male mice. A) Behaviour weight for each behavioural variable included in the analysis. Size of the bar is estimated through singular value decomposition, confidence intervals are calculated by bootstrapping. Variables whose lines that cross the zero line should not be considered to significantly weight onto the LV. B) Covariance explained (left Y axis) and permutation p-values (right Y axis) for all 14 LVs in the analysis (For LV1: 45.8% covariance explained, p=.002). C) Individual mouse brain and behaviour score, color coded by group with a trend line per group. D) Brain loaded bootstrapping ratios of deformation patterns overlaid on population average, warm colors (yellow-orange) indicate larger volume whereas cool colors (blue) indicate smaller volumes.  
 ![pls_male2](https://user-images.githubusercontent.com/65029012/117505479-15a13e80-af52-11eb-8b71-059644addddc.png)
