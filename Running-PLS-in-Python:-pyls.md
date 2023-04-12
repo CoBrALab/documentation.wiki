@@ -654,6 +654,7 @@ for lv in range(sig_lvs):
         
     # Plot vertex-wise BSR with create_civet_image.sh
     # Make sure to module load minc-toolkit-v2 and minc-toolkit-extras before this
+    # Shoutout to Olivier for the code to run create_civet_image.sh through Python :)
     image_command = (f"create_civet_image.sh --left-statmap {lv_output_dir}/left_vertices.csv:\"BSR\" --right-statmap {lv_output_dir}/right_vertices.csv:\"BSR\" --left-thresholds {bsr_thresh},\"MAX\" --right-thresholds {bsr_thresh},\"MAX\" --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --colourbar-labels \"{bsr_thresh}\",\"{max_val}\" --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --image-label \"LV_{lv+1}\" --no-annotate-directions /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj {lv_output_dir}/lv{lv+1}_brain_bsr.png")
     os.system(image_command)
 
