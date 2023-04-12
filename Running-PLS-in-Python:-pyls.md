@@ -599,9 +599,8 @@ import pandas as pd
 
 # Some values to define - can have these as inputs to a function, etc.
 output_dir = '/path/to/pls/outputs'
-p_thresh = 0.05 % max. p value for an LV to be considered significant
-bsr_thresh = 2.58 % min. vertex BSR to plot. Correspond to z-scores (1.96/p=0.05, 2.58/p=0.01, 3.29/p=0.001)
-
+p_thresh = 0.05 # max. p value for an LV to be considered significant
+bsr_thresh = 2.58 # min. vertex BSR to plot. Correspond to z-scores (1.96/p=0.05, 2.58/p=0.01, 3.29/p=0.001)
 
 # Load in civet masks - 0 at unstable midline vertices, 1 everywhere else
 left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
