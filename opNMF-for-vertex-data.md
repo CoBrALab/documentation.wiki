@@ -78,6 +78,8 @@ The script will output 3 `.mat` files for each metric - one for each of left ct,
 
 If extracting >1 metric or if your dataset is larger than a few hundred subjects, try submitting the above command to the cluster in a joblist, e.g. using `qbatch -w 00:30:00 extract_metrics_joblist` (Niagara) or `qbatch --ppj 8 extract_metrics_joblist` (CIC) to avoid the script running out of memory.
 
+**If using voxel data:** The NMF scripts require the TractREC python package to extract voxel information from nifti files. While this package can be downloaded from this [GitHub repository](https://github.com/CoBrALab/TractREC), using it on newer CIC computers (and on Niagara) will result in errors since the code is in Python v2. An updated, Python v3 version of the TractREC package is available on Niagara here:
+`/home/m/mchakrav/parent41/scratch/resources/TractREC_p3`
 
 ## 3. Build multivariate NMF input
 The next step is to concatenate each of the `wb*.mat` files you created in step 1 - eg for an anlysis of ct and sa, paste the `wb_ct.mat` and `wb_sa.mat` files together. 
