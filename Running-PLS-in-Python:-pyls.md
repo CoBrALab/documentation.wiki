@@ -657,8 +657,6 @@ for lv in range(sig_lvs):
     max_val = round(vertices.max(), 2)
     print("maximum value: ", max_val) 
 
-        
-
 ```
 
 
