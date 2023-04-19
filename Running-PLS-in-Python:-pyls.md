@@ -587,7 +587,13 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
 ## 6.4 Visualizing vertex-wise brain BSRs for significant LVs
 If you ran a vertex-wise analysis, we want to visualize, the vertices which most contribute to an LV. To do this, we need to map the outputs from each hemisphere back to a 40 962-dimensional array, with 0s in spots corresponding to midline vertices, so a function like [create_civet_image.sh](https://github.com/CoBrALab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET#visualizing-results-using-create_civet_imagesh) works properly.
 
-The example below takes the (vertices * LVs) matrix of bootstrap ratios output from PLS plots weights by hemisphere for each significant latent variable, with 0s in any locations corresponding to midline vertices.
+The example below takes the (vertices * LVs) matrix of bootstrap ratios output from PLS and outputs the variables you need for plotting the results with create_civet_image.sh, including vertex-wise measures with 0s in any locations corresponding to midline vertices.
+
+For plotting - your bootstrap ratio threshold corresponds to a z-score. Example thresholds:
+    BSR = 1.96, p = 0.05
+    BSR = 2.58, p = 0.01
+    BSR = 3.29, p = 0.001
+
 
 
 ```python
@@ -597,10 +603,9 @@ import os
 import pandas as pd
 
 
-# Some values to define - can have these as inputs to a function, etc.
+# Some values to define
 output_dir = '/path/to/pls/outputs'
 p_thresh = 0.05 # max. p value for an LV to be considered significant
-bsr_thresh = 2.58 # min. vertex BSR to plot. Correspond to z-scores (1.96/p=0.05, 2.58/p=0.01, 3.29/p=0.001)
 
 # Load in civet masks - 0 at unstable midline vertices, 1 everywhere else
 left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
@@ -647,15 +652,12 @@ for lv in range(sig_lvs):
     left_vertices.to_csv(f'{lv_output_dir}/left_vertices.csv', header=['BSR'])
     right_vertices.to_csv(f'{lv_output_dir}/right_vertices.csv', header=['BSR'])
 
-    # Find the max. BSR across hemispheres (just for a plot label)
+    # Find the max. BSR across hemispheres (used to label the plot)
     vertices = np.concatenate((left_vertices, right_vertices))
     max_val = round(vertices.max(), 2)
+    print("maximum value: ", max_val) 
+
         
-    # Plot vertex-wise BSR with create_civet_image.sh
-    # Make sure to module load minc-toolkit-v2 and minc-toolkit-extras before this
-    # Shoutout to Olivier for the code to run create_civet_image.sh through Python :)
-    image_command = (f"create_civet_image.sh --left-statmap {lv_output_dir}/left_vertices.csv:\"BSR\" --right-statmap {lv_output_dir}/right_vertices.csv:\"BSR\" --left-thresholds {bsr_thresh},\"MAX\" --right-thresholds {bsr_thresh},\"MAX\" --colourmap /opt/quarantine/resources/colourmaps/RMINC_blue.lut,/opt/quarantine/resources/colourmaps/RMINC_red.lut --colourbar-labels \"{bsr_thresh}\",\"{max_val}\" --left-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --right-mask /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --image-label \"LV_{lv+1}\" --no-annotate-directions /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_left.obj /opt/quarantine/resources/CIVET/CIVET_2.0_icbm_avg_mid_sym_mc_right.obj {lv_output_dir}/lv{lv+1}_brain_bsr.png")
-    os.system(image_command)
 
 ```
 
