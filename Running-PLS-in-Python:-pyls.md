@@ -123,58 +123,51 @@ Note that although the ordering of your X and Y variables does not matter in the
 Neither the column or the row names in either matrix need to be labeled.
 
 ## Removing medial wall values
-If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CIVET estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET cortical thickness measures are converted into an X matrix, including non-midine vertices from both hemispheres.
+If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CIVET estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET cortical thickness measures are converted into an X matrix, including only the non-midine vertices from both hemispheres.
 
+This method borrows a the extract_metrics.py function from the (cobra-nmf)[https://github.com/CoBrALab/cobra-nmf] library. Clone the repository into your working directory to access the function:
+
+```bash
+git clone --recursive https://github.com/CoBrALab/cobra-nmf.git 
+```
+
+Next, construct a .csv file containing paths to your left and right hemisphere vertex-wise cortical thickness files. This python code shows an example of how to do this:
 
 ```python
-
-import numpy as np
 import os
+import pandas as pd
 
-# Path to your CIVET outputs, with one folder for each subject
-# Assumes EVERY subject in this directory passed QC or should otherwise be included in the analysis
-# If this isn't the case, you should index the resulting X array, or make sure you're only looping through subjects you want to include.
-ct_dir = '/path/to/civet/outputs/'
+# Assumes this path contains ONLY subjects you want to include in the analysis (passed QC, etc.)
+civet_path = 'path/to/civet/outputs' 
+subject_ids = os.listdir(civet_path) # List of subjects in the directory
 
-# CIVET masks - 0 at midline vertices, 1 everywhere else
-left_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt')
-right_mask = np.loadtxt('/opt/quarantine/resources/CIVET/CIVET_2.0_mask_right_short.txt')
+# Generate one path for each subject's left and right CT files
+left_ct = [f'{civet_path}/{subj}/thickness/{subj}_native_rms_rsl_tlaplace_30mm_left.txt' for subj in subject_ids]
+right_ct = [f'{civet_path}/{subj}/thickness/{subj}_native_rms_rsl_tlaplace_30mm_right.txt' for subj in subject_ids]
 
-# Indices of non-midline vertices, used to slice CT values later
-left_indices = np.where(left_mask==1)
-right_indices = np.where(right_mask==1)
+# Create a dataframe, one column for left and one for right CT files, write to .csv
+data = {'left_ct':left_ct, 'right_ct':right_ct}
+df = pd.DataFrame(data=data)
+df.to_csv('ct_paths.csv', index=False)
+```
 
-# Define "brain" matrix
-# Will be of size (n, m)
-# Where n = number of subjects, m = number of stable vertices (values=1 in both masks)
-subjects = len(subject_ids)
-vertices = int(np.sum(left_mask) + np.sum(right_mask))
-brain_matrix = np.zeros((subjects, vertices))
+Assuming ct_paths.csv and cobra_nmf are in the same directory, you can run the following command at a terminal to generate and save your X matrix as a numpy array.
 
-# List subject IDs (for "finding" CT files)
-subject_ids = os.listdir(ct_dir)
+```bash
+python cobra_nmf/vertex/extract_metrics.py --metric ct --metric_column left_ct right_ct --input_csv ct_paths.csv --mask_file /opt/quarantine/resources/CIVET/CIVET_2.0_mask_left_short.txt --save_npz
+```
 
+This will output a few files, but the only one we care about is **wb_ct.csv**. This is an array of shape (vertices, subjects), with "vertices" corresponding to the total non-midline vertices across both hemisphere. The left hemisphere vertices are listed first in the array, since left_ct came before right_ct in our --metric_column argument to extract_metrics.py.
 
-# For each subject
-for subject in range(subjects):
-    subject_id = subject_ids[subject] # Get ID
-        
-    # Load and mask vertex-wise CT values from the left and right hemisphere
-    left_thickness = np.loadtxt(f'{ct_dir}/{subject_id}/thickness/{subject_id}_native_rms_rsl_tlaplace_30mm_left.txt')
-    left_thickness = left_thickness[left_indices]
+To load the array into python, and to convert it to shape (subjects, vertices) for input to PLS, you can add the following code to your script:
 
-    right_thickness = np.loadtxt(f'{ct_dir}/{subject_id}/thickness/{subject_id}_native_rms_rsl_tlaplace_30mm_right.txt')
-    right_thickness = right_thickness[right_indices]
+```python
+import numpy as np
 
-    # Concatenate the CT values, fill in a given row of the brain matrix
-    # Here, left vertices go before right, but this is arbitrary
-    brain_matrix[subject,:] = np.concatenate((left_thickness, right_thickness), axis=0)
-    
+X = np.load('wb_ct.npz')['X']
+X = X.T
 
- # Save matrix
- np.savetxt('/path/to/output/filename.txt', brain_matrix, fmt='%f')
-
-
+print(X.shape) # Should be (num_subjects, 77122)
 
 ```
 
