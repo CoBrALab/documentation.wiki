@@ -18,7 +18,7 @@ If you're working at the CIC,PLS is available as a module that you can load, whi
 
 # MATLAB script:
 
-```
+```matlab
 %% setting up
 addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory where you will run the PLS
 addpath /data/chamal/projects/stephanie/cross-sect-asyn-PFF-project/analysis/PLS/plscmd/ % point to path to directory with PLS tools 
