@@ -431,7 +431,7 @@ Note that Gannet only takes .nii files that have voxels saved in a 64-bit floati
 mnc2nii -nii -double path/to/.mnc path/to/nii/
 ```
 
-### c) Executing Gannet in Matlab
+### C) Executing Gannet in Matlab
 
 The best way to get Gannet to function in batch is to create a Matlab script that can carry out the fitting and segmentation of your spectra and structural file for one single file and then to write a .sh file that can iterate through your file and execute your matlab script in batch.
 
