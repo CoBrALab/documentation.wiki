@@ -125,7 +125,7 @@ Neither the column or the row names in either matrix need to be labeled.
 ## Removing medial wall values
 If your brain data is vertex-wise, you will need to exclude the medial wall vertices (where CIVET estimates are unstable) from the X matrix so that they are not considered in PLS correlations. The code below shows an example of how this can be done, where vertex-wise CIVET cortical thickness measures are converted into an X matrix, including only the non-midine vertices from both hemispheres.
 
-This method borrows a the extract_metrics.py function from the (cobra-nmf)[https://github.com/CoBrALab/cobra-nmf] library. Clone the repository into your working directory to access the function:
+This method borrows a the extract_metrics.py function from the [cobra-nmf](https://github.com/CoBrALab/cobra-nmf) library. Clone the repository into your working directory to access the function:
 
 ```bash
 git clone --recursive https://github.com/CoBrALab/cobra-nmf.git 
