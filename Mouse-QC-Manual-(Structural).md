@@ -1,4 +1,4 @@
-This manual was created by Mila for use on Chloe's project. I'm definitely not an expert so suggestions are welcome!
+This manual was created by Mila for use on Chloe's project. The scans were Manganese enhanced and acquired with an old (PV5) sequence- so your scan quality may look different from this! I'm definitely not an expert so suggestions are welcome!
 # **Data:**
 Includes all of Colleen’s scans as well as the first batch of Chloe’s scans
 Location: data/chamal/projects/chloe/chloe-2017/combined_data/data/scan/E2_preprocessed/xxx
