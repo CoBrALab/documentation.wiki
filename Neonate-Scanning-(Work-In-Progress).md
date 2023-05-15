@@ -44,7 +44,7 @@ mkdir p03/ p05/ p07/ p10/
 6. move images to corresponding folders in the form: 
 `for file in *03_1-2*.mnc; do mv $file p03; done`
 
-7. copy over the  model images from the Qiu paper to use in the preprocessing script. They can be found: /data/chamal/projects/lani/neonate/preproc_v3_test/models/Pydpiper-pride-of-models 
+7. copy over the  model images from the Qiu paper to use in the preprocessing script. They can be found: /data/chamal/projects/lani/neonate/preproc_v3_test/models/Pydpiper-pride-of-models . In the directory where you will house the preprocessing script, you should copy over models/Pydpiper* .
 
 8. Next, run the preprocessing. We use a version of the script that Gabe edited for the neonates from Lani's project, but right now (20230303) it has not yet been centralized the way the other preprocessing scripts have been. This document must be edited when it has been incorporated. 
 a. module load minc-toolkit ANTs
