@@ -23,18 +23,10 @@ Then you can read information about your files as follows:<br/>
 
 ```brkraw info 20201202_MCH_NEO_DEV_003.5q1/```
 
-### Convert from bruker to nifti
-
-You can convert all scans in one folder as follows:<br/>
-
-```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/```
-
-If you know your FLASH is the 4th scan, for example, and only want to convert that, you can do as follows:<br/>
-
-```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
 
 ### Convert from bruker to nifti (BIDS format)
 
+This is the recommended approach for all studies.
 
 Brkraw can help you automatically format all your niftis into the standardized BIDS format. This is convenient for running RABIES, as RABIES requires your data to be in BIDS. Otherwise, it is also good practice to use BIDS.
 
@@ -46,11 +38,23 @@ In that file you will find a column for the filename of each scan (RawData), the
 
 <img width="973" alt="Screen Shot 2021-10-03 at 6 14 00 PM" src="https://user-images.githubusercontent.com/65029012/135773364-3a95ce61-bb38-4685-8bfb-a8788f0abc6b.png">
 
+You may wish to modify the spreadsheet. For example, you can change the SubjID from '1' to 'KET001' if that fits better with your naming scheme. You should double check the 'DataType' column to make sure that each scan is properly classified as 'anat', 'func' or 'fmap' (aka fieldmap - applies to B0 and B1 maps), since bids_helper is prone to making mistakes in that column. It is also recommended to add the sequence type in the 'acq' column (e.g. EPI, FLASH, RARE etc.) as well as the modality in the 'modality' column (e.g. bold, T1w, T2w etc). If you have functional data, add the task to the 'task' column (e.g. rest). Finally, if you have multiple copies of the same sequence type ('acq') for the same subject and session, you will need to either: a) delete the rows corresponding to unnecessary scans (i.e. if one didn't turn out good so you had to reacquire it), or b) if you wish to use both, you need to specify a unique run number in the 'run' column (e.g. the first scan is run 1 and the second scan is run 2). 
+
 Now you can convert your scans using:<br/>
 
 ```brkraw bids_convert <path to bruker scans> <path to xlsx file> -o <path to directory for converted scans>```
 
+### Convert from bruker to nifti using 'brkraw tonii' (Quick and dirty way)
 
+Only use this approach if you want to convert one subject or one scan quickly to check the output. The newer version of BRKRAW will generate parentheses in the output file name, so this function is not recommended for use on an entire dataset.
+
+You can convert all scans in one folder as follows:<br/>
+
+```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/```
+
+If you know your FLASH is the 4th scan, for example, and only want to convert that, you can do as follows:<br/>
+
+```brkraw tonii 20201202_MCH_NEO_DEV_003.5q1/ -s 4```
 
 ## For anatomical data only (additional, retired method):
 Install bruker2nifti on conda environment from https://github.com/SebastianoF/bruker2nifti:
