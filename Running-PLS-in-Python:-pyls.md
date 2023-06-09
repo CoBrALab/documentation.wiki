@@ -618,14 +618,14 @@ bootres_x_weights_normed = np.genfromtxt(f"{output_dir}/bootres_x_weights_normed
 
 # Load in pvals, one for each LV, then find out how many are significant (< our defined threshold)
 permres_pvals = np.genfromtxt(f"{output_dir}/permres_pvals.csv", delimiter=',')
-sig_lvs = (permres_pvals <= p_thresh).sum()
+sig_lvs = np.where(permres_pvals <= p_thresh)[0] # Indices of significant LVs
 
 # Make an output directory to store "plotabble" weights
 os.makedirs(f'{output_dir}/bsr_to_plot/', exist_ok=True)
 
     
 # For each significant LV
-for lv in range(sig_lvs): 
+for lv in sig_lvs:
     # Make an output directory (for index 0, this is LV 1)
     lv_output_dir = f'{output_dir}/bsr_to_plot/LV_{lv+1}'
     os.makedirs(lv_output_dir, exist_ok=True)
