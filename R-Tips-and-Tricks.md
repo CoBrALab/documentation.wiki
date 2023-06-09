@@ -10,7 +10,7 @@ library(doBy)
 #> Loading required package: survival
 #> Loading required package: splines
 
-# Run the functions length, mean, and sd on the value of "change" for each group, 
+# Run the functions length, mean, and sd on the value of "change" for each group,
 # broken down by sex + condition
 cdata <- summaryBy(change ~ sex + condition, data=data, FUN=c(length,mean,sd))
 cdata
@@ -31,7 +31,7 @@ library(RMINC)
 library(ggplot2)
 ```
 
-Create a histogram of age distribution 
+Create a histogram of age distribution
 ```R
 qplot(x=Age,geom="histogram",data=data,binwidth = 1,main = "Histogram for Age",xlab = "Age", ylab = "Count", fill=I("blue"),col=I("red"),alpha=I(.2),xlim=c(5,40))
 ```
@@ -50,16 +50,16 @@ qplot(x=Age, fill=DX, geom="histogram",data=data,binwidth = 1,main = "Histogram 
 
 **geom="histogram"** creates a histogram for Age (x=Age)
 
-**binwidth = 1** : set each bin to represent 1 year (if you don't specify anything, the default is 1) 
+**binwidth = 1** : set each bin to represent 1 year (if you don't specify anything, the default is 1)
 	You could also specify "bins = 10", and instead it will give you 10 equal sized bins
 
 **main = "Histogram for Age"** : Creates a title for your histogram
 
-**xlab = "Age"**, **ylab = "Count"** : labels for x and y axis 
+**xlab = "Age"**, **ylab = "Count"** : labels for x and y axis
 
 **fill = DX** : Allows you to visualise how much of each bin is made up of by each group, in this case Control or Autism (it will assign each group a colour)
 
-OR, if not splitting by group, **fill=I("blue")** : choose the colour of your bars  
+OR, if not splitting by group, **fill=I("blue")** : choose the colour of your bars
 
 **col=I("red")** : Choose the colour of the border of your bars
 
@@ -68,7 +68,7 @@ OR, if not splitting by group, **fill=I("blue")** : choose the colour of your ba
 **xlim=c(20,50))** : Range from values 20 to 50 on the x-axis
 
 
-# How to merge two (or more) data frames 
+# How to merge two (or more) data frames
 
 ```R
 #Load in your csvs
@@ -76,7 +76,7 @@ data <- read.csv('mydata.csv')
 meanCT_ASD <- read.csv('meanCT_ASD.csv')
 meanCT_ADHD <- read.csv('meanCT_ADHD.csv')
 
-#Merge vertically (add rows): 
+#Merge vertically (add rows):
 total_meanCT <- rbind(meanCT_ASD, meanCT_ADHD)
 
 #Merge horizontally (add columns) by Subject ID:
@@ -207,7 +207,7 @@ The first function is **ggplot** which asks you to specify the csv file you are 
 
 The **geom_point** function calls the specific graph you would like to create.  Here we are calling the point graph function.  It is also able to create different graphs (e.g. geom_bar for bargraph).  Inside the geom_point function we have an option stating **geom_point(aes(colour = Age)) + scale_colour_gradient(guide = "colourbar", low="red", high = "black")**.  The first part of this statement states that you want to colour each dot by “Age”.  Note you can colour by a specific colour “red” or “green” but here “Age” is written to colour by the variable “Age”.  But what colour will the dots be then?  This is where we write **scale_colour_gradient(guide = "colourbar", low="red", high = "black")** which means that the lower the Age, the more red the dots will be, the higher the Age then the more black the dots will be.  Feel free to choose your own colours here (http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf).
 
-The **theme_gray()** is important.  Themes can be changed to automatically change a bunch of stylistic components of the graph.  This includes the background chart colour, font size, type etc.  Try typing **theme_** and **touble tap** the tab button and you will see many options (theme_classic, theme_white, etc.).  
+The **theme_gray()** is important.  Themes can be changed to automatically change a bunch of stylistic components of the graph.  This includes the background chart colour, font size, type etc.  Try typing **theme_** and **touble tap** the tab button and you will see many options (theme_classic, theme_white, etc.).
 
 The **xlab(expression(paste("Age (", years, ")")))** component of the script basically types out the x label you wish to have.  Note that insertion of the brackets can be difficult.  Follow the format given here and switch in what you wish.  Note that the y label denoted by **ylab(expression(paste("Left Hippocampus Total Volume (", mm^3, ")")))** also has a superscript.  Follow the script syntax in order to create you own superscript.
 
@@ -238,7 +238,7 @@ str.vox.genotype = subset(filtered.data, filtered.data$QC == 1 )
 figure = qplot(Genotype, stri_voxel,geom="boxplot", data=str.vox.genotype, ylab="Relative Volume", xlab=NULL, main='Left Primary \nSomatosensory Cortex') + theme_grey(base_size=7)
 figure
 ```
-Since you've created your figure as "figure" you can now use the "ggsave" command to save the image as a .pdf; you can choose the width, height, and font size of your figure. 
+Since you've created your figure as "figure" you can now use the "ggsave" command to save the image as a .pdf; you can choose the width, height, and font size of your figure.
 ```R
 ggsave(filename="/data/scratch/gumeli/D2-basline-L-PSMC.pdf", device=cairo_pdf, plot=figure, width=35, height=26.25, units="mm", pointsize=7 )
 ```
@@ -246,7 +246,7 @@ ggsave(filename="/data/scratch/gumeli/D2-basline-L-PSMC.pdf", device=cairo_pdf, 
 # Example of plotting two-level timepoints by faceting.
 ![](http://s23.postimg.org/v1aipgxmj/exampleplot.png)
 ```R
-ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) + 
+ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) +
   geom_errorbar(aes(ymin=mean-se, ymax=mean+se), width=.1) +
   geom_line() +
   geom_point() +
@@ -261,7 +261,7 @@ ggplot(squeakmean, aes(x=trial, y=mean, colour=treat_group)) +
 ```
 # Analysing multiple structure volumes per subject at once and doing FDR correction across multiple volumes at once
 
-This code example is useful to analyse the effect of 'group' across a number of MAGeT volumes. 
+This code example is useful to analyse the effect of 'group' across a number of MAGeT volumes.
 
 ```R
 library(RMINC)
@@ -273,7 +273,7 @@ ana<-anatLm(~group, data, data$vols)
 ## runs a linear model analysis across all those volumes and saves 'F', 'R-squared', 'beta' ,and 't' values.
 
 anatFDR(ana)
-## does multiple comparison correction across the entire analysis and determines thresholds for 
+## does multiple comparison correction across the entire analysis and determines thresholds for
 ## the t-statistics for every model component.
 
 write.csv(ana, "Analysis_by_group.csv")
@@ -464,12 +464,12 @@ lm_type1_and_3 <- function(model_formula,data){
 ```
 # Regressing vertex-wise data against vertex-wise data
 
-You may have vertex-wise data (e.g. cortical thickness, tissue contrast, T1 intensity samples) and want to take other vertex-wise measurements into account in your analysis as residuals. For example, Waehnert and colleagues (2014, 2016) have found that T1 intensity values vary as a function of local curvature; if you are working with vertex-wise data that is related to intenstiy, you may want to take curvature into account when performing regression models on your data. 
+You may have vertex-wise data (e.g. cortical thickness, tissue contrast, T1 intensity samples) and want to take other vertex-wise measurements into account in your analysis as residuals. For example, Waehnert and colleagues (2014, 2016) have found that T1 intensity values vary as a function of local curvature; if you are working with vertex-wise data that is related to intenstiy, you may want to take curvature into account when performing regression models on your data.
 
 Conventional tools linear regression tools like mincLm, vertexLm, vertexLmer etc. do not offer the ability to extract residuals after a regression. The proposed residualizing method is equivalent to something like vertexLm that runs a linear model at each vertex, except this method returns the residuals as output.
 
 ```R
-# This loop conducts a linear model at each vertex. 
+# This loop conducts a linear model at each vertex.
 # The response variable is the distribution of values at a vertex i across your subjects, and you covariate is the distribution of values at vertex i across subjects.
 # Tables of this format (rows = vertices, columns = subjects) can be easily created by calling the vertexTable function (from the RMINC package) on an array of filenames.
 
@@ -484,7 +484,7 @@ The residuals are now in a giant table with subjects as columns and vertex-wise 
 for (i in 1:ncol(residualized_vertexwise_data)){
   txt <- residualized_vertexwise_data[,i]
   filename <- colnames(residualized_vertexwise_data)[i] # subject ID's go here
-  filename <- paste(filename, "_vertexdata.txt", sep = "") 
+  filename <- paste(filename, "_vertexdata.txt", sep = "")
   path <- "/path/to/subjectwise/files/"
   filename <- paste(path, filename, sep = "")
   write.table(txt,filename,sep="\t",row.names=FALSE, col.names =  FALSE)
@@ -501,25 +501,25 @@ ggplot(df, aes(x=group, y=C4)) +  geom_boxplot(aes(fill = group), colour="white"
   geom_jitter(color="white", size=0.6, alpha=0.9) +
   geom_signif(annotations = c(paste("p=",round(summary(lm(C4~group*sex, data=df))$coefficients[2,4],digits=3))),
               y_position = c(max(df$C4)+5), xmin=c(1), xmax=c(2), textsize=6, colour = "white") +  # manually add position using x and y coordinates
-  ylab("Subject Component Weights") + xlab ("Group") + 
+  ylab("Subject Component Weights") + xlab ("Group") +
   theme(legend.position="none") +
-  # theme(legend.title=element_blank(),legend.background = element_rect(colour="black"), legend.text=element_text(colour="white")) + 
+  # theme(legend.title=element_blank(),legend.background = element_rect(colour="black"), legend.text=element_text(colour="white")) +
   theme(panel.background=element_rect(fill="grey10"), panel.grid = element_line(colour="grey30")) +
   theme(plot.background=element_rect(fill="black", colour="black"), text=element_text(colour="white"), axis.text = element_text(colour="white")) +
-  theme(text = element_text(size=20)) + 
+  theme(text = element_text(size=20)) +
   theme(plot.title = element_text(hjust = 0.5)) +
   ggtitle('Component 4')
 ```
 ```R
 library(ggdark) #only works for old versions of R
 
-ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
+ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
   geom_boxplot(aes(fill = group)) +                                     # create boxplots and colour code the groups
   ylab("DAB cell per tissue area") + xlab ("Group") +                   # label axes
   ggtitle("Right Striatum (p-aSyn)") +                                  # add title
-  theme(text = element_text(size=20)) +                                 # set size of text  
+  theme(text = element_text(size=20)) +                                 # set size of text
   dark_theme_gray() +                                                   # dark theme
-  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2),
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 
 ```
@@ -527,33 +527,33 @@ ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
 ```R
 library(ggsignif)
 
-ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) + 
+ggplot(data = DABcellTissuearea, aes(y = pSyn.str.right, x = group)) +
   geom_boxplot(aes(colour = group, fill = sex)) +                       # create boxplots for the different groups and split by sex
   scale_colour_manual(values = c("black", "black")) +                   # set coloured outline for group
   scale_fill_manual(values = c("#F8766D","#00BFC4")) +                  # set coloured fill for sex (red and blue)
-  geom_signif(annotations = c("p=0.018","p=0.01"),                      # add significance notation on plot (can add the p value or just the * notation) 
+  geom_signif(annotations = c("p=0.018","p=0.01"),                      # add significance notation on plot (can add the p value or just the * notation)
               y_position = c(3.05e-05, 3.25e-05),                       # manually add position using x and y coordinates
-              xmin=c(1.80,1.20), xmax=c(2.20,2.20), 
-              colour = "white") + 
+              xmin=c(1.80,1.20), xmax=c(2.20,2.20),
+              colour = "white") +
   ylab("DAB cell per tissue area") + xlab ("Group") +                   # label axes
   ggtitle("Right Striatum (p-aSyn)") +                                  # add title
-  theme(text = element_text(size=20)) +                                 # set size of text  
+  theme(text = element_text(size=20)) +                                 # set size of text
   dark_theme_gray() +                                                   # dark theme
-  theme(panel.grid.major = element_line(color = "grey30", size = 0.2), 
+  theme(panel.grid.major = element_line(color = "grey30", size = 0.2),
         panel.grid.minor = element_line(color = "grey30", size = 0.2))  # makes background grid gray (instead of black)
 ```
 # Visualising subject lines on plot
-An example of code to plot weights across time (number of days post-injection). This code plots the weight of mice of two genotpyes (WT and hemizygous) that were injected with either PBS, Hu-PFF or Ms-PFF, and also using facet_wrap to visualize the males and the females onto separate subplots. Also, note, colouring coding of the points and the lines according to injection group and linestyle corresponds to genotype. Also, you can use alpha to dictate the opacity. The code below using the code written in a separate wiki on [properly plotting lm and lmer model](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot) 
+An example of code to plot weights across time (number of days post-injection). This code plots the weight of mice of two genotpyes (WT and hemizygous) that were injected with either PBS, Hu-PFF or Ms-PFF, and also using facet_wrap to visualize the males and the females onto separate subplots. Also, note, colouring coding of the points and the lines according to injection group and linestyle corresponds to genotype. Also, you can use alpha to dictate the opacity. The code below using the code written in a separate wiki on [properly plotting lm and lmer model](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot)
 
 ```R
   model = lmer(weight ~ genotype*injection*poly(X.dpi,3)*sex +
-                       (1|litter_size) + (1|X.mice.in.cage) + 
+                       (1|litter_size) + (1|X.mice.in.cage) +
                        (1|batch) + (1|cohort) + (1|animal_ID), data= subset(data, !is.na(data$X.dpi)&!is.na(data$weight)))
 
   fitdata_jacob= as.data.frame(Effect(c("genotype", "injection", "X.dpi"),model,xlevels=list(X.dpi=seq(-12,126,1))))
 
   print(
-  ggplot(data = subset(data, !is.na(data$X.dpi)&!is.na(data$weight)), 
+  ggplot(data = subset(data, !is.na(data$X.dpi)&!is.na(data$weight)),
          aes(x=X.dpi, y=weight, group=injection:genotype, colour = injection, linetype=genotype)) +
     geom_point(aes(y = weight, x = X.dpi, fill=sex, shape=genotype, colour=injection, alpha=0.8)) +
     geom_line(data = fitdata_jacob, aes(y=fit),size=1, alpha=0.8) +
@@ -608,11 +608,11 @@ my_nodes$name<-as.character(my_nodes$name)
 my_edges$from<-as.character(my_edges$from)
 my_edges$to<-as.character(my_edges$to)
 
-tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
-  ggraph(layout = 'linear', circular = TRUE) + 
-  geom_edge_arc() + 
-  geom_node_point(size = 7) + 
-  theme_graph() + 
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
+  ggraph(layout = 'linear', circular = TRUE) +
+  geom_edge_arc() +
+  geom_node_point(size = 7) +
+  theme_graph() +
   theme(legend.position = "none")
 
 ```
@@ -642,12 +642,12 @@ for (x in seq(1,length(my_nodes$name))) {
 my_nodes$node_colour<-node_colours
 names(node_colours)<-my_nodes$network_name #makes it a named vector. Seems to be required
 
-tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
-  ggraph(layout = 'linear', circular = TRUE) + 
-  geom_edge_arc() + 
-  geom_node_point(aes(colour = network_name), size = 7) + 
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
+  ggraph(layout = 'linear', circular = TRUE) +
+  geom_edge_arc() +
+  geom_node_point(aes(colour = network_name), size = 7) +
   scale_color_manual(values = node_colours, guide=FALSE) +
-  theme_graph() + 
+  theme_graph() +
   theme(legend.position = "none")
 ```
 As shown above, colour coding requires specifying the `aes(color=)` in the geom specification, but also using the `scale_color` set of functions. Here, the `guide=FALSE` is specifying we don’t want this colour coding to show up in the legend. Adjust if applicable.
@@ -655,10 +655,10 @@ As shown above, colour coding requires specifying the `aes(color=)` in the geom 
 
 Similarly, you can colour code edges by modifying the aes setting of geom_edge_arc:
 ```R
-tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>% 
-  ggraph(layout = 'linear', circular = TRUE) + 
-  geom_edge_arc(aes(edge_colour = as.factor(component))) + 
-  geom_node_point(aes(colour = network_name), size = 7) + 
+tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
+  ggraph(layout = 'linear', circular = TRUE) +
+  geom_edge_arc(aes(edge_colour = as.factor(component))) +
+  geom_node_point(aes(colour = network_name), size = 7) +
   scale_color_manual(values = node_colours, guide=FALSE) +
   scale_edge_colour_manual(values=c("#883d0c",
                                     "#036eec",
@@ -666,11 +666,11 @@ tbl_graph(nodes = my_nodes, edges = my_edges, directed=TRUE) %>%
                                     "#eb5bdb",
                                     "#01c6ac"),
                            name='Component',guide = guide_legend(override.aes = list(edge_width = 3) )) +
-  theme_graph() + 
+  theme_graph() +
   theme(legend.position = "right", legend.text = element_text(size=20), legend.key.width = unit(1,"cm"))
 ```
 
-In the above, `scale_edge_color_manual()` is used to manually colour code the 5 levels of the component variable. You could replace this with predefined colours if appropriate, more like what is done for the node colours. Note that `guide=FALSE` does not show up in `scale_edge_colour_manual()` so that the legend shows this info. 
+In the above, `scale_edge_color_manual()` is used to manually colour code the 5 levels of the component variable. You could replace this with predefined colours if appropriate, more like what is done for the node colours. Note that `guide=FALSE` does not show up in `scale_edge_colour_manual()` so that the legend shows this info.
 ![colournodesedges](https://user-images.githubusercontent.com/7913859/119008789-77a17100-b960-11eb-8cc1-2f658256f948.png)
 
 This describes how to make a basic chord diagram, but tidygraph and ggraph have a huge array of different layouts to choose from for network/relational data. Some references for more info and options:
@@ -695,8 +695,8 @@ You can access both the fixed (global) effects and random (subject deviations fr
 
 ```
 > fixef(results) #global effect
-(Intercept)     time 
-18.14759513 -0.09014879 
+(Intercept)     time
+18.14759513 -0.09014879
 > ranef(results)$subjectID[1:3,] #estimated deviation per subj. the indexing is just to show first 3 subjects
    (Intercept)      time
 13    1.149758 -0.006270924
@@ -709,19 +709,19 @@ You can access both the fixed (global) effects and random (subject deviations fr
 18    8.578066 -0.09720759
 ```
 
-Note: depending on the package you are using to run mixed effects model, the output format  of `coef` may be slightly different, and you may not have to append `$subjectID` to the call. Run a test of `coef(results)` to see what the output format for your specific package 
+Note: depending on the package you are using to run mixed effects model, the output format  of `coef` may be slightly different, and you may not have to append `$subjectID` to the call. Run a test of `coef(results)` to see what the output format for your specific package
 
 
 # Saving the output of a function to a text file
 
-In this section, you'll learn how to save the output of a variable to a text file. In my case, I saved the output of the minc false discovery rate function (mincFDR). 
+In this section, you'll learn how to save the output of a variable to a text file. In my case, I saved the output of the minc false discovery rate function (mincFDR).
 
 To show you a little bit where my code is coming from, let me show you the linear mixed-effects model I ran:
 ```
-s2mlmer <- mincLmer(resampled_log_full_det ~ TreatmentGroup*Age_days + (1|ID), 
-                   data = s2m, 
+s2mlmer <- mincLmer(resampled_log_full_det ~ TreatmentGroup*Age_days + (1|ID),
+                   data = s2m,
                    mask = mask,
-                   parallel = c("SGE", 200),
+                   parallel = c("slurm", 200),
                    REML = TRUE)
 ```
 After this was executed, I used mincFDR (plus the function to calculate degrees of freedom 'mincLmerEstimateDF'), to control for false positives, so that I can identify significant results:
@@ -733,9 +733,9 @@ Now the variable fdrs2m contains my FDR results, if I would print in the termina
 ```
 >fdrs2m
 Multidimensional MINC volume
-Columns:       qvalue-(Intercept) qvalue-TreatmentGroupHFD_Tg qvalue-Age_days qvalue-TreatmentGroupHFD_Tg:Age_days 
+Columns:       qvalue-(Intercept) qvalue-TreatmentGroupHFD_Tg qvalue-Age_days qvalue-TreatmentGroupHFD_Tg:Age_days
 [1] "/data/chamal/projects/chloe/2017_lifestyle/Chloe/3_derivatives/scan/Pydpiper/RCA_25August2019_first_level/10_001_processed/mch_rca_1210_001_20180905_114432_131073_mri_lsq6/mch_rca_1210_001_20180905_114432_131073_mri_lsq6_I_lsq6_lsq12_and_nlin_inverted_displ_log_det_abs_fwhm0.2_res_to_RCA_25August2019_second_level-nlin-3.mnc"
-Degrees of Freedom: 23.999999999565 23.9999999994728 23.9999999994992 23.9999999995242 
+Degrees of Freedom: 23.999999999565 23.9999999994728 23.9999999994992 23.9999999995242
 FDR Thresholds:
      tvalue-(Intercept) tvalue-TreatmentGroupHFD_Tg tvalue-Age_days
 0.01           4.494333                    5.609232        4.344495
@@ -769,8 +769,8 @@ cat("\n", file = "HFD_FDR_Results.txt", append = TRUE) #add one space
 The lines above are indicating R to add "fdrs2m" text to the text file "HFD_FDR_Results.txt"(you don't need to create this file, R will create it if it doesn't exist). The append argument will tell the cat function if the information should be added (attach, adjoin). If append is set to FALSE, new information will overwrite the current content of the indicated file (be careful).
 Then I would add "\n" which means one space.
 Then I would add the actual output of my variable fdrs2m with this other function 'capture.output'.
-Then I would add two spaces "\n\n", and then paste another FDR analysis (fdrs2f). 
+Then I would add two spaces "\n\n", and then paste another FDR analysis (fdrs2f).
 
-If you fail to add subtitles, you will have the results but you won't be able to identify from which analysis they came from. Do your tests before you rely on these lines. 
+If you fail to add subtitles, you will have the results but you won't be able to identify from which analysis they came from. Do your tests before you rely on these lines.
 
 
