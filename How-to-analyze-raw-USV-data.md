@@ -44,7 +44,7 @@ filtered.data=subset(data, data$duration <300)
 Divide your calls into declies using the following loop, and write out the result as a .csv. The reason for choosing deciles is based on the distribution analyses we want to do later (highlighted in the wiki linnked above):
 ```R
 special_histogram_counts <- function(x) {
-  list(hist(x, breaks = c(0,30,60,90,120,150,180,210,240,370,300))$counts)
+  list(hist(x, breaks = c(0,30,60,90,120,150,180,210,240,270,300))$counts)
 }
 binned_calls = filtered.data %>% group_by(subject_id) %>% dplyr::summarize(mycounts=special_histogram_counts(duration))
 
