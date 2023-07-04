@@ -32,7 +32,6 @@ conda env list  # you should see an environment called `cobranmf` listed
 conda activate cobranmf
 ```
 
-For vertex based analyses, `cobralab/2019b` is sufficient.
 
 ## Shortcuts
 1. [Set up your input spreadsheet](https://github.com/CoBrALab/documentation/wiki/opNMF-for-vertex-data#1-set-up-your-input-spreadsheet)
