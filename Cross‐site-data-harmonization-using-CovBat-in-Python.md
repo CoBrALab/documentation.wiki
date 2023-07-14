@@ -20,7 +20,7 @@ To access the CovBat function, run the following in your analysis folder:
 git clone https://github.com/andy1764/CovBat_Harmonization
 ```
 
-If on the CIC, all the Python packages you need can be accessed through conda.
+If on the CIC, all the Python packages you need can be accessed through anaconda.
 
 ```
 module load anaconda
