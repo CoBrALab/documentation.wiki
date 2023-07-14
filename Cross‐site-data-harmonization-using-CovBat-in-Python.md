@@ -87,9 +87,11 @@ Finally, run CovBat with your brain data, batch labels, and covariate structure 
 
 Here, we're also specifying that age is a numerical covariate. CovBat will assume that all other covariates (in our case, sex) are categorical. You should make this designation explicit for all other numerical covariates.
 
+If you have relatively few subjects relative to your number of features, you may want to decrease pct_var from the default (0.95) to something like 0.90 to avoid overfitting. This parameter controls how many principal components CovBat will adjust across your dataset. See section 2.11 of the [CovBat paper](https://pubmed.ncbi.nlm.nih.gov/34904312/) for more details. 
+
 
 ```python
-harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, numerical_covariates='age')
+harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, pct_var=0.95, numerical_covariates='age')
 ```
 
 The output, harmonized_brain_data, will be a matrix of identical shape to your input brain_data, with brain variables newly corrected by site.
