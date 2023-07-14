@@ -89,7 +89,7 @@ If you have relatively few subjects relative to your number of features, you may
 
 
 ```python
-harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, numerical_covariates='age', pct_var=0.95, )
+harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, numerical_covariates='age', pct_var=0.95)
 ```
 
 The output, harmonized_brain_data, will be a matrix of identical shape to your input brain_data, containing batch-corrected values.
