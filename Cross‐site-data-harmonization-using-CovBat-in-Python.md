@@ -1,8 +1,6 @@
 # Background
 
-CovBat is a tool that corrects batch (site, scanner, etc.) effects in mean, variance, and covariance on your brain variables of interest.
-
-Here, we'll give an overview of running CovBat in Python on the CIC.
+CovBat is a tool that corrects batch (site, scanner, etc.) effects on your brain variables of interest. Specifically, CovBat corrects any differences in mean, variance, and covariance of your brain measures across batches. Here, we'll give an overview of running CovBat in Python on the CIC.
 
 Reference: https://pubmed.ncbi.nlm.nih.gov/34904312/
 
@@ -26,7 +24,7 @@ If on the CIC, all the Python packages you need can be accessed through anaconda
 module load anaconda
 ```
 
-In your Python script, be sure to load the following modules (and, add the path to the covbat analysis file to access the function):
+Load the following modules in your Python script. Assuming your analysis script is in the same folder where you cloned the GitHub repo, you'll also need to append the location of the CovBat script to your Python path, as shown.
 
 ```python
 import pandas as pd
@@ -91,7 +89,7 @@ If you have relatively few subjects relative to your number of features, you may
 
 
 ```python
-harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, pct_var=0.95, numerical_covariates='age')
+harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, numerical_covariates='age', pct_var=0.95, )
 ```
 
-The output, harmonized_brain_data, will be a matrix of identical shape to your input brain_data, with brain variables newly corrected by site.
+The output, harmonized_brain_data, will be a matrix of identical shape to your input brain_data, containing batch-corrected values.
