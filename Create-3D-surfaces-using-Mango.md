@@ -107,6 +107,7 @@ These steps describe creating a visual 3D representation of your label files.  M
 
 4. At the top of the window with this image, go to Image > Build Surface. Defaults should be fine. 
 A new window will open with a 3d rendering:
+
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/37097a44-adeb-4f82-9363-0db95726b17f)
 
 5. Click on the original window (3 2-d views). Go to File > Add Overlay and select your stats file, saved in nifti format. They will display on the average:
