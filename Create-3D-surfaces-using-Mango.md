@@ -110,18 +110,27 @@ A new window will open with a 3d rendering:
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/37097a44-adeb-4f82-9363-0db95726b17f)
 
 5. Click on the original window (3 2-d views). Go to File > Add Overlay and select your stats file, saved in nifti format. They will display on the average:
+
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/e266ed59-c2f7-463c-988a-adfb98860a18)
+
 6. On the small window with the color bar slider, set the lower bound to the lower value you are interested in (from FDR), such as the value associated with 10% FDR. Set the upper to the highest value you are interested in (1% FDR, or max). If you want to show negative values, just add the negative sign.
 7. If you want to switch the color bar for negatives or choose another value, then, in the small window, select Options > Color Table Manager >(New Color Table) and your selection, such as "Blue Overlay" > Done
+
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/6606e647-da2c-4e31-be33-178804242478)
+
 8. Now, to display it on your 3d rendering, go to the Surface window (with the 3d image). Go to Shapes > Add Overlay, you should see the name of the file and the color bar in the pop up. Select "Add"
 9. You still won't be able to see the hot spot, because the surface is not transparent. You can make it transparent by going to Surface > Material and increasing the "Transparency":
+
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/824678d6-f7d9-41fd-9746-d6c7ad2dfc48)
+
 10. In my case, this isn't very good, however, because you cannot see any of the internal anatomy that will tell us where this hotspot is. Instead, I will remove the transparency (again with Surface > Material) and add a cutout. Go to Surface > All Cut Planes:
 
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/0ce12a5b-87f3-4f38-a692-6d33aee15798)
+
 11. Adjust the Cut planes to best visualize your hot spot. For example, I will go Surface > Sagittal Cut Plane > Right because I think it looks better. You can adjust the position of the cross-hair (cut-planes) by moving the cursor in the other window with the three 2-d views:
+
 ![image](https://github.com/RWTH-EBC/AixLib/assets/43609456/1eeb24b8-913c-4a45-9134-0c8c64a59c0d)
+
 12. If you want to create an image or movie of the rotating file, go to Surface >Create Snapshot or > Create Video
 13. If you want to add your positive values on the same image, you can repeat the steps from 5-8 with a different Color map and threshold. 
 
