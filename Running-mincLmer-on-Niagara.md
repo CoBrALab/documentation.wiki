@@ -28,37 +28,16 @@ An example of mincLmer model should look something like this:
 
 ```R
 # run in parallel with multiple processors on the niagara node
-vs<-mincLmer(filename ~-1 + time + (time|subject_id), 
+vs<-mincLmer(filename + time + (1|subject_id), 
             data=data, 
             mask="mask.mnc",
-            control=lmerControl(optimizer ="Nelder_Mead"),
-            summary_type = "ranef",
-            parallel=c("snowfall", 80))
+            parallel=c("local", 80))
 
 save(vs, file = "minclmer_output.Rdata")
 ```
-If you have to run your model multiple times, I suggest you check the efficiency of your code once it's done running on the cluster by doing ```seff #niagara_job_id``` and check the **CPU and Memory efficiency** so that you can increase the number of processors to be used by R.
+If you have to run your model multiple times, I suggest you check the efficiency of your code once it's done running on the cluster by doing `seff <niagara_job_id>` and check the **CPU and Memory efficiency** so that you can increase the number of processors to be used by R.
 
-Export the desired lmer output in minc files 
-```R
-unique_id=unique(data['subject_id']) # get the ids in your csv input file 
-for(i in 1:nrow(unique_id))
-{
-  id=unique_id[i,1]
-# column of the lmer output you want to extract
-  column=paste0("beta-time-subject_id",id) 
 
-# create output directory for each subject
-  dir.create(file.path(paste0("output_lmer/",id,"/")), showWarnings = FALSE)
-
-#output file name
-  output_minc_file<-paste0("output_lmer/",id,"/",id,"_time-subject_beta_slope.mnc")
-
-# Extract each subject lmer results
-  mincWriteVolume(vs,output.filename=output_minc_file,like.filename="commonspace_template.mnc",column = column,clobber=TRUE)
-  }
-
-```
 ## Submit to the Niagara cluster
 Once your R script is done, you should now have a bash script to submit it to the Niagara cluster:
 ```bash
