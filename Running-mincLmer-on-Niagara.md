@@ -28,12 +28,22 @@ An example of mincLmer model should look something like this:
 
 ```R
 # run in parallel with multiple processors on the niagara node
-vs<-mincLmer(filename + time + (1|subject_id), 
+model <- mincLmer(filename + time + (1|subject_id), 
             data=data, 
             mask="mask.mnc",
             parallel=c("local", 80))
 
-save(vs, file = "minclmer_output.Rdata")
+# estimate degrees of freedom
+model <- mincLmerEstimateDF(model)
+
+# correct for multiple comparisons using the False Discovery Rate
+qvals <- mincFDR(model)
+
+thresholds = attr(mincFDR(model), "thresholds")
+print(thresholds)
+
+save(file = "mincLmer_model_and_FDR.Rdata")
+
 ```
 If you have to run your model multiple times, I suggest you check the efficiency of your code once it's done running on the cluster by doing `seff <niagara_job_id>` and check the **CPU and Memory efficiency** so that you can increase the number of processors to be used by R.
 
