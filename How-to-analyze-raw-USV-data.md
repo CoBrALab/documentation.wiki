@@ -40,25 +40,6 @@ Filter calls below 300 ms in duration, anything above that is typically consider
 ```R
 filtered.data=subset(data, data$duration <300)
 ```
-
-Divide your calls into declies using the following loop, and write out the result as a .csv. The reason for choosing deciles is based on the distribution analyses we want to do later (highlighted in the wiki linnked above):
-```R
-special_histogram_counts <- function(x) {
-  list(hist(x, breaks = c(0,30,60,90,120,150,180,210,240,270,300))$counts)
-}
-binned_calls = filtered.data %>% group_by(subject_id) %>% dplyr::summarize(mycounts=special_histogram_counts(duration))
-
-binned_calls2 = data.frame()
-
-for (n in seq(1,length(binned_calls$subject_id))) {
-  binned_calls2 = rbind(binned_calls2,t(as.data.frame(binned_calls[n,2][[1]])))
-}
-rownames(binned_calls2) <- NULL
-
-final_binned_calls <- cbind(binned_calls[1],binned_calls2)
-write.csv(final_binned_calls, '/data/chamal/projects/elisa/neonate_mia/USVs/USVData/binned_calls.csv')
-
-```
 Now we can use the standard shift function (https://github.com/GRousselet/rogme/blob/master/docs/hsf.md) to compare distributions:
 
 Turn your data frame into a tibble:
