@@ -12,8 +12,8 @@ To process multiple files, use a for-loop the run script itself over multiple fi
 
 ```sh
 for file in /path/to/converted/scans/*.mnc; do 
-	mouse-preprocessing-v6_pv5_dicom.sh $file /path/to/save/preprocessed/$(basename $file) | qbatch -N mouse-preprocessing --ppj 4 -
-done
+	echo mouse-preprocessing-v6_pv5_dicom.sh $file /path/to/save/preprocessed/$(basename $file) 
+done | qbatch -N mouse-preprocessing --ppj 4 -
 ```
 
 This one script/new tool does the following in one step:
