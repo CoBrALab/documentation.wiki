@@ -141,7 +141,7 @@ done > joblist
 
 Now, we submit, the joblist to Niagara to process
 ```shell
-> qbatch -N CIVET -w 12:00:00 joblist
+> qbatch -N CIVET -c 8 -w 12:00:00 joblist
 ```
 
 ### Monitoring Jobs (CIC & Scinet)
