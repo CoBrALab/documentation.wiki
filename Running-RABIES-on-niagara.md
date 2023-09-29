@@ -7,7 +7,7 @@ The "tag" should be one of the available versions on docker hub https://hub.dock
 Then you can run the singularity container to execute RABIES by calling the newly created singularity image rabies.sif. Refer to RABIES documentation for further details on containers: https://github.com/CoBrALab/RABIES
 <br/>
 
-In its current form (November 2020) RABIES comprises three separate steps: preprocessing, confound regression, and analysis, which must be run in sequence. 
+In its current form (November 2020) RABIES comprises three separate steps: preprocessing, confound correction, and analysis, which must be run in sequence. 
 
 **Details on BIDS input data format**
 Before you begin preprocessing, it is essential that your data are formatted according to Brain Imaging Data Structure (BIDS) data format, as described in the RABIES github and here https://bids.neuroimaging.io/. You must follow the same syntactic rules for both folder hierarchy and file naming as described in these resources, more specifically, there must first be a folder for each subject named 'sub-{subject_name}' (where the {} are replaced by the subject name), and within each subject folder, there must be the session number folders ('ses-{session_name}') if relevant, then folders 'anat/' and 'func/' for the anatomical and functional images, and finally the corresponding anatomical and functional files must have the following syntax: sub-{subject_name}_ses-{session_name}_run-{run_number} _{file_type}.nii.gz. File_type is 'bold' of 'cbv' for the functional image, and 'T1w' or 'T2w' for the anatomical image. The 'run-' specification is optional, and only relevant for the functional images if multiple runs were acquired. For example, a structural scan initially named mch_mia_111_21_20190916_112219_327681_mri_1.nii was changed to sub-11121/ses-1/anat/sub-11121_ses-1_T1w.nii, and the corresponding functional image was sub-11121/ses-1/func/sub-11121_ses-1_bold.nii.
@@ -58,7 +58,7 @@ I highly recommend that you execute the newly created .sh script by calling "bas
 When it has finished running, first make sure that no error appeared in the log file found in rabies_out/rabies_preprocess.log (scroll through and if at the end there is no error message, it has run to completion). Then, be sure to QC your outputs following the github recommendations (functional qc guide to come).
 <br/>
 
-**Confound Regression**
+**Confound Correction**
 
 This step takes the outputs from preprocessing as inputs. Set up a script as follows (rabies_conreg_call.sh):
 
@@ -70,15 +70,15 @@ This step takes the outputs from preprocessing as inputs. Set up a script as fol
 module load singularity
 singularity run -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies_out:/rabies_out \
 -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/nii_inputs:/nii_inputs -B /home/m/mchakrav/lanicupo/scratch/20201023_RABIES/conreg_out:/conreg_out \
-/home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies.sif -p MultiProc confound_regression /rabies_out /conreg_out \
+/home/m/mchakrav/lanicupo/scratch/20201023_RABIES/rabies.sif -p MultiProc confound_correction /rabies_out /conreg_out \
 --apply_scrubbing \
 --commonspace_bold
 ```
-Here we give the nickname to rabies_out (which will be the input here), nii_inputs (from before) and conreg_out (our new output folder). As before, create conreg_out before running the script. The rabies_out folder can also be specified instead of conreg_out to add the confound regression outputs to the previous folder. This step takes significantly less time, so you can allocate less than 24:00:00 as needed!
+Here we give the nickname to rabies_out (which will be the input here), nii_inputs (from before) and conreg_out (our new output folder). As before, create conreg_out before running the script. The rabies_out folder can also be specified instead of conreg_out to add the confound correction outputs to the previous folder. This step takes significantly less time, so you can allocate less than 24:00:00 as needed!
 
 **Analysis**
 
-The final step in RABIES takes the output from confound regression as input and performs the analytical steps you specify. 
+The final step in RABIES takes the output from confound correction as input and performs the analytical steps you specify. 
 
 Set up your script as follows (rabies_analysis_call.sh):
 
