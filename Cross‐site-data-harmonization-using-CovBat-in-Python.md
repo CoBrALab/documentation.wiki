@@ -43,9 +43,11 @@ import covbat as cb
 
 First, load a matrix with the brain variables you're interested in correcting. CovBat expects these data as a Pandas DataFrame, with rows as features and columns as subjects.
 
+Note that this dataframe should only include numeric values. You should exclude any column labels, as shown below.
+
 
 ```python
-brain_data = pd.read_csv('path/to/brain/data')
+brain_data = pd.read_csv('path/to/brain/data', header=None)
 
 print(brain_data.shape) # Should be (brain_features, subjects)
 ```
