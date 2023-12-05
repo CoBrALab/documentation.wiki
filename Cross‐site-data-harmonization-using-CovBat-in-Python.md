@@ -92,7 +92,7 @@ If you have relatively few subjects relative to your number of features, you may
 
 ```python
 harmonized_brain_data = cb.covbat(data=brain_data, batch=batch_labels, model=covariate_model, numerical_covariates='age', pct_var=0.95)
-harmonized_brain_data.to_csv('/path/to/output/harmonized_data.csv')
+harmonized_brain_data.to_csv('/path/to/output/harmonized_data.csv', header=None, index=None)
 ```
 
-The output, harmonized_brain_data, will be a pandas dataframe of identical shape to your input brain_data, containing batch-corrected values.
+The output, harmonized_brain_data, will be a pandas dataframe of identical shape to your input brain_data, containing batch-corrected values. Here, we exported to a .csv file with only the numeric values of the dataframe.
