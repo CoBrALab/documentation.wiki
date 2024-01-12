@@ -98,7 +98,7 @@ Finally, you may find you want to normalize your Jacobian matrix by a variable i
 ```R
 #First, until it is installed throughout the CIC, you have to install the packages the first time you want to use it:
 # install packages one time only
-devtools::install_github("yohanyee/normtools",subdir = "normtools")
+devtools::install_github("yohanyee/normtools")
 
 # Load necessary libraries
 library(RMINC)
@@ -130,9 +130,11 @@ Now, before writing out the braintrix2, we want to residualize it.
 dems <- read.csv(file = "/data/chamal/projects/lani/adult_thc/dems_with_weight_resids.csv") #, header = TRUE)
 
 # At this point, make sure that the nrow(dems) matches the number of subjects included in the braintrix2 (nrow(braintrix2)). Also, make sure that the order of your subjects in dems is identical to the order of the Jacobians. 
+nrow(dems)==nrow(braintrix2) # Check if TRUE
 
 # Then, use Yohan's function to normalize the Jacobians:
 # Here, X is the matrix with the Jacobians (nrow is number of subjects, ncol is the voxels). The formula leaves out the left half of the equation, but includes the variables to be normalized for on the right. df is the demographics dataframe which must include the variable (here weight). 
+# Generally takes a few minutes to run
 normalized_jacs <- norm_by_model(X = braintrix2, formula = ~ weight, df = dems)
 
 # Then I unnamed the Jacobians matrix (but I'm not sure if this is entirely necessary)
