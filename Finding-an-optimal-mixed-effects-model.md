@@ -88,7 +88,7 @@ showing models:
 [6,] 6.189573 8.285714
 ```
 If you want the AIC map for each model you can store model_comparison[,1] or model_comparison[,2] as minc files:
-`mincWriteVolume(buffer=model_comp[,1], output.filename = "AIC_model1.mnc", like.filename = "your_nlin3_average.mnc")`
+`mincWriteVolume(buffer=model_comparison[,1], output.filename = "AIC_model1.mnc", like.filename = "your_nlin3_average.mnc")`
 
 Alternatively, if you want a map as the one described for the lmer method, you can run the following line:
 
