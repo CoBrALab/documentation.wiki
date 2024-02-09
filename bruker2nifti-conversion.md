@@ -38,7 +38,7 @@ In that file you will find a column for the filename of each scan (RawData), the
 
 <img width="973" alt="Screen Shot 2021-10-03 at 6 14 00 PM" src="https://user-images.githubusercontent.com/65029012/135773364-3a95ce61-bb38-4685-8bfb-a8788f0abc6b.png">
 
-![Screenshot 2024-02-09 at 3 46 31 PM](https://github.com/CoBrALab/documentation/assets/65029012/a54e7b94-1cf6-4be5-8733-c3f347d5d417)
+![Screenshot 2024-02-09 at 3 47 10 PM](https://github.com/CoBrALab/documentation/assets/65029012/a96c3d6f-2a54-4fe9-9998-7608bf538b61)
 
 
 You may wish to modify the spreadsheet. For example, you can change the SubjID from '1' to 'KET001' if that fits better with your naming scheme. You should double check the 'DataType' column to make sure that each scan is properly classified as 'anat', 'func' or 'fmap' (aka fieldmap - applies to B0 and B1 maps), since bids_helper is prone to making mistakes in that column. It is also recommended to add the sequence type in the 'acq' column (e.g. EPI, FLASH, RARE etc.) as well as the modality in the 'modality' column (e.g. bold, T1w, T2w etc). If you have functional data, add the task to the 'task' column (e.g. rest). Finally, if you have multiple copies of the same sequence type ('acq') for the same subject and session, you will need to either: a) delete the rows corresponding to unnecessary scans (i.e. if one didn't turn out good so you had to reacquire it), or b) if you wish to use both, you need to specify a unique run number in the 'run' column (e.g. the first scan is run 1 and the second scan is run 2). 
