@@ -36,8 +36,6 @@ First generate a BIDS datasheet (.xlsx):<br/>
 
 In that file you will find a column for the filename of each scan (RawData), the id for each subject (SubjID), the session or timepoint for that scan (SessID), and the scan number (ScanID) and its type of scan (DataType). An example of this is shown in the next figure: 
 
-<img width="973" alt="Screen Shot 2021-10-03 at 6 14 00 PM" src="https://user-images.githubusercontent.com/65029012/135773364-3a95ce61-bb38-4685-8bfb-a8788f0abc6b.png">
-
 ![Screenshot 2024-02-09 at 3 48 36 PM](https://github.com/CoBrALab/documentation/assets/65029012/1526debb-1871-4ac5-8f88-bc8aa234dece)
 
 
