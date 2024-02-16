@@ -96,6 +96,56 @@ Alternatively, if you want a map as the one described for the lmer method, you c
 
 As above, areas in black will be best explained by model 1, and areas in white are best explained by model 2.
 
+### Displaying AIC results for a region of interest  
+If your AIC winnermap looks pretty evenly split between your tested models, it might be challenging to see where exactly your brain region of interest is to decide on your winning model. In this example, I'm interested in choosing a model for the hippocampus only.  
+
+**Step 1: Select your area of interest using the DSURQE label csv file**
+
+Open DSURQE_40micron_R_mapping.csv and make note of the right and left label numbers in the region. For example, I took the labels highlighted in the image below:
+![image](https://github.com/CoBrALab/documentation/assets/132215090/ba3ff223-c4ba-4d1a-8321-6d9408291b81)
+
+**Step 2: make a lookup table with the chosen labels on one column**
+
+Label each row as 1 on a separate column to note that these are the regions that are significant in your mask.
+
+![image](https://github.com/CoBrALab/documentation/assets/132215090/fca0dcf8-f6f5-431e-8147-764090686b40)
+
+**Step 3: Run ``minclookup``** 
+
+This command performs a lookup table operation on each voxel of a minc file. Here, I set my input lookup table as the csv file we just created above. This will point the command to look for the voxels specified in the table within the input file. For example:
+
+`minclookup -discrete -lookup_table hc_lookup.csv labels_on_average.mnc hc_label_on_average.mnc`
+
+I used the option `-discrete` to specify that my lookup table is discrete. This will make sure that each input value is treated as an integer, and if it is found in the lookup table, then the corresponding value is written to the output file. If it is not found, then a null value is written out (zero by default). For example: 
+
+`mincmath -mult hc_label_on_average.mnc winnermap_linearvspoly2.mnc hc_winnermap_linearvspoly2.mnc`
+
+Final hippocampus label file will look something like this:
+
+![image](https://github.com/CoBrALab/documentation/assets/132215090/f82f59ab-b841-40d6-a612-9b32a1fbe717)
+
+**Step 4: run ``mincmath``**
+
+Use this command to multiply each value of each voxel in the lable file we just created with the values in your winnermap. This way, you're basically croppping out all the AIC labels that aren't part of the hippocampus. 
+
+`mincmath -mult hc_label_on_average.mnc winnermap_linearvspoly2.mnc hc_winnermap_linearvspoly2.mnc`
+
+Final output winnermap will look like this, where gray regions indicate model 1 and white regions indicate model 2. 
+
+![image](https://github.com/CoBrALab/documentation/assets/132215090/4f0cc711-9f03-4482-b271-b5e6bb252c8e)
+
+### Option 2: Running AIC with a different mask
+
+What you can also do instead of making a histogram is just re-running your AIC with a mask that only covers your area of interest, not the whole brain. To do this, you would still need to use ``minclookup`` to create your region mask. Once you have your region mask, run AIC and make the winnermap as described above under "AIC". The final winnermap would look like this for the hippocampus:
+
+![image](https://github.com/CoBrALab/documentation/assets/132215090/57883d4e-44e6-48b2-a0cc-b7c90f6a15ef)
+
+To make your life easier, you can display your winnermap with the region label file so that you can easily tell whether the white regions are those outside of the hippocampus or regions within the hippocampus where the second model won. 
+
+![image](https://github.com/CoBrALab/documentation/assets/132215090/6806b7a9-ce64-406b-884a-530e71817c3b)
+
+
+
 
 ### Old Comparison method (still valid)
 
