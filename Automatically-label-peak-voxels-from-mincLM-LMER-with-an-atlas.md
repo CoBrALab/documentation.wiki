@@ -2,7 +2,7 @@ This page builds on previous documentation from [MICe](https://mouse-imaging-cen
 
 What you need:
 1. a mincLM or mincLMER object 
-2. a set of labels (such as from DSURQE) on your average. Pro tip: these can be obtained by the same methods as you register a mask onto your average, described [here](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output).
+2. a set of labels (such as from DSURQE) on your average. Pro tip: these can be obtained by the same methods as you register a mask onto your average, described [here](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output). Essentially, you're registering a label file onto your average, instead of a mask. Make sure your template and model have the same resolution. 
 3. a csv of definitions for the labels. The label values are numeric (such as 1), so you need the csv to link the numeric value to a region name (such as 1 is "left lateral ventricle")
 
 Here we will a) automatically detect peak voxels b) connect them to labels c) produce plots for these peak voxels.
