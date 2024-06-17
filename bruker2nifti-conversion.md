@@ -1,3 +1,7 @@
+# DEPRECATED
+
+Please just `module load brkraw` to use the latest version
+
 Best practice as of now is using brkraw for both structural and functional scans. https://brkraw.github.io/ 
 
 ### Installation
