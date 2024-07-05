@@ -32,22 +32,22 @@ You will need to run your pipeline in a detachable terminal multiplexer, either 
 
 Run your mutliplexer:
 ```sh
-> screen # or tmux!
+screen # or tmux!
 ```
 
 Load appropriate modules (or add them to a run script, even better!):
 ```sh
-> module load cobralab/2019b
+module load cobralab/2019b
 ```
 Get a copy of the twolevel GitHub directory 
 ```sh
-> git clone https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
+git clone https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
 ```
 Now, you need to copy several things to Niagara to run the DBM. You will need all of your preprocessed images in nifti form.
 Let's say you are working in a directory on Niagara called DBM_test. I like to copy all of my inputs to a folder in that directory such as follows:
 ```rsync -avz *lsq6.nii.gz NIAGARAUSERNAME@niagara.computecanada.ca:/home/m/mchakrav/USER/scratch/DBM_test/inputs/```
 
-Then, you need to create a csv with the path to those files. It can be the relative path. To get this you can do the following in the niagara terminal: `ls ./inputs/*.nii.gz >> input_files.txt` Importantly, if you have longitudinal data, the format of this txt file must be one row per subject, one column per timepoint. So, if you have 40 subjects, three timepoints, you will have 40 rows with three columns. 
+Then, you need to create a csv with the path to those files. It can be the relative path. To get this you can do the following in the niagara terminal: `ls inputs/*.nii.gz >> input_files.txt` Importantly, if you have longitudinal data, the format of this txt file must be one row per subject, one column per timepoint. So, if you have 40 subjects, three timepoints, you will have 40 rows with three columns. 
 
 So, now in the DBM_test directory you have input_files.txt, and inputs/ folder containing your niftis, and the optimized_antsMultivariateTemplateConstruction folder you cloned from the Github. This folder contains the scripts you will need to run. The minimal run command for the modelbuild in this case would be as follows if you are running a 1-level (cross-sectional):
 `optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt`
