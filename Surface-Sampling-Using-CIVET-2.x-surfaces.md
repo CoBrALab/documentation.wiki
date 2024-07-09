@@ -18,7 +18,14 @@ CIVET does its processing in MNI space. We need to transform the surface from MN
 > xfminvert path_to/CIVET/output/subject/transforms/linear/subject_t1_tal.xfm subject_t1_tal_invert.xfm
 ```
 
-# 3. Apply your transforms to the CIVET mid surface 
+# 3. Combine the transforms you just created in steps 1-2
+Now you will combine the transforms you just created into one using the command ``xfmconcat``:
+
+```sh 
+> xfmconcat subject_t1_tal_invert.xfm transform_t1_to_otherscan.xfm subject_cobmined.xfm
+```
+
+# 4. Apply your transforms to the CIVET mid surface 
 Now you will use the transform you just created to transform both the left and right CIVET mid surface onto the other (target) scan. Once you've done this, you can use Display to see if your new objects align well with your "other scan". 
 
 ```sh
@@ -26,7 +33,7 @@ Now you will use the transform you just created to transform both the left and r
 > transform_objects path_to/CIVET/output/subject/surfaces/subject_mid_surface_right_81920.obj subject_combined.xfm subject_transformed_right.obj 
 ```
 
-# 4. Evaluate scan values on the mid surface
+# 5. Evaluate scan values on the mid surface
 Now that you've checked that your objects are well aligned, you will use the ``volume_object_evaluate`` command to collect values from the "other scan" onto your surface: 
 
 ```sh
@@ -34,7 +41,7 @@ Now that you've checked that your objects are well aligned, you will use the ``v
 > volume_object_evaluate path_to/otherscan.mnc subject_transformed_right.obj subject_sampled_values_right.txt 
 ```
 
-# 5. Smooth your text files
+# 6. Smooth your text files
 If you are interested in performing statistics on your sampled values, you need to smooth your values on the surface. We will be using a CIVET tool to do the smoothing so you will need to open a new terminal window and load the appropriate modules. The amount of smoothing can be changed with the smooth parameter, with usual values being between 5 and 30 (lower means less smoothing).
 
 ```sh
@@ -44,7 +51,7 @@ If you are interested in performing statistics on your sampled values, you need 
 > depth_potential -smooth 20 subject_sampled_values_right.txt subject_transformed_right.obj subject_sampled_values_right_smooth.txt 
 ```
 
-# 6. Resample the smoothed text files into RSL space
+# 7. Resample the smoothed text files into RSL space
 This will give you homology with the CIVET vertices between your subjects. You first need to copy-paste the CIVET common space surfaces into your own directory before running the resample step.
 
 ```sh
