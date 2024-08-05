@@ -89,3 +89,117 @@ if [ -s ./output/$subject/subject*lsq611Warp.nii.gz ]; then
 done
 
 ```
+
+(Currently only available for relative jacobins) If you are using the new DBM pipeline (https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) and want to create a within-subject change nifti, create a script for example named within_subject_difference.sh and copy the following: 
+
+
+```
+#!/usr/bin/env bash
+set -euo pipefail
+
+
+## The script should be run as within-subchange.sh [path to dbm output][path to dbm input txt] [path to output for within subject change niftis]
+
+# Name of output directory from DBM 
+output_dbm=$1
+# Name of output directory for nifti with within subject change  
+output_within_sub=$3
+
+# Create directory if it does not exist
+if [[ -d ${output_within_sub} ]]
+then
+    echo "${output_within_sub} exists on your filesystem."
+else 
+    echo "${output_within_sub} does not exists on your filesystem. Creating it."
+    mkdir ${output_within_sub}
+fi
+
+# For smoothing calculations 
+calc () { awk "BEGIN{ print $* }" ;}
+fwhm=4vox #Use 4vox as in DBM pipeline
+sigma_num=$(calc "$(echo ${fwhm} | grep -o -E '^[0-9]+')/(2*sqrt(2*log(2)))")
+
+
+# Loop through subjects in input txt 
+i=1
+while read -r subject_scans; do
+    IFS=',' read -r -a scans <<<${subject_scans}
+    if [[ ${#scans[@]} -gt 1 ]] && [[ ${#scans[@]} -lt 3 ]]; then
+        echo 'Subject has two scans, continue'
+        # Verify if directory exists:
+        if [[ -d ${output_within_sub}/subject_${i} ]]; then
+                echo "${output_within_sub}/subject_${i} exists on your filesystem."
+                if [ "$(ls -A ${output_within_sub}/subject_${i})" ]; then
+                        echo "${output_within_sub}/subject_${i} is not empty, deleting its contents and creating new one."
+                        rm -r ${output_within_sub}/subject_${i}
+                        mkdir ${output_within_sub}/subject_${i}
+                fi
+        else 
+                echo "${output_within_sub}/subject_${i} does not exists on your filesystem. Creating it."
+                mkdir ${output_within_sub}/subject_${i}
+        fi
+        scan_name=$(basename -s .nii ${scans[0]})
+#First create jacobian between the two timepoints
+        antsApplyTransforms --verbose -d 3 -r ${output_dbm}/firstlevel/subject_${i}/final/average/template_sharpen_shapeupdate.nii.gz \
+        -t ${output_dbm}/firstlevel/subject_${i}/final/transforms/$(basename -s .nii ${scans[0]})_1InverseWarp.nii.gz \
+        -t ${output_dbm}/firstlevel/subject_${i}/final/transforms/$(basename -s .nii ${scans[1]})_1Warp.nii.gz \
+        -o [ ${output_within_sub}/subject_${i}/warp_2_to_1.nii.gz,1 ] --verbose
+        echo "warp_2_to_1.nii.gz in subject folder"
+        CreateJacobianDeterminantImage 3 ${output_within_sub}/subject_${i}/warp_2_to_1.nii.gz \
+        ${output_within_sub}/subject_${i}/jacobian_1_to_2.nii.gz 1 1
+#Second create jacobian of either nlin+affine (absolutes) or just nlin (relative)
+#FOR RELATIVES
+        #Get ants transform from deformation field
+        ANTSUseDeformationFieldToGetAffineTransform ${output_within_sub}/subject_${i}/warp_2_to_1.nii.gz 0.25 \
+                affine ${output_within_sub}/subject_${i}/delin_subject.mat \
+                ${output_dbm}/firstlevel/subject_${i}/final/average/mask_shapeupdate.nii.gz
+
+        #Create composite warp
+        #output from step above is transform
+        antsApplyTransforms -d 3 --verbose \
+                -t [${output_within_sub}/subject_${i}/delin_subject.mat,1] \
+                -r ${output_dbm}/firstlevel/subject_${i}/final/average/template_sharpen_shapeupdate.nii.gz \
+                -o [${output_within_sub}/subject_${i}/delin_subject.nii.gz,1]
+
+        #Create a jacobian determinant of composite warp (output from step above)
+        CreateJacobianDeterminantImage 3 ${output_within_sub}/subject_${i}/delin_subject.nii.gz \
+                ${output_within_sub}/subject_${i}/delin_jacobian.nii.gz 1 1
+
+#Third combine the two jacobians created above
+        #For the RELATIVES, combine the jacobians and the nlin
+        ImageMath 3 ${output_within_sub}/subject_${i}/relative_jacobian_1_to_2.nii.gz + ${output_within_sub}/subject_${i}/jacobian_1_to_2.nii.gz ${output_within_sub}/subject_${i}/delin_jacobian.nii.gz
+
+#Fourth put them in common space
+        antsApplyTransforms -d 3 -i ${output_within_sub}/subject_${i}/relative_jacobian_1_to_2.nii.gz \
+        -t ${output_dbm}/secondlevel/final/transforms/subject_${i}_*1Warp.nii.gz \
+        -t ${output_dbm}/secondlevel/final/transforms/subject_${i}_*GenericAffine.mat \
+        -o ${output_within_sub}/subject_${i}/relative_1_to_2_jacobian_in_common_space.nii.gz \
+        -r ${output_dbm}/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz
+
+# Fifth put them in target space
+        if [[ -d ${output_dbm}/secondlevel/final-target ]] && [[ -z "$(ls ${output_dbm}/secondlevel/final-target)" ]]; then
+                echo 'No final-target transforms, not registering output to final-target'
+        else
+                antsApplyTransforms -d 3 --verbose -n Linear \
+                -i ${output_within_sub}/subject_${i}/relative_1_to_2_jacobian_in_common_space.nii.gz \
+                -o ${output_within_sub}/subject_${i}/relative_1_to_2_jacobian_in_final_target.nii.gz \
+                -t ${output_dbm}/secondlevel/final-target/to_target_1Warp.nii.gz \
+                -t ${output_dbm}/secondlevel/final-target/to_target_0GenericAffine.mat \
+                -r ${output_dbm}/secondlevel/final-target/final_target.nii.gz    
+        fi
+#Fifth blur them
+        SmoothImage 3 ${output_within_sub}/subject_${i}/relative_1_to_2_jacobian_in_common_space.nii.gz ${sigma_num} ${output_within_sub}/subject_${i}/${scan_name%%_*}_relative_common_smooth.nii.gz 0 0
+# If fifth section was uncommented, then uncomment this too:
+        SmoothImage 3 ${output_within_sub}/subject_${i}/relative_1_to_2_jacobian_in_final_target.nii.gz ${sigma_num} ${output_within_sub}/subject_${i}/${scan_name%%_*}_relative_final-target_smooth.nii.gz 0 0
+    else
+        echo 'Subject has one scan, do not include'
+    fi
+    ((++i))
+done < $2
+
+```
+
+Then you can run the script like this: 
+```
+./within-subchange.sh [path to dbm output] [path to dbm input txt] [path to output for within subject change niftis]
+```
