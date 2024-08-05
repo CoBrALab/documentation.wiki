@@ -90,7 +90,7 @@ done
 
 ```
 
-(Currently only available for relative jacobins) If you are using the new DBM pipeline (https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) and want to create a within-subject change nifti, create a script for example named within_subject_difference.sh and copy the following: 
+(Currently only available for relative jacobians) If you are using the new DBM pipeline (https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) and want to create a within-subject change nifti, create a script for example named within_subject_difference.sh and copy the following: 
 
 
 ```
