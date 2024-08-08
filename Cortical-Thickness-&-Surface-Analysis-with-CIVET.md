@@ -352,13 +352,13 @@ Columns:       F-statistic R-squared beta-(Intercept) beta-DX_blAD beta-Age beta
 
 To output the vertex-wise t-values for your predictors:
 ```R
-R> write.csv(x=vs, file="civet_ADNI_contrast_tvals_Feb_2_2016.txt")
+R> write.csv(x=vs, file="civet_ADNI_contrast_tvals_Feb_2_2016.csv")
 ```
 
 
 ## Visualizing results using create_civet_image.sh
 
-Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .txt files containing vertex-wise cortical thickness t-values for each hemisphere. 
+Now that a linear model has been run with the steps outlined above, you are left with an output table of the FDR thresholds, average surface files for each hemisphere, and .csv files containing vertex-wise cortical thickness t-values for each hemisphere. 
 These data will now be projected onto a brain map to visualize the spatial distribution of your statistics.
 
 Here, we'll generate a map where highlighted vertices scale in colour from those passing 5% FDR correction to those passing 1% FDR correction (with two separate colour bars to mark t-values above or below zero). But, the script is highly flexible and can be used to generate images for statistical maps and thresholds of your choice.
