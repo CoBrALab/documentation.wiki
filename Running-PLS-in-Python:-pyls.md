@@ -438,7 +438,38 @@ Should you then residualize all of your brain (X) and behaviour (Y) variables fo
 
 One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out of your analysis, then see how sex and age correlate with your subject-specific brain scores and behaviour scores (see sections 6.5 and 6.6 below).
 
-# 6. Data visualization
+# 6. Another burning question: how do I decide which latent variabes are meaningful?
+
+Or, ramblings from Matt which you're free to ignore.
+
+Usually, we keep and interpret whichever LVs are significant according to permutation testing. But, during permutation testing, we apply a Procrustes rotation to align each set of permuted LVs with the ones from the original PLS. The idea here is to test LVs against permuted LVs capturing similar brain-behaviour associations. As it turns out, applying the rotation means that LV1 will (virtually) _always_ be significant, and that other strong LVs (LV2, LV3) will tend to be systematically easier to detect as well.
+
+If you'd like to avoid the caveats associated with the rotation, in your call to the `behavioral_pls` function, just add the option `rotate = False`.
+
+But, just like other stats methods, significance testing only tells us whether we can be _confident_ that the effect we observe is drawn from non-random data, and it doesn't tell us much about the _quality_ of the effect itself. What we've also seen is that LV strength (covariance explained) and stability (across sample split halves) are consistently sensitive to important properties of simulated data, while significance can break down in some cases (e.g., in large samples like the UK Biobank, where all LVs tend to be significant if a rotation isn't applied).
+
+If you're interested in using measures beyond significance to decide which of your LVs are meaningful, there's a few options:
+
+**1.** LV Strength:
+
+One straightforward approach would be to just report LV1, which captures the most covariance across your sample. Some would argue that the other LVs are a bit artificial, since they're constrained to capture covariance that's _totally independent_ of LV1. 
+
+If more than one LV looks interesting to you, there are tons of qualitative and quantiative tests in the PCA literature that [others](https://doi.org/10.1093/cercor/bhw089) have borrowed in PLS studies.
+
+**2.** LV Stability:
+
+`pyls` has the option to perform a [split-half stability analysis](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling), and one option here would be to keep whichever LVs are considered significantly stable.
+
+But, as the schematic shows, the method arguably isn't a ``true'' split-half technique, since each split-half is compared to the _overall_ set of results. More recently, [others](https://doi.org/10.1162/netn_a_00363) have proposed a different technique where _independent_ splits are compared with each other. I've implemented this in a [fork](https://github.com/danyluik/pyls) of this repo, and there are some instructions for implementing it there. Fair warning, my code just does the stability analysis, and doesn't have any sort of threshold for deciding what's stable enough to be reported - something to add in the future :)
+
+To sum it up -
+
+* If you're doing permutation testing, I would definitely recommend turning the rotation off. 
+* Beyond that, there's no guarantee that your significant LVs are meaningful. From there, it's up to your judgement as a researcher if your LVs capture something worth reporting. There are formal and informal strength/stability tests out there to help you out, but there's no hard and fast rules to follow.
+
+[Reference](https://doi.org/10.1101/2024.08.02.606412)
+
+# 7. Data visualization
 
 There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. Feel free to share figures of your own visualizations in section 6.7. 
 
