@@ -452,7 +452,7 @@ If you're interested in using measures beyond significance to decide which of yo
 
 **1.** LV Strength:
 
-One straightforward approach would be to just report LV1, which captures the most covariance across your sample. Some would argue that the other LVs are a bit artificial, since they're constrained to capture covariance that's _totally independent_ of LV1. 
+One straightforward approach would be to just report LV1, which captures the most covariance across your sample. Some would argue that the other LVs are a bit artificial anyways, since they're constrained to capture covariance that's _totally independent_ of LV1. 
 
 If more than one LV looks interesting to you, there are tons of qualitative and quantiative tests in the PCA literature that [others](https://doi.org/10.1093/cercor/bhw089) have borrowed in PLS studies.
 
@@ -460,7 +460,7 @@ If more than one LV looks interesting to you, there are tons of qualitative and 
 
 `pyls` has the option to perform a [split-half stability analysis](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling), and one option here would be to keep whichever LVs are considered significantly stable.
 
-But, as the schematic shows, the method arguably isn't a ``true'' split-half technique, since each split-half is compared to the _overall_ set of results. More recently, [others](https://doi.org/10.1162/netn_a_00363) have proposed a different technique where _independent_ splits are compared with each other. I've implemented this in a [fork](https://github.com/danyluik/pyls) of this repo, and there are some instructions for implementing it there. Fair warning, my code just does the stability analysis, and doesn't have any sort of threshold for deciding what's stable enough to be reported - something to add in the future :)
+But, as the schematic shows, the method arguably isn't a "true" split-half technique, since each split-half is compared to the _overall_ set of results. More recently, [others](https://doi.org/10.1162/netn_a_00363) have proposed a different technique where _independent_ splits are compared with each other. I've implemented this in a [fork](https://github.com/danyluik/pyls) of this repo, and there are some instructions for implementing it there. Fair warning, my code just does the stability analysis, and doesn't have any sort of threshold for deciding what's stable enough to be reported - something to add in the future :)
 
 To sum it up -
 
@@ -473,7 +473,7 @@ To sum it up -
 
 There are many ways to visualize PLS outputs; the scripts below just include a few suggestions. Feel free to share figures of your own visualizations in section 6.7. 
 
-## 6.1 Reading PYLS output dfs 
+## 7.1 Reading PYLS output dfs 
 Comment last two lines if not using split-half resampling
 ```python
 import pandas as pd
@@ -517,7 +517,7 @@ Create the directory in which you will store all of the analysis outputs:
 import os
 os.mkdir(f'{output_dir}')
 ```
-## 6.2 Saving the BSR of your significant LVs
+## 7.2 Saving the BSR of your significant LVs
 This will make the downstream visualization of the BSR on 3D brain surfaces **a lot** easier.\
 \
 **About the example below:** This example is built to allow you to understand how to interpret your BSR outputs when you have included several brain structures in one single analysis. You will need to adapt this part of the script to whether or not you used more than one brain structure and to the number of brain variables you have. Here, we are using the vertex-wise surface area values of the striatum, thalamus and globs pallidus.
@@ -559,7 +559,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
         f.close()
 ```
 
-## 6.3 Visualizing behavioural variable loadings onto significant LVs
+## 7.3 Visualizing behavioural variable loadings onto significant LVs
 ```python
 import math
 import matplotlib.pyplot as plt
@@ -608,7 +608,7 @@ for i in range(permres_pvals.shape.lod[0]): # i ranges from 0 to (num_LVs – 1)
         plt.show()
 ```
 
-## 6.4 Visualizing vertex-wise brain BSRs for significant LVs
+## 7.4 Visualizing vertex-wise brain BSRs for significant LVs
 If you ran a vertex-wise analysis, we want to visualize, the vertices which most contribute to an LV. To do this, we need to map the outputs from each hemisphere back to a 40 962-dimensional array, with 0s in spots corresponding to midline vertices, so a function like [create_civet_image.sh](https://github.com/CoBrALab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET#visualizing-results-using-create_civet_imagesh) works properly.
 
 The example below takes the (vertices * LVs) matrix of bootstrap ratios output from PLS and outputs the variables you need for plotting the results with create_civet_image.sh, including vertex-wise measures with 0s in any locations corresponding to midline vertices.
@@ -686,7 +686,7 @@ for lv in sig_lvs:
 
 
 
-## 6.5 p-value by % covariance explained and split-half resampling p-values results
+## 7.5 p-value by % covariance explained and split-half resampling p-values results
 p-value by % covariance explained
 ```python
 fig, ax1 = plt.subplots()
@@ -753,7 +753,7 @@ ax1.set_title("Split-half resampling p-values")
 fig.savefig(f"{output_dir}/splitres_u_vcorr_pvals.png",bbox_inches = "tight", dpi=1000)
 ```
 
-## 6.6 Relationship between subject scores and sex
+## 7.6 Relationship between subject scores and sex
 ```python
 import statsmodels.api as sm # import statsmodels 
 import pandas as pd
@@ -796,7 +796,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 
-## 6.7 Relationship between subject scores and age
+## 7.7 Relationship between subject scores and age
 ```python
 X = df["age"] # or however else the age variable is called in your df
 os.mkdir(f"{output_dir}/lm_X_age")
@@ -836,7 +836,7 @@ for i in range(permres_pvals.shape[0]): # i ranges from 0 to (num_LVs – 1)
 f.close()
 ```
 
-## 6.8 Brainstorming PLS visualization ideas
+## 7.8 Brainstorming PLS visualization ideas
 ### Visualization idea no. 1
 The following figure illustrates the first significant LV of a brain-behaviour PLS correlation analysis of chronically stress and control male mice. A) Behaviour weight for each behavioural variable included in the analysis. Size of the bar is estimated through singular value decomposition, confidence intervals are calculated by bootstrapping. Variables whose lines that cross the zero line should not be considered to significantly weight onto the LV. B) Covariance explained (left Y axis) and permutation p-values (right Y axis) for all 14 LVs in the analysis (For LV1: 45.8% covariance explained, p=.002). C) Individual mouse brain and behaviour score, color coded by group with a trend line per group. D) Brain loaded bootstrapping ratios of deformation patterns overlaid on population average, warm colors (yellow-orange) indicate larger volume whereas cool colors (blue) indicate smaller volumes.  
 ![pls_male2](https://user-images.githubusercontent.com/65029012/117505479-15a13e80-af52-11eb-8b71-059644addddc.png)
@@ -844,7 +844,7 @@ The following figure illustrates the first significant LV of a brain-behaviour P
 ### Creative implementation of PLSC: Figure 1 from Hansen et al. 2020
 <img src=https://user-images.githubusercontent.com/33006815/144866221-11c3ae23-be6a-460f-b5d7-1117873370ee.jpg width="600">
 
-# 7. References
+# 8. References
 
 Hansen, J. Y., Markello, R. D., Vogel, J. W., Seidlitz, J., Bzdok, D., & Misic, B. (2020). Molecular signatures of cognition and affect. In bioRxiv (p. 2020.07.16.203026). https://doi.org/10.1101/2020.07.16.203026
 
