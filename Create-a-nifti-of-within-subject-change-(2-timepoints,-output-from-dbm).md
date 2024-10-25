@@ -20,7 +20,7 @@ Lines to edit to make the script run for you:
 
 
 
-```
+```bash
 module load cobralab
 
 for file in /home/m/mchakrav/lanicupo/scratch/dbm_20200807/output/subject*; do subject=$(basename $file);
@@ -95,7 +95,7 @@ done
 Note: This is currently only available for relative jacobians. Create a script for example named within_subject_difference.sh and copy the following: 
 
 
-```
+```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
