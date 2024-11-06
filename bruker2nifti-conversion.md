@@ -1,25 +1,6 @@
-# DEPRECATED
-
 Please just `module load brkraw` to use the latest version
 
 Best practice as of now is using brkraw for both structural and functional scans. https://brkraw.github.io/ 
-
-### Installation
-Directions for installation here: https://brkraw.github.io/docs/gs_inst.html
-
-Here are some instructions for working with python environments: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands
-
-First, load the anaconda module:<br/>
-`module load anaconda`
-
-Create an environment named brkraw with python installed:<br/>
-```conda create -n brkraw python=3.7.9```
-
-Activate your environments:<br/>
-```conda activate brkraw```
-
-Install brkraw:<br/>
-```pip install git+https://github.com/brkraw/bruker```
 
 ### Access file information
 
