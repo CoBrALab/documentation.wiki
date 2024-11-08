@@ -1,6 +1,6 @@
 # Automated motion QC for structural images
 
-This script will help automate the QC process by opening each of your images in a loop, prompting you for QC ratings at the command line, and saving the result as a .csv.
+This script will help automate the QC process by opening each of your images in a loop, prompting you for QC ratings at the command line, saving the result as a .csv. If you run the script multiple times, it can pick up where you left off, and skip showing images you've already rated.
 
 See our [QC guidelines](https://github.com/CoBrALab/documentation/wiki/Motion-Quality-Control-(QC)-Manual) for more details.
 
