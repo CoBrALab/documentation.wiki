@@ -103,7 +103,7 @@ python run_qc.py
 
 For the script to work properly, you should define the two variables at the top of the script.
 
-* ``image_paths``: this variable defines the directory and file pattern corresponding to each of your images. In the above example, ``/path/to/data/*/*mprage.mnc`` means we'll look for files in any subdirectory of ``/path/to/data/` (e.g., corresponding to different subjects), then look for each file ending with ``mprage.mnc`` in each of those subdirectories.
+* ``image_paths``: this variable defines the directory and file pattern corresponding to each of your images. In the above example, ``/path/to/data/*/*mprage.mnc`` means we'll look for files in any subdirectory of ``/path/to/data/`` (e.g., corresponding to different subjects), then look for each file ending with ``mprage.mnc`` in each of those subdirectories.
 * ``subj_pattern``: this defines the string pattern in each filepath you'd like to correspond to a subject ID. In the above example, ``r'[\d]{4}'`` corresponds to any 4-digit pattern (i.e., in this dataset, each subject has a 4-digit ID). See [defining regular expressions](https://docs.python.org/3/howto/regex.html) in Python for more details.
 
 The script will show each image in grayscale using ``Display``. After exiting the window, it will prompt you for a rating at the command line, as well as for any notes about your rating (just press Enter if you'd like to skip adding notes).
