@@ -71,7 +71,7 @@ try:
         subj_id = re.findall(subj_pattern, image_path)[0]
 
         # Find existing ratings for this subject
-        # If they exist, and this session is in this subject DF, skip rating this subject
+        # If they exist, skip rating this subject
         subj_df = qc_data.loc[qc_data['subject'].astype(str)==subj_id]
 
         if (len(subj_df) > 0):
@@ -105,7 +105,7 @@ python run_qc.py
 For the script to work properly, you should define the three variables at the top of the script.
 
 * ``data_path``: this is the parent directory where your images are stored.
-* ``images_to_find``: this variable defines the filename pattern corresponding to each image under ``data_path``. In the above example, ``*/*mprage.mnc`` means we'll look for files in subdirectories of ``data_path`` (e.g., corresponding to different subjects), then looking for each file ending with ``mprage.mnc`` in each of those subdirectories.
+* ``images_to_find``: this variable defines the filename pattern corresponding to each image under ``data_path``. In the above example, ``*/*mprage.mnc`` means we'll look for files in subdirectories of ``data_path`` (e.g., corresponding to different subjects), then look for each file ending with ``mprage.mnc`` in each of those subdirectories.
 * ``subj_pattern``: this defines the string pattern in each filepath you'd like to correspond to a subject ID. In the above example, ``r'[\d]{4}'`` corresponds to any 4-digit pattern. See [defining regular expressions](https://docs.python.org/3/howto/regex.html) in Python for more details.
 
 The script will show each image in grayscale using ``Display``. After exiting the window, it will prompt you for a rating at the command line, as well as for any notes about your rating (just press Enter if you'd like to skip adding notes).
