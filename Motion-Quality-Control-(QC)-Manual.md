@@ -2,7 +2,7 @@
 
 This guide will help you rate your scans for the amount of motion present, and decide which ones to include in your analysis. See the [wiki page on Display](https://github.com/CoBrALab/documentation/wiki/Display-mnc-files-from-the-terminal), which is the tool we use to visualize .mnc MRI volumes for things like QC (screenshots below).
 
-See also our [guide](https://github.com/CoBrALab/documentation/wiki/Automated-QC-of-raw-images) on automating your QC ratings.
+See also a [guide](https://github.com/CoBrALab/documentation/wiki/Automated-QC-of-raw-images) on automating your QC ratings.
 
 #
 4 point scale: 
