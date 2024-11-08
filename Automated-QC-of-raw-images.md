@@ -26,8 +26,7 @@ import sys
 # Ctrl + C to exit any time
 
 ### DEFINE THESE ###
-data_path = '/path/to/images'
-images_to_find = '*/*mprage.mnc'
+image_paths = '/path/to/images/*mprage.mnc'
 subj_pattern = r'[\d]{4}'
 
 working_dir = os.getcwd()
@@ -63,7 +62,7 @@ def save_data(ratings):
     new_qc_data = pd.concat([qc_data, ratings])
     new_qc_data.to_csv(out_file, index=False)
 
-image_paths = sorted(glob.glob(f'{data_path}/{images_to_find}'))
+image_paths = sorted(glob.glob(image_paths))
 new_ratings = [] # Running list of new QC ratings to append to DF
 
 try: 
@@ -95,18 +94,17 @@ save_data(new_ratings)
 
 # Usage:
 
-To use the script, copy the above into a Python script (e.g., ``run_qc.py``), and run the following:
+To use the script, copy the code above into a file with a .py extension (e.g., ``run_qc.py``), and run the following:
 
 ```bash
 module load anaconda minc-toolkit-v2
 python run_qc.py
 ```
 
-For the script to work properly, you should define the three variables at the top of the script.
+For the script to work properly, you should define the two variables at the top of the script.
 
-* ``data_path``: this is the parent directory where your images are stored.
-* ``images_to_find``: this variable defines the filename pattern corresponding to each image under ``data_path``. In the above example, ``*/*mprage.mnc`` means we'll look for files in subdirectories of ``data_path`` (e.g., corresponding to different subjects), then look for each file ending with ``mprage.mnc`` in each of those subdirectories.
-* ``subj_pattern``: this defines the string pattern in each filepath you'd like to correspond to a subject ID. In the above example, ``r'[\d]{4}'`` corresponds to any 4-digit pattern. See [defining regular expressions](https://docs.python.org/3/howto/regex.html) in Python for more details.
+* ``image_paths``: this variable defines the directory and file pattern corresponding to each of your images. In the above example, ``/path/to/data/*/*mprage.mnc`` means we'll look for files in any subdirectory of ``/path/to/data/` (e.g., corresponding to different subjects), then look for each file ending with ``mprage.mnc`` in each of those subdirectories.
+* ``subj_pattern``: this defines the string pattern in each filepath you'd like to correspond to a subject ID. In the above example, ``r'[\d]{4}'`` corresponds to any 4-digit pattern (i.e., in this dataset, each subject has a 4-digit ID). See [defining regular expressions](https://docs.python.org/3/howto/regex.html) in Python for more details.
 
 The script will show each image in grayscale using ``Display``. After exiting the window, it will prompt you for a rating at the command line, as well as for any notes about your rating (just press Enter if you'd like to skip adding notes).
 
