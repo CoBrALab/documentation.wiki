@@ -90,3 +90,13 @@ considering this level of evaluation.
 The specific quality features of human structural MRI are best assessed after bias fields have been corrected and intensity ranges adjusted, as low background
 levels can hide ghosting and other motion artifacts. The output of the [iterativeN3](https://github.com/coBrALab/iterativeN3) pipeline provides several QC
 images for evaluation of its outputs which are also suitable for evaluating the raw image quality.
+
+## QC of Human Preprocessing
+
+## QC of Raw Animal Structural MRI
+
+## QC of Animal Preprocessing
+
+## QC of modelbuild results
+
+## QC of images not otherwise specified
