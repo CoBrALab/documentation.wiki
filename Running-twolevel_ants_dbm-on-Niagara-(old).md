@@ -46,7 +46,7 @@ Get a copy of the twolevel GitHub directory
 
 Finally, after determining the configuration of interest based on https://github.com/CobraLab/twolevel_ants_dbm, add to your command
 ```
---modelbuild-command ${QUARNTINE_PATH}/twolevel_dbm/niagara2-antsMulivariateTemplateConstruction2.sh --cluster-type=slurm
+--modelbuild-command ${QUARANTINE_PATH}/twolevel-dbm/niagara2-antsMultivariateTemplateConstruction2.sh --cluster-type=slurm
 ```
 This points the pipeline at the custom template builder and tells it to use SLURM.
 
