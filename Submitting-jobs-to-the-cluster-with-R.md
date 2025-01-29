@@ -2,7 +2,7 @@ Running large statistical models in R on your local machine can take a very long
 
 First you will need to load the following modules:
 ```bash
-$  module load anaconda R rstuio minc-toolkit-v2 RMINC
+$  module load anaconda R rstudio minc-toolkit-v2 RMINC
 ```
 
 Now you can launch your `rstudio` session.
