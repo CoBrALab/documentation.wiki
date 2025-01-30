@@ -13,3 +13,10 @@ In order to parallelize your jobs and send them to the cluster, you will have to
 ```R
 mincLmer(abs_jac ~ ns(age,1)*new_groups+(1|mouse_id),filtered.data, mask=votedmask, parallel=c("slurm",100))
 ```
+
+
+Note: if you are using an old script that contains the line "options(RMINC_BATCH_CONF = "sge_resources.R")" -- this has been depreciated since installing the new software on the workstations. You can revert this by telling R to use the current (default) cluster set up, as follows:
+
+```R
+options(RMINC_BATCH_CONF = "/opt/quarantine/software/RMINC/dnp_batchtools.R")
+```
