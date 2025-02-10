@@ -13,12 +13,12 @@ If needed, configure any paths or environment variables for CobraLab tools. Chec
 
 3. Manually Run One Registration
 
-    a. Identify your:
+First, identify your:
 * Fixed image (fixed_image.nii.gz or your template)
 * Moving image (subject_image.nii.gz)
 * Masks (e.g., starting_target_mask.nii.gz, subject_mask.nii.gz), if you use masks to refine registration.
     
-    b. Run (example command; adjust to suit your DBM pipeline.):
+Then, run (example command; adjust to suit your DBM pipeline.):
 `/usr/bin/time -v \
  antsRegistration_affine_SyN.sh \
  --fixed-mask starting_target_mask.nii.gz \
