@@ -19,12 +19,12 @@ If needed, configure any paths or environment variables for CobraLab tools. Chec
 	• Masks (e.g., starting_target_mask.nii.gz, subject_mask.nii.gz), if you use masks to refine registration.
     
     b. Run (example command; adjust to suit your DBM pipeline.):
-`/usr/bin/time -v \`
-  `antsRegistration_affine_SyN.sh \`
-  `--fixed-mask starting_target_mask.nii.gz \`
-  `--moving-mask subject_mask.nii.gz \`
-  `subject.nii.gz dorr.nii.gz \`
-  `/tmp/prefix`
+`/usr/bin/time -v \
+ antsRegistration_affine_SyN.sh \
+ --fixed-mask starting_target_mask.nii.gz \
+ --moving-mask subject_mask.nii.gz \
+ subject.nii.gz dorr.nii.gz \
+ /tmp/prefix`
 
 After the run, the parameter `time -v` or `Elapsed (wall clock) time` will provide elapsed (wall-clock) time and peak memory usage.
 
