@@ -1,5 +1,5 @@
 Purpose:
-This page is a general guide on how to test, time, and schedule DBM jobs on Niagara. The gist is, by breaking your jobs into smaller “chunks”, you can often take advantage of backfill scheduling to reduce queue wait times while Niagara is running on reduced capacity. 
+This page is a general guide on how to test, time, and schedule DBM jobs on Niagara. The gist is, by breaking your jobs into smaller “chunks”, you can often take advantage of backfill scheduling to reduce queue wait times. This applies all the time and is especially useful while Niagara is running on reduced capacity. 
 
 1. Start an Interactive Debug Session
 
