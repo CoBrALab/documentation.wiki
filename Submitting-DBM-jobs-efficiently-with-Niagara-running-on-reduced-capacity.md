@@ -14,9 +14,9 @@ If needed, configure any paths or environment variables for CobraLab tools. Chec
 3. Manually Run One Registration
 
     a. Identify your:
-	• Fixed image (fixed_image.nii.gz or your template)
-	• Moving image (subject_image.nii.gz)
-	• Masks (e.g., starting_target_mask.nii.gz, subject_mask.nii.gz), if you use masks to refine registration.
+* Fixed image (fixed_image.nii.gz or your template)
+* Moving image (subject_image.nii.gz)
+* Masks (e.g., starting_target_mask.nii.gz, subject_mask.nii.gz), if you use masks to refine registration.
     
     b. Run (example command; adjust to suit your DBM pipeline.):
 `/usr/bin/time -v \
@@ -29,9 +29,9 @@ If needed, configure any paths or environment variables for CobraLab tools. Chec
 After the run, the parameter `time -v` or `Elapsed (wall clock) time` will provide elapsed (wall-clock) time and peak memory usage.
 
 4. Check Elapsed Time & Memory
-	• Review the `time -v` output:
-	• `Elapsed (wall clock) time`: Approx. how long one registration takes.
-	• `Maximum resident set size`: Peak memory usage.
+* Review the `time -v` output:
+* `Elapsed (wall clock) time`: Approx. how long one registration takes.
+* `Maximum resident set size`: Peak memory usage.
 
 5. Adjust Qbatch Environment Variables & Chunksize
 Qbatch can submit multiple registrations in batches. Environment variables (like `QBATCH_CHUNKSIZE`) control how many subjects per chunk. Smaller chunks → shorter individual jobs → better chance of fitting into backfill. If you put `QBATCH_CHUNKSIZE=1`, it means that Qbatch will split your job to the smallest indivisible jobs, which are each registration/DBM run. The maximum number of jobs to be submitted on Niagara is 1000, so you have to make sure that your total number of jobs is less than 1000. 
