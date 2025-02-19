@@ -205,7 +205,7 @@ negpal = colorRampPalette(c("blue", "turquoise1"), alpha=TRUE)(255)
           high = upperthreshold,
           col = combinedpospal,
           rCol = combinednegpal,
-      symmetric = T, alpha=0.6) %>%
+      symmetric = T) %>%
     contours(abs(mincArray(model, predictor)), levels=lowerthreshold, lwd=2, col="black") %>%
     sliceSeries(nrow = 6, ncol= 2, dimension = 1, begin = dim1_begin, end = dim1_end) %>%  
     anatomy(anatVol, low=1, high=5.9) %>%
@@ -215,7 +215,7 @@ negpal = colorRampPalette(c("blue", "turquoise1"), alpha=TRUE)(255)
           high = upperthreshold,
           col = combinedpospal,
           rCol = combinednegpal,
-      symmetric = T, alpha=0.6) %>%
+      symmetric = T) %>%
   contours(abs(mincArray(model, predictor)), levels=lowerthreshold, lwd=2, col="black") %>%    
   sliceSeries(nrow = 5, ncol= 2, dimension = 3, begin = dim3_begin, end = dim3_end) %>% 
     anatomy(anatVol, low=1, high=5.9) %>%
@@ -225,7 +225,7 @@ negpal = colorRampPalette(c("blue", "turquoise1"), alpha=TRUE)(255)
           high = upperthreshold,
           col = combinedpospal,
           rCol = combinednegpal,
-      symmetric = T, alpha=0.6) %>%
+      symmetric = T) %>%
     legend(predictor) %>%
   contours(abs(mincArray(model, predictor)), levels=lowerthreshold, lwd=2, col="black") %>%
     draw()}, error=function(e){cat("ERROR :",conditionMessage(e), "\n")})
