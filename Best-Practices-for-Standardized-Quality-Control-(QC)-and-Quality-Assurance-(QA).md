@@ -93,6 +93,11 @@ images for evaluation of its outputs which are also suitable for evaluating the 
 
 ## QC of Human Preprocessing
 
+The [iterativeN3](https://github.com/coBrALab/iterativeN3) preprocessing pipeline which should be used for T1w preprocessing also produces QC files. It is recommended to use the animated webm files to view all at once.
+
+![image](https://github.com/user-attachments/assets/9079d8ad-d1e3-4680-be83-61793268955a)
+
+
 ## QC of Raw Animal Structural MRI
 
 You should perform Raw Animal MRI QC in conjunction with the QC of Animal Preprocessing, see below.
