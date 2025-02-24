@@ -110,6 +110,10 @@ After preprocessing, you can use the `make_slice_images.sh` program to generate 
 make_slice_images.sh --coronal-slices 6 --sagittal-slices 6 --transverse-slices 8 --label-overlay <mask_file> --additional-row <raw_image> <preprocessed_image> QC_slice_stack.jpg
 ```
 
+![sub-LS001L_ses-1_acq-FLASH_T1w](https://github.com/user-attachments/assets/af344463-897b-4843-97c9-ba3ba76615f2)
+
+
+
 ## QC of modelbuild results
 
 ## QC of images not otherwise specified
