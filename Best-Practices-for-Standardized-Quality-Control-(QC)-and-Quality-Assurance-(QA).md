@@ -97,7 +97,10 @@ For instructions on what to look for, and how to rate, see https://github.com/Co
 
 The [iterativeN3](https://github.com/coBrALab/iterativeN3) preprocessing pipeline which should be used for T1w preprocessing also produces QC files. It is recommended to use the animated webm files to view all at once.
 
-![image](https://github.com/user-attachments/assets/9079d8ad-d1e3-4680-be83-61793268955a)
+![2015_01_12-HR009-t1_1 qc bias](https://github.com/user-attachments/assets/cb997c2d-b085-47e3-a4d1-373c3c78b9a7)
+
+![2015_01_12-HR009-t1_1 qc mask classified](https://github.com/user-attachments/assets/427b9c9e-ad0f-4d17-a7c0-f672bb8d05d1)
+
 
 
 ## QC of Raw Animal Structural MRI
@@ -121,7 +124,6 @@ $ make_slice_images.sh \
 ![test](https://github.com/user-attachments/assets/c6cf2476-ea97-476a-94a2-a337fb48566b)
 
 For details of how to rate and what kind of failures can be present, please see https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)
-
 
 ## QC of modelbuild results
 
