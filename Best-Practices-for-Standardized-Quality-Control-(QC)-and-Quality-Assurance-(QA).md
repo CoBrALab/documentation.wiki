@@ -91,6 +91,8 @@ The specific quality features of human structural MRI are best assessed after bi
 levels can hide ghosting and other motion artifacts. The output of the [iterativeN3](https://github.com/coBrALab/iterativeN3) pipeline provides several QC
 images for evaluation of its outputs which are also suitable for evaluating the raw image quality.
 
+For instructions on what to look for, and how to rate, see https://github.com/CoBrALab/documentation/wiki/Motion-Quality-Control-(QC)-Manual
+
 ## QC of Human Preprocessing
 
 The [iterativeN3](https://github.com/coBrALab/iterativeN3) preprocessing pipeline which should be used for T1w preprocessing also produces QC files. It is recommended to use the animated webm files to view all at once.
