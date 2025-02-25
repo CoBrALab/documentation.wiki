@@ -107,7 +107,8 @@ You should perform Raw Animal MRI QC in conjunction with the QC of Animal Prepro
 After preprocessing, you can use the `make_slice_images.sh` program to generate a slice stack with both the original raw file, as well as the preprocessed file and the mask, in a for loop for all files, see example:
 
 ```bash
-make_slice_images.sh \
+$ module load minc-toolkit-v2 ANTs minc-toolkit-extras
+$ make_slice_images.sh \
   --coronal-slices 6 --sagittal-slices 6 --transverse-slices 8 \
   --crop-file <mask_file> \
   --additional-row <raw_image> \
