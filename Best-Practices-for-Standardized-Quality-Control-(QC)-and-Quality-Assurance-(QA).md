@@ -120,6 +120,8 @@ $ make_slice_images.sh \
 ```
 ![test](https://github.com/user-attachments/assets/c6cf2476-ea97-476a-94a2-a337fb48566b)
 
+For details of how to rate and what kind of failures can be present, please see https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)
+
 
 ## QC of modelbuild results
 
