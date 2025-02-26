@@ -1,3 +1,5 @@
+do this all with an example from Steph's data
+
 ## Input / Creating a .mnc Tag File from a Single Coordinate
 -- describe how to enter paxinos coordinates into x/y/z in Elisa's file using register \
 -- create a .tag file \
