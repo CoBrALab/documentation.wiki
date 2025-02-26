@@ -1,7 +1,7 @@
 ## Input / Creating a .mnc Tag File from a Single Coordinate
--- describe how to enter paxinos coordinates into x/y/z in Elisa's file using register 
--- create a .tag file
--- load into Display and convert into .mnc
+-- describe how to enter paxinos coordinates into x/y/z in Elisa's file using register \
+-- create a .tag file \
+-- load into Display and convert into .mnc \
 
 ## Algorithm 
 -- May need to dilate .mnc tag file from above 2-3 times for it to work with ANTs
