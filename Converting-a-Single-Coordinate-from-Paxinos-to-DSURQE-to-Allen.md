@@ -8,10 +8,10 @@ Dorsal striatum stereotaxic coords: \
 
 ## Input / Creating a .mnc Tag File from a Single Coordinate
 1. Create a .tag file using minctools register \
--- module load minc-toolkit-v2
--- register /data/chamal/projects/elisa/DSURQE_to_Paxinos_mouse/DSURQE_like_paxinos.mnc
+-- module load minc-toolkit-v2 \
+-- register /data/chamal/projects/elisa/DSURQE_to_Paxinos_mouse/DSURQE_like_paxinos.mnc \
 -- enter paxinos coordinates above (x/y/z) into the dialog box above \
-![image](https://github.com/user-attachments/assets/f35cf084-614f-449f-b6a7-858c1cae8b75)
+![image](https://github.com/user-attachments/assets/f35cf084-614f-449f-b6a7-858c1cae8b75) \
 -- save output as a .tag file (output.tag in this example) in the box above "Save Tags" \
 
 -- add "1 1 1" at the end of the one line of text in the .tag file to enable conversion into a .mnc voxel file \
