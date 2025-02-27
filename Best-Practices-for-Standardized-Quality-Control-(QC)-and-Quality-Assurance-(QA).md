@@ -125,6 +125,10 @@ $ make_slice_images.sh \
 
 For details of how to rate and what kind of failures can be present, please see https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)
 
-## QC of modelbuild results
+## QC of Modelbuild Results
+
+The goal QC of a modelbuild is check that the transformed files for the `final/` stage (for `firstlevel/` and `secondlevel/`) look "identical" (or as close as one can reasonably expect) to the average image that has been generated from those transformed images.
+
+ 
 
 ## QC of images not otherwise specified
