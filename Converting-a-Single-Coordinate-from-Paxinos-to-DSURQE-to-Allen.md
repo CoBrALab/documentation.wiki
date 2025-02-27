@@ -1,4 +1,4 @@
-All code for these steps can be found in `/data/chamal/projects/natvik/sir_voxel/analysis/paxinos_to_DSURQE_to_allen`
+All code for these steps can be found in `/data/chamal/projects/natvik/sir_voxel/analysis/paxinos_to_DSURQE_to_allen` \\
 Input: single Paxinos coordinate. \
 Example: \
 Dorsal striatum stereotaxic coords: \
@@ -22,7 +22,7 @@ Dorsal striatum stereotaxic coords: \
  `2 -2.5 -1.8 1 1 1;` \
 -- load template + tag using Display and convert into .mnc \
 -- `Display /data/chamal/projects/elisa/DSURQE_to_Paxinos_mouse/DSURQE_like_paxinos.mnc` \
-- File --> Load Labels .tag (select output.tag from above) --> Save Labels .mnc (create a new .mnc file, ex: output.mnc)
+-- File --> Load Labels .tag (select output.tag from above) --> Save Labels .mnc (create a new .mnc file, ex: output.mnc)
 
 ## Algorithm 
 -- May need to dilate .mnc tag file from above 2-3 times for it to work with ANTs \
