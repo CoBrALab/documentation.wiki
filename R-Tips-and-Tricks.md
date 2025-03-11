@@ -498,7 +498,7 @@ for (i in 1:ncol(residualized_vertexwise_data)){
 ggplot(df, aes(x=group, y=C4)) +  geom_boxplot(aes(fill = group), colour="white") +
   # scale_fill_manual(values = c(brewer.pal(3, "Set1")[2],brewer.pal(3, "Set1")[1])) +
   scale_fill_manual(values = c("#619CFF", "#F564E3")) +
-  geom_jitter(color="white", size=0.6, alpha=0.9) +
+  geom_point(color="white",position=position_jitter(height = 0, width = 0.25), size=0.6, alpha=0.9) +
   geom_signif(annotations = c(paste("p=",round(summary(lm(C4~group*sex, data=df))$coefficients[2,4],digits=3))),
               y_position = c(max(df$C4)+5), xmin=c(1), xmax=c(2), textsize=6, colour = "white") +  # manually add position using x and y coordinates
   ylab("Subject Component Weights") + xlab ("Group") +
