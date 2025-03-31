@@ -97,7 +97,7 @@ After you obtain each subject's network transform the nifi files to .mnc files.
 Create an input matrix .csv file with the following information: subject_ID, group, Network1, Netwrok2 ..etc.
 Under each Network, put the path to the .mnc files for each subject. 
 
-Once the input.csv has been created you can now visualize and compare each network across the brain. To do so you can run the following code:
+Once the input.csv has been created you can visualize and compare each network across the brain, before comparing functional MRI outputs, make sure you choose the appropriate statistical model to run you analysis, this can be done by running AIC. Once a model has been chosen, spatial maps comparing network amplitude across the brain can be visualized with the following code:  
 ```
 #Load necessary libraries
 library(ggplot2) # Library for plotting
