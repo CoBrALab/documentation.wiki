@@ -15,3 +15,4 @@ This wiki's purpose is to provide documentation about the use of software at the
 | [Mouse Scan Preprocessing](https://github.com/CobraLab/documentation/wiki/Mouse-Scan-Preprocessing) | |
 | [Two level model building (Old)](https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)) | |
 | [Two level model building on Niagara (Old)](https://github.com/CoBrALab/documentation/wiki/Running-twolevel_ants_dbm-on-Niagara-(old))| |
+| [Rodent fMRI ‐ gICA & DR: Processing & Visualization](https://github.com/CoBrALab/documentation/wiki/Rodent-fMRI-%E2%80%90-gICA-&-DR:-Processing-&-Visualization)| |
