@@ -16,4 +16,5 @@ This wiki's purpose is to provide documentation about the use of software at the
 | [Two level model building (Old)](https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)) | |
 | [Two level model building on Niagara (Old)](https://github.com/CoBrALab/documentation/wiki/Running-twolevel_ants_dbm-on-Niagara-(old))| |
 | [Rodent fMRI ‐ gICA & DR: Processing & Visualization](https://github.com/CoBrALab/documentation/wiki/Rodent-fMRI-%E2%80%90-gICA-&-DR:-Processing-&-Visualization)| |
+| [Rodent fMRI ‐ Generating Seeds for Seed Based Connectivity](https://github.com/CoBrALab/documentation/wiki/Rodent-fMRI-%E2%80%90-Generating-Seeds-for-Seed-Based-Connectivity)| |
 | [Rodent fMRI‐ Functional Connectivity Between Networks or Regions](https://github.com/CoBrALab/documentation/wiki/Rodent-fMRI%E2%80%90-Functional-Connectivity-Between-Networks-or-Regions)| |
