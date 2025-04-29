@@ -111,6 +111,39 @@ negpal = colorRampPalette(c("blue", "turquoise1"), alpha=TRUE)(255)
   #dev.off()
 ```
 
+# Cropping stats/model to improve visualization
+
+Here we use the existing `averagemask` already provided in the data to crop the template and the stats output before visualization
+
+```R
+# Set required padding around mask in voxels (adjust as needed
+new_padding <- 5
+
+# Get new bounds
+bounds <- which(averagemask > 0.5, arr.ind = T) %>%
+  as_tibble() %>%
+  gather(dim, index) %>%
+  group_by(dim) %>%
+  summarize(
+    min_slice=(min(index) - new_padding), 
+    max_slice=(max(index) + new_padding)
+  )
+
+anatVol_cropped <- anatVol[bounds$min_slice[[1]]:bounds$max_slice[[1]], 
+                               bounds$min_slice[[2]]:bounds$max_slice[[2]]
+                               bounds$min_slice[[3]]:bounds$max_slice[[3]]]
+
+
+# This needs to go inside the visualization loop
+
+statsarray_cropped <- mincArray(model, predictor)[bounds$min_slice[[1]]:bounds$max_slice[[1]], 
+                               bounds$min_slice[[2]]:bounds$max_slice[[2]],
+                               bounds$min_slice[[3]]:bounds$max_slice[[3]]]
+
+# Now replace anatVol with anatVol_cropped and mincArray(model, predictor) with statsarray_cropped in visualization commands
+# You will also need to adjust or remove the begin/end values as those refer to the original images
+
+```
 
 # Classic Thresholding
 
