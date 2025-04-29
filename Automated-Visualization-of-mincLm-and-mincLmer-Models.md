@@ -1,5 +1,15 @@
 # Automatic Visualization with transparent thresholds
 
+This visualization is built on the recommendations of:
+
+Go Figure: Transparency in neuroscience images preserves context and clarifies interpretation
+https://arxiv.org/abs/2504.07824#
+
+In this figure, the significance map below the 0.05 threshold is faded out in a linear fasion to t-value 0. Highlighting contours of black (5% FDR threshold) show exactly where regions of significance begin.
+
+![image](https://github.com/user-attachments/assets/c8a43711-74a3-4860-b3d9-57f028dd083f)
+
+
 ```R
 library(grid)
 library(tidyverse)
@@ -101,7 +111,6 @@ negpal = colorRampPalette(c("blue", "turquoise1"), alpha=TRUE)(255)
   #dev.off()
 ```
 
-![image](https://github.com/user-attachments/assets/c8a43711-74a3-4860-b3d9-57f028dd083f)
 
 # Classic Thresholding
 
