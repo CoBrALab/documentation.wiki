@@ -2,7 +2,7 @@
 
 Before preprocessing your scans please read the RABIES documentation (https://github.com/CoBrALab/RABIES_tutorial)
 
-Disclaimer: This wiki was created my Marina Broomfield. Please cite this page and give credit when using or copying the following code.
+Disclaimer: This wiki was created my Marina Broomfield. Please cite this thesis and give credit when using or copying the following code:  https://escholarship.mcgill.ca/concern/theses/wp988r873
 
 ## Group ICA - Classifying Networks
 Once scans have been preprocessed following the RABIES documentation, one can run gICA. gICA is a data driven approach which allows you to obtain patters of brain activity simultaneously firing together. Usually, gICA is initially run with 30 independent components (ICs), however, this can change based on the number of networks observed and whether these networks are broken down into different ICs. To validate whether each IC is a reliable network or an artifact, you can visualize the ICs by opening the .nii.gz file created by RABIES. Once the nii.gz file is open, to go over each IC, press the keys "1" and "2".
