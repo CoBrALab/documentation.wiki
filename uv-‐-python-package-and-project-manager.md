@@ -77,6 +77,39 @@ It is highly recommended to use virtual environments when working on Python proj
    deactivate
    ```
 
+## Installing packages from requirements.txt 
+
+Once the venv has been set up, packages can be installed from a requirements.txt file as follows:
+
+```bash
+uv pip install -r requirements.txt
+```
+
+## Tools
+
+`uv` can be used to run tools using the following command:
+
+```bash
+uv tool run ruff
+```
+
+Alternatively, use:
+
+```bash
+uvx ruff
+```
+
+Tools are installed into temporary, isolated environments when using these commands. 
+If you'd prefer to install the tool permanently, use:
+
+```bash
+uv tool install
+```
+
+For more information, refer to the [Tools section](https://docs.astral.sh/uv/concepts/tools/) of the `uv` documentation.
+
+---
+
 ## Projects
 
 `uv` can manage projects. Notably dependencies are listed in a `pyproject.toml` file. 
@@ -123,25 +156,3 @@ uv sync
 For more details, refer to the [Projects dependency section](https://docs.astral.sh/uv/concepts/projects/dependencies/) and the [Projects Guide](https://docs.astral.sh/uv/guides/projects/) in the `uv` documentation.
 
 
-## Tools
-
-`uv` can be used to run tools using the following command:
-
-```bash
-uv tool run ruff
-```
-
-Alternatively, use:
-
-```bash
-uvx ruff
-```
-
-Tools are installed into temporary, isolated environments when using these commands. 
-If you'd prefer to install the tool permanently, use:
-
-```bash
-uv tool install
-```
-
-For more information, refer to the [Tools section](https://docs.astral.sh/uv/concepts/tools/) of the `uv` documentation.
