@@ -107,7 +107,7 @@ uv add git+https://github.com/encode/httpx
 uv add git+ssh://git@github.com/encode/httpx
 ```
 
-### Lock files
+### Lockfiles
 To ensure reproducibility a lockfile can be used. 
 ```bash
 uv lock
