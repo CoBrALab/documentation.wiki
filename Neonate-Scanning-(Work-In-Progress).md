@@ -117,7 +117,7 @@ This script takes as inputs: 1. the inputs file from your DBM with all of the ni
 7. Once you have a good mask on each image, gather them together in a single folder. This should include one mask per image, either the output from the mask propagation, or the manually-edited version. Convert all mincs back to niftis.
 
 8. Multiply the input images times the masks to get the extracted brains as the output. This example command is run in a folder containing all of the masks named something like subject_number_mask.nii.gz. In the ImageMath command (part of ANTs), the format is: ImageDimension <OutputImage.ext> [operations and inputs] <Image1.ext> <Image2.ext>, so here we have a 3 dimensional image, the output will be called subject_number_extracted.nii.gz, we are "m" multiplying the inputs, the first input is the input image as a nifti stored in ../inputs/, and the second input is  the mask, in the current directory (file). 
-`For file in *.nii.gz; do ImageMath 3 ${file%_mask*}_extracted.nii.gz m ../inputs/${file%_mask*}.nii.gz $file; done
+`for file in *mask*.nii.gz; do ImageMath 3 ${file%_mask*}_extracted.nii.gz m ${file%_mask*}.nii.gz $file; done`
 
 9. Display each of the resulting images to make sure they look good. 
 
