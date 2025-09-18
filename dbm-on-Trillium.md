@@ -20,7 +20,7 @@ Make sure qbatch is aware it's on a cluster by exporting QBATCH_SYSTEM
 
 module load StdEnv/2023
 module load ants/2.6.1
-source .venv/bin.activate
+source .venv/bin/activate
 
 export QBATCH_PPJ=192
 export QBATCH_NODES=1
