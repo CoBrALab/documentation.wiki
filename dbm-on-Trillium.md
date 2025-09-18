@@ -1,4 +1,4 @@
-#wip
+# wip
 
 ## preprocess data
 e.g. shiny, new [syntstripN3](https://github.com/CoBrALab/synthstrip_N3)
