@@ -41,7 +41,7 @@ module load cobralab/2019b
 ```
 Get a copy of the twolevel GitHub directory 
 ```sh
-git clone https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
+git clone --recursive https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
 ```
 Now, you need to copy several things to Niagara to run the DBM. You will need all of your preprocessed images in nifti form.
 Let's say you are working in a directory on Niagara called DBM_test. I like to copy all of my inputs to a folder in that directory such as follows:
