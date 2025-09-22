@@ -13,11 +13,9 @@ trisetup
 ```
 Then run the two commands
 ```bash
-chown :def-mchakrav-ab -R $SCRATCH
+chown :def-mchakrav-ab -R $SCRATCH && chmod g+s $SCRATCH
 ```
-```bash
-chmod g+s $SCRATCH
-```
+
 ## Software
 ### Trillium modules
 Documentation on using modules provided by Compute Canada on the Trillium cluster is available [here](https://docs.alliancecan.ca/wiki/Trillium_Quickstart#Software).
