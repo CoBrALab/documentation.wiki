@@ -13,7 +13,7 @@ trisetup
 ```
 Then run the two commands
 ```bash
-chown :def-mchakrav-ab -R $SCRATCH && chmod g+s $SCRATCH
+chown :def-mchakrav-ab -R $SCRATCH && chmod g+srX $SCRATCH
 ```
 
 ## Software
