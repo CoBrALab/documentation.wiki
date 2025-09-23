@@ -26,6 +26,11 @@ ln -sf /project/rrg-mchakrav-ab/gdevenyi/quarantine/cobralab-bashrc ~/.bashrc
 
 `module load cobralab` will load most software you need.
 
+### Access to scratch and project
+
+You will find your scratch and project directories at `~/links/projects` and `~/links/scratch`
+
+
 ### Trillium modules
 Documentation on using modules provided by Compute Canada on the Trillium cluster is available [here](https://docs.alliancecan.ca/wiki/Trillium_Quickstart#Software).
 
