@@ -5,6 +5,9 @@
 and it serves as a drop-in replacement for `pip`.  
 For more information, visit the official documentation: [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/).
 
+>[!IMPORTANT]
+> `uv` is available in the cobralab module on Trillium, separate installation is not required.
+
 ## Installation on Compute Canada - Trillium
 
 To install `uv` on Compute Canada, you can use the install script provided on the official website:
