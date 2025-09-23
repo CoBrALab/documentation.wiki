@@ -18,7 +18,7 @@ After preprocessing, be sure to look at your outputs to make sure nothing looks 
 ## Running DBM
 In "recent" years (2022-2023) we moved away from the Pydpiper tools published in our older papers to Gabe's newer registration tools. As a result, the thorough documentation found [here](https://github.com/CoBrALab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)) is marked "old". While some aspects are no longer applicable, there is still value in other sections. For example, the "Looking at Results" section which I will address more later. More applicable is the github [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction), however, if this is your first  time running DBM, it may be a bit confusing what you need. Again, if you are using neonates, be sure to check out [this](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans) wiki. 
 
-###Running DBM on Trillium
+### Running DBM on Trillium
 In general, you will likely run the DBM on Trillium. If this is your first time using Trillium, follow [these](https://github.com/CoBrALab/documentation/wiki/Getting-started-on-Trillium) instructions. 
 
 First, after logging into Trillium, please note the hostname of the machine you are on, you will need to remember it if you lose your connection and need to get back to the running pipeline.
@@ -44,14 +44,14 @@ Get a copy of the twolevel GitHub directory
 ```sh
 git clone --recursive https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
 ```
-###Copying files to Trillium
+### Copying files to Trillium
 Now, you need to copy several things to Trillium to run the DBM. You will need all of your preprocessed images in nifti form.
 Let's say you are working in a directory on Trillium called DBM_test. I like to copy all of my inputs to a folder in that directory such as follows:
 ```rsync -avzh *lsq6.nii.gz USERNAME@trillium.scinet.utoronto.ca:/home/lanicupo/links/scratch/PROJECTNAME/```
 
 Then, you need to create a csv with the path to those files. It can be the relative path. To get this you can do the following in the Trillium terminal: `ls inputs/*.nii.gz >> input_files.txt` Importantly, if you have longitudinal data, the format of this txt file must be one row per subject, one column per timepoint. So, if you have 40 subjects, three timepoints, you will have 40 rows with three columns. 
 
-###Setting up your run script
+### Setting up your run script
 So, now in the DBM_test directory you have input_files.txt, and inputs/ folder containing your niftis, and the optimized_antsMultivariateTemplateConstruction folder you cloned from the Github. This folder contains the scripts you will need to run. The minimal run command for the modelbuild in this case would be as follows if you are running a 1-level (cross-sectional):
 `optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt`
 
@@ -75,7 +75,7 @@ optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSUR
 ```
 For the twolevel, it is the same but the flags are: --secondlevel-final-target and --secondlevel-final-target-mask respectively.
 
-###Running the post-processing DBM 
+### Running the post-processing DBM 
 Once the modelbuild has successfully run, you will now run the DBM. Don't move anything, because it will look for the outputs of the DBM in their expected naming conventions. For a onelevel, simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
 
 Or for a two-level:
