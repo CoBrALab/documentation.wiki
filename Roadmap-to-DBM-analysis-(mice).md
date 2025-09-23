@@ -55,13 +55,22 @@ So, now in the DBM_test directory you have input_files.txt, and inputs/ folder c
 Or, if you are running a two-level (longitudinal):
 `optimized_antsMultivariateTemplateConstruction/twolevel_modelbuild.sh input_files.txt`
 
-You may want to select different options, such as including a starting target or increasing the time attributed to various stages, but these are decisions you will make along the way, and not generic enough to be included here. Regardless, it's a good idea to save these commands in a .sh file such as:
+You may want to select different options, such as including a starting target or increasing the time attributed to various stages, but these are decisions you will make along the way, and not generic enough to be included here. Regardless, it's a good idea to save these commands in a .sh file, such as: 
 
 ```
 module load cobralab/2019b
 optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt
 ```
 so that you can re-run it later and keep a record of what your commands were. 
+
+It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. 
+The final target can be an average, such as the DSURQE and the final-target mask should be the mask on that brain. For a one-level, you would include this like:
+
+```
+optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSURQE_100micron_N4_recrop.nii.gz \
+--final-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz input_files.txt
+```
+For the twolevel, it is the same but the flags are: --secondlevel-final-target and --secondlevel-final-target-mask respectively.
 
 Once the modelbuild has successfully run, you will now run the DBM. Don't move anything, because it will look for the outputs of the DBM in their expected naming conventions. For a onelevel, simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
 
