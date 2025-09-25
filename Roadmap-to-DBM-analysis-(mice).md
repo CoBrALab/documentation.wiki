@@ -38,7 +38,7 @@ screen # or tmux!
 
 Load appropriate modules (or add them to a run script, even better!):
 ```sh
-module load cobralab/2019b
+module load cobralab
 ```
 Get a copy of the twolevel GitHub directory 
 ```sh
