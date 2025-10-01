@@ -130,7 +130,7 @@ bounds <- which(averagemask > 0.5, arr.ind = T) %>%
   )
 
 anatVol_cropped <- anatVol[bounds$min_slice[[1]]:bounds$max_slice[[1]], 
-                               bounds$min_slice[[2]]:bounds$max_slice[[2]]
+                               bounds$min_slice[[2]]:bounds$max_slice[[2]],
                                bounds$min_slice[[3]]:bounds$max_slice[[3]]]
 
 
