@@ -85,6 +85,11 @@ image quality and processing scores for human preprocessing. If doing a single r
 keyboard is ideally suited for this process. One can also zoom in/out with `+` and `-`, but consider reproducibility and time considerations if you are
 considering this level of evaluation.
 
+for example:
+`module load PyQC`
+`PyQC.py *.png`
+
+
 ## QC of Raw Human Structural MRI
 
 The specific quality features of human structural MRI are best assessed after bias fields have been corrected and intensity ranges adjusted, as low background
