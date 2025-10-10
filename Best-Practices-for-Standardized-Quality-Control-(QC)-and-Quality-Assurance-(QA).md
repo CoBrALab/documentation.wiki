@@ -119,14 +119,15 @@ After preprocessing, you can use the `make_slice_images.sh` program to generate 
 ```bash
 $ module load minc-toolkit-v2 ANTs minc-toolkit-extras
 $ make_slice_images.sh \
-  --coronal-slices 6 --sagittal-slices 6 --transverse-slices 8 \
+  --coronal-slices 9 --sagittal-slices 7 --transverse-slices 11 \
   --crop-file <mask_file> \
   --additional-row <raw_image> \
   --label-overlay <mask_file> \
   <preprocessed_image> \
   QC_image.jpg
 ```
-![mouse](https://github.com/user-attachments/assets/c309c734-9ea9-49dd-9a94-df558538addb)
+![sub-19_ses-1_acq-FLASH_T1w](https://github.com/user-attachments/assets/8de16918-a81f-4c29-ba2f-0ef69166fedf)
+
 
 For details of how to rate and what kind of failures can be present, please see https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)
 
