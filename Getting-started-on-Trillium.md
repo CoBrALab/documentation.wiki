@@ -1,5 +1,3 @@
-# WIP
-
 ## Getting started
 
 Sign up for a Digital Research Alliance of Canada account.  
