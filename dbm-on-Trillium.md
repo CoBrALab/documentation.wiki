@@ -18,5 +18,5 @@ module load cobralab
 export QBATCH_CHUNKSIZE=32
 
 
-./modelbuild input.csv --walltime-linear 00:15:00 --walltime-nonlinear 00:30:00
+./modelbuild input.csv --walltime-linear 00:15:00 --walltime-nonlinear 00:20:00
 ```
