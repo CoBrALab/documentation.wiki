@@ -4,7 +4,7 @@
 e.g. shiny, new [syntstripN3](https://github.com/CoBrALab/synthstrip_N3)
 
 ##
-[dbm](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) requires ants and qbatch. 
+[dbm](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) requires ants and qbatch both of which are available as part of the cobralab module
 
 ## cobralab module
 `module load cobralab` will load a stack of software including the perquisites for DBM.  
