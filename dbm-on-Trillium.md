@@ -18,7 +18,7 @@ module load cobralab
 export QBATCH_PPJ=192
 export QBATCH_NODES=1
 export QBATCH_SYSTEM="slurm"
-export QBATCH_CHUNKSIZE=16
+export QBATCH_CHUNKSIZE=32
 
 
 ./modelbuild input.csv
