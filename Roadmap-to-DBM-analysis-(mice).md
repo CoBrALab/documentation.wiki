@@ -21,21 +21,6 @@ In "recent" years (2022-2023) we moved away from the Pydpiper tools published in
 ### Running DBM on Trillium
 In general, you will likely run the DBM on Trillium. If this is your first time using Trillium, follow [these](https://github.com/CoBrALab/documentation/wiki/Getting-started-on-Trillium) instructions. 
 
-First, after logging into Trillium, please note the hostname of the machine you are on, you will need to remember it if you lose your connection and need to get back to the running pipeline.
-
-```sh
-# Example
-> hostname
-tri-login06
-```
-
-You will need to run your pipeline in a detachable terminal multiplexer [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/)
-
-Run your mutliplexer:
-```sh
-tmux
-```
-
 Load appropriate modules (or add them to a run script, even better!):
 ```sh
 module load cobralab
