@@ -29,11 +29,11 @@ First, after logging into Trillium, please note the hostname of the machine you 
 tri-login06
 ```
 
-You will need to run your pipeline in a detachable terminal multiplexer, either [screen](https://opensource.com/article/17/3/introduction-gnu-screen) or [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/)
+You will need to run your pipeline in a detachable terminal multiplexer [tmux](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/)
 
 Run your mutliplexer:
 ```sh
-screen # or tmux!
+tmux
 ```
 
 Load appropriate modules (or add them to a run script, even better!):
@@ -61,7 +61,7 @@ Or, if you are running a two-level (longitudinal):
 You may want to select different options, such as including a starting target or increasing the time attributed to various stages, but these are decisions you will make along the way, and not generic enough to be included here. Regardless, it's a good idea to save these commands in a .sh file, such as: 
 
 ```
-module load cobralab/2019b
+module load cobralab
 optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt
 ```
 so that you can re-run it later and keep a record of what your commands were. 
