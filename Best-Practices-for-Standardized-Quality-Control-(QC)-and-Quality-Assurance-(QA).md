@@ -139,7 +139,7 @@ To perform further QC:
 Navigate to
 `cd output/secondlevel/final/resample`
 Check all subject images for potential errors:
-`ls *.nii.gz | xargs -n 5 register ../average/template_sharpen_shapeupdate.nii.gz`
+`ls *.nii.gz | xargs -n 7 register ../average/template_sharpen_shapeupdate.nii.gz`
 This command visualizes the registration of each subject’s image to the group average.
 
 To make visualization easier:
