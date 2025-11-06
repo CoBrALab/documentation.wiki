@@ -148,6 +148,7 @@ sshfs USERNAME@trillium.alliancecan.ca:/scratch trillium-mounts`
 
 This mounts the remote /scratch directory locally, allowing you to browse images interactively.
 
+### Automated generation of modelbuild QC jpegs
 You can also use the `make_slice_images.sh` program to generate a slice stack with both the subject-level average and the overall average to make this step easier. 
 
 As before, navigate to
