@@ -1,4 +1,4 @@
-This guide explains how to apply the regression-with-residuals approach to control for a covariate (such as body weight) that may be collinear with other predictors in a mixed-effects model. This method is useful when you want to assess the effect of an experimental factor (e.g., surgery, disease state) on an outcome (e.g., brain structure) while accounting for confounding variables that are strongly correlated with both the predictor and outcome.
+This guide explains how to apply the regression-with-residuals approach to control for a covariate (such as body weight) that may be collinear with other predictors in a mixed-effects model. This method is useful when you want to assess the effect of an experimental factor (e.g., surgery, disease state) on an outcome (e.g., brain structure) while accounting for confounding variables that are strongly correlated with both the outcome.
 
 Including certain covariates directly in a model (like body weight) can introduce collinearity, especially when those covariates are affected by the experimental condition.  
 The regression-with-residuals approach removes the shared variance between the covariate and the predictor, allowing you to include only the independent portion of the covariate in your model.
@@ -8,7 +8,7 @@ Reference: [Zhou & Wodtke, 2019](https://www.cambridge.org/core/journals/politic
 
 ## Example: Controlling for body weight in a brain structure model
 
-In this example, we aim to understand the effect of an intervention (ovariectomy in mice) on brain structure. Ovariectomy causes an increase in body weight, which in turn directly influences brain volume. As a result, post-ovariectomy weight gain can confound the interpretation of structural brain changes. Our goal is therefore to estimate the effect of ovariectomy on brain structure while accounting for the weight gain it induces.
+In this example, we aim to understand the effect of an intervention (ovariectomy in mice) on brain structure. Ovariectomy causes an increase in body weight, which in turn may directly influence brain volume. As a result, post-ovariectomy weight gain can confound the interpretation of structural brain changes. Our goal is therefore to estimate the effect of ovariectomy on brain structure while accounting for the weight gain it induces.
 
 ### Basic model
 
