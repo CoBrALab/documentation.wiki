@@ -157,8 +157,8 @@ Make a directory to store your images in
 `mkdir qc_images`
 
 ```bash
-$ module load minc-toolkit-v2 ANTs minc-toolkit-extras
-$ for file in *subject*.nii.gz;
+module load minc-toolkit-v2 ANTs minc-toolkit-extras
+for file in *subject*.nii.gz;
 do make_slice_images.sh \
   --coronal-slices 9 --sagittal-slices 7 --transverse-slices 11 \
   --additional-row $file \
