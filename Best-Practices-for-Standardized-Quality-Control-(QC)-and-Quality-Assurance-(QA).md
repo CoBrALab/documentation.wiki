@@ -148,6 +148,25 @@ sshfs USERNAME@trillium.alliancecan.ca:/scratch trillium-mounts`
 
 This mounts the remote /scratch directory locally, allowing you to browse images interactively.
 
+You can also use the `make_slice_images.sh` program to generate a slice stack with both the subject-level average and the overall average to make this step easier. 
+
+As before, navigate to
+`cd output/secondlevel/final/resample`
+
+Make a directory to store your images in
+`mkdir qc_images`
+
+```bash
+$ module load minc-toolkit-v2 ANTs minc-toolkit-extras
+$ for file in *subject*.nii.gz;
+do make_slice_images.sh \
+  --coronal-slices 9 --sagittal-slices 7 --transverse-slices 11 \
+  --additional-row $file \
+  ../average/template_sharpen_shapeupdate.nii.gz \
+  qc_images/${file%.nii.gz}_qc.jpg ;
+done
+```
+
 If a potential error is found in a specific subject, inspect that subject’s intermediate outputs by navigating to:
 `output/firstlevel/subject_NUMBER/nlin/0 1 2 3`
 
