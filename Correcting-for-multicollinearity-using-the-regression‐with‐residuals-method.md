@@ -44,7 +44,7 @@ However, including weight directly as a covariate introduces collinearity becaus
 To tackle this, we can use the residuals of weight that are extracted from the weight model to isolate the variance in weight not explained by age-related growth, intervention group or repeated measures.
 
 ```r
-weight_model <- Lmer(weight ~ group * age + (1|ID))
+weight_model <- lmer(weight ~ group * age + (1|ID))
 ```
 
 The remaining unexplained variance (residuals) represents individual differences in weight independent of these predictors.
