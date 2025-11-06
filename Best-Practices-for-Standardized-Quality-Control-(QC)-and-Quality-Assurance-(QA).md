@@ -132,9 +132,23 @@ $ make_slice_images.sh \
 For details of how to rate and what kind of failures can be present, please see https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)
 
 ## QC of Modelbuild Results
+The goal of the model build QC is to verify that the transformed files in the final/ stage (for both firstlevel/ and secondlevel/) appear identical—or as close as reasonably possible—to the average image generated from those transformed images.
 
-The goal QC of a modelbuild is check that the transformed files for the `final/` stage (for `firstlevel/` and `secondlevel/`) look "identical" (or as close as one can reasonably expect) to the average image that has been generated from those transformed images.
+To perform further QC:
 
- 
+Navigate to
+`cd output/secondlevel/final/resample`
+Check all subject images for potential errors:
+`ls *.nii.gz | xargs -n 5 register ../average/template_sharpen_shapeupdate.nii.gz`
+This command visualizes the registration of each subject’s image to the group average.
+
+To make visualization easier:
+`mkdir trillium-mounts
+sshfs USERNAME@trillium.alliancecan.ca:/scratch trillium-mounts`
+
+This mounts the remote /scratch directory locally, allowing you to browse images interactively.
+
+If a potential error is found in a specific subject, inspect that subject’s intermediate outputs by navigating to:
+`output/firstlevel/subject_NUMBER/nlin/0 1 2 3`
 
 ## QC of images not otherwise specified
