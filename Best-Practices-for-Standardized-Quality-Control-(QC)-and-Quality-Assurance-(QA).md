@@ -143,8 +143,8 @@ Check all subject images for potential errors:
 This command visualizes the registration of each subject’s image to the group average.
 
 To make visualization easier:
-`mkdir trillium-mounts
-sshfs USERNAME@trillium.alliancecan.ca:/scratch trillium-mounts`
+`mkdir trillium-mounts`
+`sshfs USERNAME@trillium.alliancecan.ca:/scratch trillium-mounts`
 
 This mounts the remote /scratch directory locally, allowing you to browse images interactively.
 
