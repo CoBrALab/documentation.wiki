@@ -56,7 +56,7 @@ mincWriteVolume(qminc_test, "my_fun_minc.mnc", like.filename = averagemask)
 ```
 Now, we can visualize it in tools like Display or register from the terminal:
 
-
+<img width="1920" height="1040" alt="Image" src="https://github.com/user-attachments/assets/330f75d8-78cf-4647-a461-247569e249f6" />
 
 
 ## Timing and Scheduling qMincApply Jobs on Trillium
