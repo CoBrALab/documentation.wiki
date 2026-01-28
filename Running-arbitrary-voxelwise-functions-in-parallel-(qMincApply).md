@@ -60,3 +60,33 @@ Now, we can visualize it in tools like Display or register from the terminal:
 
 
 ## Timing and Scheduling qMincApply Jobs on Trillium
+By default, the walltime requested by qMincApply is 15 minutes, but if you want to increase it, you can do so by setting the resources parameter.
+
+```R
+qMincApply(data$file, 
+    fun = my_fun, 
+    mask = averagemask, 
+    # Set walltime as 1 hours (3600 seconds)
+    resources = list(walltime = 3600), 
+    wait = FALSE)
+```
+As noted in the comment, the time is measured in seconds, so if you want to give your job an hour, give it 3600 seconds (60 minutes X 60 seconds = 3600). If you want to give it 1:30, set it to 5400, and so forth.
+
+As usual, each computer has 192 cores that can be used to run commands (in this case voxels) in parallel. You can explicitly set this with the cores command, as follows:
+
+```R
+qMincApply(data$file, 
+    fun = my_fun, 
+    mask = averagemask, 
+    #set number of cores
+    cores = 192,
+    resources = list(walltime = 3600), 
+    wait = FALSE)
+``` 
+The number of batches equates to number of jobs, to submit. But how do you know how many jobs you need? This will depend on the dimensions of the mask you are using in the function. 
+
+In a terminal, load the relevant packages (cobralab on Compute Canada or minc-toolkit-v2 on the CIC). Then run:
+
+```Bash
+mincinfo bbox
+```
