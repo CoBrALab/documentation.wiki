@@ -88,5 +88,14 @@ The number of batches equates to number of jobs, to submit. But how do you know 
 In a terminal, load the relevant packages (cobralab on Compute Canada or minc-toolkit-v2 on the CIC). Then run:
 
 ```Bash
-mincinfo bbox
+mincbbox -minccrop mask.mnc
 ```
+Your output will look something like this:
+
+```
+-xlim 30 123 -ylim 51 173 -zlim 36 130
+```
+This tells us the extent of the contents of our mask, so to know its length in each dimension,w e need to subtract the smaller from the larger number to get:
+x-length: 93
+y-length: 122
+z-length: 94
