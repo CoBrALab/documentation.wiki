@@ -123,6 +123,50 @@ In this case, data is the data frame, where file is the Jacobians. Having it in 
 
 Remember at this point the result of that model does not matter, you have already identified the peak voxels. 
 
+## New way to plot peak-voxels --> percent volume change
+
+data$voxel_PAG <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
+
+# Compute mean voxel for each group at baseline
+mean_voxel_PAG <- data %>%
+  filter(timepoint == 1) %>%
+  group_by(Treatment) %>%
+  summarise(mean_voxel_PAG = mean(voxel_PAG, na.rm = TRUE))
+
+# Merge the baseline means back and calculate centered voxel values
+data <- data %>%
+  left_join(mean_voxel_PAG, by = "Treatment") %>%
+  mutate(voxel_centered_PAG = voxel_PAG - mean_voxel_PAG)
+
+# Update the model with the centered voxel values
+model_voxel = lmer(voxel_centered_PAG ~ treatment * poly(I(age-24),2)*sex + (1|ID) + (1|mom_id), data = data)
+fitdata_voxel = as.data.frame(Effect(c("treatment", "age","sex"),model_voxel, xlevels=list(age=seq(20,90,5))))
+
+
+#now you are plotting voxel_centered_PAG instead of the original voxel_PAG
+
+print(
+  ggplot(data = data, aes(y=voxel_centered_PAG,x=age, color=treatment, group=treatment)) +
+    geom_point() +
+    geom_line(data = fitdata_voxel, aes(y=fit),size = 2) +
+    geom_ribbon(data = fitdata_voxel, aes(y=fit, ymin=lower, ymax=upper), alpha=0.2) +
+    xlab("Age") +
+    ylab(bquote('Absolute Jacobians')) +
+    theme_classic()+
+    labs(fill = "Treatment", group="Treatment", color="Treatment", title = paste0("Peak Voxel in ", region))+
+    scale_color_manual('Treatment', values = c('SAL' = '#420085', 'THC' = '#018700'))+
+    scale_size_manual(values=c(2,2))+
+    theme(plot.title = element_text(hjust = 0.5,size = 16, face = "bold"))+
+    theme(axis.text=element_text(size=18), axis.title=element_text(size=20,face="bold"),
+          legend.text=element_text(size=16), legend.title=element_text(size=18))+
+    scale_x_continuous(breaks=c(20,40,60,90))+
+    facet_wrap(~sex)
+)
+
+ggsave(filename=paste("figures/final-plots/suppl-figure10-DBM-PAG.png",sep=""), plot=last_plot(), width = 7.5, height = 5.5, units = "in", dpi = 1000)
+
+
+
 ## Preparing figures for posters/papers
 
 To be continued...
