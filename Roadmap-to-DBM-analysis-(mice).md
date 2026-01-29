@@ -127,23 +127,23 @@ Remember at this point the result of that model does not matter, you have alread
 
 data$voxel_PAG <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
 
-# Compute mean voxel for each group at baseline
+### Compute mean voxel for each group at baseline
 mean_voxel_PAG <- data %>%
   filter(timepoint == 1) %>%
   group_by(Treatment) %>%
   summarise(mean_voxel_PAG = mean(voxel_PAG, na.rm = TRUE))
 
-# Merge the baseline means back and calculate centered voxel values
+### Merge the baseline means back and calculate centered voxel values
 data <- data %>%
   left_join(mean_voxel_PAG, by = "Treatment") %>%
   mutate(voxel_centered_PAG = voxel_PAG - mean_voxel_PAG)
 
-# Update the model with the centered voxel values
+### Update the model with the centered voxel values
 model_voxel = lmer(voxel_centered_PAG ~ treatment * poly(I(age-24),2)*sex + (1|ID) + (1|mom_id), data = data)
 fitdata_voxel = as.data.frame(Effect(c("treatment", "age","sex"),model_voxel, xlevels=list(age=seq(20,90,5))))
 
 
-#now you are plotting voxel_centered_PAG instead of the original voxel_PAG
+####now you are plotting voxel_centered_PAG instead of the original voxel_PAG
 
 print(
   ggplot(data = data, aes(y=voxel_centered_PAG,x=age, color=treatment, group=treatment)) +
