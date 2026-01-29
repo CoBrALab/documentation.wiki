@@ -124,7 +124,7 @@ In this case, data is the data frame, where file is the Jacobians. Having it in 
 Remember at this point the result of that model does not matter, you have already identified the peak voxels. 
 
 ## New way to plot peak-voxels --> percent volume change
-
+```
 data$voxel_PAG <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
 
 ### Compute mean voxel for each group at baseline
@@ -164,7 +164,7 @@ print(
 )
 
 ggsave(filename=paste("figures/final-plots/suppl-figure10-DBM-PAG.png",sep=""), plot=last_plot(), width = 7.5, height = 5.5, units = "in", dpi = 1000)
-
+```
 
 
 ## Preparing figures for posters/papers
