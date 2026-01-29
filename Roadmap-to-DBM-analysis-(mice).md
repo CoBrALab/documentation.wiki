@@ -150,8 +150,8 @@ print(
     geom_point() +
     geom_line(data = fitdata_voxel, aes(y=fit),size = 2) +
     geom_ribbon(data = fitdata_voxel, aes(y=fit, ymin=lower, ymax=upper), alpha=0.2) +
-    xlab("Age") +
-    ylab(bquote('Absolute Jacobians')) +
+    labs(x = "Age", y= "Percent Volume Change", title = paste("Peak Voxel in PAG"))+
+    scale_y_continuous(labels = scales::label_number(scale = 100)) +  # Multiply only tick labels by 100
     theme_classic()+
     labs(fill = "Treatment", group="Treatment", color="Treatment", title = paste0("Peak Voxel in ", region))+
     scale_color_manual('Treatment', values = c('SAL' = '#420085', 'THC' = '#018700'))+
