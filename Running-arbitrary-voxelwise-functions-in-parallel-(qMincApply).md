@@ -103,16 +103,20 @@ y-length: 122
 
 z-length: 94
 
-qMincApply will slice the data up along one of these dimensions and then package all of the voxels in this slice into jobs for processing. It's important to know what the size of the dimensions are for timing your jobs. For example, you may want to tell it to slice the dimensions along the y-axis so that each slice comprises at most 94 x 93 voxels (at most because some areas will have fewer voxels, such as at the olfactory bulbs). You can control which dimension qMincApply slices along with the slab_sizes argument. This argument wants a vector specifying the dimensions to be taken for each direction. You should set the dimension you want it to slice along as 1 and the others as the extent of the contents of the mask, as calculated before. See the example below:
+qMincApply will slice the data up along one of these dimensions and then package all of the voxels in this slice into jobs for processing. It's important to know what the size of the dimensions are for timing your jobs. For example, you may want to tell it to slice the dimensions along the y-axis so that each slice comprises at most 94 x 93 voxels (at most because some areas will have fewer voxels, such as at the olfactory bulbs). You can control which dimension qMincApply slices along with the slab_sizes argument. This argument wants a vector specifying the dimensions to be taken for each direction. You should set the dimension you want it to slice along as 1 and the others as the extent of the contents of the mask, as calculated before. You can also explicitly control the number of batches (jobs) to be equal to the number of slices in the dimension you are slicing along (122) to ensure that each job will include only the voxels from that slice. See the example below:
 
 ```R
 qMincApply(data$file, 
     fun = my_fun, 
     mask = averagemask, 
-    #set slab sizes
+    #set the number of batches to the dimension of the data you are slicing along. 
+    batches = 122,
+    #set slab sizes to slice along the y-dimension (second)
     slab_sizes = c(93, 1, 94),
     cores = 192,
     resources = list(walltime = 3600), 
     wait = FALSE)
 ``` 
-So, now we know that each slice will have 93x94 (8742) voxels and we can time it appropriately.
+So, now we know that each slice will have 93x94 (8742) voxels and we can time it appropriately. Each job will be submitted to a computer in the Trillium cluster to run, and each computer has 192 cores. That means that 192 voxels can run in parallel on a computer. Take the total number of voxels in the job (8742) and divide them by the 192 cores (assuming the function you wrote has no implicit parallelization). For us, this is 45.5. Rounded up to 46, this means that each job needs at most 46 x T, where T is the amount of time it takes to run one (or 192) voxels. 
+
+But how do you know how long it will take for one voxel to run? 
