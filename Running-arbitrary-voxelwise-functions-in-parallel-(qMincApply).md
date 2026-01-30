@@ -95,7 +95,24 @@ Your output will look something like this:
 ```
 -xlim 30 123 -ylim 51 173 -zlim 36 130
 ```
-This tells us the extent of the contents of our mask, so to know its length in each dimension,w e need to subtract the smaller from the larger number to get:
+This tells us the extent of the contents of our mask, so to know its length in each dimension, we need to subtract the smaller from the larger number to get:
+
 x-length: 93
+
 y-length: 122
+
 z-length: 94
+
+qMincApply will slice the data up along one of these dimensions and then package all of the voxels in this slice into jobs for processing. It's important to know what the size of the dimensions are for timing your jobs. For example, you may want to tell it to slice the dimensions along the y-axis so that each slice comprises at most 94 x 93 voxels (at most because some areas will have fewer voxels, such as at the olfactory bulbs). You can control which dimension qMincApply slices along with the slab_sizes argument. This argument wants a vector specifying the dimensions to be taken for each direction. You should set the dimension you want it to slice along as 1 and the others as the extent of the contents of the mask, as calculated before. See the example below:
+
+```R
+qMincApply(data$file, 
+    fun = my_fun, 
+    mask = averagemask, 
+    #set slab sizes
+    slab_sizes = c(93, 1, 94),
+    cores = 192,
+    resources = list(walltime = 3600), 
+    wait = FALSE)
+``` 
+So, now we know that each slice will have 93x94 (8742) voxels and we can time it appropriately.
