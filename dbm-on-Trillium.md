@@ -1,6 +1,6 @@
 ## Preprocess data
 Data should be preprocessed before submission. 
-e.g. [syntstripN3](https://github.com/CoBrALab/synthstrip_N3)
+for example, [syntstripN3](https://github.com/CoBrALab/synthstrip_N3) can be used for preprocessing human MRI data
 
 ##
 [DBM](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) requires ANTs and qbatch both of which are available as part of the cobralab module. 
