@@ -8,8 +8,6 @@ While the code below still works, we have made several improvements that would b
 
 **Making pretty figures using MRIcrotome to display results from DBM analysis**
 
-See wiki page: [pydpiper: Introduction to twolevel_model_building.py](https://github.com/CobraLab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py)
-
 Below is the R code to visualise the results of you DBM analyses:
 
 Here is a list of the modules that were loaded to run this code: 
