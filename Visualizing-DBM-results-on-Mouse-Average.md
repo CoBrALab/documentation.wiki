@@ -5,12 +5,6 @@
 2. New visualization techniques such as displaying subthreshold effects (non-FDR t-values), cropping the DBM template for less black space and so on, [click here](https://github.com/CoBrALab/documentation/wiki/Automated-Visualization-of-mincLm-and-mincLmer-Models)
 
  
- 
- 
- 
- 
- 
-
 
 **Making pretty figures using MRIcrotome to display results from DBM analysis**
 
