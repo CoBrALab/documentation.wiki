@@ -1,4 +1,4 @@
-While the code below still works, we have made several improvements that would be beneficial to the readers of this wiki
+**While the code below still works, we have made several improvements that would be beneficial to the readers of this wiki**
 
 1. Better visualization of the effects of statistical model (ie taking into account covariates), [click here](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot)\
 
