@@ -18,6 +18,8 @@ Then run this
 ln -sf /project/rrg-mchakrav-ab/gdevenyi/quarantine/cobralab-bashrc ~/.bashrc
 ```
 
+**You must logout and login for this to take effect.**
+
 ## Software
 
 ### CoBrALab
