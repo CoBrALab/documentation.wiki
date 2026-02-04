@@ -1,6 +1,6 @@
 **While the code below still works, we have made several improvements that would be beneficial to the readers of this wiki**
 
-1. Better visualization of the effects of statistical model (ie taking into account covariates), [click here](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot)\
+1. Better visualization of the effects of statistical model (ie taking into account covariates), [click here](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot)
 
 2. New visualization techniques such as displaying subthreshold effects (non-FDR t-values), cropping the DBM template for less black space and so on, [click here](https://github.com/CoBrALab/documentation/wiki/Automated-Visualization-of-mincLm-and-mincLmer-Models)
 
