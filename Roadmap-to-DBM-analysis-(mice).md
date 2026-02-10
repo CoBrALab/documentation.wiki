@@ -125,45 +125,47 @@ Remember at this point the result of that model does not matter, you have alread
 
 ## New way to plot peak-voxels --> percent volume change
 ```
-data$voxel_PAG <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
+# plotting peak voxel in Perirhinal area
 
-### Compute mean voxel for each group at baseline
-mean_voxel_PAG <- data %>%
+data$voxel <- mincGetWorldVoxel(filenames = data$relative_jacobian , v1 = 4.3, v2 = 0.3, v3 = -0.7)
+
+baseline_mean_rPERI <- data %>%
   filter(timepoint == 1) %>%
-  group_by(Treatment) %>%
-  summarise(mean_voxel_PAG = mean(voxel_PAG, na.rm = TRUE))
+  dplyr::group_by(injection) %>%
+  dplyr::summarise(
+    baseline_mean_rPERI = mean(voxel, na.rm = TRUE),
+    .groups = "drop"
+  )
 
-### Merge the baseline means back and calculate centered voxel values
+# Merge baseline means back into the original dataset
 data <- data %>%
-  left_join(mean_voxel_PAG, by = "Treatment") %>%
-  mutate(voxel_centered_PAG = voxel_PAG - mean_voxel_PAG)
+  left_join(baseline_mean_rPERI, by = "injection") %>%
+  mutate(voxel_centered_rPERI = voxel - baseline_mean_rPERI)
 
-### Update the model with the centered voxel values
-model_voxel = lmer(voxel_centered_PAG ~ treatment * poly(I(age-24),2)*sex + (1|ID) + (1|mom_id), data = data)
-fitdata_voxel = as.data.frame(Effect(c("treatment", "age","sex"),model_voxel, xlevels=list(age=seq(20,90,5))))
+data$dpi <- as.numeric(data$dpi)
+peak_voxel_model_mlm <- lmer(voxel_centered_rPERI ~ dpi * injection + sex + (1|ear_ID), data = data)
+fitdata_voxel_mlm = as.data.frame(Effect(c("dpi", "injection"),peak_voxel_model_mlm, xlevels=list(dpi=seq(-12,122,1))))
 
+ggplot(data=data, aes(y=voxel_centered_rPERI, x=dpi, group=injection, color=injection, fill=injection)) +
+  geom_point(aes(shape=sex),size=2) +
+  geom_line(data=fitdata_voxel_mlm, aes(y=fit)) +
+  geom_ribbon(data=fitdata_voxel_mlm, aes(y=fit, ymin=lower, ymax=upper, color=NULL), alpha=0.4) + #NULL color = no outline color for ribbon
+  scale_color_manual(values = c("#619CFF","#B2182B"))+
+  scale_fill_manual(values = c("#619CFF","#B2182B"))+
+  #scale_x_continuous(breaks=c(-7,30,90,120,130)) +
+  scale_y_continuous(
+    name = "Volume Change (%)",
+    labels = function(x) {
+      percent_change <- (exp(x) - 1) * 100
+      sprintf("%.1f%%", percent_change)  # Format as "10.5%"
+    }) +
+  ylab("% Volume Chnage from Baseline") + xlab ("Days Post-Injection") + 
+  ggtitle("Peak Voxel in Right Perirhinal Area") + 
+  #theme_dark(base_size = 14)
+  theme(text = element_text(size=12), plot.title = element_text(hjust = 0.5))
 
-####now you are plotting voxel_centered_PAG instead of the original voxel_PAG
+ggsave(filename = "plot-percent-injection_dpi_rightPERI.png", plot=last_plot(), width = 5.5, height = 4.5, units = "in", dpi = 1000)
 
-print(
-  ggplot(data = data, aes(y=voxel_centered_PAG,x=age, color=treatment, group=treatment)) +
-    geom_point() +
-    geom_line(data = fitdata_voxel, aes(y=fit),size = 2) +
-    geom_ribbon(data = fitdata_voxel, aes(y=fit, ymin=lower, ymax=upper), alpha=0.2) +
-    labs(x = "Age", y= "Percent Volume Change", title = paste("Peak Voxel in PAG"))+
-    scale_y_continuous(labels = scales::label_number(scale = 100)) +  # Multiply only tick labels by 100
-    theme_classic()+
-    labs(fill = "Treatment", group="Treatment", color="Treatment", title = paste0("Peak Voxel in ", region))+
-    scale_color_manual('Treatment', values = c('SAL' = '#420085', 'THC' = '#018700'))+
-    scale_size_manual(values=c(2,2))+
-    theme(plot.title = element_text(hjust = 0.5,size = 16, face = "bold"))+
-    theme(axis.text=element_text(size=18), axis.title=element_text(size=20,face="bold"),
-          legend.text=element_text(size=16), legend.title=element_text(size=18))+
-    scale_x_continuous(breaks=c(20,40,60,90))+
-    facet_wrap(~sex)
-)
-
-ggsave(filename=paste("figures/final-plots/suppl-figure10-DBM-PAG.png",sep=""), plot=last_plot(), width = 7.5, height = 5.5, units = "in", dpi = 1000)
 ```
 
 
