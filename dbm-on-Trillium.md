@@ -2,6 +2,8 @@
 Data should be preprocessed before submission. 
 For example, [syntstripN3](https://github.com/CoBrALab/synthstrip_N3) can be used for preprocessing human MRI data
 
+Note: for mouse data, follow this [roadmap](https://github.com/CoBrALab/documentation/wiki/Roadmap-to-DBM-analysis-(mice)#high-level-overview-of-dbm-pipeline)
+
 ##
 [DBM](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction) requires ANTs and qbatch both of which are available as part of the cobralab module. 
 
@@ -21,4 +23,3 @@ export QBATCH_CHUNKSIZE=32
 ./modelbuild input.csv --walltime-linear 00:15:00 --walltime-nonlinear 00:20:00
 ```
 
-Note: for mouse data, follow this [roadmap](https://github.com/CoBrALab/documentation/wiki/Roadmap-to-DBM-analysis-(mice)#high-level-overview-of-dbm-pipeline)
