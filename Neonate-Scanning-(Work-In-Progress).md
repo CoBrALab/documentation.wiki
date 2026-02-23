@@ -72,7 +72,7 @@ You have now finished preprocessing.
 
 9. After preprocessing, you may convert MINC files to NIfTI format. This is not always required for DBM pipelines.
 ```
-for file in inputs_mnc/*.mnc; do echo mnc2nii $file inputs/$(basename ${file%.mnc}.nii); done
+for file in inputs_mnc/*.mnc; do echo mnc2nii $file inputs_nii/$(basename ${file%.mnc}.nii); done
 
 gzip *.nii
 ```
