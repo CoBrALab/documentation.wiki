@@ -70,11 +70,13 @@ Trouble-shooting: if you're running into any errors, first check all of the path
 
 You have now finished preprocessing. 
 
-9. An additional step could be to convert .mnc to .nii. Here is the way to do it: 
-'''
+9. After preprocessing, you may convert MINC files to NIfTI format. This is not always required for DBM pipelines.
+```
 for file in inputs_mnc/*.mnc; do echo mnc2nii $file inputs/$(basename ${file%.mnc}.nii); done
+
 gzip *.nii
-'''
+```
+The following code performs the conversion and then gzips the results (this needs to be done in two steps).
 
 ## Running DBM on longitudinal structural scans from neonates
 
