@@ -70,6 +70,12 @@ Trouble-shooting: if you're running into any errors, first check all of the path
 
 You have now finished preprocessing. 
 
+9. An additional step could be to convert .mnc to .nii. Here is the way to do it: 
+'''
+for file in inputs_mnc/*.mnc; do echo mnc2nii $file inputs/$(basename ${file%.mnc}.nii); done
+gzip *.nii
+'''
+
 ## Running DBM on longitudinal structural scans from neonates
 
 The major difference between the adult DBM and the neonatal DBM is that for the neonates we must extract the brains before running the DBM. That is because there is such drastic change from PND 3 to 9/10, especially in the cerebellum, that the registration will fail in these regions, as seen in the top row of the figure below:
