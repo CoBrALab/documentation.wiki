@@ -105,3 +105,5 @@ This will perform a single erosion on the mask and output the file eroded_mask.m
 You can then display this the same way and visually compare the results!
 
 ![image](https://user-images.githubusercontent.com/43609456/83079190-4c37bf00-a049-11ea-8927-74ae47f3785a.png)
+
+More information on manual mask corrections: https://github.com/CoBrALab/documentation/wiki/Embryo-scan-preprocessing .
