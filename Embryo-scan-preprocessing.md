@@ -52,7 +52,7 @@ Hit `G` Out-plane Rad: 0. Enter a value for the brush size in the out-of-plane d
 To zoom in on a plane, scroll. 
 To move the center of the image, hold `shift` and left click and drag the image. Pretty intuitive!
 To add more voxels to the label, right click your mouse. 
-To erase voxels from the label, hold `shift` and left click the mouse. 
+To erase voxels from the label, hold `shift` and right click the mouse. 
 If you mess up, you can use `ctrl - z`. 
 Use the + and - keys to move through the image.
 When you are ready to save, use `space` to pop to the main menu. Hit `T` File.  Hit `W` Save Labels.mnc Choose a name/file location to save your label. Good job!
