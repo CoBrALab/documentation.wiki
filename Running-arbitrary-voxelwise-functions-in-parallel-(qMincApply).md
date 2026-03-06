@@ -120,3 +120,37 @@ qMincApply(data$file,
 So, now we know that each slice will have 93x94 (8742) voxels and we can time it appropriately. Each job will be submitted to a computer in the Trillium cluster to run, and each computer has 192 cores. That means that 192 voxels can run in parallel on a computer. Take the total number of voxels in the job (8742) and divide them by the 192 cores (assuming the function you wrote has no implicit parallelization). For us, this is 45.5. Rounded up to 46, this means that each job needs at most 46 x T, where T is the amount of time it takes to run one (or 192) voxels. 
 
 But how do you know how long it will take for one voxel to run? 
+
+One option is to create a mask that is a single voxel, set your batches to 1, and run the function. You can create a 1-voxel mask in R as follows:
+
+```R
+library(RMINC)
+#load in your mask
+mask_array = mincArray(mincGetVolume("manual_mask.mnc"))
+
+# in the mask array, identify all the locations where the mask is 1
+ones <- which(mask_array == 1)
+
+# choose however many you want to keep in the testing (in this case, 1)
+# This will set it randomly
+keep <- sample(ones, 1)
+
+# set all others to 0
+mask_array[-keep] <- 0
+
+#write it out.
+mincWriteVolume(mask_array , "mask_1_vox.mnc")
+```
+
+Then, you can call this mask in your qMincApply function:
+
+```R
+mask_1 = "mask_1_vox.mnc"
+qMincApply(data$file, 
+    fun = my_fun, 
+    mask = mask_1, 
+    batches = 1,
+    wait = FALSE)
+``` 
+
+Now you can see how long that single voxel runs. 
