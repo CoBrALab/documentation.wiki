@@ -16,7 +16,7 @@ Further notes: the olfactory bulb was omitted, and the PL together with the ILA,
 
 The ABI labels can be viewed at any hierarchical level at http://atlas.brain-map.org/
 
-All files are in /data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchical_downsample
+All files are in `/data/chamal/projects/Gabriel_DG/atlases/DSURQE_atlas/hierarchical_downsample`
 * `atlas_downsample.py` - the script which was run to generate the downsampled atlas
 * `DSURQE_downsample_info.csv` - A csv file with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
 * `DSURQE_downsample_labels.pkl` - A dictionary with the info about the atlas labels, id, and original DSURQE id that were merged for each new ROI
