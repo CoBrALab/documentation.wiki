@@ -123,7 +123,7 @@ In this case, data is the data frame, where file is the Jacobians. Having it in 
 
 Remember at this point the result of that model does not matter, you have already identified the peak voxels. 
 
-## New way to plot peak-voxels --> percent volume change
+## New way to plot peak-voxels --> mean-centered + percent volume change
 ```
 # plotting peak voxel in Perirhinal area
 
