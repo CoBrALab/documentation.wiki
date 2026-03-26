@@ -30,6 +30,9 @@ Now you can convert your scans using:<br/>
 
 ```brkraw bids_convert <path to bruker scans> <path to xlsx file> -o <path to directory for converted scans>```
 
+
+More information on BIDS here: https://bids.neuroimaging.io/getting_started/index.html
+
 ### Convert from bruker to nifti using 'brkraw tonii' (Quick and dirty way)
 
 Only use this approach if you want to convert one subject or one scan quickly to check the output. The newer version of BRKRAW will generate parentheses in the output file name, so this function is not recommended for use on an entire dataset.
