@@ -26,7 +26,7 @@ Quality Control can be thought of as a measurement process of its own, and hence
 intra- rand inter-rater reliability. One should choose a grading scheme for quality assessments which under
 blinded conditions can be reproduced in intra-rater tests, and (after training and practice) be reproducible
 by others, as well as consistent across time. Thus, we have a tension between ease of rating (favouring binary pass/fail scales)
-and capture of variability (favouring many individual grading values)
+and capture of variability (favouring many individual grading values). A good rule of thumb is a 3-point scoring system: 1=good; 2=passable; 3=fail.
 
 #### Presentation
 
@@ -72,7 +72,7 @@ been optimized to show the features best suited to evaluate QC.
 
 An image viewer which can both display images and log a score is strongly recommended, to avoid window switching between multiple windows.
 The recommended tool for this PyQC, developed in-lab, in the future a web-based QC tool may be implemented to share QC workload (and allow
-multiple rater comparison).
+multiple rater comparison). See below for command on how to create these images.
 
 #### Using PyQC
 
