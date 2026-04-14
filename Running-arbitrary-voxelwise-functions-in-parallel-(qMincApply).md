@@ -54,6 +54,8 @@ It is a minc object and can be written out into a minc like this:
 ```R
 mincWriteVolume(qminc_test, "my_fun_minc.mnc", like.filename = averagemask)
 ```
+If you are having any problems with qMincReduce, see the section below on some useful tools.
+
 Now, we can visualize it in tools like Display or register from the terminal:
 
 <img width="922" height="491" alt="Image" src="https://github.com/user-attachments/assets/45c55ea2-7291-4423-8141-eea85847c322" />
@@ -154,3 +156,29 @@ qMincApply(data$file,
 ``` 
 
 Now you can see how long that single voxel runs. 
+
+## Some useful tools. 
+You can manually set the registry you want to load as follows:
+```
+reg <- batchtools::loadRegistry("/PATH/TO/REGISTRY/qMincApply_registry001")
+```
+You should see the name of the registry when you make your initial qMincApply call.
+
+Then you can check the status like this:
+```
+batchtools::getStatus(reg = reg)
+Status for 4 jobs at 2026-04-14 14:40:52:
+  Submitted    : 4 (100.0%)
+  -- Queued    : 0 (  0.0%)
+  -- Started   : 4 (100.0%)
+  ---- Running : 0 (  0.0%)
+  ---- Done    : 0 (  0.0%)
+  ---- Error   : 4 (100.0%)
+  ---- Expired : 0 (  0.0%)
+```
+In this case, you can see that 4 jobs were submitted and all of them experienced errors. 
+
+You can read the errors like this:
+```
+batchtools::showLog(reg, id = 1)
+```
