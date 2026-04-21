@@ -97,7 +97,7 @@ Once you have identified your peak voxels, you want to plot them properly, follo
 
 To properly plot the voxel, you will have to rerun an LMER at precisely that voxel by identifying it with world coordinates so that you can extract the parameters of the model. For example, I used the following function to supply world coordinates and a region name and return the plot:
 
-```
+```R
 plot_peak_voxel <- function(Xw, Yw, Zw, region){
   data$voxel <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
   model_voxel = lmer(voxel ~ treatment * poly(I(age-24),2)*sex + (1|ID) + (1|mom_id), data = data)
@@ -124,7 +124,7 @@ In this case, data is the data frame, where file is the Jacobians. Having it in 
 Remember at this point the result of that model does not matter, you have already identified the peak voxels. 
 
 ## New way to plot peak-voxels --> mean-centered + percent volume change
-```
+```R
 # plotting peak voxel in Perirhinal area
 
 data$voxel <- mincGetWorldVoxel(filenames = data$relative_jacobian , v1 = 4.3, v2 = 0.3, v3 = -0.7)
