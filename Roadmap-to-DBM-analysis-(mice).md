@@ -156,10 +156,14 @@ ggplot(data=data, aes(y=voxel_centered_rPERI, x=dpi, group=injection, color=inje
   scale_y_continuous(
     name = "Volume Change (%)",
     labels = function(x) {
+      #exp() takes the exponent base e of the logged Jacobian to give the Jacobian which is 0-1 for decreases and 1 to infinity for increases
+      # a log of 1.02 indicates a 2% change, so we subtract 1 for .02 and multiply 100
+      # a log of .98 is a -2% change so we subtract 1 for -.02 and multiply by 100. 
       percent_change <- (exp(x) - 1) * 100
+      # Add a label formatted to 1 decimal place. 
       sprintf("%.1f%%", percent_change)  # Format as "10.5%"
     }) +
-  ylab("% Volume Chnage from Baseline") + xlab ("Days Post-Injection") + 
+  ylab("% Volume Change from Baseline") + xlab ("Days Post-Injection") + 
   ggtitle("Peak Voxel in Right Perirhinal Area") + 
   #theme_dark(base_size = 14)
   theme(text = element_text(size=12), plot.title = element_text(hjust = 0.5))
