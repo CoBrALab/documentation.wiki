@@ -26,6 +26,15 @@ ln -sf /project/rrg-mchakrav-ab/gdevenyi/quarantine/cobralab-bashrc ~/.bashrc
 
 `module load cobralab` will load most software you need.
 
+Note: you may see this, this is fine to ignore
+Lmod Warning: 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded: java/21.0.1 (required by: nextflow/25.04.6)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
 ### Access to scratch and project
 
 You will find your scratch and project directories at `~/links/projects` and `~/links/scratch`
