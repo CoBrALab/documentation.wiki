@@ -8,7 +8,7 @@ What you need:
 1. a mask associated with the starting average, final-target/final_target_mask.nii.gz, henceforth referred to as `<mask>`.
 2. the template produced from your dbm run, which can be found within your run directory at `./output/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz` (for a twolevel) henceforth referred to as `<template>`
 3. the transforms from the mask (on the original model) to your average: final-target/to_target_0GenericAffine.mat
-4. the inverse warp file produced by the DBM: final-target/to_target_1InverseWarp.nii.gz
+4. the inverse warp file produced by the DBM: `final-target/to_target_1InverseWarp.nii.gz`
 
 You will essentially just apply the transforms from the DBM to the mask to get it on your template_sharpen_shapeupdate average:
 
