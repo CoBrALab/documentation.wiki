@@ -12,8 +12,8 @@ What you need:
 
 You will essentially just apply the transforms from the DBM to the mask to get it on your template_sharpen_shapeupdate average:
 
-```sh
-module load minc-toolkit-v2 minc-toolkit-extras ANTs
+```bash
+# module load minc-toolkit-v2 minc-toolkit-extras ANTs
 mask=./final-target/final_target_mask.nii.gz
 model=./final-target/final_target.nii.gz
 template=../dbm_outputs/template_sharpen_shapeupdate.nii.gz
