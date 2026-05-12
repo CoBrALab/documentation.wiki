@@ -175,4 +175,4 @@ The "Looking at Results" section of [this](https://github.com/CoBrALab/documenta
 To visualize the heatmaps of results automatically, follow [this](https://github.com/CoBrALab/documentation/wiki/Automated-Visualization-of-mincLm-and-mincLmer-Models) wiki.
 
 ## Identifying and plotting peak-voxels 
-See wiki [here]()
+See wiki [here](https://github.com/CoBrALab/documentation/wiki/Plotting-peak-voxels-from-DBM-analysis)
