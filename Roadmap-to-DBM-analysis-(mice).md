@@ -9,7 +9,7 @@ To do so, follow the wiki [here](https://github.com/CoBrALab/documentation/wiki/
 (BIDS-compliant structure coming soon)
 
 ### Manual QC
-Once all of your data are converted to niftis, you can QC them manually. Typically for mouse data, you should either do this process 2-3 times yourself or have multiple raters QC them to make sure that you have accurate assessments. Steps for proper QC can be found [here](https://github.com/CoBrALab/documentation/wiki/Best-Practices-for-Standardized-Quality-Control-(QC)-and-Quality-Assurance-(QA)). In short, you should be using the make_images script and scoring via PyQC, as detailed in that wiki page, Additionally, you should check out this [guide](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)) for more information about what you could expect to see during your QC process, specifically for your initial QC wiki of the 'raw' (ie un-preprocessed) nifti images. Please note that this is a bit of a skill that needs to be developed and it is best practice to have a more experienced lab member to also QC your images (as a second scorerer) to assess the reliability and reproducibility of your scoring to meet standardized lab practices. 
+Once all of your data are converted to niftis, you can QC them manually. Typically for mouse data, you should either do this process 2-3 times yourself or have multiple raters QC them to make sure that you have accurate assessments. Steps for proper QC can be found [here](https://github.com/CoBrALab/documentation/wiki/Best-Practices-for-Standardized-Quality-Control-(QC)-and-Quality-Assurance-(QA)). In short, you should be using the make_slice_images.sh script and scoring via PyQC, as detailed in that wiki page, Additionally, you should check out this [guide](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)) for more information about what you could expect to see during your QC process, specifically for your initial QC wiki of the 'raw' (ie un-preprocessed) nifti images. Please note that this is a bit of a skill that needs to be developed and it is best practice to have a more experienced lab member to also QC your images (as a second scorerer) to assess the reliability and reproducibility of your scoring to meet standardized lab practices. 
 
 ## Preprocessing
 The preprocessing depends on your study a bit. A guide to the standard preprocessing can be found [here](https://github.com/CoBrALab/documentation/wiki/Mouse-Scan-Preprocessing) for adult mice (latest version coming soon). If, however, you are working with embryos, use [this](https://github.com/CoBrALab/documentation/wiki/Embryo-scan-preprocessing) preprocessing guide. If you are working with neonates, information can be found in the subsection [here](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans).
@@ -115,27 +115,59 @@ optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSUR
 --final-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz input_files.txt
 ```
 
+## QC'ing ModelBuild Outputs
+Once your modelbuild is done running, it is a good idea to QC the outputs. You must download them onto the cic server from trillium using the rsync command. 
+
+Here are the following ouput you want to QC:
+
+1) the average, named template_sharpen_shapeupdate.nii.gz
+can be found here for longitudinal: output/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz
+can be found here for cross-sectional: output/final/average/template_sharpen_shapeupdate.nii.gz #not sure about this one
+
+2) subject averages:
+for longitudinal: output/secondlevel/final/resample/*nii.gz
+
+QC using the same methods described above, using the make_slice_images.sh and PyQC
+
 
 ### Running the post-processing DBM 
-Once the modelbuild has successfully run, you will now run the DBM. Don't move anything, because it will look for the outputs of the DBM in their expected naming conventions. For a onelevel, simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
+Once the modelbuild has successfully run, before running the second step (the dbm script), you should QC the outputs, specifically for a longitudinal study, to check that the subject averages have been generated properly and that there are no registration errors as these will propagate into your jacobian outputs.
 
-Or for a two-level:
+Again, you must create an executable script to run this next part, for example named "run-dbm.sh", which the following inside, again depending on your study design (cross-sectional vs longitudinal)
+
+For a onelevel (cross-sectional), simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
+
+Or 
+
+For a two-level (longitudinal):
 `optimized_antsMultivariateTemplateConstruction/twolevel_dbm.sh input_files.txt`
 
-## QC'ing Outputs
-Once your DBM is done running, it is a good idea to QC the outputs. The first thing to look at is the average that was built. It is found here:
-output/nlin/average/template_sharpen_shapeupdate.nii.gz. 
+Again, there are options to add to these commands as we did for the modelbuild run, however they are less commonly used. You can explore those options [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction#deformation-based-morphometry-dbm----model-build-must-be-completed-first)
 
-Visualize it with Display to make sure there is nothing weird, such as the ghost of misregistered scans. It can be helpful to change the view to spectral (D - S) and then dropping the sliding bars on the side to the extremes to show if there are any hidden misregistered scans. 
+## QC'ing DBM Outputs
+
+Here are the outputs you'll be wanting - it is best to do a quick QC mainly to make sure that these files open properly and aren't corrupt
+
+Jacobians:
+* For cross-sectional data:
+* * output/dbm/jacobian/relative/smooth/*
+* * output/dbm/jacobian/full/smooth/*
+* For longitudinal data
+* * output/secondlevel/resampled-dbm/jacobian/relative/smooth/ 
+* * output/secondlevel/resampled-dbm/jacobian/full/smooth/
+* * output/secondlevel/overall-dbm/jacobian/relative/smooth/ 
+* * output/secondlevel/overall-dbm/jacobian/full/smooth/
+
+Note: Two-level DBM processing produces two types of outputs, overall-dbm files, which encode the entire voxel-wise difference between the original input scan and the final second-level average, and resampled-dbm which encode the within-subject change, with voxel-wise correspondence at the population level. The resampled-dbm outputs are typically what is used for longitudinal analysis as they contain within-subject changes aligned at the population level. Full are the absolute Jacobians that include the affine transformations and relative are the relative Jacobians that include only nonlinear transformations. The ones you want to analyze are likely determined by your research question, but you can save both to be safe.
+
+Also, note that you are wanting the ones in the smooth/ directory as these are 4 voxel smoothed for general linear modelling for statistical analysis
+
+You should also QC and likely manually correct the mask that is associated with the modelbuild average (template_sharpen_shapeupdate_mask.nii.gz). To make a mask, follow [this](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output) wiki.  
 
 ## Preparing for analyses in R
-Once you have assured your run is high quality, you can download the outputs you want for your analyses. It's also a good idea to save your run file (run_modelbuild.sh or run_dbm.sh). This would allow you to have good documentation and easily update it if you include other options.
+Once you have assured your run is high quality, you double check that you've downloaded all the outputs you want for your analyses. It's also a good idea to save your run file (run_modelbuild.sh or run_dbm.sh). This would allow you to have good documentation and easily update it if you include other options.
 
-In addition to the average that you saved (template_sharpen_shapeupdate.nii.gz), the key thing you will need for your analyses are the Jacobians, which can be found here: ouput/dbm/jacobian/full OR relative/smooth/*.nii.gz. Full are the absolute Jacobians that include the affine transformations and relative are the relative Jacobians that include only nonlinear transformations. The ones you want to analyze are likely determined by your research question, but you can save both to be safe.
-
-To analyze the data voxelwise in R, you will need 1) your average 2) a mask of the brain 3) the Jacobians in minc format.
-
-Transform both your average and Jacobians to mincs with nii2mnc. To make a mask, follow [this](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output) wiki.  
+To analyze the data voxelwise in R, you will need 1) your average as MINC 2) a mask of the average as MINC, 3) the appropriate Jacobians as MINC. Transform to MINC using nii2mnc.
 
 The "Looking at Results" section of [this](https://github.com/CoBrALab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)#looking-at-results) wiki is still useful for setting up your R script to run an LM/LMER. 
 
@@ -143,92 +175,4 @@ The "Looking at Results" section of [this](https://github.com/CoBrALab/documenta
 To visualize the heatmaps of results automatically, follow [this](https://github.com/CoBrALab/documentation/wiki/Automated-Visualization-of-mincLm-and-mincLmer-Models) wiki.
 
 ## Identifying and plotting peak-voxels 
-Next, you will want to identify peak-voxels and plot them in either a boxplot or scatter-plot with lines, depending on whether your data are cross-sectional or longitudinal. This is especially helpful for understanding the direction of interaction terms or time terms (is volume decreasing, or is it just reduced in growth rate compared to a control group?)
-
-You can identify peak voxels one of two ways. The first is to open the stats files on the average, as described in detail [here](https://github.com/CoBrALab/documentation/wiki/Display-mnc-files-from-the-terminal). You can hover a specific voxel with your cursor and see the coordinates in the bottom left of the Display window. The world voxels you will need are Xw, Yw, and Zw. Then, you would use an atlas to identify where the voxel is located. This continues to be the gold standard to ensure that you know what you are looking at and you should always put eyes on a paper atlas. 
-
-The second is to use a label-file appropriate to your age group to automatically identify and label peak voxels, described [here](https://github.com/CoBrALab/documentation/wiki/Automatically-label-peak-voxels-from-mincLM-LMER-with-an-atlas). This method is good to confirm what you identified from the first method, but should always be supplementary. 
-
-Once you have identified your peak voxels, you want to plot them properly, following the recommendations [here](https://github.com/CoBrALab/documentation/wiki/Properly-plotting-an-lm-or-lmer-model-predicted-curve-in-R-with-ggplot). 
-
-To properly plot the voxel, you will have to rerun an LMER at precisely that voxel by identifying it with world coordinates so that you can extract the parameters of the model. For example, I used the following function to supply world coordinates and a region name and return the plot:
-
-```R
-plot_peak_voxel <- function(Xw, Yw, Zw, region){
-  data$voxel <-mincGetWorldVoxel(filenames = data$file , v1 = Xw, v2 = Yw, v3 = Zw)
-  model_voxel = lmer(voxel ~ treatment * poly(I(age-24),2)*sex + (1|ID) + (1|mom_id), data = data)
-  fitdata_voxel = as.data.frame(Effect(c("treatment", "age","sex"),model_voxel, xlevels=list(age=seq(20,90,5))))
-  p <-  ggplot(data = data, aes(y=voxel,x=age, color=treatment, group=treatment)) +
-    geom_point() +
-    geom_line(data = fitdata_voxel, aes(y=fit),size = 2) +
-    geom_ribbon(data = fitdata_voxel, aes(y=fit, ymin=lower, ymax=upper), alpha=0.2) +
-    xlab("Age") +
-    ylab(bquote('Absolute Jacobians')) +
-    theme_classic()+
-    labs(fill = "Treatment", group="Treatment", color="Treatment", title = paste0("Peak Voxel in ", region))+
-    scale_color_manual('Treatment', values = c('SAL' = '#420085', 'THC' = '#018700'))+
-    scale_size_manual(values=c(2,2))+
-    theme(plot.title = element_text(hjust = 0.5,size = 16, face = "bold"))+
-    theme(axis.text=element_text(size=18), axis.title=element_text(size=20,face="bold"),
-          legend.text=element_text(size=16), legend.title=element_text(size=18))+
-    scale_x_continuous(breaks=c(20,40,60,90))+
-    facet_wrap(~sex)
-}
-```
-In this case, data is the data frame, where file is the Jacobians. Having it in a function, you can then call it later in a loop if you used an automated approach. 
-
-Remember at this point the result of that model does not matter, you have already identified the peak voxels. 
-
-## New way to plot peak-voxels --> mean-centered + percent volume change
-```R
-# plotting peak voxel in Perirhinal area
-
-data$voxel <- mincGetWorldVoxel(filenames = data$relative_jacobian , v1 = 4.3, v2 = 0.3, v3 = -0.7)
-
-baseline_mean_rPERI <- data %>%
-  filter(timepoint == 1) %>%
-  dplyr::group_by(injection) %>%
-  dplyr::summarise(
-    baseline_mean_rPERI = mean(voxel, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-# Merge baseline means back into the original dataset
-data <- data %>%
-  left_join(baseline_mean_rPERI, by = "injection") %>%
-  mutate(voxel_centered_rPERI = voxel - baseline_mean_rPERI)
-
-data$dpi <- as.numeric(data$dpi)
-peak_voxel_model_mlm <- lmer(voxel_centered_rPERI ~ dpi * injection + sex + (1|ear_ID), data = data)
-fitdata_voxel_mlm = as.data.frame(Effect(c("dpi", "injection"),peak_voxel_model_mlm, xlevels=list(dpi=seq(-12,122,1))))
-
-ggplot(data=data, aes(y=voxel_centered_rPERI, x=dpi, group=injection, color=injection, fill=injection)) +
-  geom_point(aes(shape=sex),size=2) +
-  geom_line(data=fitdata_voxel_mlm, aes(y=fit)) +
-  geom_ribbon(data=fitdata_voxel_mlm, aes(y=fit, ymin=lower, ymax=upper, color=NULL), alpha=0.4) + #NULL color = no outline color for ribbon
-  scale_color_manual(values = c("#619CFF","#B2182B"))+
-  scale_fill_manual(values = c("#619CFF","#B2182B"))+
-  #scale_x_continuous(breaks=c(-7,30,90,120,130)) +
-  scale_y_continuous(
-    name = "Volume Change (%)",
-    labels = function(x) {
-      #exp() takes the exponent base e of the logged Jacobian to give the Jacobian which is 0-1 for decreases and 1 to infinity for increases
-      # a log of 1.02 indicates a 2% change, so we subtract 1 for .02 and multiply 100
-      # a log of .98 is a -2% change so we subtract 1 for -.02 and multiply by 100. 
-      percent_change <- (exp(x) - 1) * 100
-      # Add a label formatted to 1 decimal place. 
-      sprintf("%.1f%%", percent_change)  # Format as "10.5%"
-    }) +
-  ylab("% Volume Change from Baseline") + xlab ("Days Post-Injection") + 
-  ggtitle("Peak Voxel in Right Perirhinal Area") + 
-  #theme_dark(base_size = 14)
-  theme(text = element_text(size=12), plot.title = element_text(hjust = 0.5))
-
-ggsave(filename = "plot-percent-injection_dpi_rightPERI.png", plot=last_plot(), width = 5.5, height = 4.5, units = "in", dpi = 1000)
-
-```
-
-
-## Preparing figures for posters/papers
-
-To be continued...
+See wiki [here]()
