@@ -6,22 +6,29 @@ If you are running your DBM with in-house tools following our documentation, the
 ### Convert to niftis
 After you have acquired your raw data, the first step is to convert the Bruker data to niftis. 
 To do so, follow the wiki [here](https://github.com/CoBrALab/documentation/wiki/bruker2nifti-conversion). 
+(BIDS-compliant structure coming soon)
 
 ### Manual QC
-Once all of your data are converted to niftis, you can QC them manually. Typically for mouse data, you should either do this process 2-3 times yourself or have multiple raters QC them to make sure that you have accurate assessments. You can be guided by [this](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)) wiki, but it is a bit of a skill that needs to be developed. You may want to include borderline images in the preprocessing step in case it improves any of the issues you noticed.
+Once all of your data are converted to niftis, you can QC them manually. Typically for mouse data, you should either do this process 2-3 times yourself or have multiple raters QC them to make sure that you have accurate assessments. Steps for proper QC can be found [here](https://github.com/CoBrALab/documentation/wiki/Best-Practices-for-Standardized-Quality-Control-(QC)-and-Quality-Assurance-(QA)). In short, you should be using the make_images script and scoring via PyQC, as detailed in that wiki page, Additionally, you should check out this [guide](https://github.com/CoBrALab/documentation/wiki/Mouse-QC-Manual-(Structural)) for more information about what you could expect to see during your QC process, specifically for your initial QC wiki of the 'raw' (ie un-preprocessed) nifti images. Please note that this is a bit of a skill that needs to be developed and it is best practice to have a more experienced lab member to also QC your images (as a second scorerer) to assess the reliability and reproducibility of your scoring to meet standardized lab practices. 
 
 ## Preprocessing
-The preprocessing depends on your study a bit. A guide to the standard preprocessing can be found [here](https://github.com/CoBrALab/documentation/wiki/Mouse-Scan-Preprocessing). If, however, you are working with embryos, use [this](https://github.com/CoBrALab/documentation/wiki/Embryo-scan-preprocessing) preprocessing guide. If you are working with neonates, information can be found in the subsection [here](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans).
+The preprocessing depends on your study a bit. A guide to the standard preprocessing can be found [here](https://github.com/CoBrALab/documentation/wiki/Mouse-Scan-Preprocessing) for adult mice (latest version coming soon). If, however, you are working with embryos, use [this](https://github.com/CoBrALab/documentation/wiki/Embryo-scan-preprocessing) preprocessing guide. If you are working with neonates, information can be found in the subsection [here](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans).
 
-After preprocessing, be sure to look at your outputs to make sure nothing looks weird. For example, sometimes an image is moved partially out of the FOV.
+After preprocessing, be sure to look at your outputs to make sure nothing looks weird. For example, sometimes an image is moved partially out of the FOV. You must perform another quick [QC](https://github.com/CoBrALab/documentation/wiki/Best-Practices-for-Standardized-Quality-Control-(QC)-and-Quality-Assurance-(QA)) to flag mice that 'failed' preprocessing.
 
 ## Running DBM
-In "recent" years (2022-2023) we moved away from the Pydpiper tools published in our older papers to Gabe's newer registration tools. As a result, the thorough documentation found [here](https://github.com/CoBrALab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)) is marked "old". While some aspects are no longer applicable, there is still value in other sections. For example, the "Looking at Results" section which I will address more later. More applicable is the github [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction), however, if this is your first  time running DBM, it may be a bit confusing what you need. Again, if you are using neonates, be sure to check out [this](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans) wiki. 
+Our current DBM pipeline is available [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction), and should be referenced and cited using this paper: https://doi.org/10.52294/001c.133510
+
+A bit of history: In "recent" years (2022-2023) we moved away from the Pydpiper tools published in our older papers to Gabe's newer registration tools. As a result, the thorough documentation found [here](https://github.com/CoBrALab/documentation/wiki/pydpiper:-Introduction-to-twolevel_model_building.py-(old)) is marked "old". While some aspects are no longer applicable, there is still value in other sections. For example, the "Looking at Results" section which I will address more later. More applicable is the github [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction), however, if this is your first  time running DBM, it may be a bit confusing what you need. Again, if you are using neonates, be sure to check out [this](https://github.com/CoBrALab/documentation/wiki/Neonate-Scanning-(Work-In-Progress)#preprocessing-structural-scans) wiki. 
 
 ### Running DBM on Trillium
 In general, you will likely run the DBM on Trillium. If this is your first time using Trillium, follow [these](https://github.com/CoBrALab/documentation/wiki/Getting-started-on-Trillium) instructions. 
 
-Load appropriate modules (or add them to a run script, even better!):
+Before running any command related to this, you should be writting them out into an executable script:
+
+for example: setting-up-dbm.sh
+
+Load appropriate modules:
 ```sh
 module load cobralab
 ```
@@ -29,36 +36,85 @@ Get a copy of the twolevel GitHub directory
 ```sh
 git clone --recursive https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction.git
 ```
-### Copying files to Trillium
-Now, you need to copy several things to Trillium to run the DBM. You will need all of your preprocessed images in nifti form.
-Let's say you are working in a directory on Trillium called DBM_test. I like to copy all of my inputs to a folder in that directory such as follows:
-```rsync -avzh *lsq6.nii.gz USERNAME@trillium.scinet.utoronto.ca:/home/lanicupo/links/scratch/PROJECTNAME/```
 
-Then, you need to create a csv with the path to those files. It can be the relative path. To get this you can do the following in the Trillium terminal: `ls inputs/*.nii.gz >> input_files.txt` Importantly, if you have longitudinal data, the format of this txt file must be one row per subject, one column per timepoint. So, if you have 40 subjects, three timepoints, you will have 40 rows with three columns. 
+### Copying files to Trillium
+Now, you need to copy several things to Trillium to run the DBM. 
+
+1) Your preprocessed images in nifti form:
+
+```rsync -avzh *nii.gz USERNAME@trillium.scinet.utoronto.ca:/home/USERNAME/links/scratch/PROJECTNAME/```
+
+2) Input file that tells the pipeline which files to run and what their relationship
+
+3) A template and mask that you want to base your registrations on (most commonly the DSURQE atlas, which can be found here: /opt/quarantine/resources/Dorr_2008_Steadman_2013_Ullmann_2013_Richards_2011_Qiu_2016_Egan_2015_40micron_CoBrALab/nifti/DSURQE_100micron_denoise_N3_recrop.nii.gz). More details below
+
+For instance:
+
+If you have longitudinal data, the format of this file (txt or csv) must be one row per subject, one column per time point. So, if you have 40 subjects, three timepoints, you will have 40 rows with three columns. Wiki coming soon for how to get R to create this for you!
+
+If you have cross-sectional data, it'll only have one column with the same number of rows as your subject number. This file is very easy to make since all you need to do is print out the filename one after the other and can be done using this command in the terminal: 
+`ls inputs/*.nii.gz >> input_files.txt`  
+
 
 ### Setting up your run script
-So, now in the DBM_test directory you have input_files.txt, and inputs/ folder containing your niftis, and the optimized_antsMultivariateTemplateConstruction folder you cloned from the Github. This folder contains the scripts you will need to run. The minimal run command for the modelbuild in this case would be as follows if you are running a 1-level (cross-sectional):
+
+You must create an executable script for each of the two-steps of running DBM, so that you can re-run it later and keep a record of what your commands were. 
+
+The first step is running the modelbuild which ultimately produces the group average and the second is running dbm to generate the jacobians
+
+For the modelbuild step, depending on if you are running a cross-section or longitudinal study, the script you should point to are optimized_antsMultivariateTemplateConstruction/modelbuild.sh or optimized_antsMultivariateTemplateConstruction/twolevel_modelbuild.sh
+
+The minimal run command for the modelbuild in this case would be as follows if you are running a 1-level (cross-sectional):
 `optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt`
 
 Or, if you are running a two-level (longitudinal):
 `optimized_antsMultivariateTemplateConstruction/twolevel_modelbuild.sh input_files.txt`
 
-You may want to select different options, such as including a starting target or increasing the time attributed to various stages, but these are decisions you will make along the way, and not generic enough to be included here. Regardless, it's a good idea to save these commands in a .sh file, such as: 
+You generally would select different options, such as including a starting target, a final target, or increasing the time attributed to various stages, but these are decisions you will make along the way, and not generic enough to be included here. 
+
+Some common added features are:
+
+A) a final target (and it's mask)
+
+for cross-sectional: --final-target and --final-target-mask
+for longitudinal: --secondlevel-final-target and --secondlevel-final-target-mask
+
+It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. Can be done for both cross-sectional and longitudinal
+
+B) a starting target (and it's mask): this denotes the resolution and the orientation of the brains as per the target you specify (again most commonly the DSURQE)
+
+for cross-sectional: --starting-target and --starting-target-mask
+for longitudinal: --firstlevel-starting-target, --firstlevel-starting-target-mask, --secondlevel-starting-target and --secondlevel-starting-target-mask
+
+denoting that the registration should start off in the space you designated as a firstlevel, and again with the subject averages as the secondlevel. You don't necessarily need to designate a firstlevel if your subjects are properly oriented
+
+This can be done in conjunction with the --final-target options
+
+
+Example for a longitudinal study
+
+This is my script: run-modelbuild.sh 
 
 ```
 module load cobralab
-optimized_antsMultivariateTemplateConstruction/modelbuild.sh input_files.txt
+optimized_antsMultivariateTemplateConstruction/twolevel_modelbuild.sh \
+        --firstlevel-starting-target DSURQE_100micron_N4_recrop.nii.gz \
+        --firstlevel-starting-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz \
+        --secondlevel-starting-target DSURQE_100micron_N4_recrop.nii.gz \
+        --secondlevel-starting-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz \
+         input_files.txt
 ```
-so that you can re-run it later and keep a record of what your commands were. 
 
-It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. 
-The final target can be an average, such as the DSURQE and the final-target mask should be the mask on that brain. For a one-level, you would include this like:
+Example for a cross-sectional (onelevel) study
+
+This is my script: run-modelbuild.sh 
 
 ```
+module load cobralab
 optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSURQE_100micron_N4_recrop.nii.gz \
 --final-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz input_files.txt
 ```
-For the twolevel, it is the same but the flags are: --secondlevel-final-target and --secondlevel-final-target-mask respectively.
+
 
 ### Running the post-processing DBM 
 Once the modelbuild has successfully run, you will now run the DBM. Don't move anything, because it will look for the outputs of the DBM in their expected naming conventions. For a onelevel, simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
