@@ -90,6 +90,15 @@ denoting that the registration should start off in the space you designated as a
 
 This can be done in conjunction with the --final-target options
 
+Example for a cross-sectional (onelevel) study
+
+This is my script: run-modelbuild.sh 
+
+```
+module load cobralab
+optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSURQE_100micron_N4_recrop.nii.gz \
+--final-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz input_files.txt
+```
 
 Example for a longitudinal study
 
@@ -105,26 +114,18 @@ optimized_antsMultivariateTemplateConstruction/twolevel_modelbuild.sh \
          input_files.txt
 ```
 
-Example for a cross-sectional (onelevel) study
-
-This is my script: run-modelbuild.sh 
-
-```
-module load cobralab
-optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSURQE_100micron_N4_recrop.nii.gz \
---final-target-mask DSURQE_100micron_N4_recrop_mask.nii.gz input_files.txt
-```
-
 ## QC'ing ModelBuild Outputs
 Once your modelbuild is done running, it is a good idea to QC the outputs. You must download them onto the cic server from trillium using the rsync command. 
 
 Here are the following outputs you want to QC:
 
 1) the average, named template_sharpen_shapeupdate.nii.gz
-can be found here for longitudinal: output/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz
 can be found here for cross-sectional: output/final/average/template_sharpen_shapeupdate.nii.gz 
+can be found here for longitudinal: output/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz
+
 
 2) subject averages:
+for cross-sectional: output/final/resample/*.nii.gz
 for longitudinal: output/secondlevel/final/resample/*nii.gz
 
 QC using the same methods described for initial QC above, using the make_slice_images.sh and PyQC
