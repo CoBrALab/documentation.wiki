@@ -19,7 +19,7 @@ Click on "RStudio Server". You will now see a form where you can specify certain
 
 When you are satisfied with your selections, press the "Launch" button at the bottom. Your request will be queued (like a debugjob) and when it is fulfilled, it's status will be "Running" and you will see a button on the bottom that says "Connect to RStudio Server". Click this button. 
 
-<img width="1000" height="560" alt="Image" src="https://github.com/user-attachments/assets/790195a2-27dd-4eb2-a4aa-b0829f66b61c" />
+<img width="800" height="650" alt="Image" src="https://github.com/user-attachments/assets/9f0b162d-b994-43ab-8f05-be4a40a698ed" />
 
 ## Using the RStudio session.
 Once you connected to the server, you will see the familiar RStudio GUI. With the cobralab modules that you loaded when creating your server request, you can use tools like "RMINC" normally by loading them in an R script with library(RMINC). 
