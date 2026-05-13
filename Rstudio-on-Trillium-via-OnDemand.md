@@ -15,7 +15,7 @@ Once you login, you will see a dashboard with information and a collection of ap
 
 Click on "RStudio Server". You will now see a form where you can specify certain criteria for your session. Take note of "Number of hours" as the default is 1 and if you do not increase it, all of your unsaved work will be deleted on session close. Take note also of "Number of physical cores", as the default is 8, which may limit any parallel computing you are doing. Finally, in the last field "Modules", specify `cobralab`.
 
-<img width="550" height="800" alt="Image" src="https://github.com/user-attachments/assets/fc0a1a8c-fb36-43a2-a4aa-1f07895cef99" />
+<img width="650" height="800" alt="Image" src="https://github.com/user-attachments/assets/fc0a1a8c-fb36-43a2-a4aa-1f07895cef99" />
 
 When you are satisfied with your selections, press the "Launch" button at the bottom. Your request will be queued (like a debugjob) and when it is fulfilled, it's status will be "Running" and you will see a button on the bottom that says "Connect to RStudio Server". Click this button. 
 
