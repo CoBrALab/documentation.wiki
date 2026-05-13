@@ -11,7 +11,7 @@ You will have to login with your scinet account information, including two-facto
 ## Starting an RStudio session
 Once you login, you will see a dashboard with information and a collection of apps. Scroll down to "Interactive Apps" (see screenshot 1).
 
-<img width="2650" height="1466" alt="Image" src="https://github.com/user-attachments/assets/5033ba76-acd6-466c-acea-07fe9eb54ab0" />
+<img width="1000" height="553" alt="Image" src="https://github.com/user-attachments/assets/5033ba76-acd6-466c-acea-07fe9eb54ab0" />
 
 Click on "RStudio Server". You will now see a form where you can specify certain criteria for your session. Take note of "Number of hours" as the default is 1 and if you do not increase it, all of your unsaved work will be deleted on session close. Take note also of "Number of physical cores", as the default is 8, which may limit any parallel computing you are doing. Finally, in the last field "Modules", specify `cobralab`.
 
