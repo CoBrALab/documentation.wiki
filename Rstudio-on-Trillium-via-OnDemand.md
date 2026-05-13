@@ -22,7 +22,7 @@ When you are satisfied with your selections, press the "Launch" button at the bo
 <img width="750" height="430" alt="Image" src="https://github.com/user-attachments/assets/0c99b1e2-a70d-40e4-bba0-880b7b9a390e" />
 
 ## Using the RStudio session.
-Once you connected to the server, you will see the familiar RStudio GUI. With the cobralab modules that you loaded when creating your server request, you can use tools like "RMINC" normally by loading them in an R script with library(RMINC). 
+Once you connected to the server, you will see the familiar RStudio GUI. With the cobralab modules that you loaded when creating your server request, you can use tools like "RMINC" normally by loading them in an R script with `library(RMINC)`. 
 
 You can write new files or you can open existing files by going File > Open File... through the RStudio window. 
 
