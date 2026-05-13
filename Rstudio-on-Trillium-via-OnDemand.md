@@ -15,11 +15,11 @@ Once you login, you will see a dashboard with information and a collection of ap
 
 Click on "RStudio Server". You will now see a form where you can specify certain criteria for your session. Take note of "Number of hours" as the default is 1 and if you do not increase it, all of your unsaved work will be deleted on session close. Take note also of "Number of physical cores", as the default is 8, which may limit any parallel computing you are doing. Finally, in the last field "Modules", specify `cobralab`.
 
-<img width="1496" height="1636" alt="Image" src="https://github.com/user-attachments/assets/fc0a1a8c-fb36-43a2-a4aa-1f07895cef99" />
+<img width="600" height="800" alt="Image" src="https://github.com/user-attachments/assets/fc0a1a8c-fb36-43a2-a4aa-1f07895cef99" />
 
 When you are satisfied with your selections, press the "Launch" button at the bottom. Your request will be queued (like a debugjob) and when it is fulfilled, it's status will be "Running" and you will see a button on the bottom that says "Connect to RStudio Server". Click this button. 
 
-<img width="2653" height="1612" alt="Image" src="https://github.com/user-attachments/assets/790195a2-27dd-4eb2-a4aa-b0829f66b61c" />
+<img width="1000" height="560" alt="Image" src="https://github.com/user-attachments/assets/790195a2-27dd-4eb2-a4aa-b0829f66b61c" />
 
 ## Using the RStudio session.
 Once you connected to the server, you will see the familiar RStudio GUI. With the cobralab modules that you loaded when creating your server request, you can use tools like "RMINC" normally by loading them in an R script with library(RMINC). 
