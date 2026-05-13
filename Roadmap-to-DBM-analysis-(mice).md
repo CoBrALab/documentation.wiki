@@ -76,19 +76,19 @@ Some common added features are:
 
 A) a final target (and its mask)
 
-for cross-sectional: --final-target and --final-target-mask
-for longitudinal: --secondlevel-final-target and --secondlevel-final-target-mask
+    for cross-sectional: --final-target and --final-target-mask
+    for longitudinal: --secondlevel-final-target and --secondlevel-final-target-mask
 
-It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. Can be done for both cross-sectional and longitudinal
+    It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. Can be done for both cross-sectional and longitudinal
 
 B) a starting target (and its mask): this dictates the resolution and the orientation of the brains as per the target you specify (again most commonly the DSURQE). This will make sure when you visualize results, the background image is properly oriented and squared off.
 
-for cross-sectional: --starting-target and --starting-target-mask
-for longitudinal: --firstlevel-starting-target, --firstlevel-starting-target-mask, --secondlevel-starting-target and --secondlevel-starting-target-mask
+    for cross-sectional: --starting-target and --starting-target-mask
+    for longitudinal: --firstlevel-starting-target, --firstlevel-starting-target-mask, --secondlevel-starting-target and --secondlevel-starting-target-mask
 
-denoting that the registration should start off in the space you designated as a firstlevel, and again with the subject averages as the secondlevel. You don't necessarily need to designate a firstlevel if your subjects are properly oriented
+    denoting that the registration should start off in the space you designated as a firstlevel, and again with the subject averages as the secondlevel. You don't necessarily need to designate a firstlevel if your subjects are properly oriented
 
-This can be done in conjunction with the --final-target options
+    This can be done in conjunction with the --final-target options
 
 
 Example for a longitudinal study
