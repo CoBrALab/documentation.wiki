@@ -74,14 +74,14 @@ You generally would select different options, such as including a starting targe
 
 Some common added features are:
 
-A) a final target (and it's mask)
+A) a final target (and its mask)
 
 for cross-sectional: --final-target and --final-target-mask
 for longitudinal: --secondlevel-final-target and --secondlevel-final-target-mask
 
 It is a good idea to include a final target and mask, which will be registered to your average and give you the transforms. This can be used to easily compute a stats mask. Can be done for both cross-sectional and longitudinal
 
-B) a starting target (and it's mask): this denotes the resolution and the orientation of the brains as per the target you specify (again most commonly the DSURQE)
+B) a starting target (and its mask): this dictates the resolution and the orientation of the brains as per the target you specify (again most commonly the DSURQE). This will make sure when you visualize results, the background image is properly oriented and squared off.
 
 for cross-sectional: --starting-target and --starting-target-mask
 for longitudinal: --firstlevel-starting-target, --firstlevel-starting-target-mask, --secondlevel-starting-target and --secondlevel-starting-target-mask
@@ -118,16 +118,16 @@ optimized_antsMultivariateTemplateConstruction/modelbuild.sh --final-target DSUR
 ## QC'ing ModelBuild Outputs
 Once your modelbuild is done running, it is a good idea to QC the outputs. You must download them onto the cic server from trillium using the rsync command. 
 
-Here are the following ouput you want to QC:
+Here are the following outputs you want to QC:
 
 1) the average, named template_sharpen_shapeupdate.nii.gz
 can be found here for longitudinal: output/secondlevel/final/average/template_sharpen_shapeupdate.nii.gz
-can be found here for cross-sectional: output/final/average/template_sharpen_shapeupdate.nii.gz #not sure about this one
+can be found here for cross-sectional: output/final/average/template_sharpen_shapeupdate.nii.gz 
 
 2) subject averages:
 for longitudinal: output/secondlevel/final/resample/*nii.gz
 
-QC using the same methods described above, using the make_slice_images.sh and PyQC
+QC using the same methods described for initial QC above, using the make_slice_images.sh and PyQC
 
 
 ### Running the post-processing DBM 
@@ -135,12 +135,17 @@ Once the modelbuild has successfully run, before running the second step (the db
 
 Again, you must create an executable script to run this next part, for example named "run-dbm.sh", which the following inside, again depending on your study design (cross-sectional vs longitudinal)
 
-For a onelevel (cross-sectional), simply run `optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt`
+For a onelevel (cross-sectional), simply run 
+```
+optimized_antsMultivariateTemplateConstruction/dbm.sh input_files.txt
+```
 
 Or 
 
 For a two-level (longitudinal):
-`optimized_antsMultivariateTemplateConstruction/twolevel_dbm.sh input_files.txt`
+```
+optimized_antsMultivariateTemplateConstruction/twolevel_dbm.sh input_files.txt
+```
 
 Again, there are options to add to these commands as we did for the modelbuild run, however they are less commonly used. You can explore those options [here](https://github.com/CoBrALab/optimized_antsMultivariateTemplateConstruction#deformation-based-morphometry-dbm----model-build-must-be-completed-first)
 
@@ -160,7 +165,7 @@ Jacobians:
 
 Note: Two-level DBM processing produces two types of outputs, overall-dbm files, which encode the entire voxel-wise difference between the original input scan and the final second-level average, and resampled-dbm which encode the within-subject change, with voxel-wise correspondence at the population level. The resampled-dbm outputs are typically what is used for longitudinal analysis as they contain within-subject changes aligned at the population level. Full are the absolute Jacobians that include the affine transformations and relative are the relative Jacobians that include only nonlinear transformations. The ones you want to analyze are likely determined by your research question, but you can save both to be safe.
 
-Also, note that you are wanting the ones in the smooth/ directory as these are 4 voxel smoothed for general linear modelling for statistical analysis
+Also, note that you should analyze the ones in the smooth/ directory as these are (by default) 4 voxel smoothed for general linear modelling for statistical analysis
 
 You should also QC and likely manually correct the mask that is associated with the modelbuild average (template_sharpen_shapeupdate_mask.nii.gz). To make a mask, follow [this](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output) wiki.  
 
