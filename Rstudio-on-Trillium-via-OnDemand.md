@@ -2,7 +2,7 @@
 On Trillium we have access to an easy way to run rscripts through the RStudio user interface offered by Compute Canada. It is called OnDemand.
 
 ## How to Access
-To access this service, follow this link: https://ondemand.scinet.utoronto.ca/pun/sys/dashboard
+To access this service, follow this link: https://ondemand.scinet.utoronto.ca/
 
 They also have a fairly comprehensive wiki [here](https://docs.alliancecan.ca/wiki/Open_OnDemand).  
 
