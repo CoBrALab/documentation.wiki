@@ -9,7 +9,9 @@ They also have a fairly comprehensive wiki [here](https://docs.alliancecan.ca/wi
 You will have to login with your scinet account information, including two-factor authentification.
 
 ## Starting an RStudio session
-Once you login, you will see a dashboard with information and a collection of apps. Scroll down to "Interactive Apps" (see screenshot below).
+Once you login, you will see a dashboard with information and a collection of apps. Scroll down to "Interactive Apps" (see screenshot 1).
+
+<img width="2650" height="1466" alt="Image" src="https://github.com/user-attachments/assets/0144e843-0b53-43b2-90c1-218c46dc4d05" />
 
 Click on "RStudio Server". You will now see a form where you can specify certain criteria for your session. Take note of "Number of hours" as the default is 1 and if you do not increase it, all of your unsaved work will be deleted on session close. Take note also of "Number of physical cores", as the default is 8, which may limit any parallel computing you are doing. Finally, in the last field "Modules", specify `cobralab`.
 
