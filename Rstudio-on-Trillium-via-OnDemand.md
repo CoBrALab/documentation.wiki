@@ -27,3 +27,25 @@ Once you connected to the server, you will see the familiar RStudio GUI. With th
 You can write new files or you can open existing files by going File > Open File... through the RStudio window. 
 
 Save your work frequently as the session will close when the time runs out. 
+
+# Using RMINC
+
+```r
+library(RMINC)
+```
+
+When initialising your session, make sure to:
+
+1. Select **R version 4.4**
+2. Load the lab module: `module load cobralab`
+3. Select the number of cores you need, this value will be the max for the `parallel` argument in your RMINC calls:
+
+```r
+# Example: if you requested 25 cores
+model <- mincLmer(Path ~ temp_group * poly(age, degree = 1) + (1|subject),
+                  data = data2,
+                  mask = mask,
+                  parallel = c("local", 25),
+                  REML = FALSE,
+                  summary_type = AIC_summary)
+```
