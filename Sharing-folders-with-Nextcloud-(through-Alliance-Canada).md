@@ -17,7 +17,7 @@ You can upload files or folders from the dashboard with the `+ New` button at th
 ## Sharing content
 To share files with someone who has an Alliance Canada account, click on the `+ Person` icon at the right of the file name:
 
-<img width="900" height="30" alt="Image" src="https://github.com/user-attachments/assets/f0e1fb7a-f7a1-4b35-b664-18c3c58fc141" />
+<img width="900" height="38" alt="Image" src="https://github.com/user-attachments/assets/f0e1fb7a-f7a1-4b35-b664-18c3c58fc141" />
 
 In the text box below "Internal shares" type the name, email address, or Compute Canada username of the person you would like to share with. You can also copy the "Internal link" and share this with them. 
 
