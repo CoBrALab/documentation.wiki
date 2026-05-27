@@ -8,10 +8,6 @@ You'll need to set up [Multifactor Authentication](https://docs.alliancecan.ca/w
 
 Give the [Trillium Quickstart](https://docs.alliancecan.ca/wiki/Trillium_Quickstart) a read.
 
-On first login make sure to run 
-```bash
-trisetup
-```
 
 Then run this
 ```bash
