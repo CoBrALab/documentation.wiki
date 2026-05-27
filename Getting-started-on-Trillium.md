@@ -11,7 +11,7 @@ Give the [Trillium Quickstart](https://docs.alliancecan.ca/wiki/Trillium_Quickst
 
 Then run this
 ```bash
-ln -sf /project/rrg-mchakrav-ab/gdevenyi/quarantine/cobralab-bashrc ~/.bashrc
+$ ln -sf /project/rrg-mchakrav-ab/gdevenyi/quarantine/cobralab-bashrc ~/.bashrc
 ```
 
 **You must logout and login for this to take effect.**
