@@ -253,7 +253,6 @@ Cian Monnin has the following on Trillium
 | MRI preprocessing docs | <https://adni.loni.usc.edu/data-samples/adni-data/neuroimaging/mri/mri-pre-processing/> |
 | Data advisory (bad PTIDs) | <https://adni.loni.usc.edu/news-publications/adni-data-advisory/> |
 | ADNI Data User Guide | <https://adni.loni.usc.edu/help-faqs/adni-data-user-guide/> |
-| ARC Builder tutorial (YouTube) | <https://www.youtube.com/watch?v=qL10fHPEj0k> |
 | Clinica converter docs | <https://aramislab.paris.inria.fr/clinica/docs/public/dev/Converters/ADNI2BIDS/> |
 | Clinica user group | <https://groups.google.com/g/clinica-user> |
 | FAQs | <https://adni.loni.usc.edu/help-faqs/faqs/> |
