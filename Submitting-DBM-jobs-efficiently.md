@@ -43,7 +43,7 @@ After the run, the output of `time -v` line `Elapsed (wall clock) time` will pro
 
 5. Adjust qbatch Environment Variables & Chunksize
 
-qbatch can submit multiple registrations in batches. Environment variables (`QBATCH_CHUNKSIZE`) control how many subjects per chunk. Smaller chunks → shorter individual jobs → better chance of fitting into backfill. If you put `QBATCH_CHUNKSIZE=1`, it means that qbatch will split your job to the smallest indivisible jobs, which are each registration/DBM run. The maximum number of jobs to be submitted on Trillum is 500, so you have to make sure that your total number of jobs is less than 500. 
+`modelbuild.sh` and `twolevel_modelbuild.sh` can submit multiple registrations in batches. Environment variables (`QBATCH_CHUNKSIZE`) control how many subjects per chunk. Smaller chunks → shorter individual jobs → better chance of fitting into backfill. If you put `QBATCH_CHUNKSIZE=1`, it means that qbatch will split your job to the smallest indivisible jobs, which are each registration/DBM run. The maximum number of jobs to be submitted on Trillum is 500, so you have to make sure that your total number of jobs is less than 500. 
 
 500 jobs maximum
 `export QBATCH_CHUNKSIZE=<PICK NUMBER 1-40>` changes how much work is "packed"
