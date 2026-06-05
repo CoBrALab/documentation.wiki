@@ -1,9 +1,12 @@
-Purpose:
+# Purpose 
+
 This page is a general guide on how to test, time, and schedule DBM jobs on Niagara. The gist is, by breaking your jobs into smaller “chunks”, you can often take advantage of backfill scheduling to reduce queue wait times. This applies all the time (and is especially useful while Niagara is running on reduced capacity). 
 
 1. Start an Interactive Debug Session
 
-	Command: `debugjob`
+```bash
+$ debugjob
+```
 
 This will allocate you one machine for one hour in interactive mode. You can experiment with time and memory usage without waiting in the normal job queue. Use this to run quick tests to see how long a single registration step might take. It eliminates guesswork when setting walltime or memory limits for your real jobs.
 
