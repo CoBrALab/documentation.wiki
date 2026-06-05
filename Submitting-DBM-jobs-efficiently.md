@@ -36,7 +36,7 @@ After the run, the parameter `time -v` or `Elapsed (wall clock) time` will provi
 * `Elapsed (wall clock) time`: Approx. how long one registration takes.
 * `Maximum resident set size`: Peak memory usage.
 
-5. Adjust Qbatch Environment Variables & Chunksize
+5. Adjust qbatch Environment Variables & Chunksize
 Qbatch can submit multiple registrations in batches. Environment variables (like `QBATCH_CHUNKSIZE`) control how many subjects per chunk. Smaller chunks → shorter individual jobs → better chance of fitting into backfill. If you put `QBATCH_CHUNKSIZE=1`, it means that Qbatch will split your job to the smallest indivisible jobs, which are each registration/DBM run. The maximum number of jobs to be submitted on Niagara is 1000, so you have to make sure that your total number of jobs is less than 1000. 
 
     e.g., Let's say `Elapsed (wall clock) time` tells you 10 minutes. If you have 15 subjects and you're running 4 rounds of nonlinear registrations, because 15 * 4 is far less than 1000, the wall time for each run should be around 10 minutes. If we want to leave some room for uncertainties, your wall time can be 15 minutes. When submitting your DBM job, you should put `QBATCH_CHUNKSIZE=1` and `walltime-nonlinear 00:15:00`
