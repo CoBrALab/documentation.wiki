@@ -49,5 +49,5 @@ After the run, the output of `time -v` line `Elapsed (wall clock) time` will pro
 `export QBATCH_CHUNKSIZE=<PICK NUMBER 1-40>` changes how much work is "packed"
 Make jobs as small as possible (stay under 500) and scale walltime appropriately
 modelbuild.sh has ~ `subjects*5+4` jobs
-twolevel_modelbuild.sh has ~ `scans*5+4 + subjects*5+4` jobs
+`twolevel_modelbuild.sh` has ~ `scans*5+4 + subjects*5+4` jobs
 Walltime = estimated time above * QBATCH_CHUNKSIZE
