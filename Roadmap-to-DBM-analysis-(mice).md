@@ -168,7 +168,7 @@ Note: Two-level DBM processing produces two types of outputs, overall-dbm files,
 
 Also, note that you should analyze the ones in the smooth/ directory as these are (by default) 4 voxel smoothed for general linear modelling for statistical analysis
 
-You should also QC and likely manually correct the mask that is associated with the modelbuild average (template_sharpen_shapeupdate_mask.nii.gz). To make a mask, follow [this](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output) wiki.  
+You should also QC and likely manually correct the mask that is associated with the modelbuild average (template_sharpen_shapeupdate_mask.nii.gz). If you need to make a mask, follow [this](https://github.com/CoBrALab/documentation/wiki/Making-a-stats-mask-for-2level-dbm-output) wiki.  
 
 ## Preparing for analyses in R
 Once you have assured your run is high quality, you double check that you've downloaded all the outputs you want for your analyses. It's also a good idea to save your run file (run_modelbuild.sh or run_dbm.sh). This would allow you to have good documentation and easily update it if you include other options.
