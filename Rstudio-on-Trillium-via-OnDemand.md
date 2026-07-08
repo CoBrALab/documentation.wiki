@@ -49,3 +49,9 @@ model <- mincLmer(Path ~ temp_group * poly(age, degree = 1) + (1|subject),
                   REML = FALSE,
                   summary_type = AIC_summary)
 ```
+# Running jobs in the terminal
+
+If you want to test something in a terminal on Trillium, but you know it will take longer than the 1 hour maximally allotted for a debugjob, OnDemand has a possible solution too. 
+
+Login to OnDemand, as outlined above. This time, when you go to "Interactive Apps" click on "Trillium Desktop". Allocate number of cores, memory, and time. A virtual desktop will appear. Click on the terminal, and you can use it as any terminal to access your Trillium files and code.
+
