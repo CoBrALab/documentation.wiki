@@ -774,3 +774,38 @@ Then I would add two spaces "\n\n", and then paste another FDR analysis (fdrs2f)
 If you fail to add subtitles, you will have the results but you won't be able to identify from which analysis they came from. Do your tests before you rely on these lines.
 
 
+# ggplot jitter around the grouping variable (and not the x axis variable group)
+
+```R
+geom_point(position = position_jitterdodge(
+    jitter.width = 0.15,
+    dodge.width = 0.75,
+    jitter.height = 0)
+```
+
+full example
+
+```R
+ggplot(data=raw_long_all, aes(x = stimulus,y = raw_time, colour = injection)) +  
+geom_boxplot(outliers = FALSE)+
+geom_point(position = position_jitterdodge(
+    jitter.width = 0.15,
+    dodge.width = 0.75,
+    jitter.height = 0), alpha=0.8)+
+facet_grid(sex ~ timepoint_label) +
+scale_colour_manual(values = c("#9750A1", "#BA6337")) +
+scale_x_discrete(labels = c("water" = "water", "vanilla" = "vanillin", "2MB" = "2MB")) +
+labs(
+    x = "Stimulus",
+    y = "Raw exploration time (seconds)",
+    colour = "Injection",
+    title = "2MB aversion/discrimination profile by sex"
+) +
+theme_classic(base_size = 20) +
+theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.title = element_text(face = "bold"),
+    strip.background = element_rect(fill = "grey90", colour = "grey70"),
+    strip.text = element_text(face = "bold")
+  )
+```
