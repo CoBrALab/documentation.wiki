@@ -4,7 +4,7 @@
 You have minc files from scans acquired here at the CIC, and have already generated them from DICOM format output by the Bruker computer collected under PV5. For conversion to minc, please see [Mouse DICOM to MINC Conversion](https://github.com/CobraLab/documentation/wiki/Mouse-DICOM-to-MINC-Conversion)
 
 ## `mouse-preprocessing-v6_pv5_dicom.sh`
-Having the modules `minc-toolkit`, `ANTs` , `qbatch` and `minc-toolkit-extras` loaded is required to start.
+Having the modules `minc-toolkit`, `ANTs`, and `minc-toolkit-extras` loaded is required to start.
 
 `mouse-preprocessing-v6_pv5_dicom.sh <filename to preprocess> <filename to save preprocessed minc>`
 
