@@ -4,7 +4,17 @@ If you are running your DBM with in-house tools following our documentation, the
 # High-level overview of DBM pipeline
 ## Quality Control
 ### Convert to niftis
-After you have acquired your raw data, the first step is to convert the Bruker data to niftis. 
+After you have acquired your raw data, you can find it all in /data/chamal/Bruker_7T_animal_scans/pv6/{SCANNER_ID}/{DATA_FOLDER}. The first thing you should do is create a directory in /data/scratch2/{YOUR_USERNAME}/{YOUR_PROJECT_NAME} called raw_scans. Importantly, _do not make a copy of the data_, as this will use up a lot of storage. Instead, we will make a symbolic link (symlink) from the place where the data is stored to your project file.
+
+To link a specific scan run the following in the terminal: 
+`ln -s /data/chamal/Bruker_7T_animal_scans/pv6/{SCANNER_ID}/{DATA_FOLDER} /data/scratch2/{YOUR_USERNAME}/{YOUR_PROJECT_NAME}/raw_scans`
+
+You can write a for loop to loop through all files in your project code and create the symlinks:
+
+`for file in /data/chamal/Bruker_7T_animal_scans/pv6/{SCANNER_ID}/*{PROJ_CODE}*; do ln -s $file /data/scratch2/{YOUR_USERNAME}/{YOUR_PROJECT_NAME}/raw_scans; done`
+
+When you have done this, the raw_scans file should appear to be filled with the raw data folders, but they will not take up extra storage space. 
+Then, you must convert the Bruker data to niftis. 
 To do so, follow the wiki [here](https://github.com/CoBrALab/documentation/wiki/bruker2nifti-conversion). 
 (BIDS-compliant structure coming soon)
 
