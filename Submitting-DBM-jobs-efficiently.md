@@ -42,7 +42,7 @@ Then run one non-linear registration under `/usr/bin/time -v` (adjust the comman
 ```bash
 /usr/bin/time -v \
   antsRegistration_affine_SyN.sh \
-  --skip-linear
+  --skip-linear \
   --fixed-mask starting_target_mask.nii.gz \
   --moving-mask subject_mask.nii.gz \
   subject.nii.gz template.nii.gz \
