@@ -208,7 +208,11 @@ On its own, this registration uses about 59 of 192 cores, so roughly 70% of the 
 ```bash
 export QBATCH_CHUNKSIZE=8
 export QBATCH_CORES=8
-twolevel_modelbuild.sh --walltime-nonlinear 00:15:00 ... inputs.csv
+twolevel_modelbuild.sh \
+  --walltime-short 00:15:00 \
+  --walltime-linear 00:15:00 \
+  --walltime-nonlinear 00:15:00 \
+  ... inputs.csv
 ```
 
 For 235 nonlinear registrations, that's about **30 jobs instead of 235**, each finishing in under 10 minutes.
