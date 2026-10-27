@@ -1,77 +1,34 @@
 # Background and motivation.
 Partial least squares (PLS) analysis is a technique that allows you to relate two sets of variables to each other. If you have data about B brain variables (ex: vertex-wise surface area of the striatum, often referred to as the set X) and J behavioural variables (ex: results from your subjects performing cognitive tasks, often referred to as the set Y) in S subjects, your PLS will allow you to figure out which linear combinations of behavioural variable measures have the strongest impact on which linear combinations of brain variables. Mathematically, you are performing a singular value decomposition of the covariance matrix between two sets of features (X and Y). The statistical significance of these latent variables (LV) is assessed through permutation testing: the rows in the brain matrix are shuffled and the singular value of the latent variable is calculated for each permutation. This creates a null distribution and allows for performance of a null-hypothesis test. Similarly, the significance of the contribution of each brain or behaviour variable to a specific LV is calculated using bootstrap resampling. This time, samples are taken with replacement from the available set of participants and the contribution of each variable to the LV is reassessed. The idea behind this is that if the contribution of a brain or behaviour variable to a LV is highly dependent on which participants are included in the sample, the contribution of the variable is unreliable. This reliability is measured as a bootstrap ratio (BSR), which is calculated by multiplying the weight of the variable in the LV by the singular value of that LV and dividing by the standard error. See references below for a more in-depth understanding of the theoretical framework of a PLS analysis.
 
-Ross Markello built a package that allows you to run a partial least squares correlation (PLSC) or regression (PLSR) in Python (instead of Matlab): pyls (https://github.com/rmarkello/pyls). In the following document, we will run you through **(1)** the creation of a virtual environment in which to run your analysis; **(2)** tips on how to preprocess your data; **(3)** how to run the PLS analysis using Ross Markello’s package; **(4)** how to understand the package outputs; **(5)** a few ideas on what to do about sex and age; and **(6)** some ideas on how to visualize your data. You can read about this package’s Installation, Setup, Purpose and Usage on his repository: https://github.com/rmarkello/pyls. It also has a very complete User Guide: https://pyls.readthedocs.io/en/latest/usage.html.
-
-NEW: an updated version of pyls from our lab with more accurate p-values, unbiased subject scores, and split-half resampling can be found here: https://github.com/danyluik/pyls. Please test and let Matt Danyluik know if you run into any issues.
+Ross Markello built a package that allows you to run a partial least squares correlation (PLSC) or regression (PLSR) in Python (instead of Matlab). For installation instructions, see the Network Neuroscience Lab's GitHub repository: https://github.com/rmarkello/pyls. For a user guide, see: https://pyls.readthedocs.io/en/latest/usage.html.
 
 When preparing your analysis, it is critical to figure out whether or not you should be running a PLSC or a PLSR. One important distinction is that, as its name implies, a PLSR assumes that there is a directionality to your variables: indeed, as in any regression analysis, you are trying to predict linear combinations of your dependent variables (from the set Y) from linear combinations of your independent variables (from the set X). From a neuroscience perspective, this would entail making a design choice as to whether or not your brain variables cause changes in your behavioural variables, or vice-versa. A PLSC assumes no such directionality. Mathematically, PLSC performs one single SVD on your covariance matrix between X and Y. PLSR, on the other hand, performs as many recursive SVDs on your recursively residualized covariance matrix as you have components (Krishnan et al. 2011).
 
 Note on PLSR: According to Ross Markello, it uses the SIMPLS algorithm, as opposed to the NIPALS algorithm. The SIMPLS algorithm is the one used by Matlab so the results obtained here should be identical (or nearly identical) to the ones obtained by running the same algorithm in Matlab.
 # 1. Setting Up Your Virtual Environment
-When you remotely connect to a server and load Python, you have access to whatever software packages are available to the default version of your server’s Python. A virtual environment allows you to set up something that you interact with as though it were another computer, hosted on your original server. A virtual environment is a directory that you populate with all of the Python software packages that you need in order to be able to run a specific analysis. When you “activate” your virtual environment, you are making all of the software packages in it available to you (but you do not have access to the default packages of your host server). When you “deactivate” your virtual environment, you only have access to the default Python packages of your host server. This allows you to preserve the correct versions of the packages that you used when writing your data analysis scripts, and it also ensures that you have access to all of these packages’ dependencies.
-Why run this remotely on Niagara when you can just use your laptop? Depending on the size of your dataset and the number of features under examination, runtimes can become increasingly long.
-
-## On Niagara:
-**1.** Load python (intel speeds up matrix operations):
-```
-module load NiaEnv/2019b intelpython3
-```
-**2.** Make a directory in which you will be storing all of your virtual environments (you can name it anything; we are naming it virtualenvs in this example): 
-```
-mkdir ~/.virtualenvs
-``` 
-**3.** Go into that directory:
-```
-cd ~/.virtualenvs
-```
-**4.** Initialize your new virtual environment (you can name it anything; we are naming it PLS_env in this example); note that the --system-site-packages option allows you to get all of the optimized Python packages that are already on Niagara and allows you to avoid most of the pip installations that can fill up your $HOME:
-```
-virtualenv --system-site-packages ~/.virtualenvs/PLS_venv
-```
-**5.** Screen is a very useful tool: it allows you to open a new terminal session, start running something, and “detach” the screen such that your script keeps running even if you decide to log off the remote server. Open a new screen:
-```
-screen
-# to detach your screen, press: ctrl+A+D; to exit screen, type exit + enter
-# to enter a previously opened screen, type “screen -list”, then “screen -r screen_of_interest_ID”
-```
-**6.** Activate your virtual environment (note that to deactivate your venv, you just need to type “deactivate” into your command line):
-```
-source ~/.virtualenvs/PLS_venv/bin/activate
-```
-**7.** Install the packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls)
-```bash
-cd PLS_venv/lib/python3.6/site-packages/
-git clone https://github.com/rmarkello/pyls.git
-cd pyls
-python setup.py install
-```
-**NOTE:** if you are using Python 3.6.8 (provided by the `intelpython3/2019u4` module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing. This will speed up permutation testing and any resampling operations, and is especially important if you plan to run [split-half resampling](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling). 
-```bash
-cd ~/.virtualenvs/PLS_venv/lib/python3.6/site-packages/
-pip install joblib
-```
-
-**8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
-```
-python PLS_script.py
-```
-**9.** your commands to run the PLS analysis
-```bash
-screen # if you currently do not have a screen open already
-source ~/.virtualenvs/PLS_venv/bin/activate
-module load gnu-parallel qbatch
-qbatch -c1 --walltime=4:00:00 joblist.txt # the walltime can be changed; the shorter it is, the quicker Niagara will submit your job as they boost short jobs in the cues; max walltime is 24:00:00
-```
 ## ON CIC
-**1.** The steps are pretty similar, but you use the conda instead of pip (CIC does not have virtual environment package; conda environments has many advantages over virtual environments anyway)
+**1.** This example uses anaconda to create an environment with software packages needed for the analysis. 
 ```bash
 module load anaconda/miniconda3 
 conda info --envs # take a look at what virtual environments you already have, and where they are located
-conda create --name PLS_venv  python=3.8.3 # once again, PLS_venv is just an arbitrary name choice
-source activate PLS_venv
+conda create --name PLS_env  python=3.8.3 # PLS_env is just an arbitrary name choice
+source activate PLS_env
 ```
-**2.** One disadvantage is that you have to install all of the packages you will need from scratch. Thus, any packages that you are importing in your python script should be installed via conda:
+**2.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/netneurolab/pypyls):
+```bash
+conda info --envs # obtain the /path/to/PLS_venv
+cd /path/to/PLS_venv/lib/python3.8/site-packages
+git clone https://github.com/netneurolab/pypyls.git
+cd pyls
+python setup.py install
+```
+Additionally install the `joblib` package to enable parallelization within `pyls`: (you can check first whether `joblib` is already installed by running `import joblib` within a python instance)
+```bash
+cd ..
+conda install joblib
+```
+**3.** Install any other packages you may need for your analysis:
 ```bash
 conda install numpy
 conda install pandas
@@ -79,47 +36,16 @@ conda install scipy
 conda install matplotlib
 conda install statsmodels
 ```
-**3.** Install the PLS packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls):
-```bash
-conda info --envs # obtain the /path/to/PLS_venv
-cd /path/to/PLS_venv/lib/python3.8/site-packages
-git clone https://github.com/rmarkello/pyls.git
-cd pyls
-python setup.py install
-```
-Additionally install the `joblib` package to enable parallelization within `pyls`: (you can check first whether `joblib` is already installed by running `import joblib` within a python instance)
-```bash
-cd ..
-pip install joblib
-```
 **4.** Running PLS: once you have prepared your PLS script (see step 2 below), run the following:
 ```
 python PLS_script.py
-```
-## Taking command-line inputs in Python
-It may be useful for you to learn how to modify your Python script to take command-line inputs. For instance, if ever you want to run through a few iterations of the same PLS script (PLS_script.py), with one parameter modified for each iteration (ex: num_boot; see below), you can adapt your Python script to take command line inputs:
-```python
-import sys
-num_boot =  str(sys.argv[1])
-```
-This would allow you to create a joblist (joblist.txt, see above) to submit to Niagara where each line can take command-line inputs. For instance, if your joblist.txt went as follows:
-```bash
-python PLS_script.py 5
-python PLS_script.py 1000
-python PLS_script.py 5000
-python PLS_script.py 10000
-```
-This would mean that your first PLS run would bootstrap your data 5 times; your 2nd PLS run would bootstrap your data 1000 times; your 3rd PLS run would bootstrap your data 5000 times; and your last PLS run would bootstrap your data 10000 times. You would have to make sure to adjust the name of your output_dir (see below) to also use num_boot in its name, not to create the same directory 4 times, or your script would crash:
-```python
-output_dir = f"/path/to/directory/where/you/save/PLS/outputs_{num_boot} 
-# NOT: output_dir = "/path/to/directory/where/you/save/PLS/outputs”)
 ```
 
 # 2. PREPARING THE INPUTS
 It is important to be aware that this portion of your analysis will be specific to your data. We are just including several tricks that helped us.
 ## The two input matrices.
 The inputs to pyls consist of two matrices:
-* Matrix X: Rows correspond to participants, columns correspond to morphometric measures at specific vertices;
+* Matrix X: Rows correspond to participants, columns correspond to brain measures at different voxels/vertices/regions.\
 * Matrix Y: Rows correspond to participants, columns correspond to behavioural variables of interest.\
 Note that although the ordering of your X and Y variables does not matter in the context of a PLSC, it is highly recommended to make sure that matrix X is your set that contains the most variables (usually, the set of brain variables) due to the way that the package computes the bootstrapped ratios and bootstrapped confidence intervals.\
 Neither the column or the row names in either matrix need to be labeled.
@@ -302,22 +228,47 @@ f.close()
 ```
 
 ### Split-half resampling
-You can optionally implement split-half resampling during the permutation testing to assess the **reliability** of each observed latent variable (or, more specifically, the reliability of the *associations* captured by each LV). This is useful if you are interested in answering the question: would the same behavioural pattern still link with a similar brain pattern if a different [sub]set of subjects were chosen? Below is a diagram of how the split-half resampling works, from [Kovacevic et al., 2013](https://www.researchgate.net/publication/281402921_Revisiting_PLS_Resampling_Comparing_Significance_Versus_Reliability_Across_Range_of_Simulations) (see this paper for more information on the method).  
-![image](https://user-images.githubusercontent.com/65699389/152700432-b58b8745-44db-4789-bf0b-8bed10afb9d7.png)  
-To turn on split-half resampling, add the parameter `n_split = 200` (or other desired number of resamples) to your `behavioral_pls()` command. To save the results, add the following lines to your PLS script:
+
+Split-half correlations measuring the reliability of your latent variables across sample splits are calculated following Nakua et al. (2023): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10028915/
+
+To run the analysis, make sure you specify the number of splits to perform, as indicated by the `n_split` argument:
 
 ```python
+from pyls import behavioral_pls
+
+bpls = behavioral_pls(X, Y, n_perm=n_perm, n_boot=n_boot, n_split=n_split, seed=123)
+```
+
+To access your results:
+```python
 os.makedirs(f'{out_dir}/splitres/', exist_ok=True)
-np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr.csv', np.column_stack((bpls['splitres']['ucorr'], bpls['splitres']['vcorr'])), delimiter=',')
-np.savetxt(f'{out_dir}/splitres/splitres_u-vcorr_pvals.csv', np.column_stack((bpls['splitres']['ucorr_pvals'], bpls['splitres']['vcorr_pvals'])), delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_ucorr.csv', bpls['splitres']['ucorr'], delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_vcorr.csv', bpls['splitres']['ucorr'], delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_ucorr_avg.csv', bpls['splitres']['ucorr_avg'], delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_vcorr_avg.csv', bpls['splitres']['vcorr_avg'], delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_ucorr_pvals.csv', bpls['splitres']['ucorr_pvals'], delimiter=',')
+np.savetxt(f'{out_dir}/splitres/splitres_vcorr_pvals.csv', bpls['splitres']['vcorr_pvals'], delimiter=',')
 np.savetxt(f'{out_dir}/splitres/splitres_ucorr_lo-uplim.csv', np.column_stack((bpls['splitres']['ucorr_lolim'], bpls['splitres']['ucorr_uplim'])),delimiter=',')
 np.savetxt(f'{out_dir}/splitres/splitres_vcorr_lo-uplim.csv', np.column_stack((bpls['splitres']['vcorr_lolim'], bpls['splitres']['vcorr_uplim'])),delimiter=',')
 ```
-Running split-half resampling will **significantly** increase the computation time. e.g., For a standard PLS run where the brain matrix contains vertex-wise measurements of a single metric (e.g., cortical thickness) for 250 subjects, and you have specified 200 split-halves, you may need to request `-w 15:00:00` when submitting the PLS job to Niagara using `qbatch`, vs. `-w 00:15:00` when split-half resampling is turned off (assuming the `joblib` Python package is available in your environment).
 
-More details about each split-half resampling result in the `bpls['splitres']` dictionary can be found in the [corresponding pyls documentation page](https://pyls.readthedocs.io/en/latest/generated/pyls.structures.PLSSplitHalfResults.html).  
-To determine if an LV is reliable, you can use the following output criteria:
-* `splitres_u-vcorr_pvals.csv` (L latent variables x 2): the p values of the split-half correlations of **both** the left (p<sub>UCorr</sub>, first col) and right (p<sub>Vcorr</sub>, second col) singular vectors are < 0.05
+The p-values come from a permutation testing procedure. Here, split-half resampling is run on each of your reshuffled datasets from the main permutation test. For each permutation instance, we get an average correlation across split halves for each LV. Then, for each LV, we take the average correlation across splits from the original analysis, and test how many times this value was exceeded across permutations, giving a p-value. This is done separately for U (brain) and V (behaviour).
+
+The lower/upper limits are the 95% confidence intervals of the average split-half values across permutations. Not sure yet why we'd need this. 
+
+The outputs are summarized below:
+
+
+* L: number of components
+* split: number of splits
+
+* **splitres_ucorr.csv, splitres_vcorr.csv** (L x split): value of the split-half correlation for each LV and split instance.
+* **splitres_ucorr_avg.csv, splitres_vcorr_avg.csv** (L x 1): the above, but averaged across split-halves.
+* **splitres_ucorr_pvals.csv, splitres_vcorr_pvals.csv** (L x 1): stability p-values by LV from the permutation testing procedure.
+* **splitres_ucorr_lp-uplim.csv, splitres_ucorr_lp-uplim.csv** (L x 2): 95% confidence intervals of average split-half values across permutations for each LV. Lower limit in the first column, upper limit in the second.
+
+
+Note that the split-half values you get will all be absolute values to account for any arbitrary LV sign flips within a given split.
 
 ## For PLSR:
 ```python
@@ -421,9 +372,9 @@ f.close()
   * Rows =  LVs
 * **varexp.csv** (L x 1): variance explained by each latent variable
   * Rows =  LVs
-* **x_scores.csv** (S x L): Projection of brain pattern onto individual data (“brain scores”)
+* **x_scores.csv** (S x L): Projection of brain pattern onto z-scored individual data (“brain scores”)
   * Rows = subject, columns = LVs
-* **y_scores.csv** (S x L): Projection of behaviour pattern onto individual data (“behaviour scores”)
+* **y_scores.csv** (S x L): Projection of behaviour pattern onto z-scored individual data (“behaviour scores”)
   * Rows = subject, columns = LVs
 * **x_weights.csv** (B x L): Used to compute the BSR
   * Rows = vertices, columns = LVs
@@ -442,13 +393,11 @@ One clever solution suggested by Dr. Bratislav Misic was to hold sex and age out
 
 # 6. Another burning question: how do I decide which latent variabes are meaningful?
 
-Or, ramblings from Matt which you're free to ignore.
+Usually, we keep and interpret whichever LVs are significant according to permutation testing. Conventionally, during permutation testing, we apply a Procrustes rotation to align each set of permuted LVs with the ones from the original PLS. The idea here is to test LVs against permuted LVs capturing similar brain-behaviour associations. As it turns out, applying the rotation means that LV1 will (virtually) _always_ be significant, and that other strong LVs (LV2, LV3) will tend to be systematically easier to detect as well.
 
-Usually, we keep and interpret whichever LVs are significant according to permutation testing. But, during permutation testing, we apply a Procrustes rotation to align each set of permuted LVs with the ones from the original PLS. The idea here is to test LVs against permuted LVs capturing similar brain-behaviour associations. As it turns out, applying the rotation means that LV1 will (virtually) _always_ be significant, and that other strong LVs (LV2, LV3) will tend to be systematically easier to detect as well.
+By default, these caveats can be avoided by not performing the rotation, which is off by default. If you would like to change this behaviour, set `rotate = False` in your call to the `behavioral_pls`.
 
-If you'd like to avoid the caveats associated with the rotation, in your call to the `behavioral_pls` function, just add the option `rotate = False`.
-
-But, just like other stats methods, significance testing only tells us whether we can be _confident_ that the effect we observe is drawn from non-random data, and it doesn't tell us much about the _quality_ of the effect itself. What we've also seen is that LV strength (covariance explained) and stability (across sample split halves) are consistently sensitive to important properties of simulated data, while significance can break down in some cases (e.g., in large samples like the UK Biobank, where all LVs tend to be significant if a rotation isn't applied).
+Just like other stats methods, significance testing only tells us whether we can be _confident_ that the effect we observe is drawn from non-random data, and it doesn't tell us much about the _quality_ of the effect itself. What we've also seen is that LV strength (covariance explained) and stability (across sample split halves) are consistently sensitive to important properties of simulated data, while significance can break down in some cases (e.g., in large samples like the UK Biobank, where all LVs tend to be significant if a rotation isn't applied).
 
 If you're interested in using measures beyond significance to decide which of your LVs are meaningful, there's a few options:
 
@@ -460,16 +409,14 @@ If more than one LV looks interesting to you, there are tons of qualitative and 
 
 **2.** LV Stability:
 
-`pyls` has the option to perform a [split-half stability analysis](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling), and one option here would be to keep whichever LVs are considered significantly stable.
-
-But, as the schematic shows, the method arguably isn't a "true" split-half technique, since each split-half is compared to the _overall_ set of results. More recently, [others](https://doi.org/10.1162/netn_a_00363) have proposed a different technique where _independent_ splits are compared with each other. I've implemented this in a [fork](https://github.com/danyluik/pyls) of this repo, and there are some instructions for implementing it there. Fair warning, my code just does the stability analysis, and doesn't have any sort of threshold for deciding what's stable enough to be reported - something to add in the future :)
+`pyls` has the option to perform a split-half stability analysis, described above, and one option here would be to keep whichever LVs are considered significantly stable.
 
 To sum it up -
 
-* If you're doing permutation testing, I would definitely recommend turning the rotation off. 
-* Beyond that, there's no guarantee that your significant LVs are meaningful. From there, it's up to your judgement as a researcher if your LVs capture something worth reporting. There are formal and informal strength/stability tests out there to help you out, but there's no hard and fast rules to follow.
+* Permutation tests with a Procrustes rotation should be avoided.
+* Beyond that, there's no guarantee that your significant LVs are meaningful. From there, it's up to your judgement as a researcher if your LVs capture something worth reporting. There are strength/stability tests out there to help you out, but there's no hard and fast rules to follow. 
 
-[Reference](https://doi.org/10.1101/2024.08.02.606412)
+[Further reading](https://doi.org/10.1101/2024.08.02.606412)
 
 # 7. Data visualization
 
@@ -848,10 +795,70 @@ The following figure illustrates the first significant LV of a brain-behaviour P
 
 # 8. References
 
-Hansen, J. Y., Markello, R. D., Vogel, J. W., Seidlitz, J., Bzdok, D., & Misic, B. (2020). Molecular signatures of cognition and affect. In bioRxiv (p. 2020.07.16.203026). https://doi.org/10.1101/2020.07.16.203026
+Danyluik et al. (2025). Evaluating permutation-based inference for partial least squares analysis of neuroimaging data. Imaging Neuroscience 3.
 
-Krishnan, A., Williams, L. J., McIntosh, A. R., & Abdi, H. (2011). Partial Least Squares (PLS) methods for neuroimaging: a tutorial and review. NeuroImage, 56(2), 455–475.
+Krishnan et al. (2011). Partial Least Squares (PLS) methods for neuroimaging: a tutorial and review. NeuroImage, 56(2), 455–475.
 
-McIntosh, A. R., & Lobaugh, N. J. (2004). Partial least squares analysis of neuroimaging data: applications and advances. NeuroImage, 23 Suppl 1, S250–S263.
+McIntosh & Lobaugh (2004). Partial least squares analysis of neuroimaging data: applications and advances. NeuroImage, 23 Suppl 1, S250–S263.
+
+Nakua et al. (2024). Comparing the stability and reproducibility of brain-behavior relationships found using canonical correlation analysis and partial least squares within the ABCD sample. Network Neuroscience, 8(2), 576-596.
 
 Zeighami, Y., Fereshtehnejad, S.-M., Dadar, M., Collins, D. L., Postuma, R. B., Mišić, B., & Dagher, A. (2019). A clinical-anatomical signature of Parkinson’s disease identified with partial least squares and magnetic resonance imaging. NeuroImage, 190, 69–78.
+
+
+# DEPRECATED
+## 
+When you remotely connect to a server and load Python, you have access to whatever software packages are available to the default version of your server’s Python. A virtual environment allows you to set up something that you interact with as though it were another computer, hosted on your original server. A virtual environment is a directory that you populate with all of the Python software packages that you need in order to be able to run a specific analysis. When you “activate” your virtual environment, you are making all of the software packages in it available to you (but you do not have access to the default packages of your host server). When you “deactivate” your virtual environment, you only have access to the default Python packages of your host server. This allows you to preserve the correct versions of the packages that you used when writing your data analysis scripts, and it also ensures that you have access to all of these packages’ dependencies.
+Why run this remotely on Niagara when you can just use your laptop? Depending on the size of your dataset and the number of features under examination, runtimes can become increasingly long.
+
+## On Niagara:
+**1.** Load python (intel speeds up matrix operations):
+```
+module load NiaEnv/2019b intelpython3
+```
+**2.** Make a directory in which you will be storing all of your virtual environments (you can name it anything; we are naming it virtualenvs in this example): 
+```
+mkdir ~/.virtualenvs
+``` 
+**3.** Go into that directory:
+```
+cd ~/.virtualenvs
+```
+**4.** Initialize your new virtual environment (you can name it anything; we are naming it PLS_env in this example); note that the --system-site-packages option allows you to get all of the optimized Python packages that are already on Niagara and allows you to avoid most of the pip installations that can fill up your $HOME:
+```
+virtualenv --system-site-packages ~/.virtualenvs/PLS_venv
+```
+**5.** Screen is a very useful tool: it allows you to open a new terminal session, start running something, and “detach” the screen such that your script keeps running even if you decide to log off the remote server. Open a new screen:
+```
+screen
+# to detach your screen, press: ctrl+A+D; to exit screen, type exit + enter
+# to enter a previously opened screen, type “screen -list”, then “screen -r screen_of_interest_ID”
+```
+**6.** Activate your virtual environment (note that to deactivate your venv, you just need to type “deactivate” into your command line):
+```
+source ~/.virtualenvs/PLS_venv/bin/activate
+```
+**7.** Install the packages that you need (the instructions on how to install the Ross Markello’s `pyls` package come from here: https://github.com/rmarkello/pyls)
+```bash
+cd PLS_venv/lib/python3.6/site-packages/
+git clone https://github.com/rmarkello/pyls.git
+cd pyls
+python setup.py install
+```
+**NOTE:** if you are using Python 3.6.8 (provided by the `intelpython3/2019u4` module), you will additionally need to install the [joblib](https://joblib.readthedocs.io/en/latest/installing.html) package to take advantage of `pyls`' parallel processing. This will speed up permutation testing and any resampling operations, and is especially important if you plan to run [split-half resampling](https://github.com/CoBrALab/documentation/wiki/Running-PLS-in-Python:-pyls#split-half-resampling). 
+```bash
+cd ~/.virtualenvs/PLS_venv/lib/python3.6/site-packages/
+pip install joblib
+```
+
+**8.** Once you have preprocessed your data and prepared a python script that runs a PLS (see step 2 below), prepare a list of jobs to submit to Niagara (joblist.txt). For this example, we will assume that your Python script does not take any command-line inputs and that your joblist.txt has the following format:
+```
+python PLS_script.py
+```
+**9.** your commands to run the PLS analysis
+```bash
+screen # if you currently do not have a screen open already
+source ~/.virtualenvs/PLS_venv/bin/activate
+module load gnu-parallel qbatch
+qbatch -c1 --walltime=4:00:00 joblist.txt # the walltime can be changed; the shorter it is, the quicker Niagara will submit your job as they boost short jobs in the cues; max walltime is 24:00:00
+```
