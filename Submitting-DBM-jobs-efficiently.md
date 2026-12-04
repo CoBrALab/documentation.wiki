@@ -79,7 +79,7 @@ export QBATCH_CORES=1         # commands that run at the same time in a job (1 =
 
 ### Count your jobs
 
-The pipeline submits all stages and iterations at once, so the full count is in the queue together. With `n` inputs, chunk size `c` and `k = ⌈n / c⌉`, each iteration of each stage submits:
+The pipeline submits all stages and iterations at once, so the full count is in the queue together. With `n` inputs and chunk size `c`, let `k` = n ÷ c, rounded up (e.g. 30 ÷ 8 = 3.75 → k = 4). Each iteration of each stage submits:
 
 | Job                       | Jobs, with masks | Jobs, without masks |
 | ------------------------- | ---------------- | ------------------- |
@@ -258,4 +258,4 @@ twolevel_modelbuild.sh ... inputs.csv \
   --walltime-nonlinear 00:15:00
 ```
 
-For one registration stage of 235 subjects, that is ⌈235 ÷ 7⌉ = **34 jobs instead of 235** in each iteration.
+For 235 subjects, 235 ÷ 7 = 33.6, rounded up to **34 registration jobs per iteration instead of 235**. (With masks, add the same number of mask resample jobs, plus 2. See the table in step 4.)
