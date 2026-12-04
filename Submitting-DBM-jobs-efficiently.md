@@ -37,7 +37,7 @@ Pick one representative subject and identify:
 
 - the **fixed image** (your starting target or template)
 - the **moving image** (the subject scan)
-- **masks**, if you use them
+- **masks**, if you use them. If you extracted the brains beforehand (recommended, see "Masks double your job count" in step 4), you don't need masks. Leave out `--fixed-mask` and `--moving-mask`.
 
 Then run one registration under `/usr/bin/time -v` (adjust the command to match your pipeline):
 
@@ -91,6 +91,12 @@ The pipeline submits all stages and iterations at once, so the full count is in 
 
 Multiply by the number of iterations (default 4) and stages (default `nlin` only). Example: 30 subjects, masks, defaults, `c=1` → 4 × (2 × 30 + 2) = **248 jobs**. With `c=8` → 4 × (2 × 4 + 2) = **40 jobs**.
 
+### Masks double your job count
+
+With masks, every registration job also needs its own mask resample job, plus one mask average job per iteration. This gives 2k + 2 jobs per iteration instead of k + 1. Without masks, the example above needs only 4 × (30 + 1) = **124 jobs** at `c=1` and 4 × (4 + 1) = **20 jobs** at `c=8`.
+
+So you should probably **extract the brains (skull-strip) before you start**, and then run the pipeline on the extracted images without masks. You get half as many jobs, and so more room under the 500-job limit for smaller chunks.
+
 Extra one-off jobs: `--starting-target dumb` +1, `--starting-target com` +(2k + 2), `--final-target` +1.
 
 `twolevel_modelbuild.sh` runs one `modelbuild.sh` for each subject with 2 or more scans (n = that subject's scans), plus one second-level `modelbuild.sh` (n = number of subjects). Subjects with one scan add no first-level jobs. Add the counts.
@@ -140,6 +146,7 @@ If your jobs finish far below their limits, lower the walltimes for your next ru
 
 # Quick checklist
 
+- [ ] Extracted brains beforehand, so you can run without masks (half as many jobs)
 - [ ] Timed one registration with `/usr/bin/time -v`
 - [ ] Set both `QBATCH_CHUNKSIZE` and `QBATCH_CORES`
 - [ ] Chose a chunk size that keeps total jobs under 500 (counted with the table in step 4)
