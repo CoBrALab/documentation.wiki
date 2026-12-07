@@ -19,33 +19,36 @@ The pipeline's default walltimes are much longer than most of our jobs need, so 
 
 # 1. Start an interactive debug session
 
+First, on the login node (debug nodes have no internet), update your copy of the pipeline:
+
 ```bash
+cd optimized_antsMultivariateTemplateConstruction
+git pull && git submodule update --init
 debugjob
 ```
 
-This gives you one node for one hour, without waiting in the normal queue. Use it for quick timing tests only. Real work should be submitted as batch jobs, which can run up to 24 h.
+Do not skip `git submodule update --init`. If the `antsRegistration_affine_SyN` folder is empty, the pipeline silently uses the copy from `module load cobralab`, which is a different script. In December 2026 the module's copy took 4× longer per registration.
+
+`debugjob` gives you one node for one hour, without waiting in the normal queue. Use it for quick timing tests only. Real work should be submitted as batch jobs, which can run up to 24 h.
 
 # 2. Set up your environment
 
 ```bash
 module load cobralab
+export PATH=/path/to/optimized_antsMultivariateTemplateConstruction/antsRegistration_affine_SyN:$PATH
+which antsRegistration_affine_SyN.sh   # must print the path above
 ```
+
+The module has its own `antsRegistration_affine_SyN.sh`, a different script from the one the pipeline uses. The `export` line makes your timing test use the pipeline's copy.
 
 # 3. Time one registration
 
-Pick one representative subject and identify:
-
-- the **fixed image** (your starting target or template)
-- the **moving image** (the subject scan)
-- **masks**, if you use them. If you extracted the brains beforehand (recommended, see "Masks double your job count" in step 4), you don't need masks. Leave out `--fixed-mask` and `--moving-mask`.
-
-Then run one registration under `/usr/bin/time -v` (adjust the command to match your pipeline):
+Pick one representative subject. Run one registration under `/usr/bin/time -v`. Use the exact command the pipeline runs: `modelbuild.sh` passes different settings than the script's own defaults (for example `--convergence 1e-9` and `--syn-metric CC[2]`), so a bare `antsRegistration_affine_SyN.sh` takes a different time. To get the command, run your pipeline with `--dry-run` (only after the `git pull` in step 1: older copies of `twolevel_modelbuild.sh` ignore it and submit all jobs). Copy one `antsRegistration_affine_SyN.sh` line. Change its `-o` file and output prefix to a temporary folder:
 
 ```bash
 /usr/bin/time -v \
-  antsRegistration_affine_SyN.sh \
-  --fixed-mask starting_target_mask.nii.gz \
-  --moving-mask subject_mask.nii.gz \
+  antsRegistration_affine_SyN.sh <flags from the dry-run> \
+  -o /tmp/test.nii.gz \
   subject.nii.gz template.nii.gz \
   /tmp/prefix
 ```
@@ -58,7 +61,7 @@ From the `time -v` output, note these lines:
 | ---------------------------------- | ----------------------------------------------------------------- |
 | `Elapsed (wall clock) time`        | How long one registration takes                                   |
 | `Percent of CPU this job got`      | Divide by 100 to get roughly how many cores one registration uses |
-| `User time` + `System time`        | Total work, in core-seconds (needed for packing)                  |
+| `User time` + `System time`        | CPU time, in core-seconds (needed for walltimes)                  |
 | `Maximum resident set size`        | Peak memory of one registration (in KB)                           |
 
 You don't need to time the short stages (mask average, mask resample, shape update). They take seconds.
@@ -68,46 +71,45 @@ You don't need to time the short stages (mask average, mask resample, shape upda
 Two qbatch variables control how commands go into jobs:
 
 ```bash
-export QBATCH_CHUNKSIZE=<c>   # commands per job
-export QBATCH_CORES=1         # commands that run at the same time in a job (1 = one after another)
+export QBATCH_CHUNKSIZE=<chunk size>      # commands per job
+export QBATCH_CORES=$QBATCH_CHUNKSIZE     # run them all at the same time
 ```
 
 **Always set both.** `module load cobralab` sets `QBATCH_PPJ=192`, and both variables default to that value. If you set neither, a job gets up to 192 registrations, which all run at the same time.
+
+**Set `QBATCH_CORES` to the same value as `QBATCH_CHUNKSIZE`.** Trillium charges for the whole node (192 cores), but one registration uses only about 30–60 cores. With `QBATCH_CORES=1`, the registrations in a job run one after another: most of the node is idle, and the job takes chunk size times longer. Use `QBATCH_CORES=1` only if the registrations do not fit in memory together (see "How to pack jobs").
 
 - **Smaller chunks** -> shorter jobs -> better backfill, but more jobs.
 - **Larger chunks** -> fewer jobs, but longer walltimes.
 
 ### Count your jobs
 
-The pipeline submits all stages and iterations at once, so the full count is in the queue together. With `n` inputs and chunk size `c`, let `k` = n ÷ c, rounded up (e.g. 30 ÷ 8 = 3.75 → k = 4). Each iteration of each stage submits:
+The pipeline submits all stages and iterations at once, so the full count is in the queue together. Each iteration of each stage submits its registration jobs plus 1 shape update job:
 
-| Job                       | Jobs, with masks | Jobs, without masks |
-| ------------------------- | ---------------- | ------------------- |
-| registration (`_reg`)     | k                | k                   |
-| mask resample             | k                | —                   |
-| mask average              | 1                | —                   |
-| shape update              | 1                | 1                   |
-| **Total per iteration**   | **2k + 2**       | **k + 1**           |
+**registration jobs = inputs ÷ chunk size, rounded up** (e.g. 30 ÷ 8 = 3.75 → 4)
 
-Multiply by the number of iterations (default 4) and stages (default `nlin` only). Example: 30 subjects, masks, defaults, `c=1` → 4 × (2 × 30 + 2) = **248 jobs**. With `c=8` → 4 × (2 × 4 + 2) = **40 jobs**.
+**total jobs = stages × iterations × (registration jobs + 1)**
 
-### Masks double your job count
+Masks add no jobs: each registration job also resamples its masks, and the shape update job also averages them.
 
-With masks, every registration job also needs its own mask resample job, plus one mask average job per iteration. This gives 2k + 2 jobs per iteration instead of k + 1. Without masks, the example above needs only 4 × (30 + 1) = **124 jobs** at `c=1` and 4 × (4 + 1) = **20 jobs** at `c=8`.
+- **Stages** are the entries in `--stages`. The default is `nlin` only, so 1 stage. The linear steps inside each `nlin` registration are not separate stages.
+- **Iterations** default to 4.
 
-So you should probably **extract the brains (skull-strip) before you start**, and then run the pipeline on the extracted images without masks. You get half as many jobs, and so more room under the 500-job limit for smaller chunks.
+Example: 30 subjects, defaults, chunk size 1 → 1 × 4 × (30 + 1) = **124 jobs**. With chunk size 8 → 1 × 4 × (4 + 1) = **20 jobs**.
 
-Extra one-off jobs: `--starting-target dumb` +1, `--starting-target com` +(2k + 2), `--final-target` +1.
+> This count is for versions from October 2026 (commit `096124f`). If you use masks, older versions submit 2 × registration jobs + 2 per iteration. Run `git pull` in your copy of the repository before you start.
 
-`twolevel_modelbuild.sh` runs one `modelbuild.sh` for each subject with 2 or more scans (n = that subject's scans), plus one second-level `modelbuild.sh` (n = number of subjects). Subjects with one scan add no first-level jobs. Add the counts.
+Extra one-off jobs: `--starting-target dumb` +1, `--starting-target com` +(2 × registration jobs + 2), `--final-target` +1.
+
+`twolevel_modelbuild.sh` runs one `modelbuild.sh` for each subject with 2 or more scans (inputs = that subject's scans), plus one second-level `modelbuild.sh` (inputs = number of subjects). Subjects with one scan add no first-level jobs. Add the counts.
 
 Pick the **smallest chunk size that keeps your total under 500**, counting any jobs you already have in the queue.
 
 `modelbuild.sh --dry-run` prints the commands without submitting anything, but it does not show the job count. Use the table above.
 
-> **Warning:** do not use `--dry-run` with `twolevel_modelbuild.sh`. It is ignored, and all jobs are submitted.
+> **Warning:** `twolevel_modelbuild.sh --dry-run` works only in copies of the repository from December 2026 or later. Older copies ignore it and submit all jobs. Run `git pull` first.
 
-`modelbuild.sh` also has per-stage options (`--chunksize-short`, `--chunksize-linear`, `--chunksize-nonlinear`). `--chunksize-short` chunks only the mask resample jobs. Mask average and shape update are always 1 job per iteration.
+`modelbuild.sh` also has per-stage options (`--chunksize-short`, `--chunksize-linear`, `--chunksize-nonlinear`). `--chunksize-short` does not change the job count: the shape update is always 1 job per iteration.
 
 # 5. Set walltimes for each stage type
 
@@ -115,23 +117,27 @@ Trillium's minimum walltime is **15 minutes**.
 
 | Flag                   | Stages                                    | Default  | Recommended                                         |
 | ---------------------- | ----------------------------------------- | -------- | --------------------------------------------------- |
-| `--walltime-short`     | mask average, mask resample, shape update | 00:30:00 | `00:15:00`                                          |
-| `--walltime-linear`    | rigid / similarity / affine registration  | 0:45:00  | 1.5 × registration time × chunk size (min 00:15:00) |
-| `--walltime-nonlinear` | nlin registration                         | 4:30:00  | 1.5 × registration time × chunk size (min 00:15:00) |
+| `--walltime-short`     | shape update (with mask average)          | 00:15:00 | `00:15:00`                                          |
+| `--walltime-linear`    | rigid / similarity / affine registration  | 1:00:00  | 1.5 × job time (min 00:15:00)                       |
+| `--walltime-nonlinear` | nlin registration                         | 4:30:00  | 1.5 × job time (min 00:15:00)                       |
 
-The "× chunk size" rule applies only when `QBATCH_CORES=1`, so that the commands in a job run one after another. If you run several at the same time, see "How to pack jobs".
+The registrations in a job run at the same time, so a job does not take chunk size × the registration time. From step 3, take the registration time (`Elapsed`, in seconds) and the CPU time (`User time` + `System time`). Then:
 
-**Example:** one registration takes 4 minutes and you use `QBATCH_CHUNKSIZE=3 QBATCH_CORES=1`: 1.5 × 4 min × 3 = 18 min → `00:20:00`.
+**job time ≈ registration time + (chunk size × CPU time ÷ 192)**
+
+Each registration slows down when others share the node, even if the node is not full. This estimate was 16–24 % above the measured job time for 1, 3 and 6 registrations. To measure the job time instead, see "How to pack jobs".
+
+**Example** (measured on Trillium, human T1w, December 2026): registration time 138 s, CPU time 4,987 core-seconds, `QBATCH_CHUNKSIZE=3`. 138 + 3 × 4,987 ÷ 192 = 216 s. 1.5 × 216 s = 5.4 min → `00:15:00` (the minimum). The real job took 175 s.
 
 `twolevel_modelbuild.sh` passes these flags through to `modelbuild.sh`. **Put them after the input CSV.** If you put them before it, the script fails:
 
 ```bash
 export QBATCH_CHUNKSIZE=3
-export QBATCH_CORES=1
+export QBATCH_CORES=$QBATCH_CHUNKSIZE
 twolevel_modelbuild.sh ... inputs.csv \
   --walltime-short 00:15:00 \
-  --walltime-linear 00:20:00 \
-  --walltime-nonlinear 00:20:00
+  --walltime-linear 00:15:00 \
+  --walltime-nonlinear 00:15:00
 ```
 
 # 6. Check and adjust after the first iteration
@@ -146,10 +152,10 @@ If your jobs finish far below their limits, lower the walltimes for your next ru
 
 # Quick checklist
 
-- [ ] Extracted brains beforehand, so you can run without masks (half as many jobs)
+- [ ] Ran `git pull && git submodule update --init` in your copy of the repository
 - [ ] Timed one registration with `/usr/bin/time -v`
-- [ ] Set both `QBATCH_CHUNKSIZE` and `QBATCH_CORES`
-- [ ] Chose a chunk size that keeps total jobs under 500 (counted with the table in step 4)
+- [ ] Set `QBATCH_CHUNKSIZE`, and set `QBATCH_CORES=$QBATCH_CHUNKSIZE`
+- [ ] Chose a chunk size that keeps total jobs under 500 (counted with the formula in step 4)
 - [ ] Set `--walltime-short 00:15:00`
 - [ ] Set `--walltime-linear` and `--walltime-nonlinear` from your timing (min 15 min)
 - [ ] Checked real run times after the first iteration and adjusted
@@ -258,4 +264,4 @@ twolevel_modelbuild.sh ... inputs.csv \
   --walltime-nonlinear 00:15:00
 ```
 
-For 235 subjects, 235 ÷ 7 = 33.6, rounded up to **34 registration jobs per iteration instead of 235**. (With masks, add the same number of mask resample jobs, plus 2. See the table in step 4.)
+For 235 subjects, 235 ÷ 7 = 33.6, rounded up to **34 registration jobs per iteration instead of 235**.
