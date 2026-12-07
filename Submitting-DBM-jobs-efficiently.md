@@ -104,7 +104,7 @@ Extra one-off jobs: `--starting-target dumb` +1, `--starting-target com` +(2 × 
 
 Pick the **smallest chunk size that keeps your total under 500**, counting any jobs you already have in the queue.
 
-`modelbuild.sh --dry-run` prints the commands without submitting anything, but it does not show the job count. Use the table above.
+`modelbuild.sh --dry-run` prints the commands without submitting anything, but it does not show the job count. Use the formula above.
 
 > **Warning:** `twolevel_modelbuild.sh --dry-run` works only in copies of the repository from December 2026 or later. Older copies ignore it and submit all jobs. Run `git pull` first.
 
@@ -199,7 +199,7 @@ export QBATCH_CHUNKSIZE=<N>   # registrations per job
 export QBATCH_CORES=<N>       # run them all at once
 ```
 
-Each registration can use any cores that are free. When some registrations finish early, the others use the free cores. You do not need to set threads.
+qbatch gives each registration 192 ÷ N threads. You do not need to set threads yourself.
 
 Then pass the walltime to the pipeline, e.g. `--walltime-nonlinear 00:15:00` (after the input CSV for `twolevel_modelbuild.sh`).
 
