@@ -43,15 +43,14 @@ The module has its own `antsRegistration_affine_SyN.sh`, a different script from
 
 # 3. Time one registration
 
-Pick one representative subject. Run one registration under `/usr/bin/time -v`. Use the exact command the pipeline runs: `modelbuild.sh` passes different settings than the script's own defaults (for example `--convergence 1e-9` and `--syn-metric CC[2]`), so a bare `antsRegistration_affine_SyN.sh` takes a different time. To get the command, run your pipeline with `--dry-run` (only after the `git pull` in step 1: older copies of `twolevel_modelbuild.sh` ignore it and submit all jobs). Copy one `antsRegistration_affine_SyN.sh` line. Change its `-o` file and output prefix to a temporary folder:
+Pick one representative subject and time one registration, with the settings `modelbuild.sh` uses:
 
 ```bash
-/usr/bin/time -v \
-  antsRegistration_affine_SyN.sh <flags from the dry-run> \
-  -o /tmp/test.nii.gz \
-  subject.nii.gz template.nii.gz \
-  /tmp/prefix
+/usr/bin/time -v antsRegistration_affine_SyN.sh --clobber --histogram-matching \
+  --syn-metric CC[2] --syn-control 0.2,3,0 --convergence 1e-9 \
+  subject.nii.gz template.nii.gz /tmp/test_
 ```
+If you use masks, add `--fixed-mask` and `--moving-mask`.
 
 The default `nlin` stage of `modelbuild.sh` runs a full linear + non-linear registration, so time it without `--skip-linear`. Add `--skip-linear` only if you use the `nlin-only` or `volgenmodel-nlin` stages.
 
