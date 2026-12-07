@@ -210,11 +210,12 @@ Job time grows in a straight line with N: **job time = a × N + b**. Two test ru
 ```bash
 debugjob
 module load cobralab
+export PATH=/path/to/optimized_antsMultivariateTemplateConstruction/antsRegistration_affine_SyN:$PATH
 # subjects.txt: one image per line, at least 2N different subjects
 for N in <N> <2N>; do
   export THREADS_PER_COMMAND=$((192 / N))   # what qbatch sets in a real job
   head -n $N subjects.txt | while read f; do
-    echo "antsRegistration_affine_SyN.sh --clobber $f template.nii.gz out_N${N}_$(basename $f .nii.gz)"
+    echo "antsRegistration_affine_SyN.sh --clobber --histogram-matching --syn-metric CC[2] --syn-control 0.2,3,0 --convergence 1e-9 $f template.nii.gz out_N${N}_$(basename $f .nii.gz)"
   done > commands_N$N.txt
   /usr/bin/time -v parallel -j $N < commands_N$N.txt 2> time_N$N.log
   grep -E 'Elapsed|Percent of CPU' time_N$N.log
