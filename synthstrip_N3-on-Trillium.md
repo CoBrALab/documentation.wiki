@@ -44,18 +44,13 @@ Work from your scratch directory (`~/links/scratch`), not home, and don't run th
 Each line of `joblist.txt` processes one scan. The **extension of the output name sets the output format** (`.mnc`, `.nii` or `.nii.gz`), and the same basename is used for all the secondary outputs.
 
 ```bash
-mkdir -p preprocessed        # the script does not create the output folder
-rm -f joblist.txt            # avoid appending duplicate jobs on re-runs
-
-for file in inputs/*.mnc inputs/*.nii inputs/*.nii.gz; do
-    [[ -e $file ]] || continue
-    name=$(basename "$file")
-    name=${name%.gz}; name=${name%.nii}; name=${name%.mnc}
-    echo synthstrip_N3.sh "$file" "preprocessed/${name}.mnc" >> joblist.txt
-done
+mkdir -p preprocessed    # the script does not create the output folder
+for file in inputs/*.mnc; do
+    echo synthstrip_N3.sh "$file" "preprocessed/$(basename "$file")"
+done > joblist.txt
 ```
 
-Use `preprocessed/${name}.nii.gz` instead if you want NIfTI outputs.
+Each output keeps its input's filename, so outputs come out in the same format as the inputs. For NIfTI data, change the glob to `inputs/*.nii.gz`. The `> joblist.txt` after `done` writes a fresh joblist each time you run the loop, so re-running it won't duplicate jobs.
 
 > **Always include an extension on the output.** If you leave it off, the script falls back to MINC but writes the main image under the bare name with no `.mnc`, while the secondary outputs get `.mnc`.
 
