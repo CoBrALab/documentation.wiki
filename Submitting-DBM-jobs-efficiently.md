@@ -126,7 +126,7 @@ The registrations in a job run at the same time, so a job does not take chunk si
 
 Each registration slows down when others share the node, even if the node is not full. This estimate was 16–24 % above the measured job time for 1, 3 and 6 registrations. To measure the job time instead, see "How to pack jobs".
 
-**Example** (measured on Trillium, human T1w, December 2026): registration time 138 s, CPU time 4,987 core-seconds, `QBATCH_CHUNKSIZE=3`. 138 + 3 × 4,987 ÷ 192 = 216 s. 1.5 × 216 s = 5.4 min → `00:15:00` (the minimum). The real job took 175 s.
+**Example** (measured on Trillium, human T1w, December 2026): registration time 138 s, CPU time 4,987 core-seconds, `QBATCH_CHUNKSIZE=3`. 138 + 3 × 4,987 ÷ 192 = 216 s. 1.5 × 216 s = 5.4 min → `00:15:00` (the minimum). The real job took 175 s. The 1.5 is a buffer to ensure you have enough time.
 
 `twolevel_modelbuild.sh` passes these flags through to `modelbuild.sh`. **Put them after the input CSV.** If you put them before it, the script fails:
 
